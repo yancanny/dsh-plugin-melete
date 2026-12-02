@@ -12,7 +12,7 @@ Melete is a DeepSeek Harness (DSH) plugin. Choose a time range to create review 
 2. Open Debrief in the sidebar, choose a time range and optionally enter your intention.
 3. Start the review. You can view or delete results in the review history.
 
-Reviews cover DSH sessions and include observations, evidence, the AI's conduct and an open question. When you provide an intention, they can suggest a small experiment. The interface supports Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese, with eight ancient cultural styles. You can export an image or HTML; reviews stay on your device. The private letter is not yet available for generation.
+Reviews cover DSH sessions and include observations, evidence, the AI's conduct and an open question. When you provide an intention, they can suggest a small experiment. The interface supports Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese, with eight ancient cultural styles. You can export an image or HTML; reviews stay on your device. The Self-observation section opens inside the local report and stays out of HTML and postcard exports.
 
 ## Privacy and status
 

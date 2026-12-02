@@ -19,7 +19,7 @@ if (!existsSync(sourcePath)) {
     process.exit(1)
   }
   // Standalone mode: target is self-sufficient
-  console.log('[sync-core] Standalone package mode: using bundled dsh-digest-core.js.')
+  console.error('[sync-core] Standalone package mode: using bundled dsh-digest-core.js.')
   process.exit(0)
 }
 
@@ -37,9 +37,9 @@ if (isCheck) {
     console.error('[sync-core] Run "npm run sync-core" in dsh-plugin-melete to synchronize.')
     process.exit(1)
   }
-  console.log('[sync-core] Verification passed: dsh-digest-core.js is up to date.')
+  console.error('[sync-core] Verification passed: dsh-digest-core.js is up to date.')
   process.exit(0)
 }
 
 writeFileSync(targetPath, expectedContent, 'utf8')
-console.log(`[sync-core] Successfully synchronized ${sourcePath} -> ${targetPath}`)
+console.error(`[sync-core] Successfully synchronized ${sourcePath} -> ${targetPath}`)

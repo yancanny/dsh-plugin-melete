@@ -12,7 +12,7 @@ Melete es un complemento para DeepSeek Harness (DSH). Elige un periodo para crea
 2. Abre la revisión en la barra lateral, elige el periodo y, si quieres, escribe tu intención.
 3. Inicia la revisión. Puedes consultar o borrar los resultados en el historial.
 
-Las revisiones abarcan sesiones de DSH e incluyen observaciones, fuentes, el comportamiento de la IA y una pregunta abierta. Si indicas una intención, pueden proponer un pequeño experimento. La interfaz admite chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués, con ocho estilos culturales antiguos. Puedes exportar una imagen o HTML; las revisiones se guardan en tu dispositivo. La carta privada aún no se puede generar.
+Las revisiones abarcan sesiones de DSH e incluyen observaciones, fuentes, el comportamiento de la IA y una pregunta abierta. Si indicas una intención, pueden proponer un pequeño experimento. La interfaz admite chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués, con ocho estilos culturales antiguos. Puedes exportar una imagen o HTML; las revisiones se guardan en tu dispositivo. La sección de observación personal se abre en el informe local y queda fuera de las exportaciones HTML y de las postales.
 
 ## Privacidad y estado
 

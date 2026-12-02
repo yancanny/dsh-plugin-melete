@@ -1,5 +1,5 @@
 // Melete 的本地存储：~/.melete/ 下的设置与复盘。只读写这个文件夹，不碰其他任何地方。
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   language: 'auto', // auto = 跟随 DSH
   style: 'auto', // auto = 按地区；greek | chinese | babylonian | indian | egyptian | roman | maya | inca
   occasionalSwitch: true,
+  highlightsAndMaxims: true,
   defaultDays: 30, // 0 = 全部
 })
 
@@ -36,6 +37,7 @@ export async function saveSettings(patch) {
     if (LANGS.has(patch.language)) next.language = patch.language
     if (patch.style !== undefined && !STYLES.has(patch.style)) throw new Error('bad-style')
     if (STYLES.has(patch.style)) next.style = patch.style
+    if (typeof patch.highlightsAndMaxims === 'boolean') next.highlightsAndMaxims = patch.highlightsAndMaxims
     if (typeof patch.occasionalSwitch === 'boolean') next.occasionalSwitch = patch.occasionalSwitch
     if ([7, 30, 90, 365, 0].includes(Number(patch.defaultDays))) next.defaultDays = Number(patch.defaultDays)
   }
@@ -49,15 +51,12 @@ const SAFE_ID = /^[0-9A-Za-z-]{6,40}$/
 
 export async function listReviews() {
   if (!existsSync(REVIEWS)) return []
+  const files = await readdir(REVIEWS)
+  const ids = new Set(files.filter(f => /\.(json|md)$/.test(f)).map(f => f.replace(/\.(json|md)$/, '')))
   const out = []
-  for (const f of await readdir(REVIEWS)) {
-    if (!f.endsWith('.json')) continue
-    try {
-      const r = JSON.parse(await readFile(join(REVIEWS, f), 'utf8'))
-      out.push({ id: r.meta?.id ?? f.slice(0, -5), createdAt: r.meta?.createdAt, range: r.meta?.range, title: r.title ?? '' })
-    } catch {
-      // 读不了的文件跳过，不影响其他复盘
-    }
+  for (const id of ids) {
+    const r = await readReview(id)
+    if (r) out.push({ id, createdAt: r.meta?.createdAt, range: r.meta?.range, rangeKind: r.meta?.rangeKind, title: r.title ?? '' })
   }
   return out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
 }
@@ -65,7 +64,23 @@ export async function listReviews() {
 export async function readReview(id) {
   if (!SAFE_ID.test(String(id))) return null
   try {
-    return JSON.parse(await readFile(join(REVIEWS, `${id}.json`), 'utf8'))
+    const path = join(REVIEWS, `${id}.json`)
+    const parsed = JSON.parse(await readFile(path, 'utf8'))
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const createdAt = parsed.meta?.createdAt || (await stat(path)).mtime.toISOString()
+      return { ...parsed, meta: { ...parsed.meta, id, createdAt } }
+    }
+  } catch {}
+  try {
+    const path = join(REVIEWS, `${id}.md`)
+    const [text, info] = await Promise.all([readFile(path, 'utf8'), stat(path)])
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text)
+    const attrs = Object.fromEntries([...(frontmatter?.[1] || '').matchAll(/^([A-Za-z]+):[^\S\r\n]*(.+)$/gm)]
+      .map(([, key, value]) => [key.toLowerCase(), value.trim().replace(/^['"]|['"]$/g, '')]))
+    const markdown = text.slice(frontmatter?.[0].length || 0).trim()
+    const title = attrs.title || /^# (.+)$/m.exec(markdown)?.[1] || id
+    const createdAt = attrs.createdat || attrs.date || info.mtime.toISOString()
+    return { format: 'markdown', meta: { id, range: attrs.range || '', createdAt }, title, markdown }
   } catch {
     return null
   }
@@ -93,11 +108,13 @@ export async function writeDiagnostics(info) {
   await writeFile(join(ROOT, 'last-error.json'), JSON.stringify(info, null, 2))
 }
 
-/** 一键删除：只删 ~/.melete 这一个文件夹。 */
+/** 一键删除：只清理 DSH 管理的本机数据。 */
 export async function deleteAll() {
   const target = resolve(ROOT)
   if (!target.endsWith(`${sep}.melete`) || resolve(homedir()) === target) throw new Error('refusing to delete unexpected path')
-  await rm(target, { recursive: true, force: true })
+  for (const entry of ['reviews', 'shares', 'settings.json', 'last-error.json']) {
+    await rm(join(target, entry), { recursive: true, force: true })
+  }
 }
 
 export const SAFE_FILENAME = /^[0-9A-Za-z_.\-\u4e00-\u9fa5]{1,120}$/

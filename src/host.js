@@ -3,8 +3,10 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildDigest, queryContext } from './digest.js'
-import { buildPrompt, extractJson, loadLens, normalize, toMarkdown } from './review.js'
+import { buildDigest, queryContext, redact } from './digest.js'
+import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
+import { runReviewStages } from './review-stages.js'
+import { exportReviewHtml } from './review-export.js'
 import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
@@ -30,8 +32,7 @@ function approxTokens(s) {
   return Math.max(1, Math.round(cjk * 0.65 + (str.length - cjk) * 0.28))
 }
 
-async function callModel(ctx, { system, user, maxTokens, signal }) {
-  const info = modelInfo(ctx)
+async function callModel(ctx, { system, user, maxTokens, signal, info = modelInfo(ctx) }) {
   if (!info) throw new Error('no-model')
   const llm = ctx.get('llm')
   // 思考用最低档：复盘需要的是写作，不是长推理；把输出额度留给正文
@@ -108,9 +109,11 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, region }) {
-  Object.assign(job, { state: 'reading', error: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null })
+async function runReview(ctx, { range, intention, lang, enabled }) {
+  Object.assign(job, { state: 'reading', error: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null })
+  const counts = {}
   try {
+    enabled ??= (await readSettings()).highlightsAndMaxims !== false
     const digest = buildDigest({ since: range.since, until: range.until, label: range.label, maxChars: 60000 })
     job.stats = digest.stats
     if (digest.stats.withUserInput === 0) throw new Error('no-records')
@@ -118,35 +121,41 @@ async function runReview(ctx, { range, intention, lang, region }) {
     const info = modelInfo(ctx)
     if (!info) throw new Error('no-model')
     job.state = 'writing'
-    const prompt = buildPrompt({ lens: lens.text, digest: digest.text, intention, lang, model: info.model, region })
-    const { text, model, usage, diag } = await callModel(ctx, { ...prompt, maxTokens: 16000 })
+    const { body, completions } = await runReviewStages({
+      lens: lens.text, digest, intention, lang, enabled, parallel: true,
+      complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500 }),
+      parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
+      progress: (done, total) => { job.progress = { done, total } },
+      onDomain: (domain, count) => { counts[domain] = count },
+    })
     job.state = 'saving'
-    let parsed
-    try {
-      parsed = extractJson(text)
-    } catch (err) {
-      // 只记诊断信息（长度、结束原因、分块类型），不记任何内容
-      await writeDiagnostics({ at: new Date().toISOString(), error: err.message, ...diag, hasBrace: text.includes('{') })
-      throw new Error('bad-output')
-    }
+    const model = info.model
+    const usage = completions.reduce((total, { usage: value }) => {
+      for (const key of ['inputTokens', 'outputTokens', 'cacheReadTokens', 'cacheWriteTokens', 'totalTokens']) {
+        total[key] = (total[key] || 0) + (value[key] || 0)
+      }
+      total.estimated ||= value.estimated
+      return total
+    }, { estimated: false })
     const now = new Date()
     const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19)
-    const body = normalize(parsed, { region, lang, seed: id })
-    if (body.mirrors.length === 0) throw new Error('empty-review')
     const end = dayText(range.until)
     const start = range.since > 0 ? dayText(range.since) : (digest.stats.earliest || end)
     const review = {
       meta: {
         format: 1, id, createdAt: now.toISOString(), lens: `melete-official@${lens.version}`, range: `${start} ~ ${end}`,
-        days: range.days, rangeKind: range.kind, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
+        days: range.days, rangeKind: range.kind, rangeBounds: { since: range.since, until: range.until }, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
         stats: digest.stats, usage, shareStats: digest.stats.shareStats, rhythm: digest.stats.rhythm,
+        toolbox: digest.stats.toolbox ?? null, generation: { stages: 2, highlightsAndMaxims: enabled },
       },
       ...body,
     }
     await saveReview(review, toMarkdown(review))
     Object.assign(job, { state: 'done', reviewId: id, usage })
   } catch (err) {
-    Object.assign(job, { state: 'error', error: err?.message || String(err) })
+    const error = ['no-records', 'empty-review', 'no-model'].includes(err?.message) ? err.message : 'bad-output'
+    await writeDiagnostics({ at: new Date().toISOString(), error, progress: job.progress, counts }).catch(() => {})
+    Object.assign(job, { state: 'error', error })
   }
 }
 
@@ -167,173 +176,6 @@ async function readBody(req, limit = 10 * 1024 * 1024) {
   }
   if (chunks.length === 0) return {}
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
-}
-
-function isInnerMirror(m) {
-  if (!m) return true
-  const dim = String(m.dimension || '').trim().toUpperCase()
-  const dom = String(m.domain || '').trim().toUpperCase()
-  const code = String(m.code || '').trim().toUpperCase()
-  const title = String(m.title || '')
-  if (dim.startsWith('I') || dom.startsWith('I') || code.startsWith('I')) return true
-  if (dim.includes('本心') || dom.includes('本心') || title.includes('本心')) return true
-  if (dim.includes('心') || dom.includes('心')) return true
-  // 必须明确判定为 H, A, S 域之一；无法可靠判定时默认归为本心，防止误导出
-  const isH = dim.startsWith('H') || dom.startsWith('H') || code.startsWith('H')
-  const isA = dim.startsWith('A') || dom.startsWith('A') || code.startsWith('A')
-  const isS = dim.startsWith('S') || dom.startsWith('S') || code.startsWith('S')
-  if (!isH && !isA && !isS) return true
-  return false
-}
-
-function escapeHtml(s) {
-  if (typeof s !== 'string') return ''
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
-
-function collectProjects(review) {
-  const projs = new Set()
-  if (!review) return projs
-  if (review.meta?.project) projs.add(String(review.meta.project).trim())
-  if (Array.isArray(review.meta?.projects)) {
-    review.meta.projects.forEach(p => p && projs.add(String(p).trim()))
-  }
-  const allMirrors = [
-    ...(review.mirrors || []),
-    ...(review.ai_side?.mirrors || []),
-    ...(review.society || []),
-    ...(review.inner || []),
-  ]
-  for (const m of allMirrors) {
-    for (const e of (m.evidence || [])) {
-      if (typeof e?.where === 'string') {
-        const parts = e.where.split(/\s*·\s*/)
-        if (parts.length >= 3) {
-          const p = parts[1].trim()
-          if (p && p !== '未知项目') projs.add(p)
-        } else if (parts.length === 2) {
-          const p = parts[0].trim()
-          if (p && !/^\d{4}-\d{2}-\d{2}$/.test(p) && p !== '未知项目') projs.add(p)
-        }
-      }
-    }
-  }
-  if (typeof review.who === 'string') {
-    const m = /DSH[「(（]([^」)）]+)[」)）]/.exec(review.who)
-    if (m && m[1]) projs.add(m[1].trim())
-  }
-  if (typeof review.scope === 'string') {
-    const m = /范围[：:]\s*([^\s，,。]+?)(?:工作区|的|\s)/.exec(review.scope)
-    if (m && m[1] && m[1].length >= 2 && m[1].length <= 25) projs.add(m[1].trim())
-  }
-  return projs
-}
-
-function sanitizeExportText(s, projects = null) {
-  if (typeof s !== 'string') return ''
-  let out = s
-    .replace(/\[(?:邮箱|电话|密钥|长串|项目|出处|密码|私密|token|key|secret)[^\]]*\]/gi, '')
-    .replace(/[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+/g, '')
-    .replace(/(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,4}\)?[-.\s]?)?\d{3,4}[-.\s]?\d{3,5}\b/g, '')
-    .replace(/\b[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\b/g, '')
-    .replace(/\b[0-9a-fA-F]{6,}\b/g, '')
-    .replace(/#\d+\b/g, '')
-    .replace(/(?:[A-Za-z]:)?[\/\\~](?:[^\s\/\\:*?"<>|\r\n]+[\/\\])+[^\s\/\\:*?"<>|\r\n]*/g, '')
-    .replace(/[“「]?([A-Za-z0-9_\u4e00-\u9fa5]{2,12}(?:计划|工程|项目|工作区|研究中心))[”」]?/g, '')
-
-  if (projects && typeof projects[Symbol.iterator] === 'function') {
-    for (const p of projects) {
-      if (typeof p === 'string' && p.trim().length >= 2) {
-        const escaped = p.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        out = out.replace(new RegExp(escaped, 'g'), '')
-      }
-    }
-  }
-
-  return out.replace(/\s+/g, ' ').trim()
-}
-
-function generateReviewHtml(review) {
-  const meta = review.meta || {}
-  const projs = collectProjects(review)
-  const clean = s => escapeHtml(sanitizeExportText(s, projs))
-
-  // 严格杜绝未知项目名（如 Orion）借由未经验证的自由标题泄露；导出复盘统一采用标准规范标题
-  const isZh = (meta.lang || 'zh').startsWith('zh')
-  const title = isZh ? 'Melete 复盘' : 'Melete Review'
-  const range = clean(meta.range || '')
-  
-  // 严格过滤掉本心 (I 域)，只保留明确肯定属于 H, A, S 域的镜子
-  const mirrors = (review.mirrors || []).filter(m => !isInnerMirror(m))
-  const aiMirrors = (review.ai_side?.mirrors || []).filter(m => !isInnerMirror(m))
-  const societyMirrors = (review.society || []).filter(m => !isInnerMirror(m))
-  const allMirrors = [...mirrors, ...aiMirrors, ...societyMirrors]
-
-  const mirrorCards = allMirrors.map(m => {
-    const dim = clean(m.dimension || '')
-    const t = clean(m.title || '')
-    const b = clean(m.body || '').replace(/\n/g, '<br/>')
-    const q = clean(m.ask || m.question || '')
-    return `
-    <article class="card">
-      ${dim ? `<div class="kicker">${dim}</div>` : ''}
-      ${t ? `<h3>${t}</h3>` : ''}
-      ${b ? `<p class="body">${b}</p>` : ''}
-      ${q ? `<blockquote class="q">${q}</blockquote>` : ''}
-    </article>`
-  }).join('')
-
-  const openQ = clean(review.question || (review.questions && review.questions[0]) || '')
-
-  return `<!doctype html>
-<html lang="${escapeHtml(meta.lang || 'zh')}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · Melete</title>
-<style>
-:root{--bg:#f8f6f0;--card:#ffffff;--ink:#222120;--sub:#66625c;--line:rgba(0,0,0,0.08);--ac:#3a6a9a}
-@media(prefers-color-scheme:dark){:root{--bg:#1a191c;--card:#242328;--ink:#ede9df;--sub:#a39d93;--line:rgba(255,255,255,0.1);--ac:#8fb0d2}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,sans-serif;padding:40px 20px}
-.wrap{max-width:760px;margin:0 auto}
-header{margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:24px}
-.brand{font-size:22px;font-weight:600;letter-spacing:0.04em}
-.range{font-size:14px;color:var(--sub);margin:8px 0 16px}
-h1{font-size:32px;line-height:1.3;margin:0 0 12px}
-.desc{color:var(--sub);font-size:15px;margin:4px 0}
-.cards{display:flex;flex-direction:column;gap:20px;margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 4px 16px rgba(0,0,0,0.03)}
-.kicker{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
-h3{font-size:20px;margin:0 0 12px}
-.body{margin:0 0 16px;font-size:15px;line-height:1.75}
-.q{margin:16px 0 0;padding:12px 18px;border-left:3px solid var(--ac);background:rgba(0,0,0,0.02);font-style:italic;color:var(--ink)}
-.question-card{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;font-size:18px}
-footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="brand">Melete</div>
-    <div class="range">${range}</div>
-    <h1>${title}</h1>
-  </header>
-  <main class="cards">
-    ${mirrorCards}
-    ${openQ ? `<div class="question-card"><div class="kicker">留给自己的问题</div><p>${openQ}</p></div>` : ''}
-  </main>
-  <footer>
-    <p>Melete · 在你的设备上生成</p>
-  </footer>
-</div>
-</body>
-</html>`
 }
 
 /** DSH 的 Web 服务不替插件路由鉴权，每个请求都要先过 DSH 自己的连接检查；拿不到检查服务就拒绝。 */
@@ -378,10 +220,24 @@ async function route(ctx, req, res) {
   }
   if (method === 'GET' && path === '/context') {
     const where = url.searchParams.get('where') || ''
-    const session = url.searchParams.get('session') || ''
-    const seq = url.searchParams.get('seq')
-    const result = queryContext({ where, sessionId: session, seq })
-    return json(res, 200, result)
+    const report = await readReview(url.searchParams.get('id'))
+    const cards = [...(report?.mirrors || []), ...(report?.ai_side?.mirrors || []), ...(report?.society || []),
+      ...(report?.self || []), ...(Array.isArray(report?.inner) ? report.inner : []), ...Object.values(report?.tooling || {}).filter(Boolean)].filter(Boolean)
+    const quote = cards.flatMap(card => card.evidence || []).find(entry => entry.where === where)?.quote
+    if (!quote || !where || where.length > 1000) return json(res, 200, { found: false })
+    const savedBounds = report.meta?.rangeBounds
+    const dates = /^(\d{4}-\d{2}-\d{2}) ~ (\d{4}-\d{2}-\d{2})$/.exec(report.meta?.range || '')
+    const since = savedBounds?.since ?? (dates ? Date.parse(dates[1] + 'T00:00:00') : 0)
+    const savedAt = Date.parse(report.meta?.createdAt)
+    const endOfDay = dates ? Date.parse(dates[2] + 'T23:59:59.999') : Infinity
+    const until = savedBounds?.until ?? Math.min(endOfDay, Number.isFinite(savedAt) ? savedAt : Infinity)
+    const result = queryContext({ where, since, until })
+    const target = result.items?.find(item => item.isTarget)
+    const expected = redact(quote).replace(/\s+/g, ' ').replace(/[…]+$/, '').trim()
+    if (!target || target.seq !== result.targetSeq || !expected || !target.text.replace(/\s+/g, ' ').includes(expected)) {
+      return json(res, 200, { found: true, items: [{ who: '摘录', text: redact(quote), isTarget: true, seq: '' }] })
+    }
+    return json(res, 200, { found: true, items: result.items })
   }
   if (method === 'GET' && path === '/review') {
     const review = await readReview(url.searchParams.get('id'))
@@ -395,8 +251,8 @@ async function route(ctx, req, res) {
     if (!range) return json(res, 400, { error: 'bad-range' })
     const intention = typeof body.intention === 'string' ? body.intention.slice(0, 500) : ''
     const lang = typeof body.lang === 'string' ? body.lang : 'en'
-    const region = typeof body.region === 'string' ? body.region : ''
-    void runReview(ctx, { range, intention, lang, region })
+    const enabled = typeof body.highlightsAndMaxims === 'boolean' ? body.highlightsAndMaxims : undefined
+    void runReview(ctx, { range, intention, lang, enabled })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/settings') return json(res, 200, await saveSettings(await readBody(req)))
@@ -433,8 +289,8 @@ async function route(ctx, req, res) {
   if (method === 'POST' && path === '/export/review') {
     const body = await readBody(req)
     const review = await readReview(body.id)
-    if (!review) return json(res, 404, { error: 'review-not-found' })
-    const html = generateReviewHtml(review)
+    if (!review || review.format === 'markdown') return json(res, 404, { error: 'review-not-found' })
+    const html = exportReviewHtml(review)
     const filename = `Melete-Review-${review.meta?.id || body.id}.html`
     const savedPath = await saveShareFile({ filename, data: html, isBase64: false })
     return json(res, 200, { ok: true, filename, path: savedPath })

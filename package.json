@@ -4,7 +4,9 @@
   "description": "Melete：本地运行的 AI 使用复盘插件。",
   "type": "module",
   "main": "src/host.js",
+  "engines": { "node": "^22.15.0 || >=23.8.0" },
   "scripts": {
+    "test": "node --test test/*.test.js",
     "sync-core": "node scripts/sync-core.js",
     "check-core": "node scripts/sync-core.js --check",
     "prepack": "node scripts/sync-core.js"
@@ -15,7 +17,7 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["src", "dist", "lens", "assets", "cordis.patch.yml", "README.md", "LICENSE", "NOTICE"],
+  "files": ["src", "dist", "lens", "assets", "scripts/sync-core.js", "cordis.patch.yml", "README.md", "README.zh-CN.md", "README.es.md", "LICENSE", "NOTICE"],
   "keywords": ["dsh-plugin", "melete", "reflection", "review"],
   "author": "Yan Canny",
   "license": "Apache-2.0",
