@@ -146,6 +146,7 @@ async function runReview(ctx, { range, intention, lang, enabled }) {
         format: 1, id, createdAt: now.toISOString(), lens: `melete-official@${lens.version}`, range: `${start} ~ ${end}`,
         days: range.days, rangeKind: range.kind, rangeBounds: { since: range.since, until: range.until }, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
         stats: digest.stats, usage, shareStats: digest.stats.shareStats, rhythm: digest.stats.rhythm,
+        rhythmDetail: digest.stats.rhythmDetail ?? null,
         toolbox: digest.stats.toolbox ?? null, generation: { stages: 2, highlightsAndMaxims: enabled },
       },
       ...body,
@@ -290,7 +291,7 @@ async function route(ctx, req, res) {
     const body = await readBody(req)
     const review = await readReview(body.id)
     if (!review || review.format === 'markdown') return json(res, 404, { error: 'review-not-found' })
-    const html = exportReviewHtml(review)
+    const html = exportReviewHtml(review, { hideProjects: Boolean(body?.hideProjects) })
     const filename = `Melete-Review-${review.meta?.id || body.id}.html`
     const savedPath = await saveShareFile({ filename, data: html, isBase64: false })
     return json(res, 200, { ok: true, filename, path: savedPath })
