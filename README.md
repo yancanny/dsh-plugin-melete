@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md) | [Español](README.es.md)
 
 Look back at how you and AI work together.
 
-Melete is a DeepSeek Harness (DSH) plugin. Choose a time range to create review cards about your collaboration with AI and the AI's own conduct. Observations include evidence and possible readings; you decide what they mean for you.
+Melete is a DeepSeek Harness (DSH) plugin. Choose a time range to create review cards about your collaboration with AI and the AI's own conduct, with verifiable evidence and possible readings.
 
 ## Use
 
@@ -16,13 +16,13 @@ Reviews cover DSH sessions and include observations, evidence, the AI's conduct 
 
 ## Privacy and status
 
-The plugin reads local sessions and redacts them before sending a summary to the model you selected in DSH; transmission and processing depend on that model. Melete runs no server and collects no data. Reviews and settings are stored under `~/.melete/` and can be deleted in settings.
+The plugin reads local sessions and redacts them before sending a summary to the model you selected in DSH; transmission and processing depend on that model. Reviews and settings are stored under `~/.melete/` and can be deleted in settings.
 
 This is a development version and currently reviews DSH sessions only. npm installation will be documented after publication.
 
 ## Compare Melete versions
 
-All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation) and share the same core boundaries: local-first, no scores or rankings, no server, and self-observation never leaves your device or enters exports. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
+All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation), with self-observation excluded from exports by default. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
 
 | Version | How to use it | What history it reads | Interface & highlights | Best for |
 |---|---|---|---|---|

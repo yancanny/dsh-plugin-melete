@@ -4,7 +4,7 @@
 
 Revisa cómo trabajáis tú y la IA.
 
-Melete es un complemento para DeepSeek Harness (DSH). Elige un periodo para crear tarjetas sobre tu colaboración con la IA y la conducta de la propia IA. Las observaciones incluyen fuentes y posibles interpretaciones; tú decides qué significan para ti.
+Melete es un complemento para DeepSeek Harness (DSH). Elige un periodo para crear tarjetas sobre tu colaboración con la IA y la conducta de la propia IA, con fuentes y posibles interpretaciones.
 
 ## Uso
 
@@ -16,13 +16,13 @@ Las revisiones abarcan sesiones de DSH e incluyen observaciones, fuentes, el com
 
 ## Privacidad y estado
 
-El complemento lee las sesiones locales y elimina información sensible antes de enviar un resumen al modelo que hayas elegido en DSH; la transmisión y el tratamiento dependen de ese modelo. Melete no opera servidores ni recopila datos. Las revisiones y los ajustes se guardan en `~/.melete/` y pueden borrarse desde la configuración.
+El complemento lee las sesiones locales y elimina información sensible antes de enviar un resumen al modelo que hayas elegido en DSH; la transmisión y el tratamiento dependen de ese modelo. Las revisiones y los ajustes se guardan en `~/.melete/` y pueden borrarse desde la configuración.
 
 Es una versión de desarrollo que, por ahora, solo revisa sesiones de DSH. Se documentará la instalación mediante npm después de su publicación.
 
 ## Comparativa de versiones de Melete
 
-Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la IA, cómo se comportó la IA, interacción social y observación personal privada) y las mismas garantías: prioridad local, sin puntuaciones ni clasificaciones, sin servidor propio y sin incluir tu observación personal en las exportaciones. Se diferencian sobre todo en **dónde se instalan, qué historiales leen y lo completa que es su interfaz**:
+Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la IA, cómo se comportó la IA, interacción social y observación personal privada), y la observación personal queda fuera de las exportaciones por defecto. Se diferencian sobre todo en **dónde se instalan, qué historiales leen y lo completa que es su interfaz**:
 
 | Versión | Cómo se usa | Qué historiales lee | Interfaz y puntos clave | Ideal para |
 |---|---|---|---|---|
