@@ -117,7 +117,7 @@ export async function deleteAll() {
   }
 }
 
-export const SAFE_FILENAME = /^[0-9A-Za-z_.\-\u4e00-\u9fa5]{1,120}$/
+export const SAFE_FILENAME = /^(?!.*\.\.)[\p{L}\p{N}_.-]{1,140}$/u
 
 export async function saveShareFile({ filename, data, isBase64 = false }) {
   if (!SAFE_FILENAME.test(filename)) throw new Error('bad filename')

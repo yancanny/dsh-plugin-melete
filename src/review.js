@@ -256,7 +256,10 @@ function mirrorMd(m) {
   for (const term of m.glossary || []) lines.push(`- ${term.term}：${term.definition}`)
   if (m.judgment) lines.push(`- 主判断 / Main reading: ${m.judgment}`)
   if (m.counterHypothesis) lines.push(`- 反方假设 / Alternative: ${m.counterHypothesis}`)
-  for (const e of m.evidence || []) lines.push(`- 出处：「${e.quote}」 · ${e.where}`)
+  for (const e of m.evidence || []) {
+    const identity = [e.identity?.host, e.identity?.agent, e.identity?.model].filter(Boolean).join(' · ')
+    lines.push(`- 出处：「${e.quote}」 · ${e.where}${identity ? ' · ' + identity : ''}`)
+  }
   const byName = { you: '你这边的考虑', ai: 'AI 当时的表现与缘由', thing: '事情本身的要求', '': '当时的考量' }
   for (const r of m.readings || []) lines.push(`- ${byName[r.by ?? '']}：${typeof r === 'string' ? r : r.text}`)
   if (m.ask) lines.push(`- ${m.ask}`)
@@ -292,14 +295,16 @@ export function toMarkdown(review) {
   if (review.society.length) out.push('## Society', '', ...review.society.map(mirrorMd))
   const toolMirrors = [review.tooling?.human, review.tooling?.ai, review.tooling?.society].filter(Boolean)
   if (toolMirrors.length) out.push('## Tools', '', ...toolMirrors.map(mirrorMd))
-  if (review.self?.length) out.push('## 自我观察 / Self-observation', '', ...review.self.map(mirrorMd))
+
   for (const [domain, items] of Object.entries(review.advice || {})) {
-    if (!items.length) continue
+    if (domain === 'I' || !items.length) continue
     const headings = meta.lang === 'zh'
       ? { H: '优化建议', A: '风险防范', S: '外部应对', I: '健康与心理提示' }
       : { H: 'Using AI more easily', A: 'Risk prevention', S: 'Working with others', I: 'Health and wellbeing' }
     out.push('## ' + headings[domain], '', ...items.flatMap(item => [item.title ? '### ' + item.title : '', item.body, '']))
-    if (domain === 'I') out.push(meta.lang === 'zh' ? 'AI 判断并不准确，请以医生诊断为准。' : 'AI judgments can be inaccurate. Rely on a clinician’s diagnosis.', '')
+  }
+  for (const [domain, label] of Object.entries({ H: '你的用法 / How you use AI', A: 'AI 的表现 / How AI performed', S: '社会互动 / Social interaction' })) {
+    if (review.chapterQuestions?.[domain]) out.push(`## ${label} · ?`, '', review.chapterQuestions[domain], '')
   }
   if (review.question) out.push('## ?', '', review.question, '')
   if (review.experiments.length) {
@@ -318,5 +323,11 @@ export function toMarkdown(review) {
     out.push('')
   }
   out.push('---', `✉ 自己 · ${meta.lens}`)
+  if (review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
+    out.push('', '## 自我观察 / Self-observation', '', ...(review.self || []).map(mirrorMd))
+    if (review.self_letter) out.push(review.self_letter, '')
+    for (const item of review.advice?.I || []) out.push(item.title ? '### ' + item.title : '', item.body, '')
+    if (review.chapterQuestions?.I) out.push(review.chapterQuestions.I, '')
+  }
   return out.join('\n')
 }

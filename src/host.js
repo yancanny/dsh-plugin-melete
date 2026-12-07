@@ -1,3 +1,4 @@
+import { isStaticHtml } from './static-html.mjs'
 // Melete 的主机半侧：在 DSH 自己的本地服务器上注册 /melete 路由，给页面读写 ~/.melete。
 // 不联网，不上报任何数据；只有"开始复盘"时，才把摘要交给你在 DSH 里选的模型。
 import { existsSync, readFileSync } from 'node:fs'
@@ -272,7 +273,9 @@ async function route(ctx, req, res) {
   if (method === 'POST' && path === '/share/save') {
     const body = await readBody(req)
     const { filename, data, isBase64 } = body
-    if (!filename || typeof data !== 'string') return json(res, 400, { error: 'bad-args' })
+    if (typeof filename !== 'string' || typeof data !== 'string' ||
+        !(isBase64 === true && /\.png$/i.test(filename) && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(data) ||
+          isBase64 === false && /\.html$/i.test(filename) && isStaticHtml(data))) return json(res, 400, { error: 'bad-args' })
     try {
       const savedPath = await saveShareFile({ filename, data, isBase64: Boolean(isBase64) })
       return json(res, 200, { ok: true, filename, path: savedPath })
@@ -291,7 +294,7 @@ async function route(ctx, req, res) {
     const body = await readBody(req)
     const review = await readReview(body.id)
     if (!review || review.format === 'markdown') return json(res, 404, { error: 'review-not-found' })
-    const html = exportReviewHtml(review, { hideProjects: Boolean(body?.hideProjects) })
+    const html = exportReviewHtml(review, { hideProjects: Boolean(body?.hideProjects), showVerifiedSources: body?.showVerifiedSources === true })
     const filename = `Melete-Review-${review.meta?.id || body.id}.html`
     const savedPath = await saveShareFile({ filename, data: html, isBase64: false })
     return json(res, 200, { ok: true, filename, path: savedPath })

@@ -5,18 +5,26 @@ import { runInNewContext } from 'node:vm'
 
 const source = readFileSync(new URL('../dist/client.js', import.meta.url), 'utf8')
 let module
+let hookState = null
+let hookIndex = 0
 const React = {
   Component: class {},
 
   createElement: (type, props, ...children) => ({ type, props, children }),
   useEffect() {},
   useRef: value => ({ current: value }),
-  useState: value => [typeof value === 'function' ? value() : value, () => {}],
+  useState(value) {
+    const initial = () => typeof value === 'function' ? value() : value
+    if (!hookState) return [initial(), () => {}]
+    const i = hookIndex++
+    if (!(i in hookState)) hookState[i] = initial()
+    return [hookState[i], next => { hookState[i] = typeof next === 'function' ? next(hookState[i]) : next }]
+  },
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, buildShareData };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, buildShareData } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, buildShareData, buildShareFilename };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, buildShareData, buildShareFilename } = module.factory(() => React)
 
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
@@ -75,4 +83,77 @@ test('legacy private letter is sealed in the shared reading panel', () => {
   }))
   assert.ok(tree.some(node => node.props?.className === 'mel-card mel-envelope'))
   assert.doesNotMatch(JSON.stringify(tree), /Synthetic letter body/)
+})
+
+test('switching away from Self-observation seals it again and each chapter gets its own question', () => {
+  const props = {
+    review: {
+      meta: { id: 'four-question-fixture', generation: { stages: 2 } },
+      mirrors: [{ dimension: 'H1.1', title: 'Synthetic usage card' }],
+      self: [{ dimension: 'I1.1', title: 'Synthetic private card' }],
+      question: 'Legacy overview question',
+      chapterQuestions: { H: 'Synthetic usage question', I: 'Synthetic private question' },
+    },
+    t: key => key, style: 'greek', lang: 'en',
+  }
+  const get = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
+  const tab = (tree, key) => tree.find(node => node.props?.id === 'mel-tab-' + key)
+  const envelope = tree => tree.find(node => node.props?.className === 'mel-card mel-envelope')
+  hookState = []
+  try {
+    const home = get()
+    assert.match(JSON.stringify(home), /Synthetic usage question/)
+    tab(home, 'I').props.onClick()
+    const firstVisit = get()
+    assert.doesNotMatch(JSON.stringify(firstVisit), /Synthetic private question/)
+    envelope(firstVisit).props.onClick()
+    const open = get()
+    assert.match(JSON.stringify(open), /Synthetic private question/)
+    assert.doesNotMatch(JSON.stringify(open), /Synthetic usage question/)
+    tab(open, 'H').props.onClick()
+    tab(get(), 'I').props.onClick()
+    assert.ok(envelope(get()))
+    assert.doesNotMatch(JSON.stringify(get()), /Synthetic private question/)
+  } finally { hookState = null }
+})
+
+test('multi-page share data excludes self by default, opts in via includeSelf, matches methods, and builds safe multilingual filenames', async () => {
+  const { SAFE_FILENAME } = await import('../src/store.js')
+  const review = {
+    title: '2026 Synthetic Debrief',
+    prelude: 'Short overview summary.',
+    meta: {
+      range: '2026-01-01 ~ 2026-12-07',
+      generation: { stages: 2 },
+      rhythmDetail: { monthly_intensity: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], anchor_moment: '2026-11-14 02:29' },
+      shareStats: { sessions: 20, activeDays: 12, longestStreak: 5, toolCalls: 99 },
+    },
+    mirrors: [{ dimension: 'H1.1', title: 'Set scope first', body: 'You write clear goals before running.', highlight: 'clear goals' }],
+    ai_side: { mirrors: [{ dimension: 'A2.2', title: 'Checked after pause', body: 'AI verified after pause.' }], note_to_ai: 'Verify before claiming.' },
+    society: [{ dimension: 'S3.2', title: 'Reader test', body: 'Checked clarity for readers.' }],
+    self: [{ dimension: 'I1.1', title: 'Private mood note', body: 'Felt tired on Friday.' }],
+    chapterQuestions: { H: 'Q-H?', A: 'Q-A?', S: 'Q-S?', I: 'Q-I?' },
+  }
+  const pub = buildShareData(review, 'zh')
+  assert.equal(pub.hCards.length, 1)
+  assert.equal(pub.aCards.length, 1)
+  assert.equal(pub.sCards.length, 1)
+  assert.equal(pub.iCards.length, 0)
+  assert.equal(pub.hasSelfAvailable, true)
+  assert.ok(pub.methodPool.length >= 3)
+  assert.equal(pub.anchorTime, '2026-11-14 02:29')
+  assert.doesNotMatch(JSON.stringify(pub), /Private mood note|Q-I/)
+
+  const withSelf = buildShareData(review, 'zh', {}, { includeSelf: true })
+  assert.equal(withSelf.iCards.length, 1)
+  assert.equal(withSelf.iQuestion, 'Q-I?')
+
+  const zhName = buildShareFilename({ review, lang: 'zh', toolName: 'DSH', stamp: '20261207-1753', index: 1, ext: 'png' })
+  const enName = buildShareFilename({ review, lang: 'en', toolName: 'Antigravity', stamp: '20261207-1753', index: 2, ext: 'png' })
+  const jaName = buildShareFilename({ review, lang: 'ja', toolName: 'DSH', stamp: '20261207-1753', index: 3, ext: 'png' })
+  assert.equal(zhName, 'Melete复盘-2026年度-DSH-20261207-1753-01.png')
+  assert.equal(enName, 'Melete-2026-Antigravity-20261207-1753-02.png')
+  assert.ok(SAFE_FILENAME.test(zhName))
+  assert.ok(SAFE_FILENAME.test(enName))
+  assert.ok(SAFE_FILENAME.test(jaName))
 })

@@ -46,3 +46,22 @@ test('HTML tolerates malformed optional fields and keeps the separate public sum
   assert.match(html, /An example question/)
   assert.doesNotMatch(html, /Private marker/)
 })
+
+test('named exports opt in at the observation and exclude unconfirmed identities and private questions', () => {
+  const review = {
+    meta: { lang: 'en', generation: { stages: 2 } },
+    ai_side: { mirrors: [{
+      dimension: 'A1.1', title: 'Checked the result', body: 'FixtureAlpha and FixtureUncertain reported progress.',
+      evidence: [
+        { identity: { host: 'DSH', model: 'FixtureAlpha', basis: 'event', role: 'assistant' } },
+        { identity: { model: 'FixtureUncertain' } },
+      ],
+    }] },
+    chapterQuestions: { I: 'Synthetic private chapter question' },
+  }
+  assert.doesNotMatch(exportReviewHtml(review), /FixtureAlpha|FixtureUncertain|Synthetic private chapter/)
+  const named = exportReviewHtml(review, { showVerifiedSources: true })
+  assert.match(named, /DSH · FixtureAlpha/)
+  assert.match(named, /without review or endorsement/)
+  assert.doesNotMatch(named, /FixtureUncertain|Synthetic private chapter/)
+})
