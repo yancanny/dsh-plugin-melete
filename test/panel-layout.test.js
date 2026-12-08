@@ -23,8 +23,8 @@ const React = {
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, buildShareData, buildShareFilename };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, buildShareData, buildShareFilename } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest } = module.factory(() => React)
 
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
@@ -134,8 +134,13 @@ test('multi-page share data excludes self by default, opts in via includeSelf, m
     self: [{ dimension: 'I1.1', title: 'Private mood note', body: 'Felt tired on Friday.' }],
     chapterQuestions: { H: 'Q-H?', A: 'Q-A?', S: 'Q-S?', I: 'Q-I?' },
   }
+  review.recentUpdate = { year: 2027, stats: { withUserInput: 2 }, summary: 'PRIVATE_RECENT_SUMMARY' }
   const pub = buildShareData(review, 'zh')
   assert.equal(pub.hCards.length, 1)
+  assert.equal(pub.sessions, 20)
+  assert.equal(pub.recentStats.year, 2027)
+  assert.equal(pub.recentStats.count, 2)
+  assert.doesNotMatch(JSON.stringify(pub), /PRIVATE_RECENT_SUMMARY/)
   assert.equal(pub.aCards.length, 1)
   assert.equal(pub.sCards.length, 1)
   assert.equal(pub.iCards.length, 0)
@@ -156,4 +161,16 @@ test('multi-page share data excludes self by default, opts in via includeSelf, m
   assert.ok(SAFE_FILENAME.test(zhName))
   assert.ok(SAFE_FILENAME.test(enName))
   assert.ok(SAFE_FILENAME.test(jaName))
+})
+
+test('method discovery prepares only the selected public topic and remains usable offline', async () => {
+  assert.equal(publicMethodRequest('  ', 'zh'), '')
+  assert.match(publicMethodRequest('公开的长文写作技巧', 'zh'), /公开的长文写作技巧.*最多给三条/)
+  const tree = nodes(UltraDiscovery({ lang: 'zh', topic: '长文核对出处', onChange() {} }))
+  const request = tree.find(node => node.type === 'textarea')
+  assert.match(request.props.value, /长文核对出处/)
+  assert.equal(request.props.readOnly, true)
+  assert.doesNotMatch(request.props.value, /PRIVATE_RECENT_SUMMARY/)
+  const copy = tree.find(node => node.type === 'button')
+  await copy.props.onClick() // Fixture has no clipboard or DOM. The visible request remains selectable.
 })
