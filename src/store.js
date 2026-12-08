@@ -39,6 +39,7 @@ export async function saveSettings(patch) {
     if (STYLES.has(patch.style)) next.style = patch.style
     if (typeof patch.highlightsAndMaxims === 'boolean') next.highlightsAndMaxims = patch.highlightsAndMaxims
     if (typeof patch.occasionalSwitch === 'boolean') next.occasionalSwitch = patch.occasionalSwitch
+    if (typeof patch.checkUpdatesOnOpen === 'boolean') next.checkUpdatesOnOpen = patch.checkUpdatesOnOpen
     if ([7, 30, 90, 365, 0].includes(Number(patch.defaultDays))) next.defaultDays = Number(patch.defaultDays)
   }
   await mkdir(ROOT, { recursive: true })

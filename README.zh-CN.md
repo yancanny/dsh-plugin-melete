@@ -1,10 +1,28 @@
-# Melete · DSH 插件
+# Melete for DSH
 
-[English](README.md) | 简体中文 | [Español](README.es.md)
+简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-回看你和 AI 是怎么一起做事的。
+回看你和 AI 怎么一起做事。 安装后打开 DeepSeek Harness 侧栏的「复盘」。
 
-Melete 是 DeepSeek Harness（DSH）的复盘插件。在 DSH 中选择时间范围，生成复盘卡片，看看你和 AI 如何协作，以及 AI 在其中的表现，观察均附有出处和可能的读法。
+**在你的 AI Agent 对话中，说**
+
+```text
+帮我安装 GitHub 上的 dsh-plugin-melete。
+```
+
+**四个版本**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+四版共用「四域镜」，回看你的用法、AI 的表现、社会互动和自我观察。
+
+### 虚构示例
+
+![虚构示例 · Melete](docs/demo/zh.png)
+
+- **为了少开会，我和 AI 开了一场更长的会。**
+- **我跑了一夜 A/B，早上发现它把两组设成了一样。**
+- **把你的做法写成 Skill** · **学完之后，让 AI 出题考你**
 
 ## 使用
 
@@ -25,7 +43,7 @@ Melete 是 DeepSeek Harness（DSH）的复盘插件。在 DSH 中选择时间范
 
 ## 当前状态
 
-当前为开发版本，暂时只支持 DSH 的会话记录。npm 安装方式将在发布后提供。
+插件复盘 DSH 会话。安装 npm 版时，在桌面端打开「插件 → 添加插件」，输入 `dsh-plugin-melete`。
 
 ## 许可
 

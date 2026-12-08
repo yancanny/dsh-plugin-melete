@@ -1,6 +1,7 @@
+import { createPluginUpdates } from './plugin-updates.mjs'
 import { isStaticHtml } from './static-html.mjs'
 // Melete 的主机半侧：在 DSH 自己的本地服务器上注册 /melete 路由，给页面读写 ~/.melete。
-// 不联网，不上报任何数据；只有"开始复盘"时，才把摘要交给你在 DSH 里选的模型。
+// 版本检查仅查询公开发行元数据。只有"开始复盘"时，才把摘要交给你在 DSH 里选的模型。
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,7 +12,8 @@ import { exportReviewHtml } from './review-export.js'
 import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
-const VERSION = '0.1.1'
+const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
+const VERSION = updates.version
 const EDITION = 'Telos Ultra'
 const ASSETS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets')
 
@@ -243,7 +245,7 @@ async function route(ctx, req, res) {
     let lensVersion = ''
     try { lensVersion = loadLens().version } catch { /* 图谱缺失时页面会提示 */ }
     return json(res, 200, {
-      version: VERSION, edition: EDITION, lensVersion, dataDir: ROOT, model: info?.model ?? null,
+      version: VERSION, updateChannel: updates.channel, updateKey: updates.key, edition: EDITION, lensVersion, dataDir: ROOT, model: info?.model ?? null,
       settings: await readSettings(), reviews: await listReviews(), job,
     })
   }
@@ -302,6 +304,12 @@ async function route(ctx, req, res) {
     const enabled = typeof body.highlightsAndMaxims === 'boolean' ? body.highlightsAndMaxims : undefined
     void runReview(ctx, { range, intention, lang, enabled })
     return json(res, 202, { ok: true })
+  }
+  if (method === 'POST' && path === '/check-update') {
+    const { mode } = await readBody(req) || {}
+    if (mode !== 'manual' && mode !== 'auto') return json(res, 400, { error: 'bad-update-mode' })
+    if (mode === 'auto' && (await readSettings()).checkUpdatesOnOpen !== true) return json(res, 200, { status: 'disabled' })
+    return json(res, 200, await updates.check(mode))
   }
   if (method === 'POST' && path === '/settings') return json(res, 200, await saveSettings(await readBody(req)))
   if (method === 'POST' && path === '/delete-review') {

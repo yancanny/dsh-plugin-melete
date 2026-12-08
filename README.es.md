@@ -1,10 +1,28 @@
-# Melete para DSH
+# Melete for DSH
 
-[English](README.md) | [简体中文](README.zh-CN.md) | Español
+[简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-Revisa cómo trabajáis tú y la IA.
+Revisa cómo trabajas con la IA. Tras la instalación, abre **Análisis** en la barra lateral de DeepSeek Harness.
 
-Melete es un complemento para DeepSeek Harness (DSH). Elige un periodo para crear tarjetas sobre tu colaboración con la IA y la conducta de la propia IA, con fuentes y posibles interpretaciones.
+**En el chat de tu agente de IA, escribe**
+
+```text
+Ayúdame a instalar dsh-plugin-melete desde GitHub.
+```
+
+**Cuatro versiones**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+Las cuatro versiones comparten un marco de cuatro espejos: cómo usas la IA, cómo actuó, la interacción social y la autoobservación.
+
+### Ejemplo ficticio
+
+![Ejemplo ficticio · Melete](docs/demo/es.png)
+
+- **Quería cancelar una reunión y acabé ensayando cinco conversaciones.**
+- **Dejé una prueba A/B toda la noche. Ambos grupos tenían la misma configuración.**
+- **Convierte tu método en una Skill** · **Pídele a la IA que te ponga a prueba**
 
 ## Uso
 
@@ -18,7 +36,7 @@ Las revisiones abarcan sesiones de DSH e incluyen observaciones, fuentes, el com
 
 El complemento lee las sesiones locales y elimina información sensible antes de enviar un resumen al modelo que hayas elegido en DSH; la transmisión y el tratamiento dependen de ese modelo. Las revisiones y los ajustes se guardan en `~/.melete/` y pueden borrarse desde la configuración.
 
-Es una versión de desarrollo que, por ahora, solo revisa sesiones de DSH. Se documentará la instalación mediante npm después de su publicación.
+El complemento revisa sesiones de DSH. Para instalarlo desde npm, abre la sección de complementos de la aplicación e introduce `dsh-plugin-melete`.
 
 ## Comparativa de versiones de Melete
 
@@ -27,7 +45,7 @@ Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la I
 | Versión | Cómo se usa | Qué historiales lee | Interfaz y puntos clave | Ideal para |
 |---|---|---|---|---|
 | [Melete Skill](https://github.com/yancanny/melete-skill) | Añádelo a cualquier herramienta de IA compatible con Skills (o sube la guía al chat web) y pide una revisión | Historiales de varias herramientas (DSH, Claude Code, Codex, WorkBuddy), archivos exportados o la conversación actual | Sin interfaz aparte: redacta la revisión en el propio chat, con scripts locales opcionales para generar imagen larga o HTML | Quienes usan varias herramientas de IA o quieren probar Melete directamente en el chat |
-| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | Actívalo en Complementos de DSH y abre la revisión en la barra lateral | Solo el historial local de DSH | **Referencia completa**: 8 estilos de civilizaciones antiguas, muro de Voces, biblioteca de métodos, 8 idiomas, postales editables y **estadísticas sobre las herramientas y complementos que usaste** | Quienes usan DSH a diario y quieren la experiencia visual más completa junto al resumen de herramientas |
+| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | Actívalo en Complementos de DSH y abre **Análisis** en la barra lateral | Solo el historial local de DSH | **Referencia completa**: 8 estilos de civilizaciones antiguas, muro de Voces, biblioteca de métodos, 8 idiomas, postales editables y **estadísticas sobre las herramientas y complementos que usaste** | Quienes usan DSH a diario y quieren la experiencia visual más completa junto al resumen de herramientas |
 | [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | Escribe `/melete` en Antigravity (o usa el asistente local opcional para fijar un botón en la barra lateral) | Solo el historial local de Antigravity | La misma interfaz completa y los 8 estilos que DSH; **usa por defecto un modelo local sin conexión**, y solo envía resúmenes anonimizados a la nube (sin acceso a archivos) si lo activas expresamente | Quienes usan Antigravity y quieren la interfaz completa manteniendo el control entre modo sin conexión y nube |
 | [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | Instálalo en Magpie y abre **Melete Debrief** en la barra lateral | DSH y Codex (**permite elegir ambos en una revisión conjunta**) | Diseño ligero en una sola columna para barras estrechas (sin temas antiguos, Voces ni biblioteca de métodos; chino simplificado e inglés); **cada IA lee solo su propio historial por separado** y al unirlos se vuelve a comprobar de dónde salió cada cita | Quienes usan DSH y Codex a la vez y prefieren una revisión conjunta limpia y directa |
 

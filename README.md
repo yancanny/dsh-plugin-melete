@@ -1,10 +1,28 @@
 # Melete for DSH
 
-English | [简体中文](README.zh-CN.md) | [Español](README.es.md)
+[简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-Look back at how you and AI work together.
+Reflect on how you work with AI. After installing, open Debrief in the DeepSeek Harness sidebar.
 
-Melete is a DeepSeek Harness (DSH) plugin. Choose a time range to create review cards about your collaboration with AI and the AI's own conduct, with verifiable evidence and possible readings.
+**In your AI agent chat, say**
+
+```text
+Help me install dsh-plugin-melete from GitHub.
+```
+
+**Four editions**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+All four editions share the four-mirror framework: how you use AI, how AI performed, social interaction, and self-observation.
+
+### Fictional example
+
+![Fictional example · Melete](docs/demo/en.png)
+
+- **I tried to cut a meeting and ended up rehearsing five conversations with AI.**
+- **I ran an A/B test overnight. The agent had set up both groups the same way.**
+- **Turn your workflow into a Skill** · **Ask AI to quiz you after studying**
 
 ## Use
 
@@ -18,7 +36,7 @@ Reviews cover DSH sessions and include observations, evidence, the AI's conduct 
 
 The plugin reads local sessions and redacts them before sending a summary to the model you selected in DSH; transmission and processing depend on that model. Reviews and settings are stored under `~/.melete/` and can be deleted in settings.
 
-This is a development version and currently reviews DSH sessions only. npm installation will be documented after publication.
+The plugin reviews DSH sessions. In the desktop application, open Plugins, choose Add plugin, and enter `dsh-plugin-melete` to install the npm edition.
 
 ## Compare Melete versions
 

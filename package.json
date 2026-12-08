@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-melete",
-  "version": "0.1.1",
-  "description": "Melete：本地运行的 AI 使用复盘插件。",
+  "version": "0.2.0",
+  "description": "Melete for DeepSeek Harness (DSH) by yancanny — AI collaboration debriefs in the sidebar（DSH 侧栏 AI 协作复盘）",
   "type": "module",
   "main": "src/host.js",
   "engines": { "node": "^22.15.0 || >=23.8.0" },
@@ -17,8 +17,8 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["src", "dist", "lens", "assets", "scripts/sync-core.js", "cordis.patch.yml", "README.md", "README.zh-CN.md", "README.es.md", "LICENSE", "NOTICE"],
-  "keywords": ["dsh-plugin", "melete", "reflection", "review"],
+  "files": ["src", "dist", "lens", "assets", "scripts/sync-core.js", "cordis.patch.yml", "README.md", "README.zh-CN.md", "README.es.md", "LICENSE", "NOTICE", "README.ja.md", "README.fr.md", "README.de.md", "README.ru.md", "README.pt.md", "docs/demo", "CHANGELOG.md"],
+  "keywords": ["dsh-plugin", "melete", "reflection", "review", "deepseek-harness", "melete-ai-review", "debrief", "ai-collaboration", "ai-retrospective", "AI复盘", "AI协作"],
   "author": "Yan Canny",
   "license": "Apache-2.0",
   "repository": {
