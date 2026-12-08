@@ -81,16 +81,31 @@ const job = { state: 'idle', error: '', reviewId: '', startedAt: 0, stats: null,
  * 把页面传来的回看范围换成起止时间。
  * kind：days（7/30/90/365 天）、all（全部）、year（按年份）、custom（手选 from~to，含当天）。
  */
-function parseRange(r) {
-  const now = Date.now()
-  if (!r || typeof r !== 'object') return { kind: 'days', days: 30, since: now - 30 * 86400000, until: now, label: '最近 30 天' }
-  if (r.kind === 'all') return { kind: 'all', days: null, since: 0, until: now, label: '全部记录' }
+export function parseRange(r, now = Date.now()) {
+  const ref = new Date(now)
+  const curYear = ref.getFullYear()
+  const isJanFeb = ref.getMonth() < 2
+  const makeRecentRange = () => ({
+    kind: 'recent_ytd',
+    year: curYear,
+    since: new Date(`${curYear}-01-01T00:00:00`).getTime(),
+    until: now,
+    label: `${curYear} 年以来近况`,
+  })
+  if (!r || typeof r !== 'object') {
+    const y = isJanFeb ? curYear - 1 : curYear
+    const since = new Date(`${y}-01-01T00:00:00`).getTime()
+    const until = Math.min(new Date(`${y}-12-31T23:59:59.999`).getTime(), now)
+    return { kind: 'year', year: y, since, until, label: `${y} 年`, recentRange: isJanFeb ? makeRecentRange() : null }
+  }
+  if (r.kind === 'all') return { kind: 'all', days: null, since: 0, until: now, label: '全部记录', recentRange: null }
   if (r.kind === 'year') {
     const y = Number(r.year)
     if (!Number.isInteger(y) || y < 2000 || y > 2100) return null
     const since = new Date(`${y}-01-01T00:00:00`).getTime()
     const until = Math.min(new Date(`${y}-12-31T23:59:59.999`).getTime(), now)
-    return { kind: 'year', year: y, since, until, label: `${y} 年` }
+    const includeRecent = Boolean(r.includeRecentYtd && isJanFeb && y === curYear - 1)
+    return { kind: 'year', year: y, since, until, label: `${y} 年`, recentRange: includeRecent ? makeRecentRange() : null }
   }
   if (r.kind === 'custom') {
     const ok = /^\d{4}-\d{2}-\d{2}$/
@@ -98,11 +113,11 @@ function parseRange(r) {
     const since = new Date(`${r.from}T00:00:00`).getTime()
     const until = Math.min(new Date(`${r.to}T23:59:59.999`).getTime(), now)
     if (!Number.isFinite(since) || !Number.isFinite(until) || since > until) return null
-    return { kind: 'custom', days: null, since, until, label: `${r.from} 至 ${r.to}` }
+    return { kind: 'custom', days: null, since, until, label: `${r.from} 至 ${r.to}`, recentRange: null }
   }
   const n = Number(r.days)
   if (![7, 30, 90, 365].includes(n)) return null
-  return { kind: 'days', days: n, since: now - n * 86400000, until: now, label: n === 365 ? '最近 1 年' : `最近 ${n} 天` }
+  return { kind: 'days', days: n, since: now - n * 86400000, until: now, label: n === 365 ? '最近 1 年' : `最近 ${n} 天`, recentRange: null }
 }
 
 const dayText = ms => {
@@ -118,6 +133,36 @@ async function runReview(ctx, { range, intention, lang, enabled }) {
     const digest = buildDigest({ since: range.since, until: range.until, label: range.label, maxChars: 60000 })
     job.stats = digest.stats
     if (digest.stats.withUserInput === 0) throw new Error('no-records')
+    const recentDigest = range.recentRange
+      ? buildDigest({ since: range.recentRange.since, until: range.recentRange.until, label: range.recentRange.label, maxChars: 12000 })
+      : null
+    const recentUpdate = range.recentRange ? (() => {
+      const rStart = dayText(range.recentRange.since)
+      const rEnd = dayText(range.recentRange.until)
+      const rs = recentDigest?.stats || {}
+      const count = Number(rs.withUserInput || 0)
+      const msgs = Number(rs.userMessages || 0)
+      const isZh = String(lang || 'zh').startsWith('zh')
+      return {
+        year: range.recentRange.year,
+        isolated: true,
+        range: `${rStart} ~ ${rEnd}`,
+        stats: {
+          sessions: Number(rs.sessions || 0),
+          withUserInput: count,
+          userMessages: msgs,
+          earliest: rs.earliest || null,
+          latest: rs.latest || null,
+        },
+        summary: count > 0
+          ? (isZh
+            ? `${range.recentRange.year} 年以来（${rStart} 至 ${rEnd}）共记录 ${count} 段含用户发言的对话（${msgs} 条发言）。该段近况独立统计，不计入 ${range.year} 主年度判断。`
+            : `Since ${rStart} through ${rEnd}, ${count} sessions (${msgs} messages) were recorded in ${range.recentRange.year}. Kept separate from the ${range.year} annual review.`)
+          : (isZh
+            ? `${range.recentRange.year} 年以来（${rStart} 至 ${rEnd}）暂未发现含用户发言的记录。`
+            : `No user sessions recorded yet in ${range.recentRange.year} (${rStart} to ${rEnd}).`),
+      }
+    })() : null
     const lens = loadLens()
     const info = modelInfo(ctx)
     if (!info) throw new Error('no-model')
@@ -151,6 +196,7 @@ async function runReview(ctx, { range, intention, lang, enabled }) {
         toolbox: digest.stats.toolbox ?? null, generation: { stages: 2, highlightsAndMaxims: enabled },
       },
       ...body,
+      ...(recentUpdate ? { recentUpdate } : {}),
     }
     await saveReview(review, toMarkdown(review))
     Object.assign(job, { state: 'done', reviewId: id, usage })
