@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — 2026.12.10
+
+- Review references are checked against their source text before saving. The in-app changelog uses English if the selected translation is unavailable.
+- Fix a DSH host crash (`NO_ADAPTER: no adapter registered for provider "undefined"`) when loading the panel by awaiting `llm.listModels(provider)` only with a valid provider and catching async rejections safely; harden folder reveal to open directories directly.
+- Add complete Korean (`한국어`) support across the interface, sidebar entry (`복기`), review prompts, 16-method catalog, offline interactive HTML export, and all 62 Voices entries.
+- Add 9-language built-in changelogs (`CHANGELOG.md` + `changelog/<lang>.md`) that automatically match your active plugin language and fall back to English.
+- Smooth the Sun/Moon sky orbit into a continuous arc with horizon fade-in/out, eliminating noon/midnight jumps and 6:00/18:00 hard cuts.
+- Speed up review generation with memory-only short evidence references (`[E01]` + short anchor verification, backward compatible), shared prefix ordering across the three public domains for provider Prefix Cache (keeping Self-observation strictly user-only), and local incremental session digest caching (cleared on Delete All).
+
 ## 0.3.0 — 2026.12.09 Kairos Pro
 
 - Streamline the home screen with an interactive Time Capsule (horizontal year ruler with Jan–Feb YTD indicator) and a Model Capsule with cost-saving lightweight model guidance; remove the conflicting default-days setting, the "Just curious" chip, and the highlights/maxims toggle (now always on).
@@ -7,12 +16,9 @@
 - Unify sharing and export into a single panel: replace postcard HTML with "Export detailed interactive HTML", include sealed Self-observation by default (controlled by one shared checkbox with privacy/health toast notice), and fix cross-platform folder reveal on Windows (`explorer.exe /select,`), macOS, and Linux.
 - Quiet the background (remove drifting quote banners and mouse-fleeing creatures while keeping full home architecture and clickable Sun/Moon lore) and align the default Random civilization theme across all platforms (75% random / 25% nearby region with explanation tooltip).
 - Upgrade About to a three-layer display (release codename, package version, replaceable analysis framework metadata) and render the built-in Changelog directly from `CHANGELOG.md` (up to 10 recent releases with a GitHub link).
-- Browse the README in nine languages, including Korean, and follow the plugin’s own GitHub release history from About.
 
 ## 0.2.0
 
 - Use the Debrief sidebar to review a calendar year or a custom range. In January and February, the suggested review covers the previous year with a separate year-to-date note.
 - Read the four review domains in the shared panel. Export a local PNG deck or a standalone interactive HTML report.
-- Explore related workflows and Skills in Your New World. Suggestions draw on the observations from your review.
-- Check for plugin updates from About. You can opt in to checking when you open the panel.
-- Browse eight localized GitHub introductions with fictional review examples.
+- Explore related workflows and Skills in Your New World, and check for plugin updates from About.

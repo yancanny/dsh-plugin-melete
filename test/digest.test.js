@@ -69,3 +69,46 @@ test('context uses the newest log and rejects ambiguous or out-of-range sessions
   assert.equal(queryContext({ sessionId: 'abcdef12', seq: 1 }).reason, 'ambiguous-session-id')
   assert.equal(queryContext({ sessionId: id, seq: 1 }).found, true)
 })
+
+
+test('incremental session cache hits unchanged logs, invalidates on modification, and clears cleanly', async t => {
+  const { readSession, sessionCacheDir, clearSessionCache } = await import('../src/dsh-digest-core.js')
+  const { readdirSync } = await import('node:fs')
+  const tmp = await mkdtemp(join(tmpdir(), 'melete-cache-test-'))
+  const prevCache = process.env.MELETE_CACHE_DIR
+  process.env.MELETE_CACHE_DIR = join(tmp, 'cache')
+  t.after(async () => {
+    if (prevCache === undefined) delete process.env.MELETE_CACHE_DIR
+    else process.env.MELETE_CACHE_DIR = prevCache
+    await rm(tmp, { recursive: true, force: true })
+  })
+
+  const file = join(tmp, 'session.v4.jsonl')
+  const now = Date.parse('2026-06-10T10:00:00Z')
+  const rows = [
+    { type: 'session', version: 4, id: '11223344-1111-4000-8000-000000000000', cwd: '/tmp/demo', createdAt: now },
+    { type: 'user/message', seq: 1, time: now + 1000, data: { source: { kind: 'user' }, content: 'First cached prompt with secret@example.com' } },
+  ]
+  await writeFile(file, rows.map(r => JSON.stringify(r)).join('\n'))
+
+  const s1 = readSession(file)
+  assert.equal(s1.user.length, 1)
+  assert.doesNotMatch(s1.user[0].text, /secret@example\.com/)
+  const cacheFiles = readdirSync(sessionCacheDir())
+  assert.equal(cacheFiles.length, 1)
+
+  // Second read hits cache
+  const s2 = readSession(file)
+  assert.equal(s2.user[0].text, s1.user[0].text)
+
+  // Modifying file invalidates cache (size & mtime change)
+  rows.push({ type: 'user/message', seq: 2, time: now + 2000, data: { source: { kind: 'user' }, content: 'Updated prompt after edit' } })
+  await writeFile(file, rows.map(r => JSON.stringify(r)).join('\n'))
+  const s3 = readSession(file)
+  assert.equal(s3.user.length, 2)
+  assert.match(s3.user[1].text, /Updated prompt after edit/)
+
+  // Clear cache removes cached files
+  clearSessionCache()
+  assert.throws(() => readdirSync(sessionCacheDir()))
+})

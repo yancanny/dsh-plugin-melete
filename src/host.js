@@ -3,6 +3,7 @@ import { isStaticHtml } from './static-html.mjs'
 // Melete 的主机半侧：在 DSH 自己的本地服务器上注册 /melete 路由，给页面读写 ~/.melete。
 // 版本检查仅查询公开发行元数据。只有"开始复盘"时，才把摘要交给你在 DSH 里选的模型。
 import { existsSync, readFileSync } from 'node:fs'
+import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDigest, queryContext, redact } from './digest.js'
@@ -15,34 +16,47 @@ export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
 const VERSION = updates.version
-const RELEASE = '2026.12.09 · Kairos Pro'
+const RELEASE = '2026.12.10 · Kairos Pro'
 const EDITION = 'Kairos Pro'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
+const CHANGELOG_LANGS = ['zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
 
-function readChangelog() {
+export function readChangelogs(rootDir = PLUGIN_DIR) {
+  const map = {}
   try {
-    const file = join(PLUGIN_DIR, 'CHANGELOG.md')
-    return existsSync(file) ? readFileSync(file, 'utf8').trim() : ''
-  } catch {
-    return ''
+    const enFile = join(rootDir, 'CHANGELOG.md')
+    if (existsSync(enFile)) map.en = readFileSync(enFile, 'utf8').trim()
+  } catch {}
+  for (const code of CHANGELOG_LANGS) {
+    try {
+      const file = join(rootDir, 'changelog', `${code}.md`)
+      if (existsSync(file)) map[code] = readFileSync(file, 'utf8').trim()
+    } catch {}
   }
+  return map
 }
 
-/** 安全探测 DSH 已配置的模型列表（宿主未暴露时返回空数组）。 */
-function availableModels(ctx) {
+/** 安全探测 DSH 当前 provider 下已配置的模型列表（全异步兜底，绝不触发未捕获 Promise 拒绝）。 */
+export async function availableModels(ctx, info = modelInfo(ctx)) {
   try {
-    const raw = ctx.get('llm')?.listModels?.() || ctx.get('agentDefaultModel')?.listModels?.() || ctx.get('agentDefaultModel')?.availableModels?.()
-    if (!Array.isArray(raw)) return []
+    const providerId = typeof info?.provider === 'string' ? info.provider.trim() : ''
+    const llm = ctx?.get?.('llm')
+    if (!providerId || typeof llm?.listModels !== 'function') return []
+    const res = await Promise.resolve(llm.listModels(providerId)).catch(() => null)
+    const raw = Array.isArray(res) ? res : Array.isArray(res?.models) ? res.models : []
     const seen = new Set()
     const out = []
     for (const item of raw) {
-      const provider = typeof item?.provider === 'string' ? item.provider.trim() : ''
+      const provider = (typeof item?.provider === 'string' && item.provider.trim()) || providerId
       const model = typeof item?.model === 'string' ? item.model.trim() : (typeof item?.id === 'string' ? item.id.trim() : '')
       if (!provider || !model) continue
       const key = `${provider}/${model}`
       if (seen.has(key)) continue
       seen.add(key)
-      out.push({ provider, model, label: typeof item?.label === 'string' && item.label.trim() ? item.label.trim() : `${provider} · ${model}` })
+      const label = (typeof item?.label === 'string' && item.label.trim())
+        || (typeof item?.name === 'string' && item.name.trim())
+        || `${provider} · ${model}`
+      out.push({ provider, model, label })
     }
     return out
   } catch {
@@ -275,6 +289,7 @@ async function route(ctx, req, res) {
 
   if (method === 'GET' && path === '/state') {
     const info = modelInfo(ctx)
+    const changelogs = readChangelogs()
     let lensVersion = ''
     try { lensVersion = loadLens().version } catch { /* 图谱缺失时页面会提示 */ }
     return json(res, 200, {
@@ -286,12 +301,13 @@ async function route(ctx, req, res) {
       updateKey: updates.key,
       edition: EDITION,
       lensVersion,
-      framework: { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens' }, version: lensVersion },
-      changelog: readChangelog(),
+      framework: { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens', ko: '조견 도표' }, version: lensVersion },
+      changelog: changelogs.en || '',
+      changelogs,
       dataDir: ROOT,
       model: info?.model ?? null,
       modelProvider: info?.provider ?? null,
-      models: availableModels(ctx),
+      models: await availableModels(ctx, info),
       settings: await readSettings(),
       reviews: await listReviews(),
       job,
@@ -371,6 +387,7 @@ async function route(ctx, req, res) {
   if (method === 'POST' && path === '/delete-all') {
     const body = await readBody(req)
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })
+    if (['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'busy' })
     await deleteAll()
     Object.assign(job, { state: 'idle', error: '', reviewId: '', stats: null })
     return json(res, 200, { ok: true })
@@ -392,7 +409,8 @@ async function route(ctx, req, res) {
     const body = await readBody(req)
     const filename = typeof body?.filename === 'string' ? body.filename : ''
     if (filename && !SAFE_FILENAME.test(filename)) return json(res, 400, { error: 'bad-filename' })
-    revealInFinder(filename ? join(SHARES, filename) : SHARES)
+    await mkdir(SHARES, { recursive: true })
+    revealInFinder(filename && existsSync(join(SHARES, filename)) ? join(SHARES, filename) : SHARES)
     return json(res, 200, { ok: true })
   }
   if (method === 'POST' && path === '/export/review') {

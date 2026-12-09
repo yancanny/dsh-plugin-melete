@@ -4,6 +4,8 @@
 
 Reviens sur ta façon de travailler avec l’IA. Après l’installation, ouvre **Débrief** dans la barre latérale de DeepSeek Harness.
 
+L’interface et le journal des modifications intégré sont disponibles en neuf langues, dont le coréen (한국어).
+
 **Dans le chat de ton agent IA, écris**
 
 ```text

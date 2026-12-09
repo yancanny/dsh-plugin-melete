@@ -1,9 +1,10 @@
 // Melete 的本地存储：~/.melete/ 下的设置与复盘。只读写这个文件夹，不碰其他任何地方。
 import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve, sep, win32 } from 'node:path'
 import { execFile } from 'node:child_process'
+import { clearSessionCache } from './dsh-digest-core.js'
 
 export const ROOT = join(homedir(), '.melete')
 export const SHARES = join(ROOT, 'shares')
@@ -19,7 +20,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   defaultDays: 30, // 0 = 全部
 })
 
-const LANGS = new Set(['auto', 'zh', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'])
+const LANGS = new Set(['auto', 'zh', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt'])
 const STYLES = new Set(['auto', 'greek', 'chinese', 'babylonian', 'indian', 'egyptian', 'roman', 'maya', 'inca'])
 
 export async function readSettings() {
@@ -113,7 +114,8 @@ export async function writeDiagnostics(info) {
 export async function deleteAll() {
   const target = resolve(ROOT)
   if (!target.endsWith(`${sep}.melete`) || resolve(homedir()) === target) throw new Error('refusing to delete unexpected path')
-  for (const entry of ['reviews', 'shares', 'settings.json', 'last-error.json']) {
+  clearSessionCache()
+  for (const entry of ['reviews', 'shares', 'cache', 'settings.json', 'last-error.json']) {
     await rm(join(target, entry), { recursive: true, force: true })
   }
 }
@@ -135,18 +137,19 @@ export async function saveShareFile({ filename, data, isBase64 = false }) {
 
 export function revealCommand(filePath, platform = process.platform, fileExists = existsSync(filePath)) {
   if (typeof filePath !== 'string' || !filePath) return null
-  const dir = dirname(filePath)
+  const isDir = fileExists && (() => { try { return statSync(filePath).isDirectory() } catch { return false } })()
+  const dir = isDir ? filePath : dirname(filePath)
   if (platform === 'darwin') {
-    if (fileExists) return { cmd: 'open', args: ['-R', filePath] }
-    if (existsSync(dir)) return { cmd: 'open', args: [dir] }
+    if (fileExists && !isDir) return { cmd: 'open', args: ['-R', filePath] }
+    if (isDir || existsSync(dir)) return { cmd: 'open', args: [dir] }
     return null
   }
   if (platform === 'win32') {
-    if (fileExists) return { cmd: 'explorer.exe', args: [`/select,${win32.normalize(filePath)}`] }
-    if (existsSync(dir)) return { cmd: 'explorer.exe', args: [win32.normalize(dir)] }
+    if (fileExists && !isDir) return { cmd: 'explorer.exe', args: [`/select,${win32.normalize(filePath)}`] }
+    if (isDir || existsSync(dir)) return { cmd: 'explorer.exe', args: [win32.normalize(dir)] }
     return null
   }
-  if (existsSync(dir)) return { cmd: 'xdg-open', args: [dir] }
+  if (isDir || existsSync(dir)) return { cmd: 'xdg-open', args: [dir] }
   return null
 }
 

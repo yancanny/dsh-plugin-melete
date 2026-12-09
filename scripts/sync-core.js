@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dir = dirname(fileURLToPath(import.meta.url))
-const sourcePath = join(__dir, '../../melete/scripts/dsh-digest-core.js')
+const sourcePath = process.env.MELETE_KERNEL_SOURCE || join(__dir, '../../melete/scripts/dsh-digest-core.js')
 const targetPath = join(__dir, '../src/dsh-digest-core.js')
 
 const HEADER = `// AUTO-GENERATED from melete/scripts/dsh-digest-core.js - DO NOT EDIT DIRECTLY.\n// Run 'npm run sync-core' in dsh-plugin-melete to update.\n\n`
