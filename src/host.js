@@ -12,10 +12,43 @@ import { exportReviewHtml } from './review-export.js'
 import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
+const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
 const VERSION = updates.version
-const EDITION = 'Telos Ultra'
-const ASSETS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets')
+const RELEASE = '2026.12.09 · Kairos Pro'
+const EDITION = 'Kairos Pro'
+const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
+
+function readChangelog() {
+  try {
+    const file = join(PLUGIN_DIR, 'CHANGELOG.md')
+    return existsSync(file) ? readFileSync(file, 'utf8').trim() : ''
+  } catch {
+    return ''
+  }
+}
+
+/** 安全探测 DSH 已配置的模型列表（宿主未暴露时返回空数组）。 */
+function availableModels(ctx) {
+  try {
+    const raw = ctx.get('llm')?.listModels?.() || ctx.get('agentDefaultModel')?.listModels?.() || ctx.get('agentDefaultModel')?.availableModels?.()
+    if (!Array.isArray(raw)) return []
+    const seen = new Set()
+    const out = []
+    for (const item of raw) {
+      const provider = typeof item?.provider === 'string' ? item.provider.trim() : ''
+      const model = typeof item?.model === 'string' ? item.model.trim() : (typeof item?.id === 'string' ? item.id.trim() : '')
+      if (!provider || !model) continue
+      const key = `${provider}/${model}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      out.push({ provider, model, label: typeof item?.label === 'string' && item.label.trim() ? item.label.trim() : `${provider} · ${model}` })
+    }
+    return out
+  } catch {
+    return []
+  }
+}
 
 /** 读取 DSH 当前选择的模型（和对话里用的是同一个）。 */
 function modelInfo(ctx) {
@@ -127,11 +160,11 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, enabled }) {
+async function runReview(ctx, { range, intention, lang, modelOverride = null }) {
   Object.assign(job, { state: 'reading', error: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null })
   const counts = {}
   try {
-    enabled ??= (await readSettings()).highlightsAndMaxims !== false
+    const enabled = true
     const digest = buildDigest({ since: range.since, until: range.until, label: range.label, maxChars: 60000 })
     job.stats = digest.stats
     if (digest.stats.withUserInput === 0) throw new Error('no-records')
@@ -166,7 +199,7 @@ async function runReview(ctx, { range, intention, lang, enabled }) {
       }
     })() : null
     const lens = loadLens()
-    const info = modelInfo(ctx)
+    const info = modelOverride || modelInfo(ctx)
     if (!info) throw new Error('no-model')
     job.state = 'writing'
     const { body, completions } = await runReviewStages({
@@ -245,8 +278,23 @@ async function route(ctx, req, res) {
     let lensVersion = ''
     try { lensVersion = loadLens().version } catch { /* 图谱缺失时页面会提示 */ }
     return json(res, 200, {
-      version: VERSION, updateChannel: updates.channel, updateKey: updates.key, edition: EDITION, lensVersion, dataDir: ROOT, model: info?.model ?? null,
-      settings: await readSettings(), reviews: await listReviews(), job,
+      version: VERSION,
+      release: RELEASE,
+      packageName: name,
+      platform: process.platform,
+      updateChannel: updates.channel,
+      updateKey: updates.key,
+      edition: EDITION,
+      lensVersion,
+      framework: { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens' }, version: lensVersion },
+      changelog: readChangelog(),
+      dataDir: ROOT,
+      model: info?.model ?? null,
+      modelProvider: info?.provider ?? null,
+      models: availableModels(ctx),
+      settings: await readSettings(),
+      reviews: await listReviews(),
+      job,
     })
   }
   if (method === 'GET' && path.startsWith('/asset/')) {
@@ -301,8 +349,11 @@ async function route(ctx, req, res) {
     if (!range) return json(res, 400, { error: 'bad-range' })
     const intention = typeof body.intention === 'string' ? body.intention.slice(0, 500) : ''
     const lang = typeof body.lang === 'string' ? body.lang : 'en'
-    const enabled = typeof body.highlightsAndMaxims === 'boolean' ? body.highlightsAndMaxims : undefined
-    void runReview(ctx, { range, intention, lang, enabled })
+    const modelOverride = body.model
+      ? availableModels(ctx).find(({ provider, model }) => provider === body.model.provider && model === body.model.model)
+      : null
+    if (body.model && !modelOverride) return json(res, 400, { error: 'no-model' })
+    void runReview(ctx, { range, intention, lang, modelOverride })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/check-update') {
@@ -339,19 +390,26 @@ async function route(ctx, req, res) {
   }
   if (method === 'POST' && path === '/share/reveal') {
     const body = await readBody(req)
-    const filename = body.filename
-    if (!filename || !SAFE_FILENAME.test(filename)) return json(res, 400, { error: 'bad-filename' })
-    revealInFinder(join(SHARES, filename))
+    const filename = typeof body?.filename === 'string' ? body.filename : ''
+    if (filename && !SAFE_FILENAME.test(filename)) return json(res, 400, { error: 'bad-filename' })
+    revealInFinder(filename ? join(SHARES, filename) : SHARES)
     return json(res, 200, { ok: true })
   }
   if (method === 'POST' && path === '/export/review') {
     const body = await readBody(req)
     const review = await readReview(body.id)
     if (!review || review.format === 'markdown') return json(res, 404, { error: 'review-not-found' })
-    const html = exportReviewHtml(review, { hideProjects: Boolean(body?.hideProjects), showVerifiedSources: body?.showVerifiedSources === true })
+    const includeSelf = body?.includeSelf !== false
+    const style = typeof body?.style === 'string' ? body.style : ''
+    const html = exportReviewHtml(review, {
+      hideProjects: Boolean(body?.hideProjects),
+      showVerifiedSources: body?.showVerifiedSources === true,
+      includeSelf,
+      style,
+    })
     const filename = `Melete-Review-${review.meta?.id || body.id}.html`
     const savedPath = await saveShareFile({ filename, data: html, isBase64: false })
-    return json(res, 200, { ok: true, filename, path: savedPath })
+    return json(res, 200, { ok: true, filename, path: savedPath, includeSelf })
   }
   return json(res, 404, { error: 'not-found' })
 }

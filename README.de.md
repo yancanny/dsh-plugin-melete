@@ -1,6 +1,6 @@
 # Melete for DSH
 
-[简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · Deutsch · [Русский](README.ru.md) · [Português](README.pt.md)
+[简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · Deutsch · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Schau zurück, wie du mit KI arbeitest. Öffne nach der Installation **Nachlese** in der Seitenleiste von DeepSeek Harness.
 
