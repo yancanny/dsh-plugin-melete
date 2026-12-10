@@ -1,5 +1,4 @@
 # Changelog
-
 ## 0.3.1 — 2026.12.10
 
 - Review references are checked against their source text before saving. The in-app changelog uses English if the selected translation is unavailable.
