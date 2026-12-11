@@ -2,13 +2,14 @@ import { createPluginUpdates } from './plugin-updates.mjs'
 import { isStaticHtml } from './static-html.mjs'
 // Melete 的主机半侧：在 DSH 自己的本地服务器上注册 /melete 路由，给页面读写 ~/.melete。
 // 版本检查仅查询公开发行元数据。只有"开始复盘"时，才把摘要交给你在 DSH 里选的模型。
+import { randomBytes } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDigest, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
-import { runReviewStages } from './review-stages.js'
+import { formatFailureDetail, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
 import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, writeDiagnostics } from './store.js'
 
@@ -105,7 +106,15 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
     else if (chunk.type === 'usage' && chunk.usage) rawUsage = chunk.usage
     else if (chunk.type === 'finish') {
       finish = chunk.reason?.kind ?? ''
-      if (['error', 'aborted'].includes(finish)) throw new Error(chunk.reason.failure?.message || 'model-failed')
+      if (['error', 'aborted'].includes(finish)) {
+        if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' })
+        const failure = chunk.reason?.failure
+        const err = new Error('model-failed')
+        if (Number.isInteger(failure?.status)) err.httpStatus = failure.status
+        if (typeof failure?.code === 'string' && failure.code.trim()) err.diagCode = failure.code.trim()
+        else err.diagCode = finish === 'aborted' ? 'model-aborted' : 'model-failed'
+        throw err
+      }
     }
   }
   const inTok = Number(rawUsage?.inputTokens) || 0
@@ -123,8 +132,12 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
   return { text, model: info.model, usage, diag: { chunks: seen, finish, textLength: text.length } }
 }
 
-/** 同一时间只跑一次复盘；状态放在内存里，页面轮询读取。 */
-const job = { state: 'idle', error: '', reviewId: '', startedAt: 0, stats: null, usage: null }
+/** 同一时间只跑一次复盘；状态放在内存里，页面轮询读取。detail 仅携带可安全公开的失败阶段、状态码或错误码。 */
+const job = { state: 'idle', error: '', detail: '', reviewId: '', startedAt: 0, stats: null, usage: null }
+
+/** 当前复盘的中断控制器与代际编号：页面点「中断复盘」时调用 /cancel，阻断旧任务的迟到回复与落盘。 */
+let jobAbort = null
+let activeRunId = 0
 
 /**
  * 把页面传来的回看范围换成起止时间。
@@ -175,16 +188,23 @@ const dayText = ms => {
 }
 
 async function runReview(ctx, { range, intention, lang, modelOverride = null }) {
-  Object.assign(job, { state: 'reading', error: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null })
+  const runId = ++activeRunId
+  const controller = new AbortController()
+  jobAbort = controller
+  const isActive = () => runId === activeRunId && !controller.signal.aborted
+  let currentStage = 'reading'
+  Object.assign(job, { state: 'reading', error: '', detail: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null })
   const counts = {}
   try {
     const enabled = true
     const digest = buildDigest({ since: range.since, until: range.until, label: range.label, maxChars: 60000 })
+    if (!isActive()) return
     job.stats = digest.stats
     if (digest.stats.withUserInput === 0) throw new Error('no-records')
     const recentDigest = range.recentRange
       ? buildDigest({ since: range.recentRange.since, until: range.recentRange.until, label: range.recentRange.label, maxChars: 12000 })
       : null
+    if (!isActive()) return
     const recentUpdate = range.recentRange ? (() => {
       const rStart = dayText(range.recentRange.since)
       const rEnd = dayText(range.recentRange.until)
@@ -215,14 +235,18 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     const lens = loadLens()
     const info = modelOverride || modelInfo(ctx)
     if (!info) throw new Error('no-model')
+    if (!isActive()) return
+    currentStage = 'writing'
     job.state = 'writing'
     const { body, completions } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, parallel: true,
-      complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500 }),
+      lens: lens.text, digest, intention, lang, enabled, parallel: true, signal: controller.signal,
+      complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
-      progress: (done, total) => { job.progress = { done, total } },
+      progress: (done, total) => { if (isActive()) job.progress = { done, total } },
       onDomain: (domain, count) => { counts[domain] = count },
     })
+    if (!isActive()) return
+    currentStage = 'saving'
     job.state = 'saving'
     const model = info.model
     const usage = completions.reduce((total, { usage: value }) => {
@@ -233,7 +257,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
       return total
     }, { estimated: false })
     const now = new Date()
-    const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19)
+    const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19) + '-' + randomBytes(3).toString('hex')
     const end = dayText(range.until)
     const start = range.since > 0 ? dayText(range.since) : (digest.stats.earliest || end)
     const review = {
@@ -247,12 +271,25 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
       ...body,
       ...(recentUpdate ? { recentUpdate } : {}),
     }
-    await saveReview(review, toMarkdown(review))
-    Object.assign(job, { state: 'done', reviewId: id, usage })
+    if (!isActive()) return
+    const saveFn = ctx.get('meleteSaveReview') || saveReview
+    try {
+      await saveFn(review, toMarkdown(review))
+    } finally {
+      if (!isActive()) await deleteReview(id).catch(() => {})
+    }
+    if (!isActive()) return
+    Object.assign(job, { state: 'done', reviewId: id, usage, detail: '' })
   } catch (err) {
-    const error = ['no-records', 'empty-review', 'no-model'].includes(err?.message) ? err.message : 'bad-output'
-    await writeDiagnostics({ at: new Date().toISOString(), error, progress: job.progress, counts }).catch(() => {})
-    Object.assign(job, { state: 'error', error })
+    if (!isActive()) return
+    const known = ['no-records', 'empty-review', 'no-model'].includes(err?.message)
+    const error = known ? err.message : 'bad-output'
+    const detail = known ? '' : formatFailureDetail(err, { stage: currentStage })
+    await writeDiagnostics({ at: new Date().toISOString(), error, detail, progress: job.progress, counts }).catch(() => {})
+    if (!isActive()) return
+    Object.assign(job, { state: 'error', error, detail })
+  } finally {
+    if (jobAbort === controller) jobAbort = null
   }
 }
 
@@ -358,6 +395,15 @@ async function route(ctx, req, res) {
     return review ? json(res, 200, review) : json(res, 404, { error: 'not-found' })
   }
   if (method === 'GET' && path === '/job') return json(res, 200, job)
+  if (method === 'POST' && path === '/cancel') {
+    if (!['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'not-running' })
+    activeRunId++
+    const controller = jobAbort
+    jobAbort = null
+    if (controller) controller.abort()
+    Object.assign(job, { state: 'cancelled', error: '', detail: '', reviewId: '' })
+    return json(res, 200, { ok: true })
+  }
   if (method === 'POST' && path === '/review') {
     if (['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'busy' })
     const body = await readBody(req)
@@ -389,7 +435,7 @@ async function route(ctx, req, res) {
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })
     if (['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'busy' })
     await deleteAll()
-    Object.assign(job, { state: 'idle', error: '', reviewId: '', stats: null })
+    Object.assign(job, { state: 'idle', error: '', detail: '', reviewId: '', stats: null })
     return json(res, 200, { ok: true })
   }
   if (method === 'POST' && path === '/share/save') {
