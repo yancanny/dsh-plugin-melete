@@ -1,4 +1,9 @@
 # Changelog
+## 0.3.2 — 2026.12.12
+
+- Add a stop control for running reviews: an "Interrupt debrief" button joins the Time-Space stage once a review starts (the home start button turns into it while a review runs). Interrupting cuts every in-flight model call at once, never saves a partial review, and returns to the home screen with a notice.
+- Surface why a review failed: model-call errors now carry the HTTP status, platform error code, and the failing stage (domain or summary), shown as a "Cause:" line under the friendly error text in all 9 interface languages.
+
 ## 0.3.1 — 2026.12.10
 
 - Review references are checked against their source text before saving. The in-app changelog uses English if the selected translation is unavailable.
