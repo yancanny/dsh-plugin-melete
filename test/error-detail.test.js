@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+
+/**
+ * 验证复盘失败时原始错误原因能传到页面：job.error 是友好错误码，job.detail 是原始原因。
+ * 场景一：模型返回非 JSON → detail 含 extractJson 的原因与出错阶段；
+ * 场景二：模型调用以平台 LlmFailure 结束 → detail 含 HTTP 状态、平台错误码与描述。
+ */
+
+const waitFor = async (fn, ms = 8000) => {
+  const deadline = Date.now() + ms
+  while (Date.now() < deadline) {
+    const value = await fn()
+    if (value) return value
+    await new Promise(resolve => setTimeout(resolve, 50))
+  }
+  throw new Error('condition timeout')
+}
+
+test('a failed review carries the raw cause in job.detail for the page', async () => {
+  const home = await mkdtemp(join(tmpdir(), 'melete-err-'))
+  const previous = { USERPROFILE: process.env.USERPROFILE, HOME: process.env.HOME, DSH_HOME: process.env.DSH_HOME }
+  process.env.USERPROFILE = home
+  process.env.HOME = home
+  process.env.DSH_HOME = join(home, '.dsh')
+  try {
+    const sessionDir = join(process.env.DSH_HOME, 'sessions', 'proj-err', 'sess-err')
+    await mkdir(sessionDir, { recursive: true })
+    const now = Date.now()
+    const lines = [
+      { type: 'session', version: 4, id: 'sess-err', createdAt: now, cwd: join(home, 'proj-err') },
+      { seq: 1, type: 'user/message', time: now, data: { role: 'user', source: { kind: 'user' }, content: [{ type: 'text', text: '今天我用 AI 整理了这个月的协作记录，过程还算顺利。' }] } },
+      { seq: 2, type: 'assistant/message', time: now + 1000, data: { message: { role: 'assistant', model: 'smoke-model', content: [{ type: 'text', text: '好的，这个月的协作整体是顺畅的。' }] } } },
+    ]
+    await writeFile(join(sessionDir, 'session.jsonl'), lines.map(line => JSON.stringify(line)).join('\n'), 'utf8')
+
+    // mock llm：由 responder 决定每次模型调用的流式输出
+    let responder = () => ({ chunks: [] })
+    const llm = {
+      listModels: async () => [{ provider: 'smoke-provider', model: 'smoke-model', label: 'smoke-provider/smoke-model' }],
+      prepareCall: async (config, signal) => {
+        if (signal?.aborted) throw signal.reason ?? Object.assign(new Error('aborted'), { name: 'AbortError' })
+        return {
+          config: { provider: config.provider, model: config.model, maxTokens: config.maxTokens },
+          stream: async function* () {
+            for (const chunk of responder().chunks) yield chunk
+          },
+        }
+      },
+    }
+    let handler = null
+    let selection = { provider: 'smoke-provider', model: 'smoke-model' }
+    const ctx = {
+      effect: fn => fn(),
+      webServer: { register: config => { handler = config.handler } },
+      get: key => {
+        if (key === 'llm') return llm
+        if (key === 'connection') return { requestRejection: () => null }
+        if (key === 'agentDefaultModel') return { currentSelection: () => selection }
+        return null
+      },
+    }
+    const host = await import('../src/host.js')
+    host.default.apply(ctx)
+    assert.ok(handler, '/melete 路由应当已注册')
+
+    const makeRes = () => {
+      const res = { statusCode: 0, headers: {}, body: '', headersSent: false }
+      res.setHeader = (key, value) => { res.headers[String(key).toLowerCase()] = value }
+      res.writeHead = (code, headers) => { res.statusCode = code; Object.assign(res.headers, headers || {}); res.headersSent = true }
+      res.end = chunk => { res.body = chunk ? chunk.toString() : ''; res.headersSent = true }
+      return res
+    }
+    const call = async (method, path, body) => {
+      const payload = body === undefined ? null : Buffer.from(JSON.stringify(body))
+      const req = { method, url: path, headers: {}, [Symbol.asyncIterator]: async function* () { if (payload) yield payload } }
+      const res = makeRes()
+      await handler(req, res)
+      return { status: res.statusCode, body: res.body ? JSON.parse(res.body) : null }
+    }
+    const jobOf = async () => (await call('GET', '/melete/job')).body
+
+    // 场景一：模型返回了文本但不是 JSON → bad-output + 原始原因（含出错阶段）
+    responder = () => ({ chunks: [
+      { type: 'text-delta', text: '抱歉，我无法给出结构化的结果。' },
+      { type: 'finish', reason: { kind: 'stop' } },
+    ] })
+    const started = await call('POST', '/melete/review', { range: { kind: 'days', days: 7 }, lang: 'zh' })
+    assert.equal(started.status, 202)
+    await waitFor(async () => (await jobOf()).state === 'error')
+    const jobA = await jobOf()
+    assert.equal(jobA.error, 'bad-output')
+    assert.match(jobA.detail, /model returned no JSON/, 'detail 应含 JSON 解析失败的原因')
+    assert.match(jobA.detail, /阶段：/, 'detail 应含出错阶段')
+
+    // 场景二：模型调用以平台 LlmFailure 结束 → detail 含 HTTP 状态、错误码与描述
+    responder = () => ({ chunks: [
+      { type: 'finish', reason: { kind: 'error', failure: { message: 'connection reset by peer', code: 'NETWORK_ERROR', status: 502 } } },
+    ] })
+    const restarted = await call('POST', '/melete/review', { range: { kind: 'days', days: 7 }, lang: 'zh' })
+    assert.equal(restarted.status, 202)
+    await waitFor(async () => (await jobOf()).state === 'error')
+    const jobB = await jobOf()
+    assert.equal(jobB.error, 'bad-output')
+    assert.match(jobB.detail, /HTTP 502/, 'detail 应含 HTTP 状态')
+    assert.match(jobB.detail, /NETWORK_ERROR/, 'detail 应含平台错误码')
+    assert.match(jobB.detail, /connection reset by peer/, 'detail 应含提供方描述')
+
+    // 场景三：已知错误码（no-model）页面已有精确文案，detail 保持为空不重复附带
+    selection = null
+    const noModel = await call('POST', '/melete/review', { range: { kind: 'days', days: 7 }, lang: 'zh' })
+    assert.equal(noModel.status, 202)
+    await waitFor(async () => (await jobOf()).state === 'error')
+    const jobC = await jobOf()
+    assert.equal(jobC.error, 'no-model')
+    assert.equal(jobC.detail, '')
+  } finally {
+    process.env.USERPROFILE = previous.USERPROFILE
+    process.env.HOME = previous.HOME
+    process.env.DSH_HOME = previous.DSH_HOME
+    await rm(home, { recursive: true, force: true })
+  }
+})

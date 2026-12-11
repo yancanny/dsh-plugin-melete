@@ -194,10 +194,15 @@ function analysisOnly(text, evidence) {
 export async function runReviewStages({ lens, digest, intention, lang, enabled, complete, parse, maximBank = [], parallel = false, progress = () => {}, onDomain = () => {} }) {
   const completions = []
   const ask = async (prompt, stage) => {
-    const reply = await complete(prompt, stage)
-    const raw = parse(typeof reply === 'string' ? reply : reply.text)
-    completions.push(reply)
-    return raw
+    try {
+      const reply = await complete(prompt, stage)
+      const raw = parse(typeof reply === 'string' ? reply : reply.text)
+      completions.push(reply)
+      return raw
+    } catch (err) {
+      // 错误原因带上阶段（域/总评），让页面能定位是哪一步出的错
+      throw new Error(`${err?.message || 'error'}（阶段：${stage}）`)
+    }
   }
   let finished = 0
   const inspect = async domain => {
@@ -206,7 +211,7 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
       : (digest.domains?.[domain] ?? digest.domains?.H ?? digest.text)
     const prompt = domainPrompt({ domain, lens, digest: source, intention, lang, attribution: digest.attribution })
     const raw = await ask(prompt, domain)
-    if (!Array.isArray(raw?.cards)) throw new Error('bad-output')
+    if (!Array.isArray(raw?.cards)) throw new Error(`bad-output：域 ${domain} 的返回缺少 cards 数组`)
     const group = normalizeDomain(raw, domain, source, digest.attribution)
     onDomain(domain, { received: raw.cards.length, accepted: group.cards.length })
     progress(++finished, 5)
@@ -249,7 +254,7 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
     ].filter(Boolean).join('\n'),
     user: JSON.stringify({ cards: input, ...(enabled ? { maxims: maximBank } : {}) }),
   }, 'summary') : {}
-  if (input.length && (typeof summary?.summary !== 'string' || typeof summary?.question !== 'string')) throw new Error('bad-output')
+  if (input.length && (typeof summary?.summary !== 'string' || typeof summary?.question !== 'string')) throw new Error('bad-output：总评缺少 summary 或 question 字段')
   progress(5, 5)
   if (enabled) {
     const maxims = new Map(maximBank.map(quote => [quote.id, quote]))

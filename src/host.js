@@ -105,7 +105,12 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
     else if (chunk.type === 'usage' && chunk.usage) rawUsage = chunk.usage
     else if (chunk.type === 'finish') {
       finish = chunk.reason?.kind ?? ''
-      if (['error', 'aborted'].includes(finish)) throw new Error(chunk.reason.failure?.message || 'model-failed')
+      if (['error', 'aborted'].includes(finish)) {
+        // 错误原因来自平台的 LlmFailure：HTTP 状态 · 平台错误码 · 描述，原样传给页面展示
+        const failure = chunk.reason.failure
+        const cause = [failure?.status ? `HTTP ${failure.status}` : '', failure?.code || '', failure?.message || ''].filter(Boolean).join(' · ')
+        throw new Error(cause || 'model-failed')
+      }
     }
   }
   const inTok = Number(rawUsage?.inputTokens) || 0
@@ -123,8 +128,11 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
   return { text, model: info.model, usage, diag: { chunks: seen, finish, textLength: text.length } }
 }
 
-/** 同一时间只跑一次复盘；状态放在内存里，页面轮询读取。 */
-const job = { state: 'idle', error: '', reviewId: '', startedAt: 0, stats: null, usage: null }
+/** 同一时间只跑一次复盘；状态放在内存里，页面轮询读取。detail 携带原始错误原因。 */
+const job = { state: 'idle', error: '', reviewId: '', startedAt: 0, stats: null, usage: null, detail: '' }
+
+/** 当前复盘的中断信号：页面点“中断复盘”时调用 /cancel，随时掐断正在进行的模型调用。 */
+let jobAbort = null
 
 /**
  * 把页面传来的回看范围换成起止时间。
@@ -175,7 +183,9 @@ const dayText = ms => {
 }
 
 async function runReview(ctx, { range, intention, lang, modelOverride = null }) {
-  Object.assign(job, { state: 'reading', error: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null })
+  const controller = new AbortController()
+  jobAbort = controller
+  Object.assign(job, { state: 'reading', error: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null, detail: '' })
   const counts = {}
   try {
     const enabled = true
@@ -218,7 +228,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     job.state = 'writing'
     const { body, completions } = await runReviewStages({
       lens: lens.text, digest, intention, lang, enabled, parallel: true,
-      complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500 }),
+      complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
       progress: (done, total) => { job.progress = { done, total } },
       onDomain: (domain, count) => { counts[domain] = count },
@@ -250,9 +260,19 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     await saveReview(review, toMarkdown(review))
     Object.assign(job, { state: 'done', reviewId: id, usage })
   } catch (err) {
-    const error = ['no-records', 'empty-review', 'no-model'].includes(err?.message) ? err.message : 'bad-output'
+    // 用户点了“中断复盘”：信号已触发，这不是错误，直接标记为已取消
+    if (controller.signal.aborted) {
+      Object.assign(job, { state: 'cancelled', error: '', detail: '' })
+      return
+    }
+    const known = ['no-records', 'empty-review', 'no-model'].includes(err?.message)
+    const error = known ? err.message : 'bad-output'
+    // detail：原始错误原因，交给页面展示；已知错误码页面已有精确文案，不再重复附带
+    const detail = known ? '' : String(err?.message || err || '').slice(0, 500)
     await writeDiagnostics({ at: new Date().toISOString(), error, progress: job.progress, counts }).catch(() => {})
-    Object.assign(job, { state: 'error', error })
+    Object.assign(job, { state: 'error', error, detail })
+  } finally {
+    if (jobAbort === controller) jobAbort = null
   }
 }
 
@@ -358,6 +378,11 @@ async function route(ctx, req, res) {
     return review ? json(res, 200, review) : json(res, 404, { error: 'not-found' })
   }
   if (method === 'GET' && path === '/job') return json(res, 200, job)
+  if (method === 'POST' && path === '/cancel') {
+    if (!['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'not-running' })
+    if (jobAbort) jobAbort.abort()
+    return json(res, 200, { ok: true })
+  }
   if (method === 'POST' && path === '/review') {
     if (['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'busy' })
     const body = await readBody(req)
@@ -389,7 +414,7 @@ async function route(ctx, req, res) {
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })
     if (['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'busy' })
     await deleteAll()
-    Object.assign(job, { state: 'idle', error: '', reviewId: '', stats: null })
+    Object.assign(job, { state: 'idle', error: '', reviewId: '', stats: null, detail: '' })
     return json(res, 200, { ok: true })
   }
   if (method === 'POST' && path === '/share/save') {
