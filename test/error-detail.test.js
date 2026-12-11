@@ -3,6 +3,13 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { formatFailureDetail } from '../src/review-stages.js'
+
+test('diagnostic formatter ignores free-form messages and unknown code tokens', () => {
+  const token = 'synthetic_private_identifier_123'
+  assert.equal(formatFailureDetail(new Error(token), { stage: 'writing' }), 'stage: writing')
+  assert.equal(formatFailureDetail({ diagCode: token, stage: token, status: 502 }, { stage: 'writing' }), 'stage: writing · HTTP 502')
+})
 
 /**
  * 端到端合成验证“失败诊断”：

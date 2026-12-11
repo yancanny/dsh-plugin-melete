@@ -2,6 +2,7 @@ import { createPluginUpdates } from './plugin-updates.mjs'
 import { isStaticHtml } from './static-html.mjs'
 // Melete 的主机半侧：在 DSH 自己的本地服务器上注册 /melete 路由，给页面读写 ~/.melete。
 // 版本检查仅查询公开发行元数据。只有"开始复盘"时，才把摘要交给你在 DSH 里选的模型。
+import { randomBytes } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -256,7 +257,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
       return total
     }, { estimated: false })
     const now = new Date()
-    const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19)
+    const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19) + '-' + randomBytes(3).toString('hex')
     const end = dayText(range.until)
     const start = range.since > 0 ? dayText(range.since) : (digest.stats.earliest || end)
     const review = {
@@ -272,11 +273,12 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     }
     if (!isActive()) return
     const saveFn = ctx.get('meleteSaveReview') || saveReview
-    await saveFn(review, toMarkdown(review))
-    if (!isActive()) {
-      if (job.reviewId !== id) await deleteReview(id).catch(() => {})
-      return
+    try {
+      await saveFn(review, toMarkdown(review))
+    } finally {
+      if (!isActive()) await deleteReview(id).catch(() => {})
     }
+    if (!isActive()) return
     Object.assign(job, { state: 'done', reviewId: id, usage, detail: '' })
   } catch (err) {
     if (!isActive()) return
