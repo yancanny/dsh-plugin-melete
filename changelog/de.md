@@ -1,4 +1,8 @@
 # Änderungsprotokoll
+## [Unreleased]
+
+- Das Modellmenü listet nun Modelle aller registrierten DSH-Anbieter (einschließlich deines DeepSeek-Kontos und in der App eingerichteter Anbieter) auf und behebt einen Async-Fehler beim Starten eines Rückblicks mit einem nicht standardmäßigen Modell.
+
 ## 0.3.2 — 2026.12.12
 
 - Nach dem Abbruch einer Nachlese zeigt das Panel zuverlässig den Fortschritt der nächsten Nachlese an.

@@ -1,4 +1,8 @@
 # Historial de cambios
+## [Unreleased]
+
+- El selector de modelo ahora lista los modelos de todos los proveedores registrados en DSH (incluida tu cuenta de DeepSeek y los proveedores configurados en la app) y corrige un error asíncrono al iniciar una revisión con un modelo no predeterminado.
+
 ## 0.3.2 — 2026.12.12
 
 - Al interrumpir un análisis, el panel sigue correctamente el progreso del siguiente que inicies.

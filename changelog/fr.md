@@ -1,4 +1,8 @@
 # Notes de version
+## [Unreleased]
+
+- Le menu de sélection de modèle affiche désormais tous les fournisseurs DSH enregistrés (y compris votre compte DeepSeek et les fournisseurs configurés dans l'app) et corrige une erreur asynchrone lors du lancement d'un bilan avec un modèle autre que celui par défaut.
+
 ## 0.3.2 — 2026.12.12
 
 - Après une interruption, le panneau affiche correctement la progression du prochain débrief lancé.

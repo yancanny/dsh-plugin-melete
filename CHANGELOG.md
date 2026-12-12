@@ -1,4 +1,8 @@
 # Changelog
+## [Unreleased]
+
+- List models across all registered DSH providers (including your DeepSeek account and app-configured providers) in the debrief model menu, and fix an async bug when starting a review with a non-default model.
+
 ## 0.3.2 — 2026.12.12
 
 - After interrupting a debrief, the panel reliably follows the next review you start.

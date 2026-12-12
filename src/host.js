@@ -37,29 +37,69 @@ export function readChangelogs(rootDir = PLUGIN_DIR) {
   return map
 }
 
-/** 安全探测 DSH 当前 provider 下已配置的模型列表（全异步兜底，绝不触发未捕获 Promise 拒绝）。 */
+/** 安全探测 DSH 全部已注册 provider 下的模型列表（并发全异步兜底，单渠道失败不阻断其他渠道）。 */
 export async function availableModels(ctx, info = modelInfo(ctx)) {
   try {
-    const providerId = typeof info?.provider === 'string' ? info.provider.trim() : ''
     const llm = ctx?.get?.('llm')
-    if (!providerId || typeof llm?.listModels !== 'function') return []
-    const res = await Promise.resolve(llm.listModels(providerId)).catch(() => null)
-    const raw = Array.isArray(res) ? res : Array.isArray(res?.models) ? res.models : []
-    const seen = new Set()
-    const out = []
-    for (const item of raw) {
-      const provider = (typeof item?.provider === 'string' && item.provider.trim()) || providerId
-      const model = typeof item?.model === 'string' ? item.model.trim() : (typeof item?.id === 'string' ? item.id.trim() : '')
-      if (!provider || !model) continue
-      const key = `${provider}/${model}`
-      if (seen.has(key)) continue
-      seen.add(key)
-      const label = (typeof item?.label === 'string' && item.label.trim())
-        || (typeof item?.name === 'string' && item.name.trim())
-        || `${provider} · ${model}`
-      out.push({ provider, model, label })
+    if (typeof llm?.listModels !== 'function') return []
+
+    const providers = []
+    const seenProviders = new Set()
+    const addProvider = (id, name) => {
+      const pid = typeof id === 'string' ? id.trim() : ''
+      if (!pid || seenProviders.has(pid)) return
+      seenProviders.add(pid)
+      const pname = typeof name === 'string' && name.trim() ? name.trim() : pid
+      providers.push({ id: pid, name: pname })
     }
-    return out
+
+    if (typeof llm?.listProviders === 'function') {
+      const rawProviders = await Promise.resolve(llm.listProviders()).catch(() => null)
+      if (Array.isArray(rawProviders)) {
+        for (const item of rawProviders) {
+          if (typeof item === 'string') addProvider(item, item)
+          else if (item && typeof item === 'object') addProvider(item.id ?? item.provider, item.name ?? item.label)
+        }
+      }
+    }
+    addProvider(info?.provider, info?.provider)
+    if (providers.length === 0) return []
+
+    const settled = await Promise.all(providers.map(async entry => {
+      const res = await Promise.resolve(llm.listModels(entry.id)).catch(() => null)
+      const raw = Array.isArray(res) ? res : Array.isArray(res?.models) ? res.models : []
+      return { entry, raw }
+    }))
+
+    const seen = new Set()
+    const collected = []
+    for (const { entry, raw } of settled) {
+      for (const item of raw) {
+        const provider = (typeof item?.provider === 'string' && item.provider.trim()) || entry.id
+        const model = typeof item?.model === 'string' ? item.model.trim() : (typeof item?.id === 'string' ? item.id.trim() : '')
+        if (!provider || !model) continue
+        const key = `${provider}/${model}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        const rawLabel = (typeof item?.label === 'string' && item.label.trim())
+          || (typeof item?.name === 'string' && item.name.trim())
+          || ''
+        collected.push({ provider, providerName: entry.name || provider, model, rawLabel })
+      }
+    }
+
+    const multiProvider = new Set(collected.map(item => item.provider)).size > 1
+    return collected.map(({ provider, providerName, model, rawLabel }) => {
+      let label
+      if (!rawLabel) {
+        label = `${providerName} · ${model}`
+      } else if (multiProvider && providerName && !rawLabel.toLowerCase().includes(providerName.toLowerCase())) {
+        label = `${providerName} · ${rawLabel}`
+      } else {
+        label = rawLabel
+      }
+      return { provider, model, label }
+    })
   } catch {
     return []
   }
@@ -411,8 +451,8 @@ async function route(ctx, req, res) {
     if (!range) return json(res, 400, { error: 'bad-range' })
     const intention = typeof body.intention === 'string' ? body.intention.slice(0, 500) : ''
     const lang = typeof body.lang === 'string' ? body.lang : 'en'
-    const modelOverride = body.model
-      ? availableModels(ctx).find(({ provider, model }) => provider === body.model.provider && model === body.model.model)
+    const modelOverride = body.model && typeof body.model === 'object'
+      ? (await availableModels(ctx)).find(({ provider, model }) => provider === body.model.provider && model === body.model.model)
       : null
     if (body.model && !modelOverride) return json(res, 400, { error: 'no-model' })
     void runReview(ctx, { range, intention, lang, modelOverride })

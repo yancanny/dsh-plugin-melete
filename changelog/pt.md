@@ -1,4 +1,8 @@
 # Histórico de alterações
+## [Unreleased]
+
+- O menu de modelos agora lista modelos de todos os provedores DSH registrados (incluindo sua conta DeepSeek e provedores configurados no app) e corrige um erro assíncrono ao iniciar uma revisão com um modelo diferente do padrão.
+
 ## 0.3.2 — 2026.12.12
 
 - Depois de interromper uma revisão, o painel acompanha corretamente o progresso da próxima revisão iniciada.
