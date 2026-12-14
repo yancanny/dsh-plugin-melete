@@ -9,5 +9,6 @@ export {
   readSession,
   render,
   buildDigest,
+  buildDigestAsync,
   queryContext,
 } from './dsh-digest-core.js'

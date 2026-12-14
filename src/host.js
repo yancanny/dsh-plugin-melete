@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildDigest, queryContext, redact } from './digest.js'
+import { buildDigestAsync, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
 import { formatFailureDetail, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
@@ -173,7 +173,7 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
 }
 
 /** 同一时间只跑一次复盘；状态放在内存里，页面轮询读取。detail 仅携带可安全公开的失败阶段、状态码或错误码。 */
-const job = { state: 'idle', error: '', detail: '', reviewId: '', startedAt: 0, stats: null, usage: null }
+const job = { state: 'idle', error: '', detail: '', reviewId: '', startedAt: 0, stats: null, usage: null, reading: null, stages: null }
 
 /** 当前复盘的中断控制器与代际编号：页面点「中断复盘」时调用 /cancel，阻断旧任务的迟到回复与落盘。 */
 let jobAbort = null
@@ -233,17 +233,26 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
   jobAbort = controller
   const isActive = () => runId === activeRunId && !controller.signal.aborted
   let currentStage = 'reading'
-  Object.assign(job, { state: 'reading', error: '', detail: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null })
+  Object.assign(job, { state: 'reading', error: '', detail: '', reviewId: '', startedAt: Date.now(), stats: null, usage: null, progress: null, reading: null, stages: null })
   const counts = {}
+  let readingBase = 0
+  const reportReading = ({ phase = 'reading', done = 0, total = 0 } = {}) => {
+    if (!isActive()) return
+    job.reading = phase === 'scanning'
+      ? { phase, done: readingBase, total: readingBase }
+      : { phase, done: readingBase + done, total: readingBase + total }
+  }
   try {
     const enabled = true
-    const digest = buildDigest({ since: range.since, until: range.until, label: range.label, maxChars: 60000 })
+    const digest = await buildDigestAsync({ since: range.since, until: range.until, label: range.label, maxChars: 60000, onProgress: reportReading, signal: controller.signal })
     if (!isActive()) return
     job.stats = digest.stats
     if (digest.stats.withUserInput === 0) throw new Error('no-records')
-    const recentDigest = range.recentRange
-      ? buildDigest({ since: range.recentRange.since, until: range.recentRange.until, label: range.recentRange.label, maxChars: 12000 })
-      : null
+    let recentDigest = null
+    if (range.recentRange) {
+      readingBase = job.reading?.total || 0
+      recentDigest = await buildDigestAsync({ since: range.recentRange.since, until: range.recentRange.until, label: range.recentRange.label, maxChars: 12000, onProgress: reportReading, signal: controller.signal })
+    }
     if (!isActive()) return
     const recentUpdate = range.recentRange ? (() => {
       const rStart = dayText(range.recentRange.since)
@@ -278,12 +287,15 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     if (!isActive()) return
     currentStage = 'writing'
     job.state = 'writing'
+    job.reading = null
+    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued' }
     const { body, completions } = await runReviewStages({
       lens: lens.text, digest, intention, lang, enabled, parallel: true, signal: controller.signal,
       complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
       progress: (done, total) => { if (isActive()) job.progress = { done, total } },
       onDomain: (domain, count) => { counts[domain] = count },
+      onStage: (stage, state) => { if (isActive() && job.stages) job.stages[stage] = state },
     })
     if (!isActive()) return
     currentStage = 'saving'
@@ -319,7 +331,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
       if (!isActive()) await deleteReview(id).catch(() => {})
     }
     if (!isActive()) return
-    Object.assign(job, { state: 'done', reviewId: id, usage, detail: '' })
+    Object.assign(job, { state: 'done', reviewId: id, usage, detail: '', reading: null, stages: null })
   } catch (err) {
     if (!isActive()) return
     const known = ['no-records', 'empty-review', 'no-model'].includes(err?.message)
@@ -327,7 +339,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     const detail = known ? '' : formatFailureDetail(err, { stage: currentStage })
     await writeDiagnostics({ at: new Date().toISOString(), error, detail, progress: job.progress, counts }).catch(() => {})
     if (!isActive()) return
-    Object.assign(job, { state: 'error', error, detail })
+    Object.assign(job, { state: 'error', error, detail, reading: null, stages: null })
   } finally {
     if (jobAbort === controller) jobAbort = null
   }
@@ -441,7 +453,7 @@ async function route(ctx, req, res) {
     const controller = jobAbort
     jobAbort = null
     if (controller) controller.abort()
-    Object.assign(job, { state: 'cancelled', error: '', detail: '', reviewId: '' })
+    Object.assign(job, { state: 'cancelled', error: '', detail: '', reviewId: '', reading: null, stages: null })
     return json(res, 200, { ok: true })
   }
   if (method === 'POST' && path === '/review') {
@@ -475,7 +487,7 @@ async function route(ctx, req, res) {
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })
     if (['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'busy' })
     await deleteAll()
-    Object.assign(job, { state: 'idle', error: '', detail: '', reviewId: '', stats: null })
+    Object.assign(job, { state: 'idle', error: '', detail: '', reviewId: '', stats: null, reading: null, stages: null })
     return json(res, 200, { ok: true })
   }
   if (method === 'POST' && path === '/share/save') {

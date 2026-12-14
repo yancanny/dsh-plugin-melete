@@ -1,6 +1,13 @@
 # Änderungsprotokoll
 ## [Unreleased]
 
+- Die Review-Karten beginnen jetzt mit einem klaren Urteil statt mit einer Ereigniszusammenfassung; der konkrete Vorfall wird der erste Satz des Textes. Eine Karte öffnet sich an Ort und Stelle und zeigt Grund, Belege und Details. Seiten-Schublade, Quellenzahl, „Prüfen“ und die sichelförmige Seitenzier sind entfernt.
+- Die Startseite lässt die Überschrift „Stimmen“ weg, sodass die Karten oben beginnen; „Werkzeuge und Umgebung“ steht jetzt direkt vor dem Umfang.
+- Die Bezeichnungen und Richtungskriterien sind in klarer Sprache geschrieben („Was das Urteil stützt“ / „Andere Erklärung“). Die Vorgaben verlangen eine unparteiische Haltung, aber ein klares Urteil, wenn die Belege reichen; KI wird mit dem üblichen Wort der Ausgabesprache benannt, nicht mit „es“.
+- Die Warteseite unterscheidet jetzt zwischen Erfassen, Lesen und Vorbereiten der lokalen Zusammenfassung und aktualisiert den Lesestand alle 0,4 Sekunden. Während der Generierung zeigen die vier Bereiche und der Gesamtüberblick jeweils an, ob sie warten, gerade geschrieben werden oder fertig sind.
+- Im Stimmen-Bereich der Startseite sind KI- und Freundeskarten jetzt etwa gleich stark vertreten. Untertitel und Hinzufügen-Formular sind entfernt; auf breiten Bildschirmen füllen die Karten die verfügbare Höhe.
+- Zeit- und Modellkapseln sind jetzt gleich breit, die Kompasse der acht Zivilisationen sind feiner gestaltet, und in DSH lässt sich das Fenster wieder über den oberen Titelbereich ziehen.
+- Zeigt beim Lesen lokaler Aufzeichnungen den aktuellen Lesefortschritt. Die Zählung läuft lokal und verursacht keine zusätzlichen Modellaufrufe.
 - Das Modellmenü listet nun Modelle aller registrierten DSH-Anbieter (einschließlich deines DeepSeek-Kontos und in der App eingerichteter Anbieter) auf und behebt einen Async-Fehler beim Starten eines Rückblicks mit einem nicht standardmäßigen Modell.
 
 ## 0.3.2 — 2026.12.12
