@@ -175,3 +175,9 @@ test('method discovery prepares only the selected public topic and remains usabl
   const copy = tree.find(node => node.type === 'button')
   await copy.props.onClick() // Fixture has no clipboard or DOM. The visible request remains selectable.
 })
+
+test('released citation links, pager styles, and context clicks stay intact', () => {
+  assert.match(source, /\.mel-cite-link \{/)
+  assert.match(source, /^\.mel-evidence-pager \{/m)
+  assert.match(source, /onClick: ev => \{ ev\.stopPropagation\(\); setActiveWhere\(activeWhere === e\.where/)
+})
