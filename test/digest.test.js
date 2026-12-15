@@ -112,3 +112,22 @@ test('incremental session cache hits unchanged logs, invalidates on modification
   clearSessionCache()
   assert.throws(() => readdirSync(sessionCacheDir()))
 })
+
+test('assistant model identity is read from message.source, not only message.model', async t => {
+  const { readSession } = await import('../src/dsh-digest-core.js')
+  const dir = await mkdtemp(join(tmpdir(), 'melete-source-model-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const now = Date.parse('2026-11-12T10:00:00Z')
+  const file = join(dir, 'session.v4.jsonl')
+  const rows = [
+    { type: 'session', version: 4, id: 'abcdef12-1111-4000-8000-000000000000', cwd: '/tmp/demo', createdAt: now },
+    { type: 'assistant/message', seq: 2, time: now + 1000, data: { message: {
+      content: [{ type: 'text', text: 'I found the conflicting image.' }],
+      source: { kind: 'model', provider: 'magpie-responses', model: 'codex/gpt-6-luna' },
+    } } },
+  ]
+  await writeFile(file, rows.map(r => JSON.stringify(r)).join('\n'))
+  const session = readSession(file, {}, { since: now - 1, until: now + 86400000 })
+  assert.equal(session.ai[0].model, 'codex/gpt-6-luna')
+  assert.equal(session.ai[0].basis, 'event')
+})

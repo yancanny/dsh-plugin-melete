@@ -137,6 +137,33 @@ test('POST /melete/review awaits availableModels and accepts cross-provider mode
   assert.equal(st.body.models[1].provider, 'magpie')
 })
 
+test('Melete routes require an owner Peer on current DSH and still use legacy admission on older DSH', async () => {
+  const { default: hostPlugin } = await import('../src/host.js')
+  let registered
+  let connection = { admit() { assert.fail('WebServer already handles admission') } }
+  hostPlugin.apply({
+    webServer: { register(route) { registered = route } },
+    effect: register => register(),
+    get: key => key === 'connection' ? connection : undefined,
+  })
+  assert.equal(registered.auth, 'required')
+
+  async function status(peer) {
+    const req = { method: 'GET', url: '/melete/job', headers: {} }
+    const res = { setHeader() {}, end() {} }
+    await registered.handler(req, res, peer)
+    return res.statusCode
+  }
+
+  assert.equal(await status({ principal: { kind: 'owner' } }), 200)
+  assert.equal(await status({ principal: { kind: 'guest' } }), 403)
+  assert.equal(await status(), 403)
+  connection = { requestRejection: () => 401 }
+  assert.equal(await status(), 401)
+  connection = { requestRejection: () => null }
+  assert.equal(await status(), 200)
+})
+
 
 test('readChangelogs loads all 9 languages and falls back safely when optional files are absent', async () => {
   const { readChangelogs } = await import('../src/host.js')

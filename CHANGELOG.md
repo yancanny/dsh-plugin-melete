@@ -1,4 +1,12 @@
 # Changelog
+## 0.3.5 — 2026.12.16
+
+- Review progress now shows a green check for finished domains and a writing-pen cue for the active one. The review setup uses the same 360px width as the selectors, expanded More fills the space beside it when one-column width allows, and the confusing cross-card pager is gone.
+- One verified quotation is now enough for a single-event card, and prompts ask to cover every direction with even one solid clue. Model attribution reads the per-message source, so the evidence shows the actual model (for example codex/gpt-6-luna) while the redundant host line is removed.
+- Method cards give How to try the visual priority, include an example for judging the result, and no longer show time estimates.
+
+- The share panel now exports one long PNG, keeps evidence in the detailed HTML, and drops the contradictory privacy promise. Review cards show a short “View basis” link; Settings exposes share defaults. Your New World can follow a chosen review, save methods, and show model-suggested GitHub/community methods from that review.
+
 ## 0.3.4 — 2026.12.15
 
 - Fix the "view original context" button on a card evidence so it opens the matching passage, and restore the missing citation-link and page-turner styling in the public plugin builds.

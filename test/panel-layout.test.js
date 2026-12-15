@@ -23,8 +23,8 @@ const React = {
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest } = module.factory(() => React)
 
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
@@ -57,7 +57,20 @@ test('legacy report can still render emphasis, evidence, and the report cover', 
   const elements = nodes(Mirror(card.props))
   assert.ok(legacy.some(node => node.props?.className === 'mel-card mel-cover mel-cover-v2'))
   assert.equal(elements.find(node => node.props?.className === 'mel-highlight').children[0], 'review')
+  assert.ok(!elements.some(node => node.props?.className === 'mel-observation-foot'))
   assert.ok(!elements.some(node => node.props?.['aria-haspopup'] === 'dialog'))
+})
+
+test('cards without right-rail content stay in one grid cell', () => {
+  const mirrors = [0, 1, 2, 3].map(index => ({
+    dimension: 'H' + (index % 5 + 1), title: 'Bare card ' + index, body: 'Synthetic body.',
+    evidence: [{ quote: 'Synthetic citation', where: 'abcdef12 #1' }],
+  }))
+  const cards = nodes(ReviewCards({
+    review: { meta: { id: 'bare', generation: { stages: 2 } }, mirrors },
+    t: key => key, style: 'greek', lang: 'en',
+  })).filter(node => node.type === Mirror)
+  assert.deepEqual(cards.map(node => node.props.position), ['regular', 'regular', 'regular', 'regular'])
 })
 
 
@@ -176,8 +189,124 @@ test('method discovery prepares only the selected public topic and remains usabl
   await copy.props.onClick() // Fixture has no clipboard or DOM. The visible request remains selectable.
 })
 
-test('released citation links, pager styles, and context clicks stay intact', () => {
+test('reading view keeps judgment in the side rail and hides mechanism until expanded', () => {
+  const m = { title: '判断', body: '具体事件。\r\n\r\n随后发生了变化。', mechanism: '成因', ask: '查过了吗？', judgment: '依据', counterHypothesis: '其他解释', evidence: [{quote:'原话',where:'abc'}] }
+  const props = { m, lang:'zh', modern:true, t:x=>x, style:'greek' }
+  const leadText = JSON.stringify(Mirror({ ...props, position: 'lead' }))
+  assert.ok(leadText.includes('依据'))
+  assert.ok(leadText.includes('其他解释'))
+  assert.doesNotMatch(leadText, /成因|查过了吗|原话|专业详情与出处/)
+  const regularText = JSON.stringify(Mirror(props))
+  assert.doesNotMatch(regularText, /其他解释/)
+  const expanded = Mirror({ ...props, expanded: true, onClose() {} })
+  const detail = nodes(expanded).find(n => n.type === ObservationDetails)
+  assert.ok(detail)
+  const text = JSON.stringify(nodes(ObservationDetails(detail.props)))
+  for (const s of ['成因', '查过了吗', '原话']) assert.ok(text.includes(s), s)
+  assert.ok(text.includes('mel-observation-more'))
+  assert.ok(!nodes(Mirror({ ...props, position: 'lead' })).some(n => n.props?.className === 'mel-observation-foot'))
+})
+
+test('cards expand in place, keep stable IDs, and drop the mark/filter clutter', () => {
+  hookState = []
+  const review = { meta: { id: 'test', generation: { stages: 2 } }, mirrors: ['one', 'two', 'three'].map(title => ({
+    title, dimension: 'H1', body: 'text', judgment: '依据', counterHypothesis: '解释',
+  })) }
+  const show = () => { hookIndex = 0; return nodes(ReviewCards({ review, lang: 'zh', style: 'greek', t: k => k })) }
+  const cards = () => show().filter(node => node.type === Mirror)
+  try {
+    const first = cards()
+    assert.deepEqual(first.map(c => c.props.position), ['lead', 'regular', 'regular'])
+    const second = first[1]
+    second.props.onToggle(second.props.m)
+    const opened = cards()
+    assert.equal(opened[1].props.expanded, true)
+    assert.equal(opened[1].props.cardId, second.props.cardId)
+    assert.ok(nodes(Mirror(opened[1].props)).some(n => n.type === ObservationDetails))
+    assert.equal(opened.filter(c => c.props.expanded).length, 1)
+    assert.doesNotMatch(JSON.stringify(show()), /待核对|处对话出处|专业详情与出处/)
+    opened[1].props.onToggle(opened[1].props.m)
+    assert.equal(cards().filter(c => c.props.expanded).length, 0)
+    assert.doesNotMatch(JSON.stringify(review), /marked|待核对/)
+  } finally { hookState = null; hookIndex = 0 }
+})
+
+test('quote shortcuts promote one exact citation without changing stored evidence or guessing', () => {
+ const m={title:'City',body:'图片写着「泗县加油」，不是「未知内容」。',highlight:'图片写着「泗县加油」', evidence:[{where:'a',quote:'报告完成。'},{where:'b',quote:'图上印着泗县加油。'}]}
+ let focusWhere
+ const props={m,t:k=>k,lang:'zh',modern:true,style:'greek',copy:reviewCopy('zh'),onEvidence:(card,where)=>{assert.equal(card,m);focusWhere=where}}
+ const shortcuts=()=>nodes(Mirror(props)).filter(n=>n.props?.className?.startsWith('mel-cite-link'))
+ assert.equal(shortcuts().length,1)
+ shortcuts()[0].props.onClick()
+ assert.equal(focusWhere,'b')
+ const drawerHolder=nodes(Mirror({...props,expanded:true,focusWhere})).find(n=>n.type===ObservationDetails)
+ const drawer=nodes(ObservationDetails(drawerHolder.props))
+ assert.ok(JSON.stringify(drawer.find(n=>n.props?.className==='mel-quote mel-cited')).includes('泗县加油'))
+ assert.equal(m.evidence[0].where,'a')
+ m.evidence[0].quote='同样提到泗县加油。'
+ assert.equal(shortcuts().length,0)
+})
+
+test('context button opens the passage for the evidence whose button was clicked', () => {
+  hookState = []; hookIndex = 0
+  const m = { title: '判断', body: '事件。', evidence: [{ where: '报告 · #1', quote: '原话' }] }
+  const props = { m, t: k => k, lang: 'zh', modern: true, style: 'greek', reportId: 'r' }
+  try {
+    let tree = nodes(ObservationDetails(props))
+    let btn = tree.find(n => String(n.props?.className || '').includes('mel-context-btn'))
+    assert.ok(btn)
+    btn.props.onClick({ stopPropagation() {} })
+    hookIndex = 0
+    tree = nodes(ObservationDetails(props))
+    btn = tree.find(n => String(n.props?.className || '').includes('mel-context-btn'))
+    assert.equal(btn.props['aria-expanded'], true)
+    assert.ok(tree.some(n => n.props?.targetWhere === '报告 · #1'))
+  } finally { hookState = null; hookIndex = 0 }
+})
+
+test('released citation links keep their base CSS and the cross-card pager is gone', () => {
   assert.match(source, /\.mel-cite-link \{/)
-  assert.match(source, /^\.mel-evidence-pager \{/m)
+  assert.doesNotMatch(source, /mel-evidence-pager|aria-keyshortcuts': 'Arrow(?:Left|Right)/)
   assert.match(source, /onClick: ev => \{ ev\.stopPropagation\(\); setActiveWhere\(activeWhere === e\.where/)
+})
+
+test('an empty dedicated share caption does not copy a quote from the reader prelude',()=>{
+ const review={meta:{generation:{stages:2},publicShareCover:true},title:'Report',prelude:'A short private phrase.',shareCoverNote:'',mirrors:[]}
+ for(const concise of [true,false]){
+  assert.doesNotMatch(JSON.stringify(buildShareData(review,'en',{}, {concise})),/A short private phrase/)
+  const deliberate=buildShareData({...review,shareCoverNote:'Public cover.'},'en',{}, {concise})
+  assert.match(JSON.stringify(deliberate),/Public cover/)
+ }
+})
+
+test('dual titles reach the card and concise share body keeps the event sentence first', () => {
+  const eventTitle = '把编码交给 AI，把选题留给自己'
+  const title = '高审慎、高自主的掌舵型协作者'
+  const body = eventTitle + '\n\n你保留方向，只把可验证的执行交出去。'
+  const m = { dimension: 'H1.1', eventTitle, title, body, evidence: [{ quote: '原话', where: 'a #1' }] }
+  const rendered = nodes(Mirror({ m, t: k => k, lang: 'zh', style: 'greek', modern: true, copy: reviewCopy('zh'), onEvidence() {} }))
+  assert.ok(rendered.some(n => n.type === 'h2' && JSON.stringify(n.children).includes(title)))
+  assert.equal(rendered.filter(n => n.props?.className === 'mel-body').length, 2)
+  const share = buildShareData({ meta: { generation: { stages: 2 } }, mirrors: [m] }, 'zh', {}, { concise: true })
+  assert.equal(share.hCards[0].eventTitle, eventTitle)
+  assert.equal(share.hCards[0].title, title)
+  assert.ok(share.hCards[0].body.startsWith(eventTitle + '\n\n'))
+})
+
+test('completion icons, compact home setup, and the method how-to block are present', () => {
+  assert.match(source, /mel-stage-icon/)
+  assert.match(source, /item\.state === 'done' \? '✓'/)
+  assert.match(source, /mel-home-setup' \+ \(showAdv \? ' is-open' : ''\)/)
+  assert.match(source, /mel-ultra-howto/)
+  assert.match(source, /mel-ultra-example/)
+  assert.doesNotMatch(source, /试一次的投入|Effort for one try/)
+})
+
+test('expanded details no longer navigate to another card with buttons or arrow keys', () => {
+ for(const lang of ['zh','en','ko','ja','pt','ru','de','fr','es']){
+  const tree=nodes(ObservationDetails({m:{title:'A'},copy:reviewCopy(lang),t:k=>k,lang}))
+  assert.doesNotMatch(JSON.stringify(tree),/上一张|下一张|Previous|Next|Next|Next/)
+  assert.ok(!tree.some(n=>n.props?.['aria-keyshortcuts']))
+  assert.doesNotThrow(()=>tree.find(n=>n.props?.className==='mel-observation-more').props.onKeyDown({key:'ArrowRight',stopPropagation(){},preventDefault(){}}))
+ }
 })

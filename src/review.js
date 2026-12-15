@@ -184,6 +184,7 @@ function cleanPrivacyText(s) {
 
 function cleanMirror(m) {
   return {
+    eventTitle: str(m?.eventTitle),
     title: str(m?.title),
     body: str(m?.body),
     dimension: str(m?.dimension),
@@ -242,6 +243,10 @@ export function normalize(raw, opts = {}) {
     question: str(raw?.question),
     coda: str(raw?.coda),
     experiments: arr(raw?.experiments).map(e => ({ try: str(e?.try), why: str(e?.why), check: str(e?.check) })).filter(e => e.try).slice(0, 2),
+    methodIdeas: arr(raw?.methodIdeas).map(idea => ({
+      name: str(idea?.name).slice(0, 120), why: str(idea?.why).slice(0, 360),
+      try: str(idea?.try).slice(0, 360), url: /^https?:\/\//i.test(str(idea?.url)) ? str(idea.url).slice(0, 600) : '',
+    })).filter(idea => idea.name && idea.why).slice(0, 5),
     not_covered: arr(raw?.not_covered).map(str).filter(Boolean).slice(0, 6),
     share: cleanShare(raw?.share),
   }
@@ -310,6 +315,13 @@ export function toMarkdown(review) {
   if (review.experiments.length) {
     out.push('## Try', '')
     for (const e of review.experiments) out.push(`- ${e.try}（${e.why}）→ ${e.check}`)
+    out.push('')
+  }
+  if (Array.isArray(review.methodIdeas) && review.methodIdeas.length) {
+    out.push('## 方法想法 (Method ideas)', '')
+    for (const idea of review.methodIdeas) {
+      out.push(`- ${idea.name}：${idea.why}${idea.try ? ' · ' + idea.try : ''}${idea.url ? ' · ' + idea.url : ''}`)
+    }
     out.push('')
   }
   if (review.coda) out.push(review.coda, '')

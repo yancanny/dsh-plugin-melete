@@ -1,10 +1,12 @@
 {
   "name": "dsh-plugin-melete",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Melete for DeepSeek Harness (DSH) by yancanny — AI collaboration debriefs in the sidebar（DSH 侧栏 AI 协作复盘）",
   "type": "module",
   "main": "src/host.js",
-  "engines": { "node": "^22.15.0 || >=23.8.0" },
+  "engines": {
+    "node": "^22.15.0 || >=23.8.0"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
     "sync-core": "node scripts/sync-core.js",
@@ -17,8 +19,41 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["src", "dist", "lens", "assets", "changelog", "scripts/sync-core.js", "cordis.patch.yml", "README.md", "README.zh-CN.md", "README.es.md", "LICENSE", "NOTICE", "README.ja.md", "README.ko.md", "README.fr.md", "README.de.md", "README.ru.md", "README.pt.md", "docs/demo", "CHANGELOG.md"],
-  "keywords": ["dsh-plugin", "melete", "reflection", "review", "deepseek-harness", "melete-ai-review", "debrief", "ai-collaboration", "ai-retrospective", "AI复盘", "AI协作"],
+  "files": [
+    "src",
+    "dist",
+    "lens",
+    "assets",
+    "changelog",
+    "scripts/sync-core.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "README.es.md",
+    "LICENSE",
+    "NOTICE",
+    "README.ja.md",
+    "README.ko.md",
+    "README.fr.md",
+    "README.de.md",
+    "README.ru.md",
+    "README.pt.md",
+    "docs/demo",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "melete",
+    "reflection",
+    "review",
+    "deepseek-harness",
+    "melete-ai-review",
+    "debrief",
+    "ai-collaboration",
+    "ai-retrospective",
+    "AI复盘",
+    "AI协作"
+  ],
   "author": "Yan Canny",
   "license": "Apache-2.0",
   "repository": {
@@ -33,7 +68,9 @@
     "access": "public"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [

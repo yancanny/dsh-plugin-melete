@@ -63,3 +63,15 @@ test('preserves local checkouts and verifies only a marked GitHub release archiv
   assert.equal((await checkout.check('auto')).status, 'local');
   assert.equal(calls, 1);
 });
+
+test('local preview identifies itself even when unpacked in node_modules, with no registry checks',async t=>{
+  const pkg={name:'dsh-plugin-melete',version:'0.3.2-preview.1',private:true}
+  const root=await pluginRoot(t,'node_modules/'+pkg.name,pkg)
+  let calls=0
+  const u=createPluginUpdates(root,'npm',{request:async()=>{calls++}})
+  assert.equal(u.version,pkg.version)
+  assert.equal(u.channel,'local')
+  assert.equal((await u.check('auto')).status,'local')
+  assert.equal((await u.check('manual')).status,'local')
+  assert.equal(calls,0)
+})

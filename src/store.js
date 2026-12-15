@@ -18,6 +18,12 @@ export const DEFAULT_SETTINGS = Object.freeze({
   occasionalSwitch: true,
   highlightsAndMaxims: true,
   defaultDays: 30, // 0 = 全部
+  // 分享初值：默认展示最完整的内容，用户可以在设置里改成自己的常用口径。
+  shareIncludeSelf: true,
+  shareHideProjects: false,
+  shareShowMoments: true,
+  shareShowVerifiedSources: true,
+  savedMethods: [],
 })
 
 const LANGS = new Set(['auto', 'zh', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt'])
@@ -42,6 +48,13 @@ export async function saveSettings(patch) {
     if (typeof patch.occasionalSwitch === 'boolean') next.occasionalSwitch = patch.occasionalSwitch
     if (typeof patch.checkUpdatesOnOpen === 'boolean') next.checkUpdatesOnOpen = patch.checkUpdatesOnOpen
     if ([7, 30, 90, 365, 0].includes(Number(patch.defaultDays))) next.defaultDays = Number(patch.defaultDays)
+    if (typeof patch.shareIncludeSelf === 'boolean') next.shareIncludeSelf = patch.shareIncludeSelf
+    if (typeof patch.shareHideProjects === 'boolean') next.shareHideProjects = patch.shareHideProjects
+    if (typeof patch.shareShowMoments === 'boolean') next.shareShowMoments = patch.shareShowMoments
+    if (typeof patch.shareShowVerifiedSources === 'boolean') next.shareShowVerifiedSources = patch.shareShowVerifiedSources
+    if (Array.isArray(patch.savedMethods)) {
+      next.savedMethods = [...new Set(patch.savedMethods.filter(id => typeof id === 'string' && /^[a-z0-9-]{1,80}$/i.test(id)))].slice(0, 300)
+    }
   }
   await mkdir(ROOT, { recursive: true })
   await writeFile(SETTINGS, JSON.stringify(next, null, 2))
@@ -159,4 +172,3 @@ export function revealInFinder(filePath) {
   execFile(spec.cmd, spec.args, () => {})
   return true
 }
-

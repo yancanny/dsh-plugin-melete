@@ -318,7 +318,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
         days: range.days, rangeKind: range.kind, rangeBounds: { since: range.since, until: range.until }, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
         stats: digest.stats, usage, shareStats: digest.stats.shareStats, rhythm: digest.stats.rhythm,
         rhythmDetail: digest.stats.rhythmDetail ?? null,
-        toolbox: digest.stats.toolbox ?? null, generation: { stages: 2, highlightsAndMaxims: enabled },
+        toolbox: digest.stats.toolbox ?? null, publicShareCover: true, generation: { stages: 2, highlightsAndMaxims: enabled },
       },
       ...body,
       ...(recentUpdate ? { recentUpdate } : {}),
@@ -364,9 +364,10 @@ async function readBody(req, limit = 10 * 1024 * 1024) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
-/** DSH 的 Web 服务不替插件路由鉴权，每个请求都要先过 DSH 自己的连接检查；拿不到检查服务就拒绝。 */
-function requestRejection(ctx, req) {
+/** 当前 WebServer 提供已认证的 Peer，旧版仍使用连接检查。 */
+function requestRejection(ctx, req, peer) {
   const connection = ctx.get('connection')
+  if (peer || typeof connection?.admit === 'function') return peer?.principal?.kind === 'owner' ? 0 : 403
   if (typeof connection?.requestRejection !== 'function') return 403
   return connection.requestRejection({ headers: req.headers })
 }
@@ -511,6 +512,10 @@ async function route(ctx, req, res) {
     revealInFinder(filename && existsSync(join(SHARES, filename)) ? join(SHARES, filename) : SHARES)
     return json(res, 200, { ok: true })
   }
+  if (method === 'POST' && path === '/data/reveal') {
+    await mkdir(ROOT, { recursive: true })
+    return json(res, 200, { ok: revealInFinder(ROOT) })
+  }
   if (method === 'POST' && path === '/export/review') {
     const body = await readBody(req)
     const review = await readReview(body.id)
@@ -536,9 +541,10 @@ export default {
     ctx.effect(() => ctx.webServer.register({
       kind: 'prefix',
       path: '/melete',
-      handler: async (req, res) => {
+      auth: 'required',
+      handler: async (req, res, peer) => {
         try {
-          const rejection = requestRejection(ctx, req)
+          const rejection = requestRejection(ctx, req, peer)
           if (rejection) return json(res, rejection, { error: 'unauthorized' })
           await route(ctx, req, res)
         } catch (err) {

@@ -68,7 +68,8 @@ function makeCaller(handler) {
 const VALID_DOMAIN_JSON = JSON.stringify({
   cards: [{
     dimension: 'H1.1',
-    title: '主动推进任务节奏',
+    eventTitle: '主动推进任务节奏',
+    title: '高自主的节奏掌舵者',
     body: '你先定了目标再一起落地。',
     mechanism: '目标先行的协作方式',
     judgment: '节奏清晰',
