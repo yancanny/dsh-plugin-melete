@@ -1,5 +1,7 @@
 # Melete for DSH
 
+**Melete 2026.12.16 · 明辨 Plus**
+
 [简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Revisa cómo trabajas con la IA. Tras la instalación, abre **Análisis** en la barra lateral de DeepSeek Harness.
@@ -32,7 +34,7 @@ Las cuatro versiones comparten un marco de cuatro espejos: cómo usas la IA, có
 2. Abre la revisión en la barra lateral, elige el periodo y, si quieres, escribe tu intención.
 3. Inicia la revisión. Puedes consultar o borrar los resultados en el historial.
 
-Las revisiones abarcan sesiones de DSH e incluyen observaciones, fuentes, el comportamiento de la IA y una pregunta abierta. Si indicas una intención, pueden proponer un pequeño experimento. La interfaz admite chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués, con ocho estilos culturales antiguos. Puedes exportar una imagen o HTML; las revisiones se guardan en tu dispositivo. La sección de observación personal se abre en el informe local y queda fuera de las exportaciones HTML y de las postales.
+Las revisiones abarcan sesiones de DSH e incluyen observaciones, fuentes, el comportamiento de la IA y una pregunta abierta. Si indicas una intención, pueden proponer un siguiente paso «Prueba esto» para retomar después. La interfaz admite chino simplificado, inglés, coreano, japonés, español, francés, alemán, ruso y portugués, con ocho estilos culturales antiguos. Puedes exportar una imagen o HTML; las revisiones se guardan en tu dispositivo. La observación personal va dentro de un sobre sellado por defecto y se puede activar o desactivar en Compartir y exportar; todo se queda en tu dispositivo.
 
 ## Privacidad y estado
 
@@ -49,7 +51,7 @@ Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la I
 | [Melete Skill](https://github.com/yancanny/melete-skill) | Añádelo a cualquier herramienta de IA compatible con Skills (o sube la guía al chat web) y pide una revisión | Historiales de varias herramientas (DSH, Claude Code, Codex, WorkBuddy), archivos exportados o la conversación actual | Sin interfaz aparte: redacta la revisión en el propio chat, con scripts locales opcionales para generar imagen larga o HTML | Quienes usan varias herramientas de IA o quieren probar Melete directamente en el chat |
 | [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | Actívalo en Complementos de DSH y abre **Análisis** en la barra lateral | Solo el historial local de DSH | **Referencia completa**: 8 estilos de civilizaciones antiguas, muro de Voces, biblioteca de métodos, 9 idiomas, postales editables y **estadísticas sobre las herramientas y complementos que usaste** | Quienes usan DSH a diario y quieren la experiencia visual más completa junto al resumen de herramientas |
 | [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | Escribe `/melete` en Antigravity (o usa el asistente local opcional para fijar un botón en la barra lateral) | Solo el historial local de Antigravity | La misma interfaz completa y los 8 estilos que DSH; **usa por defecto un modelo local sin conexión**, y solo envía resúmenes anonimizados a la nube (sin acceso a archivos) si lo activas expresamente | Quienes usan Antigravity y quieren la interfaz completa manteniendo el control entre modo sin conexión y nube |
-| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | Instálalo en Magpie y abre **Melete Debrief** en la barra lateral | DSH y Codex (**permite elegir ambos en una revisión conjunta**) | Diseño ligero en una sola columna para barras estrechas (sin temas antiguos, Voces ni biblioteca de métodos; chino simplificado e inglés); **cada IA lee solo su propio historial por separado** y al unirlos se vuelve a comprobar de dónde salió cada cita | Quienes usan DSH y Codex a la vez y prefieren una revisión conjunta limpia y directa |
+| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | Instálalo en Magpie y abre **Melete Debrief** en la barra lateral | DSH y Codex (**permite elegir ambos en una revisión conjunta**) | La misma interfaz compartida de 8 civilizaciones y 9 idiomas, además de la biblioteca de métodos; **cada IA lee solo su propio historial por separado** y al unirlos se vuelve a comprobar de dónde salió cada cita | Quienes usan DSH y Codex a la vez y prefieren una revisión conjunta limpia y directa |
 
 ## Licencia
 

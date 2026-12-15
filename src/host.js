@@ -17,8 +17,8 @@ export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
 const VERSION = updates.version
-const RELEASE = '2026.12.12 · Kairos Pro'
-const EDITION = 'Kairos Pro'
+const RELEASE = '2026.12.16 · 明辨 Plus'
+const EDITION = '明辨 Plus'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
 const CHANGELOG_LANGS = ['zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
 

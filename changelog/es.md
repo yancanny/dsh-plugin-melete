@@ -1,4 +1,10 @@
 # Historial de cambios
+## 0.3.6 — 2026.12.16 · 明辨 Plus
+
+Mientras trabajaba horas extra, vi que RonnyHe mencionó que iba a resumir el uso de IA de este año; me entró el pánico y supe que tenía que acelerar mi publicación. No puedo seguir puliéndola más.
+
+- «明辨 Plus» completa los títulos dobles, el estado de progreso, el área de ajustes, las tarjetas de método, la verificación y la regla de publicación. Consulta la explicación completa en chino e inglés en el CHANGELOG.
+
 ## 0.3.5 — 2026.12.16
 
 - Las nuevas tarjetas de análisis guardan por separado el título del suceso (`eventTitle`) y un título de tipo basado en un juicio (`title`); el cuerpo se compone con el título del suceso como primer párrafo. Los análisis existentes no cambian.
