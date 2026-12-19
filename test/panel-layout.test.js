@@ -291,6 +291,11 @@ test('dual titles reach the card and concise share body keeps the event sentence
   assert.equal(share.hCards[0].eventTitle, eventTitle)
   assert.equal(share.hCards[0].title, title)
   assert.ok(share.hCards[0].body.startsWith(eventTitle + '\n\n'))
+  assert.equal(share.hCards[0].body.split(eventTitle).length - 1, 1, 'concise share body must not duplicate eventTitle')
+  assert.ok(share.hCards[0].body.includes('你保留方向'))
+  const shareFull = buildShareData({ meta: { generation: { stages: 2 } }, mirrors: [m] }, 'zh', {}, { concise: false })
+  assert.equal(shareFull.hCards[0].body.split(eventTitle).length - 1, 1, 'full share body must not duplicate eventTitle')
+  assert.ok(shareFull.hCards[0].body.startsWith(eventTitle + '\n\n'))
 })
 
 test('completion icons, compact home setup, and the method how-to block are present', () => {

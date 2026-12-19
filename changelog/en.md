@@ -1,0 +1,50 @@
+# Changelog
+## 0.3.8 — 2026.12.20
+- Share long images no longer repeat the event title in dual-title cards, interior page numbers no longer overlap the sun/moon emblem, and extra-tall exports split safely into parts to avoid blank canvases or oversized uploads. Detailed offline HTML now preserves paragraph breaks in dual-title cards and localizes H/A/S domain headings across all 9 languages. Settings now shows English-only release notes when English is selected.
+## 0.3.7 — 2026.12.20
+- On the home screen, Start review and More now stack at the same width. Expanding More keeps the start button in place, and date and model panels fit narrow sidebars. Offline HTML reports wrap long headings and tabs on small screens. Navigation no longer covers section headings after a jump.
+## 0.3.6 — 2026.12.16
+- Review cards now carry two titles: `eventTitle` keeps the original event sentence, while `title` is a “[degree/quality] + [role/type]” judgment that may describe character, psychology, or a stable type, within the bounds of evidence. `body` is assembled by code as eventTitle, a blank line, then the analysis; both title and body are checked, a bad title pair gets one card-level repair, and the event title is never substituted for the judgment. Existing reviews are unchanged and still readable.
+- Completed progress steps now show a green check, the active step shows a writing-pen cue. The setup area matches the range/model selectors; expanded More fills the right column when there is room and stretches to the same height. The cross-card previous/next pager is gone.
+- A single verified quotation is now enough for an event-level card; frequency or trend claims still prefer multiple sources. Prompts ask to cover every direction with even one solid clue.
+- DSH no longer repeats the host on AI-performance cards and reads a reply's model from its own message source, so the actual model (for example `codex/gpt-6-luna`) is shown instead of “model unconfirmed”. AGY gets the same identity display; Magpie keeps its multi-source summary.
+- Method cards give How to try the visual priority, add a concrete example for judging the result, and drop time estimates. The library stays at 28 methods.
+- Long-image sharing, Markdown, JSON, and detailed HTML use the same title pair and the same opening paragraph. A real review generated at 00:28 passed: all 10 cards had a separate eventTitle, 10/10 bodies began with it verbatim, and all titles were type judgments. Existing reviews were left alone.
+## 0.3.5 — 2026.12.16
+- Review progress now shows a green check for finished domains and a writing-pen cue for the active one. The review setup uses the same 360px width as the selectors, expanded More fills the space beside it when one-column width allows, and the confusing cross-card pager is gone.
+- One verified quotation is now enough for a single-event card, and prompts ask to cover every direction with even one solid clue. Model attribution reads the per-message source, so the evidence shows the actual model (for example codex/gpt-6-luna) while the redundant host line is removed.
+- Method cards give How to try the visual priority, include an example for judging the result, and no longer show time estimates.
+- The share panel now exports one long PNG, keeps evidence in the detailed HTML, and drops the contradictory privacy promise. Review cards show a short “View basis” link; Settings exposes share defaults. Your New World can follow a chosen review, save methods, and show model-suggested GitHub/community methods from that review.
+## 0.3.4 — 2026.12.15
+- Fix the "view original context" button on a card evidence so it opens the matching passage, and restore the missing citation-link and page-turner styling in the public plugin builds.
+## 0.3.3 — 2026.12.15
+- Review cards now open with a clear judgment instead of repeating the event; the concrete event becomes the first sentence of the body. A card expands in place to show why it happens, the evidence, and the full detail; the side drawer, footer citations/marks, and the crescent side accent are gone.
+- The home page drops the Voices heading so the quotes start higher and fill the space; the Tools & environment appendix now sits just above the coverage details.
+- Judgment labels and direction criteria now read in plain language ("What supports the judgment" / "Another explanation"); prompts ask for a neutral stance but an explicit conclusion when the evidence warrants it, and name AI the way the output language normally does.
+- The waiting page now distinguishes scanning, reading, and preparing the local digest, refreshes reading counts every 0.4 seconds, and shows each domain and the summary as queued, writing, or done.
+- The homepage voices board now shows AI and friend cards in a near-even mix. The extra subtitle and add-card form are gone, and the cards fill the available height on wide screens.
+- Time and model capsules now line up at the same width, all eight civilization compasses are more ornate, and dragging the top title area moves the DSH window again.
+- Show live reading progress while local records are read. The count comes from local code and adds no model calls.
+- List models across all registered DSH providers (including your DeepSeek account and app-configured providers) in the debrief model menu, and fix an async bug when starting a review with a non-default model.
+## 0.3.2 — 2026.12.12
+- After interrupting a debrief, the panel reliably follows the next review you start.
+- You can now interrupt a running debrief without saving a partial review and start again right away. When a debrief fails, safe diagnostic details (failing stage, HTTP status, or error code) appear under the friendly error message.
+- On the home page, figures turn and flee as you follow them, then ease back when the pointer moves away.
+- Thanks to @Clever530 for the original debrief cancellation and diagnostics implementation and tests.
+## 0.3.1 — 2026.12.10
+- Review references are checked against their source text before saving. The in-app changelog uses English if the selected translation is unavailable.
+- Fix a DSH host crash (`NO_ADAPTER: no adapter registered for provider "undefined"`) when loading the panel by awaiting `llm.listModels(provider)` only with a valid provider and catching async rejections safely; harden folder reveal to open directories directly.
+- Add complete Korean (`한국어`) support across the interface, sidebar entry (`복기`), review prompts, 16-method catalog, offline interactive HTML export, and all 62 Voices entries.
+- Add 9-language built-in changelogs (`CHANGELOG.md` + `changelog/<lang>.md`) that automatically match your active plugin language and fall back to English.
+- Smooth the Sun/Moon sky orbit into a continuous arc with horizon fade-in/out, eliminating noon/midnight jumps and 6:00/18:00 hard cuts.
+- Speed up review generation with memory-only short evidence references (`[E01]` + short anchor verification, backward compatible), shared prefix ordering across the three public domains for provider Prefix Cache (keeping Self-observation strictly user-only), and local incremental session digest caching (cleared on Delete All).
+## 0.3.0 — 2026.12.09 Kairos Pro
+- Streamline the home screen with an interactive Time Capsule (horizontal year ruler with Jan–Feb YTD indicator) and a Model Capsule with cost-saving lightweight model guidance; remove the conflicting default-days setting, the "Just curious" chip, and the highlights/maxims toggle (now always on).
+- Introduce the data-driven "Entering Time-Space" review transition with custom vector dials for all eight civilizations, driven by real session stats and writing progress.
+- Unify sharing and export into a single panel: replace postcard HTML with "Export detailed interactive HTML", include sealed Self-observation by default (controlled by one shared checkbox with privacy/health toast notice), and fix cross-platform folder reveal on Windows (`explorer.exe /select,`), macOS, and Linux.
+- Quiet the background (remove drifting quote banners and mouse-fleeing creatures while keeping full home architecture and clickable Sun/Moon lore) and align the default Random civilization theme across all platforms (75% random / 25% nearby region with explanation tooltip).
+- Upgrade About to a three-layer display (release codename, package version, replaceable analysis framework metadata) and render the built-in Changelog directly from `CHANGELOG.md` (up to 10 recent releases with a GitHub link).
+## 0.2.0
+- Use the Debrief sidebar to review a calendar year or a custom range. In January and February, the suggested review covers the previous year with a separate year-to-date note.
+- Read the four review domains in the shared panel. Export a local PNG deck or a standalone interactive HTML report.
+- Explore related workflows and Skills in Your New World, and check for plugin updates from About.

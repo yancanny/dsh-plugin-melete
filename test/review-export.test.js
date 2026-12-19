@@ -94,3 +94,23 @@ test('directory reveal opens the directory on each desktop platform', t => {
   assert.deepEqual(revealCommand(dir, 'win32'), { cmd: 'explorer.exe', args: [win32.normalize(dir)] })
   assert.deepEqual(revealCommand(dir, 'linux'), { cmd: 'xdg-open', args: [dir] })
 })
+
+test('detailed HTML preserves dual-title paragraph breaks and localizes H/A/S domains in 9 languages', () => {
+  const review = {
+    meta: { lang: 'ja', range: '2026-01-01 ~ 2026-12-20', generation: { stages: 2 } },
+    mirrors: [{
+      dimension: 'H1.1',
+      title: '判断タイトル',
+      eventTitle: '出来事の要約一文。',
+      body: '出来事の要約一文。\n\nここが二段落目の分析です。',
+    }],
+    ai_side: { mirrors: [{ dimension: 'A1.1', title: 'AI判断', body: 'AI側の詳細。' }] },
+    society: [{ dimension: 'S1.1', title: '社会判断', body: '社会との接点。' }],
+  }
+  const html = exportReviewHtml(review)
+  assert.match(html, /出来事の要約一文。\n\nここが二段落目の分析です。/)
+  assert.match(html, /あなたの使い方/)
+  assert.match(html, /AI の振る舞い/)
+  assert.match(html, /社会との関わり/)
+  assert.doesNotMatch(html, />How you use AI</)
+})

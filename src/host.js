@@ -20,7 +20,7 @@ const VERSION = updates.version
 const RELEASE = '2026.12.20 · 明辨 Plus'
 const EDITION = '明辨 Plus'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
-const CHANGELOG_LANGS = ['zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
+const CHANGELOG_LANGS = ['en', 'zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
 
 export function readChangelogs(rootDir = PLUGIN_DIR) {
   const map = {}
