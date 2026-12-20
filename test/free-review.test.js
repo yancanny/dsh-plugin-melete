@@ -324,10 +324,9 @@ test('regression: public free-review input isolates I domain, HTML respects incl
   })
   const freeCall = captured.find(c => c.stage === 'free')
   assert.ok(freeCall)
-  assert.ok(freeCall.user.includes('合成观察正文'), 'free stage prompt must include validated quote-free H card analysis')
-  assert.ok(!freeCall.user.includes('PUBLIC_H_FACT'), 'raw evidence quote must not enter free stage prompt')
+  assert.ok(freeCall.user.includes('PUBLIC_H_FACT'), 'Prisma Pro Option A includes validated public H event and curated short quote')
   assert.ok(!freeCall.user.includes('PRIVATE_I_SECRET_FACT'), 'free stage prompt must not receive I domain material')
-  assert.equal(run.freeReviewSource, 'public-isolated')
+  assert.equal(run.freeReviewSource, 'public-quotes')
 
   // 2. HTML with includeSelf=false:
   //    - trusted public-isolated review keeps freeReview while stripping self_letter, cite, project name
@@ -475,7 +474,8 @@ test('audit regression: real dist/client.js respects includeSelf, shareBlocks, p
       return JSON.stringify({ cards: [] })
     },
   })
-  assert.ok(freePromptUser.includes('不含原话的公开分析结论'))
-  assert.ok(!freePromptUser.includes(sharedRaw), 'free stage prompt must not contain shared raw digest line')
+  assert.ok(freePromptUser.includes('公开事件概述'), 'free stage prompt must include validated public H eventTitle')
+  assert.ok(freePromptUser.includes(sharedRaw), 'Prisma Pro publicMeat includes curated public H short quote')
+  assert.ok(!freePromptUser.includes('不含原话的公开分析结论'), 'long second-hand analysis body dropped to save tokens')
   assert.ok(!freePromptUser.includes(privateIntent), 'free stage prompt must not contain private intention')
 })
