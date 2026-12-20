@@ -483,14 +483,18 @@ test('audit regression: real dist/client.js respects includeSelf, shareBlocks, p
 test('flow diagram normalizes cleanly, degrades under 2 nodes, and freeReviewPrompt draws a focused card menu', async () => {
   const { freeReviewPrompt } = await import('../src/review-stages.js')
   const { renderFreeReviewSectionHtml } = await import('../src/free-review.mjs')
-  const p = freeReviewPrompt({ digest: 'sample', intention: '', lang: 'zh', menuSeed: 'fixed-seed-1' })
+  const p = freeReviewPrompt({ digest: 'sample', intention: '', lang: 'zh', menuSeed: 'fixed-seed-1', freeReviewMode: 'balanced' })
   assert.match(p.system, /4–6 张/)
   assert.match(p.system, /stamp/)
   assert.match(p.system, /note/)
-  assert.match(p.system, /flow/)
-  // Drawn subset has fewer than 10 specialty schemas instead of dumping all 12
+  assert.match(p.system, /25%/)
+  assert.match(p.system, /未见下文/)
   const schemaBullets = p.system.split('\n').filter(line => line.startsWith('- ')).length
-  assert.equal(schemaBullets, 6)
+  assert.equal(schemaBullets, 7)
+
+  const pf = freeReviewPrompt({ digest: 'sample', intention: '', lang: 'zh', menuSeed: 'fixed-seed-1', freeReviewMode: 'flagship' })
+  assert.match(pf.system, /25%–50%/)
+  assert.equal(pf.system.split('\n').filter(line => line.startsWith('- ')).length, 8)
 
   const norm = normalizeFreeReview({
     title: '关系流转',
@@ -522,4 +526,49 @@ test('flow diagram normalizes cleanly, degrades under 2 nodes, and freeReviewPro
   assert.ok(cNorm)
   assert.equal(cNorm.cards[0].type, 'flow')
   assert.equal(cNorm.cards.length, 3)
+})
+
+test('all 9 new official artifacts normalize, render zero-JS static HTML, and validate custom SVG quality', async () => {
+  const { renderFreeReviewSectionHtml, validateCustomSvgQuality } = await import('../src/free-review.mjs')
+  const review = normalizeFreeReview({
+    title: '九件器物合集',
+    layout: 'editorial',
+    cards: [
+      { type: 'ingredients', title: '协作配料表', items: [{ name: '先要证据', weight: 'main', quote: '先给我出处' }, { name: '临时加需求', weight: 'dash', pending: true }], allergen: '含少量没读文件就开写的自信。' },
+      { type: 'cutout', mode: 'punch', title: '题外一孔', dropped: ['方案 A', '方案 B'], kept: '直接删掉弹窗', reason: '问题本身不需要确认' },
+      { type: 'applause', title: '借来的掌声', userLine: '我觉得应该先验证', aiLine: '完全正确！我顺便查到旧接口已弃用。', echoPart: '完全正确', freshPart: '旧接口已弃用', defence: '至少它真去查了接口。' },
+      { type: 'credits', title: '片尾字幕', rows: [{ role: '主演', name: '你' }, { role: '特别出演', name: 'AI' }], coda: '下期见。' },
+      { type: 'domino', title: '一句话的多米诺', items: [{ label: '顺手加筛选' }, { label: '动了接口' }, { label: '全部重测' }] },
+      { type: 'volvelle', title: '同字异物', word: '轻一点', senses: [{ context: '改阴影', meaning: '减淡透明度', aiMisread: '删掉阴影' }, { context: '改文案', meaning: '去掉感叹号' }] },
+      { type: 'echo', kind: 'seam', title: '跨轮回响', fromWhen: '上周', fromText: '先给草图', toWhen: '本周', toText: '开工前主动先画草图' },
+      { type: 'erasurePoem', title: '删剩下的诗', sourceLines: ['先把背景海去掉', '小船还留着'], kept: ['海去掉', '小船还留着'] },
+      { type: 'weatherMap', title: '一句「顺便」，局部有雨', forecast: '周初高压稳定，周二冷锋过境。', stations: [
+        { kind: 'high', time: '周一', label: '一页印完', note: '验收写清了。' },
+        { kind: 'front', time: '周二', label: '顺便换蓝', note: '行距跟着变大。' },
+        { kind: 'clear', time: '周五', label: '预览对齐', note: '还没印出来看。', pending: true },
+      ] },
+    ],
+  })
+  assert.equal(review.cards.length, 9)
+  assert.deepEqual(review.cards.map(c => c.type), ['ingredients', 'cutout', 'applause', 'credits', 'domino', 'volvelle', 'echo', 'erasurePoem', 'weatherMap'])
+  const html = renderFreeReviewSectionHtml(review, 'zh')
+  assert.doesNotMatch(html, /<script/i)
+  assert.match(html, /致敏原提示/)
+  assert.match(html, /未见下文/)
+  assert.match(html, /kp-wx-svg/)
+  assert.match(html, /kp-ing-allergen/)
+  assert.match(html, /kp-cut-hole/)
+  assert.match(html, /kp-app-tracks/)
+  assert.match(html, /kp-cred-list/)
+  assert.match(html, /kp-dom-row/)
+  assert.match(html, /kp-vol-hub/)
+  assert.match(html, /kp-echo-pair/)
+  assert.match(html, /kp-poem-sheet/)
+
+  const badTiny = validateCustomSvgQuality('<svg viewBox="0 0 20 20"><rect x="1" y="1" width="5" height="5"/></svg>')
+  assert.equal(badTiny.ok, false)
+  const normColor = validateCustomSvgQuality('<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40" fill="#000"/><circle cx="150" cy="60" r="20" stroke="#ffffff"/></svg>')
+  assert.equal(normColor.ok, true)
+  assert.doesNotMatch(normColor.svg, /#000|#ffffff/i)
+  assert.match(normColor.svg, /currentColor/)
 })

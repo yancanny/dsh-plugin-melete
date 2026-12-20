@@ -19,7 +19,7 @@ export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
 const VERSION = updates.version
-const RELEASE = '2026.12.20 · Prisma Max'
+const RELEASE = '2026.12.21 · Prisma Max'
 const EDITION = 'Prisma Max'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
 const CHANGELOG_LANGS = ['en', 'zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
@@ -229,7 +229,7 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true }) {
+async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true, freeReviewMode = 'balanced' }) {
   const runId = ++activeRunId
   const controller = new AbortController()
   jobAbort = controller
@@ -292,7 +292,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, fr
     job.reading = null
     job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued', ...(freeReviewEnabled ? { free: 'queued' } : {}) }
     const { body, completions, freeReviewSource } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, parallel: true, signal: controller.signal,
+      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, freeReviewMode, parallel: true, signal: controller.signal,
       complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
       progress: (done, total) => { if (isActive()) job.progress = { done, total } },
@@ -476,8 +476,10 @@ async function route(ctx, req, res) {
       ? (await availableModels(ctx)).find(({ provider, model }) => provider === body.model.provider && model === body.model.model)
       : null
     if (body.model && !modelOverride) return json(res, 400, { error: 'no-model' })
-    const freeReviewEnabled = typeof body.freeReview === 'boolean' ? body.freeReview : (await readSettings()).enableFreeReview !== false
-    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled })
+    const savedSettings = await readSettings()
+    const freeReviewEnabled = typeof body.freeReview === 'boolean' ? body.freeReview : savedSettings.enableFreeReview !== false
+    const freeReviewMode = (body.freeReviewMode === 'flagship' || body.freeReviewMode === 'balanced') ? body.freeReviewMode : (savedSettings.freeReviewMode === 'flagship' ? 'flagship' : 'balanced')
+    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled, freeReviewMode })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/check-update') {

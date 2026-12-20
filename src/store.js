@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   occasionalSwitch: true,
   highlightsAndMaxims: true,
   enableFreeReview: true,
+  freeReviewMode: 'balanced',
   defaultDays: 30, // 0 = 全部
   // 分享初值：默认展示最完整的内容，用户可以在设置里改成自己的常用口径。
   shareIncludeSelf: true,
@@ -47,6 +48,7 @@ export async function saveSettings(patch) {
     if (STYLES.has(patch.style)) next.style = patch.style
     if (typeof patch.highlightsAndMaxims === 'boolean') next.highlightsAndMaxims = patch.highlightsAndMaxims
     if (typeof patch.enableFreeReview === 'boolean') next.enableFreeReview = patch.enableFreeReview
+    if (patch.freeReviewMode === 'balanced' || patch.freeReviewMode === 'flagship') next.freeReviewMode = patch.freeReviewMode
     if (typeof patch.occasionalSwitch === 'boolean') next.occasionalSwitch = patch.occasionalSwitch
     if (typeof patch.checkUpdatesOnOpen === 'boolean') next.checkUpdatesOnOpen = patch.checkUpdatesOnOpen
     if ([7, 30, 90, 365, 0].includes(Number(patch.defaultDays))) next.defaultDays = Number(patch.defaultDays)
