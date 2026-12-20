@@ -56,4 +56,4 @@ Todas las versiones comparten el mismo marco de cuatro espejos (cómo usas la IA
 
 ## Licencia
 
-Código: Apache-2.0. El mapa de Melete: CC BY 4.0. Consulta [NOTICE](NOTICE) para la atribución y las licencias de imágenes y otros recursos.
+Código: desde v0.4.0, el código propio de Melete cambió de Apache-2.0 a **MITNC-1.0** (licencia personalizada de código disponible, `LicenseRef-MITNC-1.0`, ver [LICENSE](LICENSE)). Las contribuciones externas previas (`Clever530`) siguen bajo Apache-2.0 (ver [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) y [NOTICE](NOTICE)), y las versiones anteriores bajo Apache-2.0 conservan su autorización original. El mapa de Melete sigue bajo CC BY 4.0. Consulta [NOTICE](NOTICE) para la atribución y las licencias de imágenes y otros recursos.

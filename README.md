@@ -54,4 +54,4 @@ The plugin reads local sessions and redacts them before sending a summary to the
 
 ## License
 
-Code: Apache-2.0. The Melete Lens: CC BY 4.0. See [NOTICE](NOTICE) for image and other asset attribution and licenses.
+Code: starting from v0.4.0, Melete author-owned code switched from Apache-2.0 to **MITNC-1.0** (custom source-available license, `LicenseRef-MITNC-1.0`, see [LICENSE](LICENSE)). Prior external contributions (`Clever530`) remain under Apache-2.0 (see [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) and [NOTICE](NOTICE)), and prior Apache-2.0 releases (`<= v0.3.8`) retain their original authorization. The Melete Lens remains CC BY 4.0. See [NOTICE](NOTICE) for image and other asset attribution and licenses.

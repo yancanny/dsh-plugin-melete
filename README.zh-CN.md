@@ -58,4 +58,4 @@
 
 ## 许可
 
-代码采用 Apache 2.0；照见图谱采用 CC BY 4.0。图片与其他素材的来源和许可见 [NOTICE](NOTICE)。
+自 v0.4.0 起，本插件作者自研代码许可证从 Apache-2.0 切换为 **MITNC-1.0**（自定义源码可用许可，`LicenseRef-MITNC-1.0`，见 [LICENSE](LICENSE)）；外部协作者（`Clever530`）既有贡献保留原 Apache-2.0 许可与署名（见 [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) 与 [NOTICE](NOTICE)），此前按 Apache-2.0 发布的旧版与副本仍保留原授权。照见图谱保持 CC BY 4.0。图片与其他素材的来源和许可见 [NOTICE](NOTICE)。

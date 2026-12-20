@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   style: 'auto', // auto = 按地区；greek | chinese | babylonian | indian | egyptian | roman | maya | inca
   occasionalSwitch: true,
   highlightsAndMaxims: true,
+  enableFreeReview: true,
   defaultDays: 30, // 0 = 全部
   // 分享初值：默认展示最完整的内容，用户可以在设置里改成自己的常用口径。
   shareIncludeSelf: true,
@@ -45,6 +46,7 @@ export async function saveSettings(patch) {
     if (patch.style !== undefined && !STYLES.has(patch.style)) throw new Error('bad-style')
     if (STYLES.has(patch.style)) next.style = patch.style
     if (typeof patch.highlightsAndMaxims === 'boolean') next.highlightsAndMaxims = patch.highlightsAndMaxims
+    if (typeof patch.enableFreeReview === 'boolean') next.enableFreeReview = patch.enableFreeReview
     if (typeof patch.occasionalSwitch === 'boolean') next.occasionalSwitch = patch.occasionalSwitch
     if (typeof patch.checkUpdatesOnOpen === 'boolean') next.checkUpdatesOnOpen = patch.checkUpdatesOnOpen
     if ([7, 30, 90, 365, 0].includes(Number(patch.defaultDays))) next.defaultDays = Number(patch.defaultDays)

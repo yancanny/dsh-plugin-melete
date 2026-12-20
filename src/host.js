@@ -1,3 +1,4 @@
+// License notice: Author-owned code from v0.4.0 is MITNC-1.0 (see LICENSE); prior contributions co-authored by Clever530 (3d9100a / 7d23309) remain Apache-2.0 (see LICENSE-APACHE-2.0 & NOTICE) with subsequent modifications noted per Apache-2.0 §4(b).
 import { createPluginUpdates } from './plugin-updates.mjs'
 import { isStaticHtml } from './static-html.mjs'
 // Melete 的主机半侧：在 DSH 自己的本地服务器上注册 /melete 路由，给页面读写 ~/.melete。
@@ -11,6 +12,7 @@ import { buildDigestAsync, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
 import { formatFailureDetail, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
+import { buildCoverMeta, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
 import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
@@ -227,7 +229,7 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, modelOverride = null }) {
+async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true }) {
   const runId = ++activeRunId
   const controller = new AbortController()
   jobAbort = controller
@@ -288,9 +290,9 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
     currentStage = 'writing'
     job.state = 'writing'
     job.reading = null
-    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued' }
-    const { body, completions } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, parallel: true, signal: controller.signal,
+    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued', ...(freeReviewEnabled ? { free: 'queued' } : {}) }
+    const { body, completions, freeReviewSource } = await runReviewStages({
+      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, parallel: true, signal: controller.signal,
       complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
       progress: (done, total) => { if (isActive()) job.progress = { done, total } },
@@ -309,16 +311,22 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null }) 
       return total
     }, { estimated: false })
     const now = new Date()
+    const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' } })()
     const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19) + '-' + randomBytes(3).toString('hex')
     const end = dayText(range.until)
     const start = range.since > 0 ? dayText(range.since) : (digest.stats.earliest || end)
+    const createdDateLocal = formatDateInTimeZone(now, tz)
+    const createdYearLocal = yearInTimeZone(now, tz)
+    const rangeStr = `${start} ~ ${end}`
+    const coverInfo = buildCoverMeta({ meta: { rangeKind: range.kind, year: range.year ?? null, days: range.days ?? null, range: rangeStr, rangeBounds: { since: range.since, until: range.until }, createdAt: now.toISOString(), timezone: tz, createdDateLocal, createdYearLocal } }, lang)
     const review = {
       meta: {
-        format: 1, id, createdAt: now.toISOString(), lens: `melete-official@${lens.version}`, range: `${start} ~ ${end}`,
-        days: range.days, rangeKind: range.kind, rangeBounds: { since: range.since, until: range.until }, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
+        format: 1, id, createdAt: now.toISOString(), timezone: tz, createdDateLocal, createdYearLocal, coverDate: coverInfo.subtitleDate,
+        lens: `melete-official@${lens.version}`, range: rangeStr,
+        days: range.days, year: range.year ?? null, rangeKind: range.kind, rangeBounds: { since: range.since, until: range.until }, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
         stats: digest.stats, usage, shareStats: digest.stats.shareStats, rhythm: digest.stats.rhythm,
         rhythmDetail: digest.stats.rhythmDetail ?? null,
-        toolbox: digest.stats.toolbox ?? null, publicShareCover: true, generation: { stages: 2, highlightsAndMaxims: enabled },
+        toolbox: digest.stats.toolbox ?? null, publicShareCover: true, generation: { stages: 2, highlightsAndMaxims: enabled, freeReview: freeReviewEnabled, ...(freeReviewSource ? { freeReviewSource } : {}) },
       },
       ...body,
       ...(recentUpdate ? { recentUpdate } : {}),
@@ -468,7 +476,8 @@ async function route(ctx, req, res) {
       ? (await availableModels(ctx)).find(({ provider, model }) => provider === body.model.provider && model === body.model.model)
       : null
     if (body.model && !modelOverride) return json(res, 400, { error: 'no-model' })
-    void runReview(ctx, { range, intention, lang, modelOverride })
+    const freeReviewEnabled = typeof body.freeReview === 'boolean' ? body.freeReview : (await readSettings()).enableFreeReview !== false
+    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/check-update') {
