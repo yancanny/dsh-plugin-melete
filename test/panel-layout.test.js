@@ -44,10 +44,10 @@ function render(count, modern = true) {
   }))
 }
 
-test('layout gives the final card both columns when the cards after the lead are odd', () => {
+test('layout caps default view at 4 cards with collapsible archive and gives the final visible card both columns when odd', () => {
   const withTail = render(4).filter(node => node.type === Mirror)
   assert.deepEqual(withTail.map(node => node.props.position), ['lead', 'regular', 'regular', 'tail'])
-  assert.deepEqual(render(5).filter(node => node.type === Mirror).map(node => node.props.position), ['lead', 'regular', 'regular', 'regular', 'regular'])
+  assert.deepEqual(render(5).filter(node => node.type === Mirror).map(node => node.props.position), ['lead', 'regular', 'regular', 'tail'])
   assert.equal(render(1).filter(node => node.type === Mirror)[0].props.position, 'lead')
 })
 
@@ -315,4 +315,73 @@ test('expanded details no longer navigate to another card with buttons or arrow 
   assert.ok(!tree.some(n=>n.props?.['aria-keyshortcuts']))
   assert.doesNotThrow(()=>tree.find(n=>n.props?.className==='mel-observation-more').props.onKeyDown({key:'ArrowRight',stopPropagation(){},preventDefault(){}}))
  }
+})
+
+test('envelope shows click-to-open hint when content exists, Scheme B right-rail labels vary by domain and polarity, and reviewer model stays in expanded details', () => {
+  const envTree = nodes(ReviewCards({
+    review: { meta: { id: 'env', generation: { stages: 2 } }, self: [{ dimension: 'I1.1', title: 'Quiet note' }] },
+    t: k => k, style: 'greek', lang: 'zh',
+  }))
+  const env = envTree.find(n => n.props?.className === 'mel-card mel-envelope')
+  assert.equal(env.props['aria-describedby'], 'mel-envelope-hint')
+  assert.ok(envTree.some(n => n.props?.id === 'mel-envelope-hint' && JSON.stringify(n.children).includes('点击启封')))
+
+  const expectPair = (dim, polarity, jLabel, cLabel) => {
+    const m = { dimension: dim, polarity, title: 'T', body: 'B', judgment: 'J', counterHypothesis: 'C', evidence: [{ quote: 'Q', where: 'a #1' }] }
+    const rendered = nodes(Mirror({ m, t: k => k, lang: 'zh', style: 'greek', modern: true, position: 'lead', reviewerModel: 'test-model' }))
+    const headings = rendered.filter(n => n.type === 'h3').map(n => n.children[0])
+    assert.ok(headings.includes(jLabel), `expected ${jLabel} in ${headings}`)
+    assert.ok(headings.includes(cLabel), `expected ${cLabel} in ${headings}`)
+    assert.doesNotMatch(JSON.stringify(rendered), /本次由 test-model/)
+  }
+  expectPair('H1.1', '', '从哪看出来的', '换个角度看')
+  expectPair('A1.1', 'critical', '为什么这么看', '替它辩一句')
+  expectPair('A2.2', 'positive', '为什么这么看', '也别急着夸')
+  expectPair('S2.1', '', '依据在哪', '另一种可能')
+  expectPair('I1.1', '', '为什么这么说', '也可能只是')
+
+  const expandedA = ObservationDetails({
+    m: { dimension: 'A1.1', title: 'T', evidence: [{ quote: 'Q', where: 'a #1' }] },
+    copy: reviewCopy('zh'), t: k => k, lang: 'zh', reviewerModel: 'test-model',
+  })
+  assert.match(JSON.stringify(expandedA), /本次由 test-model 回看历史记录/)
+})
+
+test('archive toggle reveals cards past the 4-card cap and direction chips filter across archived cards', () => {
+  hookState = []
+  const mirrors = Array.from({ length: 6 }, (_, i) => ({
+    dimension: i === 5 ? 'H5.1' : 'H1.1', title: 'Card ' + i, body: 'Body ' + i,
+    judgment: 'J', counterHypothesis: 'C',
+  }))
+  const props = { review: { meta: { id: 'cap-test', generation: { stages: 2 } }, mirrors }, t: k => k, style: 'greek', lang: 'zh' }
+  const renderNow = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
+  try {
+    let tree = renderNow()
+    assert.equal(tree.filter(n => n.type === Mirror).length, 4)
+    const archBtn = tree.find(n => n.props?.className === 'mel-archive-toggle')
+    assert.ok(archBtn)
+    assert.match(JSON.stringify(archBtn.children), /其余 2 条/)
+    archBtn.props.onClick()
+    tree = renderNow()
+    assert.equal(tree.filter(n => n.type === Mirror).length, 6)
+
+    // Collapse back, then click H5 direction chip to pull archived card #5 into view
+    tree.find(n => n.props?.className === 'mel-archive-toggle').props.onClick()
+    tree = renderNow()
+    const h5Chip = tree.find(n => n.props?.code === 'H5')
+    assert.ok(h5Chip)
+    h5Chip.props.onJump()
+    tree = renderNow()
+    const filtered = tree.filter(n => n.type === Mirror)
+    assert.equal(filtered.length, 1)
+    assert.equal(filtered[0].props.m.title, 'Card 5')
+  } finally { hookState = null; hookIndex = 0 }
+})
+
+test('kaleidoscope CSS uses border-box without height:100% overflow and Grid-stacks flip faces', () => {
+  assert.match(source, /\.mel-kp-root,\s*\.mel-kp-root \*/)
+  assert.match(source, /box-sizing:\s*border-box/)
+  assert.doesNotMatch(source, /\.mel-kp-grid > \.mel-kp-card \{[^}]*height:\s*100%/)
+  assert.match(source, /\.mel-kp-flip-in \{[^}]*display:\s*grid/)
+  assert.match(source, /\.mel-kp-face \{[^}]*grid-area:\s*1 \/ 1/)
 })

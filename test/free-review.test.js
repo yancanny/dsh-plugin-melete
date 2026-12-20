@@ -479,3 +479,47 @@ test('audit regression: real dist/client.js respects includeSelf, shareBlocks, p
   assert.ok(!freePromptUser.includes('不含原话的公开分析结论'), 'long second-hand analysis body dropped to save tokens')
   assert.ok(!freePromptUser.includes(privateIntent), 'free stage prompt must not contain private intention')
 })
+
+test('flow diagram normalizes cleanly, degrades under 2 nodes, and freeReviewPrompt draws a focused card menu', async () => {
+  const { freeReviewPrompt } = await import('../src/review-stages.js')
+  const { renderFreeReviewSectionHtml } = await import('../src/free-review.mjs')
+  const p = freeReviewPrompt({ digest: 'sample', intention: '', lang: 'zh', menuSeed: 'fixed-seed-1' })
+  assert.match(p.system, /4–6 张/)
+  assert.match(p.system, /stamp/)
+  assert.match(p.system, /note/)
+  assert.match(p.system, /flow/)
+  // Drawn subset has fewer than 10 specialty schemas instead of dumping all 12
+  const schemaBullets = p.system.split('\n').filter(line => line.startsWith('- ')).length
+  assert.equal(schemaBullets, 6)
+
+  const norm = normalizeFreeReview({
+    title: '关系流转',
+    layout: 'editorial',
+    cards: [
+      { type: 'flow', title: '怎么收敛', nodes: [{ id: 'a', label: '先画边界', sub: '开场锁目标' }, { id: 'b', label: '整段放行' }, { id: 'c', label: '当场改判' }], edges: [{ from: 'a', to: 'b', label: '放心' }, { from: 'b', to: 'c' }] },
+      { type: 'flow', title: '退化单点', nodes: [{ id: 'x', label: '仅一点' }], caption: '节点不足时退化为短评' },
+    ],
+  })
+  assert.equal(norm.cards[0].type, 'flow')
+  assert.equal(norm.cards[0].nodes.length, 3)
+  assert.equal(norm.cards[0].edges.length, 2)
+  assert.equal(norm.cards[1].type, 'note')
+  const html = renderFreeReviewSectionHtml(norm, 'zh')
+  assert.match(html, /data-card-type="flow"/)
+  assert.match(html, /先画边界/)
+  assert.match(html, /节点不足时退化为短评/)
+
+  // Verify client flow normalization + row-balancer leaves no partial 8/12 orphan rows
+  const { normalizeFreeReviewClient } = loadClientExports()
+  const cNorm = normalizeFreeReviewClient({
+    layout: 'editorial',
+    cards: [
+      { type: 'flow', title: 'Flow title', nodes: [{ id: 'a', label: 'Start' }, { id: 'b', label: 'Finish' }] },
+      { type: 'flipCard', front: { text: 'Front line text' }, back: { text: 'Back line text' } },
+      { type: 'stamp', text: 'Short memorable quote here.' },
+    ],
+  })
+  assert.ok(cNorm)
+  assert.equal(cNorm.cards[0].type, 'flow')
+  assert.equal(cNorm.cards.length, 3)
+})

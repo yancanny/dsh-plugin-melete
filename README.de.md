@@ -6,7 +6,7 @@
 
 Schau zurück, wie du mit KI arbeitest. Öffne nach der Installation **Nachlese** in der Seitenleiste von DeepSeek Harness.
 
-Die Oberfläche und das integrierte Änderungsprotokoll sind in neun Sprachen verfügbar, darunter Koreanisch (한국어).
+Die Oberfläche und das integrierte Änderungsprotokoll sind in neun Sprachen verfügbar.
 
 **Schreib in den Chat deines KI-Agenten**
 
