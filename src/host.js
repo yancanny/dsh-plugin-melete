@@ -19,8 +19,8 @@ export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
 const VERSION = updates.version
-const RELEASE = '2026.12.20 · Prisma Pro'
-const EDITION = 'Prisma Pro'
+const RELEASE = '2026.12.20 · Prisma Max'
+const EDITION = 'Prisma Max'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
 const CHANGELOG_LANGS = ['en', 'zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
 
