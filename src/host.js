@@ -128,8 +128,16 @@ function approxTokens(s) {
 async function callModel(ctx, { system, user, maxTokens, signal, info = modelInfo(ctx) }) {
   if (!info) throw new Error('no-model')
   const llm = ctx.get('llm')
+  let modelMeta = { label: '', id: info.model || '', version: '' }
   // 思考用最低档：复盘需要的是写作，不是长推理；把输出额度留给正文
   const call = await llm.prepareCall({ provider: info.provider, model: info.model, maxTokens }, signal, (controls, model) => {
+    if (model && typeof model === 'object') {
+      modelMeta = {
+        label: typeof model.label === 'string' ? model.label : (typeof model.name === 'string' ? model.name : ''),
+        id: typeof model.id === 'string' && model.id ? model.id : (info.model || ''),
+        version: typeof model.version === 'string' ? model.version : '',
+      }
+    }
     const effort = model?.reasoning?.efforts?.[0]?.id
     return { ...controls, ...(effort === undefined ? {} : { reasoningEffort: effort }) }
   })
@@ -137,6 +145,7 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
   const seen = {}
   let finish = ''
   let rawUsage = null
+  let responseModel = ''
   for await (const chunk of call.stream({
     ...call.config,
     system,
@@ -144,10 +153,13 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
     signal,
   })) {
     seen[chunk.type] = (seen[chunk.type] ?? 0) + 1
+    if (typeof chunk.model === 'string' && chunk.model.trim()) responseModel = chunk.model.trim()
+    else if (typeof chunk.response?.model === 'string' && chunk.response.model.trim()) responseModel = chunk.response.model.trim()
     if (chunk.type === 'text-delta') text += chunk.text
     else if (chunk.type === 'usage' && chunk.usage) rawUsage = chunk.usage
     else if (chunk.type === 'finish') {
       finish = chunk.reason?.kind ?? ''
+      if (typeof chunk.reason?.model === 'string' && chunk.reason.model.trim()) responseModel = chunk.reason.model.trim()
       if (['error', 'aborted'].includes(finish)) {
         if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' })
         const failure = chunk.reason?.failure
@@ -171,7 +183,18 @@ async function callModel(ctx, { system, user, maxTokens, signal, info = modelInf
         const eo = approxTokens(text)
         return { inputTokens: ei, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: eo, totalTokens: ei + eo, estimated: true }
       })()
-  return { text, model: info.model, usage, diag: { chunks: seen, finish, textLength: text.length } }
+  return {
+    text,
+    model: responseModel || modelMeta.id || info.model,
+    modelId: responseModel || modelMeta.id || info.model,
+    displayName: modelMeta.label || responseModel || modelMeta.id || info.model,
+    version: modelMeta.version || '',
+    provider: info.provider || '',
+    host: 'DeepSeek Harness',
+    modelBasis: responseModel ? 'response' : (info.model ? 'host-selected' : 'platform-only'),
+    usage,
+    diag: { chunks: seen, finish, textLength: text.length },
+  }
 }
 
 /** 同一时间只跑一次复盘；状态放在内存里，页面轮询读取。detail 仅携带可安全公开的失败阶段、状态码或错误码。 */
@@ -229,7 +252,7 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true, freeReviewMode = 'balanced' }) {
+async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true, freeReviewMode = 'balanced', recentForms = [] }) {
   const runId = ++activeRunId
   const controller = new AbortController()
   jobAbort = controller
@@ -292,7 +315,16 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, fr
     job.reading = null
     job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued', ...(freeReviewEnabled ? { free: 'queued' } : {}) }
     const { body, completions, freeReviewSource } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, freeReviewMode, parallel: true, signal: controller.signal,
+      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, freeReviewMode, recentForms,
+      writerIdentity: {
+        displayName: info.label || info.model,
+        modelId: info.model,
+        provider: info.provider || '',
+        host: 'DeepSeek Harness',
+        basis: info.model ? 'host-selected' : 'platform-only',
+      },
+      onFreeForms: nextForms => { void saveSettings({ lastFreeForms: nextForms }).catch(() => {}) },
+      parallel: true, signal: controller.signal,
       complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
       progress: (done, total) => { if (isActive()) job.progress = { done, total } },
@@ -479,7 +511,7 @@ async function route(ctx, req, res) {
     const savedSettings = await readSettings()
     const freeReviewEnabled = typeof body.freeReview === 'boolean' ? body.freeReview : savedSettings.enableFreeReview !== false
     const freeReviewMode = (body.freeReviewMode === 'flagship' || body.freeReviewMode === 'balanced') ? body.freeReviewMode : (savedSettings.freeReviewMode === 'flagship' ? 'flagship' : 'balanced')
-    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled, freeReviewMode })
+    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled, freeReviewMode, recentForms: Array.isArray(savedSettings.lastFreeForms) ? savedSettings.lastFreeForms : [] })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/check-update') {

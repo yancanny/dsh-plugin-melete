@@ -484,17 +484,18 @@ test('flow diagram normalizes cleanly, degrades under 2 nodes, and freeReviewPro
   const { freeReviewPrompt } = await import('../src/review-stages.js')
   const { renderFreeReviewSectionHtml } = await import('../src/free-review.mjs')
   const p = freeReviewPrompt({ digest: 'sample', intention: '', lang: 'zh', menuSeed: 'fixed-seed-1', freeReviewMode: 'balanced' })
-  assert.match(p.system, /4–6 张/)
+  assert.match(p.system, /6–9 张/)
   assert.match(p.system, /stamp/)
   assert.match(p.system, /note/)
   assert.match(p.system, /25%/)
   assert.match(p.system, /未见下文/)
   const schemaBullets = p.system.split('\n').filter(line => line.startsWith('- ')).length
-  assert.equal(schemaBullets, 7)
+  assert.equal(schemaBullets, 12)
 
   const pf = freeReviewPrompt({ digest: 'sample', intention: '', lang: 'zh', menuSeed: 'fixed-seed-1', freeReviewMode: 'flagship' })
+  assert.match(pf.system, /8–12 张/)
   assert.match(pf.system, /25%–50%/)
-  assert.equal(pf.system.split('\n').filter(line => line.startsWith('- ')).length, 8)
+  assert.equal(pf.system.split('\n').filter(line => line.startsWith('- ')).length, 16)
 
   const norm = normalizeFreeReview({
     title: '关系流转',
