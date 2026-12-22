@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## [Unreleased]
+
+- O histórico da revisão tem cinco passos. A colaboração usa cartões de vidro nesta ordem: seu modo, a IA e o vínculo social. Abrir um cartão mostra uma janela de diagnóstico que dá para folhear.
+- Na revisão livre, a página escrita pela IA chama-se «Perfil IA» e a verificação do modelo, «Assinatura IA».
+- Os cinco passos já não mostram a borda branca do botão do sistema. No claro e no escuro, os cartões e a capa usam uma borda sólida e discreta.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Com material suficiente, a reflexão livre costuma ter 6 a 9 cartões no modo equilibrado e 8 a 12 no avançado. As colunas se ajustam à altura real ao expandir, filtrar ou redimensionar.

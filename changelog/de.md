@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## [Unreleased]
+
+- Der Rückblick hat fünf Schritte. Die Zusammenarbeit zeigt Glaskarten in der Reihenfolge Arbeitsweise, Verhalten der KI, Soziales. Eine Karte öffnet ein Diagnose-Fenster zum Weiterblättern.
+- Im freien Rückblick heißt die Seite der KI jetzt „KI-Skizze“, die Modellzeile darunter „KI-Signatur“.
+- Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Bei genügend Material umfasst der freie Rückblick 6–9 Karten im ausgewogenen und 8–12 im erweiterten Modus. Die Spalten ordnen sich nach realer Kartenhöhe beim Aufklappen, Filtern oder Anpassen der Größe neu an.

@@ -44,11 +44,15 @@ function render(count, modern = true) {
   }))
 }
 
-test('layout caps default view at 4 cards with collapsible archive and gives the final visible card both columns when odd', () => {
-  const withTail = render(4).filter(node => node.type === Mirror)
-  assert.deepEqual(withTail.map(node => node.props.position), ['lead', 'regular', 'regular', 'tail'])
-  assert.deepEqual(render(5).filter(node => node.type === Mirror).map(node => node.props.position), ['lead', 'regular', 'regular', 'tail'])
-  assert.equal(render(1).filter(node => node.type === Mirror)[0].props.position, 'lead')
+test('collaboration view keeps equal-width cards and caps the full walk at 12', () => {
+  const cards = tree => tree.filter(node => node.props?.className?.startsWith('mel-cv-card'))
+  assert.equal(cards(render(4)).length, 4)
+  assert.equal(cards(render(5)).length, 5)
+  assert.equal(cards(render(1)).length, 1)
+  assert.ok(!cards(render(4)).some(node => String(node.props.className).includes('wide')))
+  const many = render(14)
+  assert.equal(cards(many).length, 12)
+  assert.match(JSON.stringify(many), /2/)
 })
 
 test('legacy report shows safe Prisma Max notice without crashing and keeps delete action', () => {
@@ -73,8 +77,9 @@ test('cards without right-rail content stay in one grid cell', () => {
   const cards = nodes(ReviewCards({
     review: { meta: { id: 'bare', generation: { stages: 2 } }, mirrors },
     t: key => key, style: 'greek', lang: 'en',
-  })).filter(node => node.type === Mirror)
-  assert.deepEqual(cards.map(node => node.props.position), ['regular', 'regular', 'regular', 'regular'])
+  })).filter(node => node.props?.className?.startsWith('mel-cv-card'))
+  assert.equal(cards.length, 4)
+  assert.ok(cards.every(node => node.props.className === 'mel-cv-card'))
 })
 
 
@@ -126,21 +131,21 @@ test('switching away from Self-observation seals it again and each chapter gets 
     t: key => key, style: 'greek', lang: 'en',
   }
   const get = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
-  const tab = (tree, key) => tree.find(node => node.props?.id === 'mel-tab-' + key)
+  const tab = (tree, key) => tree.find(node => node.props?.id === 'mel-step-' + key)
   const envelope = tree => tree.find(node => node.props?.className === 'mel-card mel-envelope')
   hookState = []
   try {
     const home = get()
     assert.match(JSON.stringify(home), /Synthetic usage question/)
-    tab(home, 'I').props.onClick()
+    tab(home, 'portrait').props.onClick()
     const firstVisit = get()
     assert.doesNotMatch(JSON.stringify(firstVisit), /Synthetic private question/)
     envelope(firstVisit).props.onClick()
     const open = get()
     assert.match(JSON.stringify(open), /Synthetic private question/)
     assert.doesNotMatch(JSON.stringify(open), /Synthetic usage question/)
-    tab(open, 'H').props.onClick()
-    tab(get(), 'I').props.onClick()
+    tab(open, 'collab').props.onClick()
+    tab(get(), 'portrait').props.onClick()
     assert.ok(envelope(get()))
     assert.doesNotMatch(JSON.stringify(get()), /Synthetic private question/)
   } finally { hookState = null }
@@ -228,20 +233,19 @@ test('cards expand in place, keep stable IDs, and drop the mark/filter clutter',
     title, dimension: 'H1', body: 'text', judgment: '依据', counterHypothesis: '解释',
   })) }
   const show = () => { hookIndex = 0; return nodes(ReviewCards({ review, lang: 'zh', style: 'greek', t: k => k })) }
-  const cards = () => show().filter(node => node.type === Mirror)
+  const cards = () => show().filter(node => node.props?.className?.startsWith('mel-cv-card'))
   try {
     const first = cards()
-    assert.deepEqual(first.map(c => c.props.position), ['lead', 'regular', 'regular'])
-    const second = first[1]
-    second.props.onToggle(second.props.m)
-    const opened = cards()
-    assert.equal(opened[1].props.expanded, true)
-    assert.equal(opened[1].props.cardId, second.props.cardId)
-    assert.ok(nodes(Mirror(opened[1].props)).some(n => n.type === ObservationDetails))
-    assert.equal(opened.filter(c => c.props.expanded).length, 1)
-    assert.doesNotMatch(JSON.stringify(show()), /待核对|处对话出处|专业详情与出处/)
-    opened[1].props.onToggle(opened[1].props.m)
-    assert.equal(cards().filter(c => c.props.expanded).length, 0)
+    assert.equal(first.length, 3)
+    first[1].props.onClick({})
+    const opened = show()
+    assert.ok(opened.some(node => node.props?.className === 'mel-cv-dialog'))
+    assert.match(JSON.stringify(opened), /two/)
+    assert.doesNotMatch(JSON.stringify(opened), /解释|另一种可能|待核对|专业详情与出处/)
+    opened.find(node => node.props?.className === 'mel-cv-dialog').props.onClick({ stopPropagation() {} })
+    const dialog = show().find(node => node.props?.className === 'mel-cv-mask')
+    dialog.props.onClick()
+    assert.equal(show().some(node => node.props?.className === 'mel-cv-dialog'), false)
     assert.doesNotMatch(JSON.stringify(review), /marked|待核对/)
   } finally { hookState = null; hookIndex = 0 }
 })
@@ -361,34 +365,24 @@ test('envelope shows click-to-open hint when content exists, Scheme B right-rail
   assert.match(JSON.stringify(expandedA), /本次由 test-model 回看历史记录/)
 })
 
-test('archive toggle reveals cards past the 4-card cap and direction chips filter across archived cards', () => {
+test('all-findings view caps at 12 cards and can reveal the rest without a full-width bar', () => {
   hookState = []
-  const mirrors = Array.from({ length: 6 }, (_, i) => ({
-    dimension: i === 5 ? 'H5.1' : 'H1.1', title: 'Card ' + i, body: 'Body ' + i,
+  const mirrors = Array.from({ length: 14 }, (_, i) => ({
+    dimension: 'H1.1', title: 'Card ' + i, body: 'Body ' + i, shareLine: 'Line ' + i,
     judgment: 'J', counterHypothesis: 'C',
   }))
   const props = { review: { meta: { id: 'cap-test', generation: { stages: 2 } }, mirrors }, t: k => k, style: 'greek', lang: 'zh' }
   const renderNow = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
+  const count = tree => tree.filter(n => n.props?.className?.startsWith('mel-cv-card')).length
   try {
     let tree = renderNow()
-    assert.equal(tree.filter(n => n.type === Mirror).length, 4)
-    const archBtn = tree.find(n => n.props?.className === 'mel-archive-toggle')
-    assert.ok(archBtn)
-    assert.match(JSON.stringify(archBtn.children), /其余 2 条/)
-    archBtn.props.onClick()
+    assert.equal(count(tree), 12)
+    const more = tree.find(n => n.props?.className === 'mel-cv-more')
+    assert.match(JSON.stringify(more.children), /2/)
+    more.props.onClick()
     tree = renderNow()
-    assert.equal(tree.filter(n => n.type === Mirror).length, 6)
-
-    // Collapse back, then click H5 direction chip to pull archived card #5 into view
-    tree.find(n => n.props?.className === 'mel-archive-toggle').props.onClick()
-    tree = renderNow()
-    const h5Chip = tree.find(n => n.props?.code === 'H5')
-    assert.ok(h5Chip)
-    h5Chip.props.onJump()
-    tree = renderNow()
-    const filtered = tree.filter(n => n.type === Mirror)
-    assert.equal(filtered.length, 1)
-    assert.equal(filtered[0].props.m.title, 'Card 5')
+    assert.equal(count(tree), 14)
+    assert.doesNotMatch(JSON.stringify(tree), /mel-cv-wide|通栏/)
   } finally { hookState = null; hookIndex = 0 }
 })
 

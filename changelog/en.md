@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
+- In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
+- The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet solid edge in both light and dark.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - With enough material, Free Review aims for 6–9 cards in Balanced mode and 8–12 in Flagship mode. Masonry uses measured card heights and reflows when you expand, filter, or resize.

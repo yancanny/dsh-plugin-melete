@@ -362,3 +362,50 @@ test('one verified quotation is enough for an event-level card', async () => {
   assert.equal(result.body.mirrors.length, 1)
   assert.equal(result.body.mirrors[0].evidence.length, 1)
 })
+
+test('public domains keep optional position, gain, cost and motive guesses, and domain I does not', async () => {
+  const result = await runReviewStages({
+    lens: loadLens().text, digest, lang: 'zh', enabled: false, parse: JSON.parse,
+    complete: async (prompt, stage) => {
+      if (stage === 'I') {
+        assert.doesNotMatch(prompt.user, /motiveGuesses|position/)
+        return JSON.stringify({ cards: [{ ...makeCard('I1.1'), position: { left: '放下', right: '硬扛', place: 'right' }, motiveGuesses: [{ title: '不该出现', summary: '私信', guesses: ['甲', '乙'], evidence: [{ quote: raw1, where: where1 }] }] }] })
+      }
+      if (stage === 'H') {
+        assert.match(prompt.user, /"position"/)
+        assert.match(prompt.user, /motiveGuesses/)
+        const card = {
+          ...makeCard('H1.1'),
+          position: { left: '交给模型', right: '自己收口', place: 'right', word: '偏自己收口 86%' },
+          gain: '一二三四五六七八九十甲乙丙丁戊',
+          cost: '多确认一次',
+        }
+        return JSON.stringify({
+          cards: [card],
+          motiveGuesses: [
+            { title: '先锁目录再动手', summary: '想少引入变量', guesses: ['防顺手改坏旧路径', '这轮只想验一个导出'], evidence: [{ quote: raw1, where: where1 }] },
+            { title: '情绪猜测应丢弃', summary: '诊断为焦虑症', guesses: ['第三方本人很焦虑', '想快点结束'], evidence: [{ quote: raw2, where: where2 }] },
+          ],
+        })
+      }
+      if (stage === 'A') {
+        return JSON.stringify({ cards: [{ ...makeCard('A1.1'), position: { left: '越界', right: '先问', place: 'score' }, gain: '', cost: '   ' }] })
+      }
+      if (stage === 'summary') return JSON.stringify({ summary: '摘要', question: '' })
+      return '{"cards":[]}'
+    },
+  })
+  const card = result.body.mirrors[0]
+  assert.deepEqual(card.position, { left: '交给模型', right: '自己收口', place: 'right', word: '偏自己收口 %' })
+  assert.equal([...card.gain].length, 14)
+  assert.equal(card.cost, '多确认一次')
+  assert.equal(card.counterHypothesis.length > 0, true)
+  assert.equal(result.body.motiveGuesses.H.length, 1)
+  assert.equal(result.body.motiveGuesses.H[0].guesses.length, 2)
+  assert.equal(result.body.motiveGuesses.H[0].evidence[0].quote, raw1)
+  assert.equal(result.body.ai_side.mirrors[0].position, undefined)
+  assert.equal(result.body.ai_side.mirrors[0].gain, undefined)
+  assert.equal(result.body.self[0].position, undefined)
+  assert.equal(result.body.motiveGuesses.I, undefined)
+  assert.doesNotMatch(JSON.stringify(result.body.motiveGuesses), /焦虑|第三方/)
+})

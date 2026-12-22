@@ -5768,6 +5768,117 @@ button.mel-adv-head {
 }
 
 
+/* Collaboration review: soft glass, scoped so home and settings keep their own surface. */
+.mel-stage { --cv-surface: #ffffff; --cv-solid: #fff; --cv-glass: #f7f8fb; --cv-2: #f4f6f9; --cv-3: #eaeef4; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-accent: #2563eb; --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --cv-h-soft: rgba(37,99,235,.09); --cv-a-soft: rgba(109,40,217,.09); --cv-s-soft: rgba(15,118,110,.09); --cv-tip-bg: rgba(240,253,250,.72); --cv-tip-line: rgba(15,118,110,.24); --cv-ask-bg: rgba(239,246,255,.75); --cv-ask-line: rgba(37,99,235,.22); --cv-guess-bg: rgba(245,243,255,.68); --cv-guess-line: rgba(109,40,217,.22); --cv-warn: #b45309; --cv-warn-soft: rgba(217,119,6,.12); --cv-mix: #475569; --cv-mix-soft: rgba(100,116,139,.13); --cv-ok: #047857; --cv-ok-soft: rgba(5,150,105,.12); --cv-shadow: 0 12px 32px rgba(15,23,42,.048); --cv-shadow-sm: 0 4px 14px rgba(15,23,42,.04); container-type: inline-size; max-width: 100%; min-width: 0; overflow-x: clip; color: var(--cv-ink); }
+body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --cv-surface: #171d28; --cv-solid: #171d28; --cv-glass: #1c2431; --cv-2: #1f2735; --cv-3: #273142; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-subtle: #6b7a90; --cv-line: rgba(255,255,255,.06); --cv-line-strong: rgba(255,255,255,.10); --cv-accent: #60a5fa; --cv-h: #60a5fa; --cv-a: #a78bfa; --cv-s: #2dd4bf; --cv-h-soft: rgba(96,165,250,.15); --cv-a-soft: rgba(167,139,250,.15); --cv-s-soft: rgba(45,212,191,.14); --cv-tip-bg: rgba(15,118,110,.11); --cv-tip-line: rgba(45,212,191,.28); --cv-ask-bg: rgba(37,99,235,.11); --cv-ask-line: rgba(96,165,250,.28); --cv-guess-bg: rgba(109,40,217,.10); --cv-guess-line: rgba(167,139,250,.28); --cv-warn: #fdba74; --cv-warn-soft: rgba(251,146,60,.16); --cv-mix: #cbd5e1; --cv-mix-soft: rgba(148,163,184,.18); --cv-ok: #6ee7b7; --cv-ok-soft: rgba(52,211,153,.15); --cv-shadow: 0 16px 40px rgba(0,0,0,.32); --cv-shadow-sm: 0 6px 16px rgba(0,0,0,.22); }
+.mel-stage, .mel-stage * { box-sizing: border-box; }
+:where(.mel-stage) button { appearance: none; -webkit-appearance: none; font: inherit; color: inherit; background: transparent; border: 0; box-shadow: none; }
+.mel-step-bar { display: flex; gap: 5px; padding: 4px; margin: 0 0 16px; border-radius: 999px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; overflow-x: auto; max-width: 100%; }
+.mel-step-pill { flex: 1 0 auto; min-width: 0; max-width: 100%; padding: 8px 12px; border-radius: 999px; text-align: center; color: var(--cv-muted); background: transparent; border: 1px solid transparent; }
+.mel-step-pill b, .mel-step-pill small { display: block; overflow-wrap: anywhere; }
+.mel-step-pill b { font-size: 13px; font-weight: 650; }
+.mel-step-pill small { font-size: 10.5px; opacity: .78; }
+.mel-step-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--cv-accent) 14%, var(--cv-surface)); color: var(--cv-ink); border-color: color-mix(in srgb, var(--cv-accent) 32%, transparent); box-shadow: none; }
+.mel .mel-stage .mel-cover-v2,
+body[data-ds-dark-theme] .mel .mel-stage .mel-cover-v2 { background: var(--cv-surface); border: 1px solid var(--cv-line); border-radius: 22px; box-shadow: none; overflow: hidden; min-width: 0; }
+.mel-stage .mel-cover-v2 .mel-emblem { width: 46px; height: 46px; max-width: 46px; overflow: hidden; border-color: var(--cv-line-strong); background: transparent; box-shadow: none; }
+body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rgba(255,255,255,.12); color: var(--cv-ink2); }
+.mel-stage .mel-panel { min-width: 0; max-width: 100%; overflow-x: clip; }
+.mel-cv-layout { display: grid; grid-template-columns: minmax(0, 212px) minmax(0, 1fr); gap: 18px; align-items: start; min-width: 0; }
+.mel-cv-rail { position: sticky; top: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mel-cv-metric { width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--cv-glass); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; min-width: 0; }
+.mel-cv-metric.on { background: var(--cv-surface); border-color: var(--cv-line-strong); }
+.mel-cv-metric.on[data-dom="H"] { border-color: var(--cv-h); box-shadow: 0 0 0 2px var(--cv-h-soft), var(--cv-shadow-sm); }
+.mel-cv-metric.on[data-dom="A"] { border-color: var(--cv-a); box-shadow: 0 0 0 2px var(--cv-a-soft), var(--cv-shadow-sm); }
+.mel-cv-metric.on[data-dom="S"] { border-color: var(--cv-s); box-shadow: 0 0 0 2px var(--cv-s-soft), var(--cv-shadow-sm); }
+.mel-cv-metric b, .mel-cv-metric small { display: block; overflow-wrap: anywhere; }
+.mel-cv-metric b { font-size: 13.5px; }
+.mel-cv-metric small { margin-top: 3px; font-size: 11.5px; color: var(--cv-muted); line-height: 1.45; }
+.mel-cv-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 7px; background: var(--cv-ink); opacity: .55; }
+.mel-cv-dot[data-dom="H"] { background: var(--cv-h); opacity: 1; }
+.mel-cv-dot[data-dom="A"] { background: var(--cv-a); opacity: 1; }
+.mel-cv-dot[data-dom="S"] { background: var(--cv-s); opacity: 1; }
+.mel-cv-section + .mel-cv-section { margin-top: 22px; }
+.mel-cv-sec-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--cv-line); min-width: 0; }
+.mel-cv-sec-head h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.mel-cv-sec-head span { color: var(--cv-muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.mel-cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+.mel-cv-card { min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 18px 18px 14px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; cursor: pointer; }
+.mel-cv-card.sp-tip { background: var(--cv-tip-bg); border-style: dashed; border-color: var(--cv-tip-line); }
+.mel-cv-card.sp-ask { background: var(--cv-ask-bg); border-style: dashed; border-color: var(--cv-ask-line); }
+.mel-cv-card.sp-guess { background: var(--cv-guess-bg); border-style: dashed; border-color: var(--cv-guess-line); }
+.mel-cv-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-width: 0; }
+.mel-cv-rubric { min-width: 0; overflow-wrap: anywhere; text-align: left; font-size: 11.5px; font-weight: 650; color: var(--cv-muted); border-bottom: 1px dotted var(--cv-subtle); background: none; padding: 0 0 1px; cursor: help; }
+.mel-cv-pol { flex: none; font-size: 10.5px; font-weight: 650; padding: 2px 8px; border-radius: 999px; }
+.mel-cv-pol.critical { background: var(--cv-warn-soft); color: var(--cv-warn); }
+.mel-cv-pol.mixed { background: var(--cv-mix-soft); color: var(--cv-mix); }
+.mel-cv-pol.positive { background: var(--cv-ok-soft); color: var(--cv-ok); }
+.mel-cv-card h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.mel-cv-summary { margin: 0 0 14px; color: var(--cv-muted); font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.mel-cv-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--cv-line); display: flex; justify-content: space-between; gap: 8px; align-items: center; color: var(--cv-subtle); font-size: 12px; min-width: 0; }
+.mel-cv-foot b { color: var(--cv-ink2); font-weight: 650; white-space: nowrap; }
+.mel-cv-copy { flex: none; border-radius: 999px; padding: 4px 10px; background: var(--cv-s-soft); color: var(--cv-s); font-size: 11.5px; font-weight: 700; }
+.mel-cv-more, .mel-cv-link { border: 0; background: none; color: var(--cv-ink2); font-weight: 650; padding: 8px 0; cursor: pointer; }
+.mel-cv-quiet { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--cv-glass); border: 1px dashed var(--cv-line-strong); min-width: 0; }
+.mel-cv-quiet h3 { margin: 10px 0 4px; font-size: 14px; overflow-wrap: anywhere; }
+.mel-cv-quiet p, .mel-cv-note { margin: 0; color: var(--cv-ink2); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.mel-cv-preview { padding: 22px 22px 18px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: var(--cv-shadow); min-width: 0; }
+.mel-cv-preview h2 { margin: 0 0 8px; font-size: 20px; overflow-wrap: anywhere; }
+.mel-cv-kicker { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--cv-subtle); margin-bottom: 6px; }
+.mel-cv-mask { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(15,23,42,.42); max-width: 100vw; overflow: hidden; }
+.mel-cv-dialog { width: min(720px, 100%); max-height: min(89vh, 840px); display: flex; flex-direction: column; min-width: 0; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: 22px; box-shadow: 0 32px 84px rgba(15,23,42,.2); overflow: hidden; }
+.mel-cv-top, .mel-cv-bottom { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 18px; background: var(--cv-2); }
+.mel-cv-top { border-bottom: 1px solid var(--cv-line); }
+.mel-cv-bottom { border-top: 1px solid var(--cv-line); }
+.mel-cv-scroll { padding: 20px 22px; overflow: auto; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mel-cv-meta, .mel-cv-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--cv-line); border: 1px solid var(--cv-line); border-radius: 14px; overflow: hidden; }
+.mel-cv-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: none; border: 0; }
+.mel-cv-meta div, .mel-cv-kv div { min-width: 0; background: var(--cv-2); padding: 9px 12px; }
+.mel-cv-meta small, .mel-cv-kv small { display: block; color: var(--cv-subtle); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.mel-cv-meta b, .mel-cv-kv p, .mel-cv-body, .mel-cv-dialog h2 { overflow-wrap: anywhere; }
+.mel-cv-dialog h2 { margin: 0; font-size: clamp(20px, 2.4vw, 25px); line-height: 1.32; }
+.mel-cv-body { margin: 0; color: var(--cv-ink2); font-size: 14.5px; line-height: 1.75; white-space: pre-wrap; }
+.mel-cv-track { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--cv-line); background: var(--cv-2); }
+.mel-cv-poles { display: flex; justify-content: space-between; gap: 12px; color: var(--cv-muted); font-size: 12px; }
+.mel-cv-poles span { min-width: 0; overflow-wrap: anywhere; max-width: 46%; }
+.mel-cv-poles span:last-child { text-align: right; }
+.mel-cv-railbar { position: relative; height: 8px; margin: 8px 8px 4px; border-radius: 999px; background: var(--cv-3); }
+.mel-cv-mark { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--cv-accent); border: 2.5px solid var(--cv-solid); transform: translate(-50%, -50%); }
+.mel-cv-posword { margin: 6px 0 0; text-align: center; font-size: 12px; font-weight: 650; }
+.mel-cv-quote { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--cv-2); border: 1px solid var(--cv-line); border-left: 3px solid var(--cv-accent); min-width: 0; }
+.mel-cv-quote header { display: flex; justify-content: space-between; gap: 8px; color: var(--cv-muted); font-size: 11px; margin-bottom: 6px; }
+.mel-cv-quote q { display: block; quotes: "“" "”"; overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.65; }
+.mel-cv-quote q.is-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.mel-stage[lang="zh"] .mel-cv-quote q, .mel-stage[lang="ja"] .mel-cv-quote q { quotes: "「" "」"; }
+.mel-stage[lang="de"] .mel-cv-quote q { quotes: "„" "“"; }
+.mel-stage[lang="fr"] .mel-cv-quote q { quotes: "«\u00a0" "\u00a0»"; }
+.mel-stage[lang="ru"] .mel-cv-quote q { quotes: "«" "»"; }
+.mel-cv-index { border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; }
+.mel-cv-index button { width: 100%; text-align: left; padding: 8px 12px; background: transparent; color: inherit; }
+.mel-cv-index p { margin: 0; padding: 0 12px 10px 28px; overflow-wrap: anywhere; }
+.mel-cv-tip { position: fixed; z-index: 90; width: min(290px, calc(100vw - 24px)); padding: 11px 13px; border-radius: 14px; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); box-shadow: 0 14px 36px rgba(15,23,42,.16); pointer-events: none; }
+.mel-cv-tip b, .mel-cv-tip p { margin: 0; overflow-wrap: anywhere; }
+.mel-cv-tip p { margin-top: 4px; color: var(--cv-ink2); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
+.mel-cv-nav { display: flex; gap: 8px; }
+@container (max-width: 860px) {
+  .mel-cv-layout { grid-template-columns: 1fr; }
+  .mel-cv-rail { position: static; flex-direction: row; overflow-x: auto; max-width: 100%; }
+  .mel-cv-metric { min-width: 168px; width: auto; flex: 1 0 auto; }
+}
+@container (max-width: 660px) {
+  .mel-cv-grid, .mel-cv-kv, .mel-cv-meta { grid-template-columns: minmax(0, 1fr); }
+  .mel-cv-mask { padding: 10px; }
+  .mel-cv-scroll { padding: 16px 14px; }
+}
+@media (max-width: 860px) {
+  .mel-cv-layout { grid-template-columns: 1fr; }
+  .mel-cv-rail { position: static; flex-direction: row; overflow-x: auto; }
+  .mel-cv-metric { min-width: 168px; width: auto; flex: 1 0 auto; }
+}
+@media (max-width: 660px) {
+  .mel-cv-grid, .mel-cv-kv, .mel-cv-meta { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Report layout. Use the panel width because the host can resize independently of the window. */
 .mel .mel-wrap-review { width: 100%; max-width: 1016px; container-type: inline-size; }
 .mel .mel-wrap-review .mel-card { max-width: none; }
@@ -12435,26 +12546,26 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
     const MELETE_SKILL_URL = 'https://github.com/yancanny/melete-skill'
     const FREE_LABELS = {
       zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '仅使用公开三域（你的用法 / AI 的表现 / 社会互动）的脱敏事件与精选短原话，绝不包含「自我观察」。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘不含自我观察，但可能引用公开对话里的短原话，外发前请顺手核对。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评',
-        spKicker: '自画像 · 当期执笔', spHeading: '我眼中的自己', spInspiredBy: '本期灵感', spMsgUser: '写给未来的你', spMsgNextAi: '写给下一位 AI', spMsgBoth: '留给以后的留言', spMsgNote: '仅作当期作品保存，由你决定是否转交。', spCopy: '复制留言', spCopied: '已复制', spIdentityTitle: '当期模型落款', spModel: '模型', spModelId: '原始 ID', spVersion: '版本', spProvider: '提供方', spHost: '宿主', spDate: '日期', spBasis: '来源', spBasisResponse: '实际返回', spBasisHost: '宿主所选', spBasisPlatform: '仅知平台', spBasisUnknown: '未确认', spRole: '执笔角色', spRoleCollab: '共同参与者', spRoleReviewer: '仅负责复盘', spRoleUnknown: '未确认', spParticipants: '历史参与者', spIdentityHidden: '已按当前分享设置隐藏模型身份', memoKicker: '便笺 · 留给你几句话', memoHeading: '一件想单独说起的小事', memoMoment: '当时的瞬间' },
+        spKicker: 'AI 小传 · 当期执笔', spHeading: '我眼中的自己', spInspiredBy: '本期灵感', spMsgUser: '写给未来的你', spMsgNextAi: '写给下一位 AI', spMsgBoth: '留给以后的留言', spMsgNote: '仅作当期作品保存，由你决定是否转交。', spCopy: '复制留言', spCopied: '已复制', spIdentityTitle: 'AI 落款', spModel: '模型', spModelId: '原始 ID', spVersion: '版本', spProvider: '提供方', spHost: '宿主', spDate: '日期', spBasis: '来源', spBasisResponse: '实际返回', spBasisHost: '宿主所选', spBasisPlatform: '仅知平台', spBasisUnknown: '未确认', spRole: '执笔角色', spRoleCollab: '共同参与者', spRoleReviewer: '仅负责复盘', spRoleUnknown: '未确认', spParticipants: '历史参与者', spIdentityHidden: '已按当前分享设置隐藏模型身份', memoKicker: '便笺 · 留给你几句话', memoHeading: '一件想单独说起的小事', memoMoment: '当时的瞬间' },
       en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Uses only redacted events and curated short quotes from the three public domains. Never includes Self-Observation.', privacyLine2: 'Short quotes from public chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection excludes Self-Observation, but may quote short lines from public chats. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes',
-        spKicker: 'Self-portrait · This writer', spHeading: 'How I see myself here', spInspiredBy: 'Prompts drawn', spMsgUser: 'A note for future you', spMsgNextAi: 'A note for the next AI', spMsgBoth: 'A note for later', spMsgNote: 'Saved as part of this issue; you decide whether to pass it on.', spCopy: 'Copy note', spCopied: 'Copied', spIdentityTitle: 'Recorded model colophon', spModel: 'Model', spModelId: 'Raw ID', spVersion: 'Version', spProvider: 'Provider', spHost: 'Host', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Returned by call', spBasisHost: 'Host selected', spBasisPlatform: 'Platform only', spBasisUnknown: 'Unverified', spRole: 'Role', spRoleCollab: 'Collaborator', spRoleReviewer: 'Reviewer only', spRoleUnknown: 'Unverified', spParticipants: 'Recorded participants', spIdentityHidden: 'Model identity hidden by share setting', memoKicker: 'Memo · A quick note to you', memoHeading: 'One small thing worth mentioning', memoMoment: 'That moment' },
+        spKicker: 'AI sketch · This writer', spHeading: 'How I see myself here', spInspiredBy: 'Prompts drawn', spMsgUser: 'A note for future you', spMsgNextAi: 'A note for the next AI', spMsgBoth: 'A note for later', spMsgNote: 'Saved as part of this issue; you decide whether to pass it on.', spCopy: 'Copy note', spCopied: 'Copied', spIdentityTitle: 'AI signature', spModel: 'Model', spModelId: 'Raw ID', spVersion: 'Version', spProvider: 'Provider', spHost: 'Host', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Returned by call', spBasisHost: 'Host selected', spBasisPlatform: 'Platform only', spBasisUnknown: 'Unverified', spRole: 'Role', spRoleCollab: 'Collaborator', spRoleReviewer: 'Reviewer only', spRoleUnknown: 'Unverified', spParticipants: 'Recorded participants', spIdentityHidden: 'Model identity hidden by share setting', memoKicker: 'Memo · A quick note to you', memoHeading: 'One small thing worth mentioning', memoMoment: 'That moment' },
       ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '公開3領域の匿名化済み出来事と短い引用のみを使用し、「自己観察」は一切含めません。', privacyLine2: '口調と美意識を残すため公開会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '自己観察は含まれませんが、公開会話の短い引用が入る場合があります。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ',
-        spKicker: '自画像 · 今回の執筆者', spHeading: 'わたしが見た自分', spInspiredBy: '今回のお題', spMsgUser: '未来のあなたへ', spMsgNextAi: '次の AI へ', spMsgBoth: 'あとで読むための伝言', spMsgNote: 'この号の作品として保存されます。引き継ぐかはあなたが決められます。', spCopy: '伝言をコピー', spCopied: 'コピーしました', spIdentityTitle: 'モデル記録', spModel: 'モデル', spModelId: '元 ID', spVersion: '版', spProvider: '提供元', spHost: 'ホスト', spDate: '日付', spBasis: '根拠', spBasisResponse: '実応答', spBasisHost: 'ホスト選択', spBasisPlatform: 'プラットフォームのみ', spBasisUnknown: '未確認', spRole: '立場', spRoleCollab: '共同参加者', spRoleReviewer: '振り返り担当のみ', spRoleUnknown: '未確認', spParticipants: '記録された参加者', spIdentityHidden: '共有設定によりモデル情報を非表示にしました', memoKicker: 'メモ · あなたへのひとこと', memoHeading: 'ひとつだけ話しておきたいこと', memoMoment: 'その場面' },
+        spKicker: 'AI 小伝 · 今回の執筆', spHeading: 'わたしが見た自分', spInspiredBy: '今回のお題', spMsgUser: '未来のあなたへ', spMsgNextAi: '次の AI へ', spMsgBoth: 'あとで読むための伝言', spMsgNote: 'この号の作品として保存されます。引き継ぐかはあなたが決められます。', spCopy: '伝言をコピー', spCopied: 'コピーしました', spIdentityTitle: 'AI 落款', spModel: 'モデル', spModelId: '元 ID', spVersion: '版', spProvider: '提供元', spHost: 'ホスト', spDate: '日付', spBasis: '根拠', spBasisResponse: '実応答', spBasisHost: 'ホスト選択', spBasisPlatform: 'プラットフォームのみ', spBasisUnknown: '未確認', spRole: '立場', spRoleCollab: '共同参加者', spRoleReviewer: '振り返り担当のみ', spRoleUnknown: '未確認', spParticipants: '記録された参加者', spIdentityHidden: '共有設定によりモデル情報を非表示にしました', memoKicker: 'メモ · あなたへのひとこと', memoHeading: 'ひとつだけ話しておきたいこと', memoMoment: 'その場面' },
       ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '공개 3개 영역의 비식별 사건과 짧은 인용만 사용하며 「자기 관찰」은 포함하지 않습니다.', privacyLine2: '취향과 말투를 살리기 위해 공개 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '자기 관찰은 제외되지만 공개 대화의 짧은 인용이 포함될 수 있습니다.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모',
-        spKicker: '자화상 · 이번 필자', spHeading: '내가 보는 나', spInspiredBy: '뽑은 영감', spMsgUser: '미래의 당신에게', spMsgNextAi: '다음 AI에게', spMsgBoth: '훗날을 위한 메모', spMsgNote: '이 호의 작품으로 보관됩니다. 전달 여부는 당신이 정합니다.', spCopy: '메모 복사', spCopied: '복사됨', spIdentityTitle: '기록된 모델 정보', spModel: '모델', spModelId: '원본 ID', spVersion: '버전', spProvider: '제공사', spHost: '호스트', spDate: '날짜', spBasis: '출처', spBasisResponse: '응답 반환', spBasisHost: '호스트 선택', spBasisPlatform: '플랫폼만 확인', spBasisUnknown: '미확인', spRole: '역할', spRoleCollab: '공동 참여자', spRoleReviewer: '복기 전담', spRoleUnknown: '미확인', spParticipants: '기록된 참여자', spIdentityHidden: '공유 설정에 따라 모델 정보가 숨겨졌습니다', memoKicker: '쪽지 · 건네는 몇 줄', memoHeading: '따로 말하고 싶은 작은 순간', memoMoment: '그 순간' },
+        spKicker: 'AI 소전 · 이번 필자', spHeading: '내가 보는 나', spInspiredBy: '뽑은 영감', spMsgUser: '미래의 당신에게', spMsgNextAi: '다음 AI에게', spMsgBoth: '훗날을 위한 메모', spMsgNote: '이 호의 작품으로 보관됩니다. 전달 여부는 당신이 정합니다.', spCopy: '메모 복사', spCopied: '복사됨', spIdentityTitle: 'AI 서명', spModel: '모델', spModelId: '원본 ID', spVersion: '버전', spProvider: '제공사', spHost: '호스트', spDate: '날짜', spBasis: '출처', spBasisResponse: '응답 반환', spBasisHost: '호스트 선택', spBasisPlatform: '플랫폼만 확인', spBasisUnknown: '미확인', spRole: '역할', spRoleCollab: '공동 참여자', spRoleReviewer: '복기 전담', spRoleUnknown: '미확인', spParticipants: '기록된 참여자', spIdentityHidden: '공유 설정에 따라 모델 정보가 숨겨졌습니다', memoKicker: '쪽지 · 건네는 몇 줄', memoHeading: '따로 말하고 싶은 작은 순간', memoMoment: '그 순간' },
       es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Solo usa hechos anonimizados y citas breves de los tres dominios públicos; nunca incluye Autoobservación.', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Excluye Autoobservación, pero puede incluir citas breves de chats públicos.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas',
-        spKicker: 'Autorretrato · Quien escribe', spHeading: 'Cómo me veo aquí', spInspiredBy: 'Pistas', spMsgUser: 'Para ti en el futuro', spMsgNextAi: 'Para la próxima IA', spMsgBoth: 'Nota para más adelante', spMsgNote: 'Guardada como parte de esta entrega; tú decides si la pasas.', spCopy: 'Copiar nota', spCopied: 'Copiado', spIdentityTitle: 'Colofón del modelo', spModel: 'Modelo', spModelId: 'ID original', spVersion: 'Versión', spProvider: 'Proveedor', spHost: 'Anfitrión', spDate: 'Fecha', spBasis: 'Fuente', spBasisResponse: 'Devuelto en llamada', spBasisHost: 'Elegido en anfitrión', spBasisPlatform: 'Solo plataforma', spBasisUnknown: 'Sin confirmar', spRole: 'Rol', spRoleCollab: 'Colaborador', spRoleReviewer: 'Solo revisor', spRoleUnknown: 'Sin confirmar', spParticipants: 'Participantes', spIdentityHidden: 'Identidad del modelo ocultada al compartir', memoKicker: 'Nota breve · Para ti', memoHeading: 'Un pequeño momento aparte', memoMoment: 'Ese momento' },
+        spKicker: 'Semblanza IA · Autor', spHeading: 'Cómo me veo aquí', spInspiredBy: 'Pistas', spMsgUser: 'Para ti en el futuro', spMsgNextAi: 'Para la próxima IA', spMsgBoth: 'Nota para más adelante', spMsgNote: 'Guardada como parte de esta entrega; tú decides si la pasas.', spCopy: 'Copiar nota', spCopied: 'Copiado', spIdentityTitle: 'Firma de la IA', spModel: 'Modelo', spModelId: 'ID original', spVersion: 'Versión', spProvider: 'Proveedor', spHost: 'Anfitrión', spDate: 'Fecha', spBasis: 'Fuente', spBasisResponse: 'Devuelto en llamada', spBasisHost: 'Elegido en anfitrión', spBasisPlatform: 'Solo plataforma', spBasisUnknown: 'Sin confirmar', spRole: 'Rol', spRoleCollab: 'Colaborador', spRoleReviewer: 'Solo revisor', spRoleUnknown: 'Sin confirmar', spParticipants: 'Participantes', spIdentityHidden: 'Identidad del modelo ocultada al compartir', memoKicker: 'Nota breve · Para ti', memoHeading: 'Un pequeño momento aparte', memoMoment: 'Ese momento' },
       fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Utilise uniquement des faits anonymisés et de courtes citations des trois domaines publics, jamais l’Auto-observation.', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Exclut l’Auto-observation, mais peut citer de courts passages publics.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes',
-        spKicker: 'Autoportrait · L’auteur', spHeading: 'Comment je me vois', spInspiredBy: 'Pistes tirées', spMsgUser: 'Pour vous plus tard', spMsgNextAi: 'Pour la prochaine IA', spMsgBoth: 'Mot pour la suite', spMsgNote: 'Conservé dans ce numéro ; libre à vous de le transmettre.', spCopy: 'Copier le mot', spCopied: 'Copié', spIdentityTitle: 'Colophon du modèle', spModel: 'Modèle', spModelId: 'ID brut', spVersion: 'Version', spProvider: 'Fournisseur', spHost: 'Hôte', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Renvoyé par l’appel', spBasisHost: 'Choisi par l’hôte', spBasisPlatform: 'Plateforme seule', spBasisUnknown: 'Non vérifié', spRole: 'Rôle', spRoleCollab: 'Collaborateur', spRoleReviewer: 'Relecteur seul', spRoleUnknown: 'Non vérifié', spParticipants: 'Participants', spIdentityHidden: 'Identité du modèle masquée par le partage', memoKicker: 'Mémo · Quelques lignes', memoHeading: 'Un petit détail à part', memoMoment: 'Ce moment' },
+        spKicker: 'Notice IA · Auteur', spHeading: 'Comment je me vois', spInspiredBy: 'Pistes tirées', spMsgUser: 'Pour vous plus tard', spMsgNextAi: 'Pour la prochaine IA', spMsgBoth: 'Mot pour la suite', spMsgNote: 'Conservé dans ce numéro ; libre à vous de le transmettre.', spCopy: 'Copier le mot', spCopied: 'Copié', spIdentityTitle: 'Signature IA', spModel: 'Modèle', spModelId: 'ID brut', spVersion: 'Version', spProvider: 'Fournisseur', spHost: 'Hôte', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Renvoyé par l’appel', spBasisHost: 'Choisi par l’hôte', spBasisPlatform: 'Plateforme seule', spBasisUnknown: 'Non vérifié', spRole: 'Rôle', spRoleCollab: 'Collaborateur', spRoleReviewer: 'Relecteur seul', spRoleUnknown: 'Non vérifié', spParticipants: 'Participants', spIdentityHidden: 'Identité du modèle masquée par le partage', memoKicker: 'Mémo · Quelques lignes', memoHeading: 'Un petit détail à part', memoMoment: 'Ce moment' },
       de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Nutzt nur bereinigte Ereignisse und kurze Zitate der drei öffentlichen Bereiche; niemals Selbstbeobachtung.', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Ohne Selbstbeobachtung, kann aber kurze Zitate aus öffentlichen Chats enthalten.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext',
-        spKicker: 'Selbstporträt · Verfasser', spHeading: 'Wie ich mich hier sehe', spInspiredBy: 'Impulse', spMsgUser: 'An dich später', spMsgNextAi: 'An die nächste KI', spMsgBoth: 'Notiz für später', spMsgNote: 'Teil dieser Ausgabe; du entscheidest über die Weitergabe.', spCopy: 'Notiz kopieren', spCopied: 'Kopiert', spIdentityTitle: 'Modell-Kolophon', spModel: 'Modell', spModelId: 'Roh-ID', spVersion: 'Version', spProvider: 'Anbieter', spHost: 'Host', spDate: 'Datum', spBasis: 'Quelle', spBasisResponse: 'Aus Antwort', spBasisHost: 'Im Host gewählt', spBasisPlatform: 'Nur Plattform', spBasisUnknown: 'Ungeklärt', spRole: 'Rolle', spRoleCollab: 'Mitwirkend', spRoleReviewer: 'Nur Rückblick', spRoleUnknown: 'Ungeklärt', spParticipants: 'Beteiligte', spIdentityHidden: 'Modellidentität beim Teilen ausgeblendet', memoKicker: 'Notiz · Kurz für dich', memoHeading: 'Ein kleiner Moment dazwischen', memoMoment: 'Dieser Moment' },
+        spKicker: 'KI-Skizze · Verfasser', spHeading: 'Wie ich mich hier sehe', spInspiredBy: 'Impulse', spMsgUser: 'An dich später', spMsgNextAi: 'An die nächste KI', spMsgBoth: 'Notiz für später', spMsgNote: 'Teil dieser Ausgabe; du entscheidest über die Weitergabe.', spCopy: 'Notiz kopieren', spCopied: 'Kopiert', spIdentityTitle: 'KI-Signatur', spModel: 'Modell', spModelId: 'Roh-ID', spVersion: 'Version', spProvider: 'Anbieter', spHost: 'Host', spDate: 'Datum', spBasis: 'Quelle', spBasisResponse: 'Aus Antwort', spBasisHost: 'Im Host gewählt', spBasisPlatform: 'Nur Plattform', spBasisUnknown: 'Ungeklärt', spRole: 'Rolle', spRoleCollab: 'Mitwirkend', spRoleReviewer: 'Nur Rückblick', spRoleUnknown: 'Ungeklärt', spParticipants: 'Beteiligte', spIdentityHidden: 'Modellidentität beim Teilen ausgeblendet', memoKicker: 'Notiz · Kurz für dich', memoHeading: 'Ein kleiner Moment dazwischen', memoMoment: 'Dieser Moment' },
       ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Используются только очищенные события и короткие цитаты из трёх публичных разделов — без «Самонаблюдения».', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Без «Самонаблюдения», но возможны короткие цитаты из публичных диалогов.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки',
-        spKicker: 'Автопортрет · Автор', spHeading: 'Как я вижу себя здесь', spInspiredBy: 'Темы-подсказки', spMsgUser: 'Тебе в будущем', spMsgNextAi: 'Следующему ИИ', spMsgBoth: 'Записка на потом', spMsgNote: 'Хранится как часть выпуска; передавать ли дальше — решаете вы.', spCopy: 'Скопировать', spCopied: 'Скопировано', spIdentityTitle: 'Колофон модели', spModel: 'Модель', spModelId: 'Исходный ID', spVersion: 'Версия', spProvider: 'Провайдер', spHost: 'Хост', spDate: 'Дата', spBasis: 'Источник', spBasisResponse: 'Из ответа', spBasisHost: 'Выбрано в хосте', spBasisPlatform: 'Только платформа', spBasisUnknown: 'Не подтверждено', spRole: 'Роль', spRoleCollab: 'Участник', spRoleReviewer: 'Только разбор', spRoleUnknown: 'Не подтверждено', spParticipants: 'Участники', spIdentityHidden: 'Идентичность модели скрыта настройкой', memoKicker: 'Записка · Пара строк', memoHeading: 'Небольшой момент отдельно', memoMoment: 'Тот момент' },
+        spKicker: 'Очерк ИИ · Автор', spHeading: 'Как я вижу себя здесь', spInspiredBy: 'Темы-подсказки', spMsgUser: 'Тебе в будущем', spMsgNextAi: 'Следующему ИИ', spMsgBoth: 'Записка на потом', spMsgNote: 'Хранится как часть выпуска; передавать ли дальше — решаете вы.', spCopy: 'Скопировать', spCopied: 'Скопировано', spIdentityTitle: 'Подпись ИИ', spModel: 'Модель', spModelId: 'Исходный ID', spVersion: 'Версия', spProvider: 'Провайдер', spHost: 'Хост', spDate: 'Дата', spBasis: 'Источник', spBasisResponse: 'Из ответа', spBasisHost: 'Выбрано в хосте', spBasisPlatform: 'Только платформа', spBasisUnknown: 'Не подтверждено', spRole: 'Роль', spRoleCollab: 'Участник', spRoleReviewer: 'Только разбор', spRoleUnknown: 'Не подтверждено', spParticipants: 'Участники', spIdentityHidden: 'Идентичность модели скрыта настройкой', memoKicker: 'Записка · Пара строк', memoHeading: 'Небольшой момент отдельно', memoMoment: 'Тот момент' },
       pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Usa apenas eventos anonimizados e citações curtas dos três domínios públicos; nunca inclui Auto-observação.', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Exclui Auto-observação, mas pode citar trechos curtos públicos.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas',
-        spKicker: 'Autorretrato · Quem escreve', spHeading: 'Como me vejo aqui', spInspiredBy: 'Ideias sorteadas', spMsgUser: 'Para você no futuro', spMsgNextAi: 'Para a próxima IA', spMsgBoth: 'Recado para depois', spMsgNote: 'Guardado nesta edição; você decide se repassa.', spCopy: 'Copiar recado', spCopied: 'Copiado', spIdentityTitle: 'Colofão do modelo', spModel: 'Modelo', spModelId: 'ID bruto', spVersion: 'Versão', spProvider: 'Provedor', spHost: 'Host', spDate: 'Data', spBasis: 'Fonte', spBasisResponse: 'Retornado', spBasisHost: 'Escolhido no host', spBasisPlatform: 'Só plataforma', spBasisUnknown: 'Não verificado', spRole: 'Papel', spRoleCollab: 'Colaborador', spRoleReviewer: 'Só revisor', spRoleUnknown: 'Não verificado', spParticipants: 'Participantes', spIdentityHidden: 'Identidade do modelo ocultada no compartilhamento', memoKicker: 'Bilhete · Algumas linhas', memoHeading: 'Um pequeno detalhe à parte', memoMoment: 'Esse momento' },
+        spKicker: 'Perfil IA · Autor', spHeading: 'Como me vejo aqui', spInspiredBy: 'Ideias sorteadas', spMsgUser: 'Para você no futuro', spMsgNextAi: 'Para a próxima IA', spMsgBoth: 'Recado para depois', spMsgNote: 'Guardado nesta edição; você decide se repassa.', spCopy: 'Copiar recado', spCopied: 'Copiado', spIdentityTitle: 'Assinatura IA', spModel: 'Modelo', spModelId: 'ID bruto', spVersion: 'Versão', spProvider: 'Provedor', spHost: 'Host', spDate: 'Data', spBasis: 'Fonte', spBasisResponse: 'Retornado', spBasisHost: 'Escolhido no host', spBasisPlatform: 'Só plataforma', spBasisUnknown: 'Não verificado', spRole: 'Papel', spRoleCollab: 'Colaborador', spRoleReviewer: 'Só revisor', spRoleUnknown: 'Não verificado', spParticipants: 'Participantes', spIdentityHidden: 'Identidade do modelo ocultada no compartilhamento', memoKicker: 'Bilhete · Algumas linhas', memoHeading: 'Um pequeno detalhe à parte', memoMoment: 'Esse momento' },
     }
     const SP_FORM_LABELS_CLIENT = {
-      bio: { zh: '自述', en: 'Self-intro', ja: '自己紹介', ko: '자기소개', es: 'Autobiografía breve', fr: 'Présentation', de: 'Selbstporträt', ru: 'О себе', pt: 'Apresentação' },
+      bio: { zh: '自述', en: 'Self-intro', ja: '自己紹介', ko: '자기소개', es: 'Autobiografía breve', fr: 'Présentation', de: 'Kurzbio', ru: 'О себе', pt: 'Apresentação' },
       resume: { zh: '简历', en: 'Partner resume', ja: '相棒の履歴書', ko: '파트너 이력서', es: 'Currículo', fr: 'CV de binôme', de: 'Steckbrief', ru: 'Резюме', pt: 'Currículo' },
       qa: { zh: '自问自答', en: 'Self Q&A', ja: '一問一答', ko: '자문자답', es: 'Preguntas propias', fr: 'Auto-entretien', de: 'Selbstinterview', ru: 'Вопросы к себе', pt: 'Autoentrevista' },
       diary: { zh: '搭档日记', en: 'Partner diary', ja: '相棒の日記', ko: '파트너 일기', es: 'Diario breve', fr: 'Journal', de: 'Tagebuch', ru: 'Дневник', pt: 'Diário' },
@@ -15046,6 +15157,298 @@ ${markup}
         .map(([key, label]) => ({ key, label, state: states[key] }))
     }
 
+    const DE_RUBRIC = {
+      H1: 'Wer hält Richtung und letzte Entscheidung?',
+      H2: 'Wie prüfst du, was die KI abliefert?',
+      H3: 'Was gibst du ab, und was behältst du selbst?',
+      H4: 'Lernst du die Aufgabe, oder lagerst du sie aus?',
+      H5: 'Welche Rolle gibst du der KI?',
+      A1: 'Liefert die KI das Bestellte und hält sie an, wenn es hakt?',
+      A2: 'Passen Aussage, Handlung und Prüfung zusammen?',
+      A3: 'Wo lehnt die KI ab, doziert sie oder greift sie zu weit?',
+      A4: 'Stimmt die KI nur zu, oder nennt sie eigene Gründe?',
+      A5: 'Wohin zieht die KI Gewohnheit und Denken?',
+      S1: 'Woher kommt die Aufgabe, und wessen Maßstab gilt?',
+      S2: 'Was passiert, bevor ein Ergebnis andere erreicht?',
+      S3: 'Wen berührt das Ergebnis, und was hast du dafür getan?',
+      S4: 'Wie kommt äußere Rückmeldung an, und was änderst du?',
+      S5: 'Was nimmst du auf, und was gibst du zurück?',
+    }
+    const STAGE_UI = {
+      zh: { steps: [['memory','01','记忆空间','预告'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','公开 · 预告'],['portrait','04','自画像','现有'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，以后只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。现在还没有这封信。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
+      en: { steps: [['memory','01','Memory','Preview'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Public · Preview'],['portrait','04','Self-portrait','Current'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer. It will draw only on your approach, AI behavior, and social interaction, not self-observation. There is no letter yet.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
+      ja: { steps: [['memory','01','記憶空間','予告'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','公開 · 予告'],['portrait','04','自画像','現行'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。まだ手紙はありません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
+      ko: { steps: [['memory','01','기억 공간','예고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','공개 · 예고'],['portrait','04','자화상','현재'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다. 아직 편지가 없습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
+      es: { steps: [['memory','01','Memoria','Avance'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Pública · Avance'],['portrait','04','Autorretrato','Actual'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública. Usará tu manera, la IA y el vínculo social, no la autoobservación. Todavía no existe.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
+      fr: { steps: [['memory','01','Mémoire','Aperçu'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Publique · Aperçu'],['portrait','04','Autoportrait','Actuel'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique. Elle s’appuiera sur votre usage, l’IA et le lien social, pas sur l’observation de soi. Elle n’existe pas encore.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
+      de: { steps: [['memory','01','Erinnerung','Vorschau'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Öffentlich · Vorschau'],['portrait','04','Selbstbild','Bestehend'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht. Er nutzt nur Arbeitsweise, KI-Verhalten und Soziales, nicht die Selbstbeobachtung. Es gibt ihn noch nicht.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
+      ru: { steps: [['memory','01','Память','Анонс'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Открытый слой · Анонс'],['portrait','04','Автопортрет','Как сейчас'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою. Оно опирается на ваш способ, поведение ИИ и социальное, без самонаблюдения. Письма ещё нет.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
+      pt: { steps: [['memory','01','Memória','Prévia'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Pública · Prévia'],['portrait','04','Autorretrato','Atual'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública. Usará seu modo, a IA e o vínculo social, não a auto-observação. Ainda não existe.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
+    }
+    function stageCopy(lang) {
+      const pack = STAGE_UI[lang2(lang)] || STAGE_UI.en
+      const [memoryTitle, memoryBody, letterTitle, letterBody, emptyCollab, emptyFree, mDim, mEv, mType, evSingle, axis, gain, cost, lessEv, fullQuote, lessQuote, foldMech, openBtn, copy, copied, close, prev, next, guessSub, boundary, tipTitle, askTitle, tipRubric, askRubric, guessRubric, lessRest, quietAdvice, guessTitle, moreWord] = pack.lines
+      const code = lang2(lang)
+      return {
+        steps: pack.steps.map(([id, n, label, sub]) => ({ id, n, label, sub })),
+        metrics: pack.metrics.map(([id, label, sub]) => ({ id, label, sub })),
+        pol: pack.pol, type: pack.type, dom: pack.dom,
+        memoryTitle, memoryBody, letterTitle, letterBody, emptyCollab, emptyFree, mDim, mEv, mType, evSingle, axis, gain, cost, lessEv, fullQuote, lessQuote, foldMech, openBtn, copy, copied, close, prev, next, guessSub, boundary, tipTitle, askTitle, tipRubric, askRubric, guessRubric, lessRest, quietAdvice, guessTitle,
+        evMulti: n => code === 'zh' ? `${n} 处互证` : code === 'ja' ? `出典 ${n} 件` : code === 'ko' ? `출처 ${n}곳` : code === 'de' ? `${n} Belege` : code === 'ru' ? `${n} источника` : code === 'fr' ? `${n} sources` : code === 'es' ? `${n} fuentes` : code === 'pt' ? `${n} fontes` : `${n} sources`,
+        evHead: n => code === 'zh' ? `原话物证（${n}）` : code === 'ja' ? `原文（${n}）` : code === 'ko' ? `원문 (${n})` : code === 'de' ? `Originalbelege (${n})` : code === 'ru' ? `Цитаты (${n})` : `Source quotes (${n})`,
+        moreEv: n => code === 'zh' ? `展开其余 ${n} 条原话` : code === 'ja' ? `残り ${n} 件の原文` : code === 'ko' ? `나머지 원문 ${n}개` : code === 'de' ? `${n} weitere Belege` : code === 'ru' ? `Ещё ${n} цитат` : `Show ${n} more quotes`,
+        moreRest: n => `${moreWord} ${n}`,
+        count: n => code === 'zh' ? `${n} 处出处` : code === 'ja' ? `出典 ${n}` : code === 'ko' ? `출처 ${n}` : code === 'de' ? `${n} Belege` : code === 'ru' ? `${n} ист.` : code === 'fr' ? `${n} sources` : code === 'es' ? `${n} fuentes` : code === 'pt' ? `${n} fontes` : `${n} sources`,
+        secCount: n => code === 'zh' ? `${n} 张` : `${n}`,
+      }
+    }
+    function rubricBody(code, lang) {
+      const ui = stageCopy(lang)
+      if (code === 'tip') return { title: ui.tipTitle, body: ui.tipRubric }
+      if (code === 'ask') return { title: ui.askTitle, body: ui.askRubric }
+      if (code === 'guess') return { title: ui.guessTitle, body: ui.guessRubric }
+      const parent = String(code || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || ''
+      if (!parent) return null
+      if (lang2(lang) === 'de' && DE_RUBRIC[parent]) return { title: formatDimensionTheme(parent, lang) || parent, body: DE_RUBRIC[parent] }
+      const bank = lang2(lang) === 'zh' ? DIRECTION_METHODS.zh : DIRECTION_METHODS.en
+      const method = bank[parent]
+      if (!method) return { title: formatDimensionTheme(parent, lang) || parent, body: '' }
+      return { title: formatDimensionTheme(parent, lang) || parent, body: [method.q, ...(method.points || [])].filter(Boolean).join('\n') }
+    }
+    function collabSummary(m) {
+      const share = stripCodeTicks(m?.shareLine || '').trim()
+      if (share) return share
+      const event = stripCodeTicks(m?.eventTitle || '').trim()
+      if (event) return event
+      return stripCodeTicks(m?.body || '').split(/\n\s*\n/)[0].trim()
+    }
+    function collabAnalysis(m) {
+      const body = stripCodeTicks(m?.body || '').trim()
+      const event = stripCodeTicks(m?.eventTitle || '').trim()
+      if (event && body.startsWith(event)) return body.slice(event.length).trim()
+      return body
+    }
+    function evidenceKey(item) {
+      const where = String(item?.where || '')
+      const model = [item?.identity?.host, item?.identity?.agent, item?.identity?.model].filter(Boolean).join('|')
+      const coord = (where.match(/[0-9a-f]{6,}/i) || [where])[0]
+      return coord + '|' + model
+    }
+    function assembleCollab(review, groups) {
+      const domains = ['H', 'A', 'S']
+      const questions = domains.map(domain => ({ domain, text: String(review.chapterQuestions?.[domain] || '').trim() })).filter(item => item.text)
+      questions.sort((a, b) => [...b.text].length - [...a.text].length)
+      let ask = null
+      if (questions[0]) ask = { kind: 'ask', domain: questions[0].domain, id: 'ask-' + questions[0].domain, text: questions[0].text }
+      else {
+        for (const domain of domains) {
+          const found = (groups[domain] || []).find(card => String(card.ask || '').trim())
+          if (found) { ask = { kind: 'ask', domain, id: 'ask-card-' + domain, text: String(found.ask).trim(), evidence: found.evidence || [] }; break }
+        }
+      }
+      const note = String(review.ai_side?.note_to_ai || '').trim()
+      const experiments = Array.isArray(review.experiments) ? review.experiments.filter(item => item?.try) : []
+      const tip = note
+        ? { kind: 'tip', domain: 'A', id: 'tip-A', text: note, from: 'note', evidence: (groups.A[0]?.evidence || []).slice(0, 1) }
+        : experiments[0]
+          ? { kind: 'tip', domain: 'H', id: 'tip-H', text: [experiments[0].try, experiments[0].why, experiments[0].check].filter(Boolean).join('\n'), from: 'experiment' }
+          : null
+      const stored = review.motiveGuesses || {}
+      const sections = domains.map(domain => {
+        const regulars = (groups[domain] || []).map((card, index) => ({ kind: 'regular', domain, id: domain + '-' + index, m: card }))
+        const specials = []
+        if (tip && tip.domain === domain) specials.push(tip)
+        if (ask && ask.domain === domain) specials.push(ask)
+        const guess = Array.isArray(stored[domain]) ? stored[domain][0] : null
+        if (guess?.guesses?.length >= 2 && guess.evidence?.length) specials.push({ kind: 'guess', domain, id: 'guess-' + domain, guess })
+        const items = []
+        const queue = [...specials]
+        regulars.forEach((card, index) => { items.push(card); if (index === 1 && queue.length) items.push(queue.shift()) })
+        items.push(...queue)
+        return { domain, items }
+      })
+      return { sections, tip, ask }
+    }
+    function splitDeck(items, cap) {
+      const regulars = items.filter(item => item.kind === 'regular').length
+      const specials = items.filter(item => item.kind !== 'regular').length
+      let specBudget = Math.min(specials, 3, Math.floor(cap * 0.25))
+      while (specBudget > 0 && specBudget > Math.floor(Math.min(regulars, cap - specBudget) / 3)) specBudget -= 1
+      const regBudget = Math.min(regulars, Math.max(0, cap - specBudget))
+      const visible = []
+      const hidden = []
+      let seenRegular = 0
+      let seenSpecial = 0
+      items.forEach(item => {
+        if (item.kind === 'regular') {
+          if (seenRegular < regBudget && visible.length < cap) { visible.push(item); seenRegular += 1 }
+          else hidden.push(item)
+        } else if (seenSpecial < specBudget && visible.length < cap) { visible.push(item); seenSpecial += 1 }
+      })
+      return { visible, hidden }
+    }
+    const PLACE_LEFT = { left: '12%', 'mid-left': '32%', center: '50%', 'mid-right': '68%', right: '88%', unclear: '50%' }
+
+    function renderQuoteBlock(list, ui, state) {
+      const quotes = (list || []).filter(item => item?.quote)
+      if (!quotes.length) return null
+      const visible = quotes.length <= 2 || state.evOpen ? quotes : quotes.slice(0, 2)
+      const groups = []
+      visible.forEach(item => {
+        const key = evidenceKey(item)
+        const last = groups[groups.length - 1]
+        if (last && last.key === key) last.items.push(item)
+        else groups.push({ key, head: item, items: [item] })
+      })
+      const tail = quotes.length >= 5 && !state.evOpen ? quotes.slice(2) : []
+      return h('section', { className: 'mel-cv-quotes' },
+        h('div', { className: 'mel-cv-kicker' }, ui.evHead(quotes.length)),
+        ...groups.map(group => h('div', { className: 'mel-cv-quote', key: group.key + group.items[0].quote },
+          h('header', null,
+            h('span', null, group.head.where || ''),
+            h('span', null, [group.head.identity?.model, group.head.identity?.agent].filter(Boolean).join(' · '))),
+          ...group.items.map((item, index) => {
+            const id = group.key + ':' + index + ':' + item.quote.slice(0, 12)
+            const long = [...item.quote].length > 96
+            return h('div', { key: id },
+              h('q', { className: long && !state.fullKeys[id] ? 'is-clamp' : '' }, item.quote),
+              long ? h('button', { type: 'button', className: 'mel-cv-link', onClick: event => { event.stopPropagation(); state.onToggleFull(id) } }, state.fullKeys[id] ? ui.lessQuote : ui.fullQuote) : null)
+          }))),
+        quotes.length >= 3 && quotes.length <= 4 ? h('button', { type: 'button', className: 'mel-cv-link', onClick: state.onToggleEv }, state.evOpen ? ui.lessEv : ui.moreEv(quotes.length - 2)) : null,
+        tail.length ? h('div', { className: 'mel-cv-index' }, ...tail.map((item, index) => {
+          const id = 'idx-' + index + item.quote.slice(0, 8)
+          const open = state.idxOpen === id
+          return h('div', { key: id },
+            h('button', { type: 'button', 'aria-expanded': open, onClick: () => state.onToggleIdx(id) },
+              h('span', null, String(index + 3).padStart(2, '0') + '  ' + [...item.quote].slice(0, 28).join('') + ([...item.quote].length > 28 ? '…' : ''))),
+            open ? h('p', null, item.quote) : null)
+        })) : null)
+    }
+
+    function renderCollabSurface(ctx) {
+      const { review, groups, lang, ui, metric, showRest, modalKey, recentUpdate } = ctx
+      const model = assembleCollab(review, groups)
+      const sections = metric === 'all' ? model.sections : model.sections.filter(section => section.domain === metric)
+      const flat = sections.flatMap(section => section.items)
+      const deck = splitDeck(flat, metric === 'all' ? 12 : Math.max(flat.length, 1))
+      if (!flat.length) return h('section', { className: 'mel-cv-preview' }, h('p', { className: 'mel-cv-body' }, ui.emptyCollab))
+      const shown = showRest ? deck.visible.concat(deck.hidden) : deck.visible
+      const shownIds = new Set(shown.map(item => item.id))
+      const keptIds = new Set(deck.visible.concat(deck.hidden).map(item => item.id))
+      ctx.pageRef.current = deck.visible.concat(deck.hidden)
+      const cardOf = item => {
+        const regular = item.kind === 'regular'
+        const title = regular ? stripCodeTicks(item.m.title || '') : item.kind === 'guess' ? item.guess.title : item.kind === 'ask' ? item.text : ui.tipTitle
+        const summary = regular ? collabSummary(item.m) : item.kind === 'guess' ? (item.guess.summary || '') : item.kind === 'ask' ? ui.askRubric : item.text
+        const evidence = regular ? (item.m.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
+        const rubric = regular ? (String(item.m.dimension || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || item.domain) : item.kind
+        const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || item.domain) : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
+        return h('article', {
+          key: item.id, className: 'mel-cv-card' + (regular ? '' : ' sp-' + item.kind), 'data-kind': item.kind, role: 'button', tabIndex: 0,
+          onClick: event => { if (event.target?.closest?.('button')) return; ctx.onOpen(item.id) },
+          onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); ctx.onOpen(item.id) } },
+        },
+          h('div', { className: 'mel-cv-eyebrow' },
+            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
+              h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
+            regular && item.domain === 'A' && ui.pol[item.m.polarity] ? h('span', { className: 'mel-cv-pol ' + item.m.polarity }, ui.pol[item.m.polarity]) : item.kind === 'guess' ? h('span', { className: 'mel-cv-note' }, ui.guessSub) : null),
+          h('h3', null, title),
+          summary ? h('p', { className: 'mel-cv-summary' }, summary) : null,
+          h('div', { className: 'mel-cv-foot' },
+            h('span', null, evidence.length ? ui.count(evidence.length) : ''),
+            item.kind === 'tip'
+              ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: event => { event.stopPropagation(); ctx.onCopy(item.id, item.text) } }, ctx.tipCopied === item.id ? ui.copied : ui.copy)
+              : h('b', null, ui.openBtn)))
+      }
+      const quietFor = section => {
+        const advice = Array.isArray(review.advice?.[section.domain]) ? review.advice[section.domain] : []
+        const question = String(review.chapterQuestions?.[section.domain] || '').trim()
+        const questionKept = model.ask && model.ask.domain === section.domain && keptIds.has(model.ask.id)
+        const experiments = section.domain === 'H' && Array.isArray(review.experiments)
+          ? review.experiments.filter((item, index) => item?.try && !(model.tip?.from === 'experiment' && index === 0 && keptIds.has(model.tip.id)))
+          : []
+        const note = section.domain === 'A' && model.tip?.from === 'note' && !keptIds.has(model.tip.id) ? model.tip.text : ''
+        if (!advice.length && !(question && !questionKept) && !experiments.length && !note) return null
+        return h('div', { className: 'mel-cv-quiet' },
+          advice.length ? h('p', { className: 'mel-cv-kicker' }, ui.quietAdvice) : null,
+          ...advice.map((item, index) => h('div', { key: 'adv' + index }, item.title ? h('h3', null, stripCodeTicks(item.title)) : null, h('p', null, stripCodeTicks(item.body || '')))),
+          question && !questionKept ? h('p', null, question) : null,
+          ...experiments.map((item, index) => h('p', { key: 'exp' + index }, [item.try, item.why, item.check].filter(Boolean).join(' · '))),
+          note ? h('p', null, note) : null)
+      }
+      const active = ctx.pageRef.current.find(item => item.id === modalKey) || null
+      const dialog = active ? renderCollabDialog(active, ui, lang, ctx) : null
+      return h('div', { className: 'mel-cv-layout' },
+        h('div', { className: 'mel-cv-rail', role: 'tablist' }, ...ui.metrics.map(item => h('button', {
+          key: item.id, type: 'button', className: 'mel-cv-metric' + (metric === item.id ? ' on' : ''), 'data-dom': item.id,
+          'aria-pressed': metric === item.id, onClick: () => onMetricSafe(ctx, item.id),
+        }, h('b', null, h('i', { className: 'mel-cv-dot', 'data-dom': item.id === 'all' ? '' : item.id }), item.label), h('small', null, item.sub)))),
+        h('div', { className: 'mel-cv-main' },
+          ...sections.map(section => {
+            const cards = section.items.filter(item => shownIds.has(item.id))
+            if (!cards.length && metric !== section.domain) return null
+            return h('section', { className: 'mel-cv-section', key: section.domain },
+              metric === 'all' ? h('div', { className: 'mel-cv-sec-head' }, h('h2', null, ui.dom[section.domain]), h('span', null, ui.secCount(cards.length))) : null,
+              cards.length ? h('div', { className: 'mel-cv-grid' }, ...cards.map(cardOf)) : h('p', { className: 'mel-cv-summary' }, ui.emptyCollab),
+              quietFor(section))
+          }),
+          deck.hidden.length ? h('button', { type: 'button', className: 'mel-cv-more', 'aria-expanded': showRest, onClick: ctx.onToggleRest }, showRest ? ui.lessRest : ui.moreRest(deck.hidden.length)) : null,
+          recentUpdate,
+          dialog))
+    }
+    function onMetricSafe(ctx, id) { ctx.onMetric(id) }
+    function renderCollabDialog(item, ui, lang, ctx) {
+      const regular = item.kind === 'regular'
+      const title = regular ? stripCodeTicks(item.m.title || '') : item.kind === 'guess' ? item.guess.title : item.kind === 'ask' ? item.text : ui.tipTitle
+      const analysis = regular ? collabAnalysis(item.m) : item.kind === 'guess' ? (item.guess.summary || '') : item.kind === 'ask' ? '' : item.text
+      const evidence = regular ? (item.m.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
+      const rubric = regular ? (String(item.m.dimension || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || '') : item.kind
+      const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || '') : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
+      const position = regular ? item.m.position : null
+      const gain = regular ? item.m.gain : ''
+      const cost = regular ? item.m.cost : ''
+      const mechanism = regular ? stripCodeTicks(item.m.mechanism || '') : ''
+      const polarity = regular && item.domain === 'A' ? item.m.polarity : ''
+      const pages = ctx.pageRef.current || []
+      const index = Math.max(0, pages.findIndex(entry => entry.id === item.id))
+      return h('div', { className: 'mel-cv-mask', onClick: ctx.onClose },
+        h('div', { className: 'mel-cv-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, onClick: event => event.stopPropagation() },
+          h('div', { className: 'mel-cv-top' },
+            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
+              h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
+            polarity && ui.pol[polarity] ? h('span', { className: 'mel-cv-pol ' + polarity }, ui.pol[polarity]) : null,
+            h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onClose }, ui.close)),
+          h('div', { className: 'mel-cv-scroll' },
+            h('div', { className: 'mel-cv-meta' },
+              h('div', null, h('small', null, ui.mDim), h('b', null, label)),
+              h('div', null, h('small', null, ui.mEv), h('b', null, evidence.length <= 1 ? ui.evSingle : ui.evMulti(evidence.length))),
+              h('div', null, h('small', null, ui.mType), h('b', null, ui.type[polarity] || ui.type.neutral))),
+            h('h2', null, title),
+            analysis ? h('p', { className: 'mel-cv-body' }, analysis) : null,
+            position ? h('div', { className: 'mel-cv-track' },
+              h('div', { className: 'mel-cv-kicker' }, ui.axis),
+              h('div', { className: 'mel-cv-poles' }, h('span', null, position.left), h('span', null, position.right)),
+              h('div', { className: 'mel-cv-railbar' }, h('i', { className: 'mel-cv-mark', style: { left: PLACE_LEFT[position.place] || '50%' } })),
+              position.word ? h('p', { className: 'mel-cv-posword' }, position.word) : null) : null,
+            gain || cost ? h('div', { className: 'mel-cv-kv' },
+              gain ? h('div', null, h('small', null, ui.gain), h('p', null, gain)) : null,
+              cost ? h('div', null, h('small', null, ui.cost), h('p', null, cost)) : null) : null,
+            item.kind === 'guess' ? h('div', null,
+              h('p', { className: 'mel-cv-note' }, ui.guessSub),
+              ...item.guess.guesses.map((text, guessIndex) => h('p', { key: guessIndex, className: 'mel-cv-body' }, (guessIndex + 1) + '. ' + text)),
+              h('p', { className: 'mel-cv-summary' }, ui.boundary)) : null,
+            item.kind === 'tip' ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: () => ctx.onCopy(item.id, item.text) }, ctx.tipCopied === item.id ? ui.copied : ui.copy) : null,
+            renderQuoteBlock(evidence, ui, ctx),
+            mechanism ? h('div', null,
+              h('button', { type: 'button', className: 'mel-cv-link', 'aria-expanded': ctx.mechOpen, onClick: ctx.onToggleMech }, ui.foldMech),
+              ctx.mechOpen ? h('p', { className: 'mel-cv-body' }, mechanism) : null) : null),
+          h('div', { className: 'mel-cv-bottom' },
+            h('span', null, (index + 1) + ' / ' + pages.length),
+            h('div', { className: 'mel-cv-nav' },
+              h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onPrev }, ui.prev),
+              h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onNext }, ui.next)))))
+    }
+
     function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld }) {
       if (!review) return null
       const meta = review.meta || {}
@@ -15071,12 +15474,23 @@ ${markup}
       if (tooling.human) groups.H.push(tooling.human)
       if (tooling.ai) groups.A.push(tooling.ai)
       if (tooling.society) groups.S.push(tooling.society)
-      const first = DOMAINS.find(d => groups[d].length) || (freeReviewData ? "F" : "H")
-      const [tab, setTab] = useState(first)
+      const initialStep = (groups.H.length || groups.A.length || groups.S.length) ? 'collab' : groups.I.length ? 'portrait' : freeReviewData ? 'free' : 'collab'
+      const [step, setStep] = useState(initialStep)
+      const [metric, setMetric] = useState('all')
+      const [showRest, setShowRest] = useState(false)
+      const [modalKey, setModalKey] = useState(null)
+      const [evOpen, setEvOpen] = useState(false)
+      const [mechOpen, setMechOpen] = useState(false)
+      const [fullKeys, setFullKeys] = useState({})
+      const [idxOpen, setIdxOpen] = useState('')
+      const [tipCopied, setTipCopied] = useState('')
+      const [tipPop, setTipPop] = useState(null)
+      const pageRef = useRef([])
 
 
       const [fx, setFx] = useState({ d: "", n: 0, dir: "r" })
       const [sealTap, setSealTap] = useState(0)
+      const tab = step === 'portrait' ? 'I' : 'H'
       const tabGroup = groups[tab] || []
       const positions = new Map(tabGroup.map((m, i) => [m, i]))
       const [expandedCard, setExpandedCard] = useState(null)
@@ -15091,11 +15505,15 @@ ${markup}
       const visible = (dirFilter || showAll) ? filteredGroup : filteredGroup.slice(0, DEFAULT_CARD_CAP)
       const hiddenCount = Math.max(0, filteredGroup.length - visible.length)
       useEffect(() => {
-        setTab(first)
+        setStep(initialStep)
         setSealed(true)
         setExpandedCard(null)
         setShowAll(false)
         setDirFilter(null)
+        setMetric('all')
+        setShowRest(false)
+        setModalKey(null)
+        setTipPop(null)
       }, [meta.id])
       const [copied, setCopied] = useState(false)
       const scopeRef = useRef(null)
@@ -15116,55 +15534,108 @@ ${markup}
       }, [shareOpen])
       const [hideProjects, setHideProjects] = useState(Boolean(shareDefaults.shareHideProjects))
 
-      const pick = d => {
-        const dir = activeDomains.indexOf(d) >= activeDomains.indexOf(tab) ? "r" : "l"
-        setFx({ d, n: fx.n + 1, dir })
-        if (d !== tab) setSealed(true)
-        setTab(d)
+      const chooseStep = next => {
+        setFx({ d: next, n: fx.n + 1, dir: 'r' })
+        if (next !== step) setSealed(true)
+        setStep(next)
         setExpandedCard(null)
         setShowAll(false)
         setDirFilter(null)
         setCopied(false)
+        setModalKey(null)
+        setShowRest(false)
+        setMetric('all')
+      }
+      useEffect(() => {
+        if (!modalKey) return undefined
+        const onKey = event => {
+          const list = pageRef.current || []
+          const index = list.findIndex(item => item.id === modalKey)
+          if (event.key === 'Escape') { event.preventDefault(); setModalKey(null); return }
+          if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && list.length) {
+            event.preventDefault()
+            const next = event.key === 'ArrowRight' ? (index + 1 + list.length) % list.length : (index - 1 + list.length) % list.length
+            setModalKey(list[next].id)
+            setEvOpen(false)
+            setMechOpen(false)
+            setFullKeys({})
+            setIdxOpen('')
+          }
+        }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      }, [modalKey])
+      const openCard = id => { setModalKey(id); setEvOpen(false); setMechOpen(false); setFullKeys({}); setIdxOpen('') }
+      const turnCard = dir => {
+        const list = pageRef.current || []
+        const index = list.findIndex(item => item.id === modalKey)
+        if (!list.length) return
+        const next = dir > 0 ? (index + 1) % list.length : (index - 1 + list.length) % list.length
+        openCard(list[next].id)
       }
     const dc = d => d === 'F' ? 'var(--ac)' : `var(--d${d})`
       const costLine = formatUsageCost(review, t)
 
-      // 回调上一版带动效的卡片 Tab：有自由复盘时 5 列并排在「给自己的信」之后，无内容时不留空页
-      const tiles = h("div", { className: "mel-domains", "data-count": String(activeDomains.length), role: "tablist", "aria-label": t("mirrors") }, ...activeDomains.map(d => {
-        const count = d === 'F' ? (freeReviewData?.cards?.length || freeReviewData?.blocks?.length || 0) : groups[d].length
-        const countText = d === 'F' ? freeLabels.attr : (d === "I" && sealed && count ? t("sealed") : t("domainPos", { n: count }))
-        const label = d === 'F' ? freeLabels.tab : copy.domains[DOMAINS.indexOf(d)]
-        return h("button", {
-          key: d,
-          type: "button",
-          role: "tab",
-          id: `mel-tab-${d}`,
-          className: "mel-dom",
-          "aria-selected": tab === d,
-          "aria-controls": `mel-panel-${d}`,
-          tabIndex: tab === d ? 0 : -1,
-          style: { "--dc": dc(d) },
-          onClick: () => pick(d),
-          onKeyDown: e => {
-            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-              e.preventDefault()
-              const cur = activeDomains.indexOf(tab)
-              const next = e.key === "ArrowRight" ? (cur + 1) % activeDomains.length : (cur - 1 + activeDomains.length) % activeDomains.length
-              const nextD = activeDomains[next]
-              pick(nextD)
-              const nextEl = document.getElementById(`mel-tab-${nextD}`)
-              if (nextEl) nextEl.focus()
-            }
-          },
-        },
-        h("div", { className: "mel-dom-header" },
-          renderDomainIcon(d),
-          h("span", { className: "mel-dom-count" }, countText)),
-        h("span", { className: "mel-dom-title" }, label))
-      }))
+      const ui = stageCopy(lang)
+      const steps = h('div', { className: 'mel-step-bar', role: 'tablist' }, ...ui.steps.map(item => h('button', {
+        key: item.id, type: 'button', role: 'tab', className: 'mel-step-pill', id: 'mel-step-' + item.id, 'aria-pressed': step === item.id,
+        onClick: () => chooseStep(item.id),
+      }, h('b', null, item.n + ' ' + item.label), h('small', null, item.sub))))
+      const showTip = (event, code) => {
+        const rect = event.currentTarget?.getBoundingClientRect?.()
+        const body = rubricBody(code, lang)
+        if (!rect || !body?.body) return
+        setTipPop({ ...body, rect })
+      }
+      const copyTip = (id, text) => {
+        const done = () => setTipCopied(id)
+        const fallback = () => {
+          try {
+            const area = document.createElement('textarea')
+            area.value = text
+            area.setAttribute('readonly', '')
+            area.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'
+            document.body.appendChild(area)
+            area.select()
+            const ok = document.execCommand('copy')
+            area.remove()
+            if (ok) done()
+          } catch {}
+        }
+        try {
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback)
+            return
+          }
+        } catch {}
+        fallback()
+      }
+      const collabCtx = {
+        review, groups, lang, ui, metric, showRest, modalKey, evOpen, mechOpen, fullKeys, idxOpen, tipCopied, pageRef,
+        onMetric: id => { setMetric(id); setShowRest(false); setModalKey(null) },
+        onToggleRest: () => setShowRest(value => !value),
+        onOpen: openCard,
+        onClose: () => setModalKey(null),
+        onPrev: () => turnCard(-1),
+        onNext: () => turnCard(1),
+        onCopy: copyTip,
+        onTip: showTip,
+        onTipHide: () => setTipPop(null),
+        onToggleEv: () => setEvOpen(value => !value),
+        onToggleMech: () => setMechOpen(value => !value),
+        onToggleFull: id => setFullKeys(value => ({ ...value, [id]: !value[id] })),
+        onToggleIdx: id => setIdxOpen(value => value === id ? '' : id),
+      }
 
       let panel
-      if (tab === 'F' && freeReviewData) {
+      if (step === 'memory' || step === 'letter') {
+        panel = h('section', { className: 'mel-cv-preview' },
+          h('div', { className: 'mel-cv-kicker' }, step === 'letter' ? ui.letterTitle : ui.memoryTitle),
+          h('h2', null, step === 'letter' ? ui.letterTitle : ui.memoryTitle),
+          h('p', { className: 'mel-cv-body' }, step === 'letter' ? ui.letterBody : ui.memoryBody))
+      } else if (step === 'collab') {
+        panel = renderCollabSurface({ ...collabCtx, recentUpdate: null })
+      } else if (step === 'free' && freeReviewData) {
         panel = freeReviewData.mode === 'kaleidoscope' && (freeReviewData.cards?.length || freeReviewData.selfPortrait || freeReviewData.memo)
           ? h(KaleidoscopeFreeReview, { data: freeReviewData, lang })
           : h('article', {
@@ -15178,7 +15649,7 @@ ${markup}
               h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
               freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
               h('p', { className: 'mel-free-attr' }, freeLabels.attr))
-      } else if (tab === "I" && sealed && groups.I.length) {
+      } else if (step === 'portrait' && sealed && groups.I.length) {
         panel = h("div", {
           id: "mel-panel-I",
           role: "tabpanel",
@@ -15198,9 +15669,9 @@ ${markup}
         h("div", { key: `w${sealTap}`, className: `mel-wax${sealTap ? " mel-wobble" : ""}`, "aria-hidden": true }, WAX_GLYPH[style] || "Ψ"),
         h("h2", null, t("letterTitle")),
         h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelopeHintFor(lang)))
-      } else if (!tabGroup.length) {
+      } else if (step === 'portrait' && !tabGroup.length) {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}`, className: "mel-card mel-empty" }, t(`empty${tab}`))
-      } else {
+      } else if (step === 'portrait') {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}` },
           h('div', { className: 'mel-bento' }, ...visible.map((m, i, cards) => {
             const basePosition = i === 0 ? 'lead' : cards.length % 2 === 0 && i === cards.length - 1 ? 'tail' : 'regular'
@@ -15226,15 +15697,17 @@ ${markup}
                   onClick: () => setShowAll(v => !v),
                 }, showAll ? archLabels.hide : archLabels.show(hiddenCount)))
             : null)
+      } else {
+        panel = h('section', { className: 'mel-cv-preview' }, h('p', { className: 'mel-cv-body' }, ui.emptyFree))
       }
 
       const extras = []
-      const toolboxCard = tab !== "I" && meta.toolbox && meta.toolbox.caps ? h(ToolboxCard, { tb: meta.toolbox, t, key: "toolbox" }) : null
-      const privateClosed = tab === 'I' && sealed
-      const isFreeTab = tab === 'F'
+      const toolboxCard = step === 'collab' && meta.toolbox && meta.toolbox.caps ? h(ToolboxCard, { tb: meta.toolbox, t, key: "toolbox" }) : null
+      const privateClosed = step === 'portrait' && sealed
+      const isFreeTab = step === 'free'
       const directionNames = isFreeTab ? [] : (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
       const methodBank = DIRECTION_METHODS[lang === 'zh' ? 'zh' : 'en']
-      const directions = (privateClosed || isFreeTab) ? null : h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
+      const directions = step === 'portrait' && !sealed ? h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
         ...directionNames.map((label, i) => {
           const code = tab + (i + 1)
           const re = new RegExp('^' + code + '(?:[^0-9]|$)', 'i')
@@ -15251,10 +15724,10 @@ ${markup}
         }),
         dirFilter
           ? h('button', { type: 'button', className: 'mel-dir-reset', onClick: () => { setDirFilter(null); setExpandedCard(null) } }, archLabels.reset)
-          : h('span', { className: 'mel-dir-hint' }, archLabels.dirHint))
-      const advice = !isFreeTab && Array.isArray(review.advice?.[tab]) ? review.advice[tab] : []
+          : h('span', { className: 'mel-dir-hint' }, archLabels.dirHint)) : null
+      const advice = step === 'portrait' && Array.isArray(review.advice?.I) ? review.advice.I : []
       const note = tab === 'A' && ai.note_to_ai
-      if (!privateClosed && !isFreeTab && (modern || advice.length || note)) {
+      if (step === 'portrait' && !sealed && (modern || advice.length || note)) {
         const oddAdvice = advice.length % 2 === 1
         extras.push(h('section', { className: 'mel-card mel-domain-advice', key: 'advice' },
           h('div', { className: 'mel-advice-head' },
@@ -15279,7 +15752,7 @@ ${markup}
           tab === 'I' ? h('p', { className: 'mel-advice-medical' }, copy.medical) : null))
       }
 
-      const chapterQuestion = privateClosed ? '' : review.chapterQuestions?.[tab]
+      const chapterQuestion = step === 'portrait' && !sealed ? review.chapterQuestions?.I : ''
       const domainQuestion = chapterQuestion ? h('div', { className: 'mel-card mel-qcard' },
         h('div', { className: 'mel-kicker' }, t('question')), h('h2', null, chapterQuestion)) : null
       const codaText = typeof review.coda === "string" ? review.coda.trim() : ""
@@ -15288,7 +15761,7 @@ ${markup}
         h("p", null, codaText)) : null
 
       // 试试这么做：专门针对用户写下的意图呈现；若用户写了意图且生成了它，则展示；不写意图不显示
-      const intentExperiment = (review.experiments && review.experiments.length && meta.intention) ? h("div", { className: "mel-card", key: "intent-exp" },
+      const intentExperiment = step !== 'collab' && (review.experiments && review.experiments.length && meta.intention) ? h("div", { className: "mel-card", key: "intent-exp" },
         h("div", { className: "mel-kicker" }, t("intentExpTitle")),
         ...review.experiments.map((e, i) => h("div", { key: `x${i}`, style: { margin: "12px 0" } },
           h("h2", { style: { fontSize: "16.5px", margin: "0 0 6px" } }, e.try),
@@ -15355,7 +15828,16 @@ ${markup}
             onDelete ? h('div', { style: { marginTop: '14px' } },
               h('button', { type: 'button', className: 'mel-btn', onClick: () => onDelete() }, ln.del)) : null))
       }
+      const tipStyle = tipPop?.rect ? (() => {
+        const width = Math.min(290, (typeof window !== 'undefined' ? window.innerWidth : 800) - 24)
+        const left = Math.max(12, Math.min(tipPop.rect.left, (typeof window !== 'undefined' ? window.innerWidth : 800) - width - 12))
+        const below = tipPop.rect.bottom + 8
+        const top = below + 150 > (typeof window !== 'undefined' ? window.innerHeight : 800) ? Math.max(12, tipPop.rect.top - 150) : below
+        return { left: left + 'px', top: top + 'px' }
+      })() : null
       return h(React.Fragment, null,
+        h('div', { className: 'mel-stage', lang },
+        steps,
         h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
@@ -15369,10 +15851,9 @@ ${markup}
             scopeRef.current.open = true
             jump('mel-review-scope')
           } }, copy.scope)),
-        tiles,
         directions,
-        h('div', { key: `p${tab}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
-        intentExperiment, domainQuestion, recentUpdate, codaBlock,
+        h('div', { key: `p${step}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
+        intentExperiment, domainQuestion, step === 'collab' ? recentUpdate : null, codaBlock,
         toolboxCard,
         h('details', { id: 'mel-review-scope', ref: scopeRef, className: 'mel-card mel-scope-details' },
           h('summary', null, t('coverScope')),
@@ -15388,6 +15869,7 @@ ${markup}
           meta.failedSources?.length ? h('p', null, (lang === 'zh' ? '本次未能读取 · ' : 'Unavailable for this review · ') + meta.failedSources.map(item => sourceLabel(item.source)).join(' / ')) : null,
           meta.summaryProviderUnavailable ? h('p', null, lang === 'zh' ? '所选汇总供应商暂不可用，已保留来源 Agent 生成的复盘。' : 'The selected summary provider was unavailable. This review retains the source-agent findings.') : null) : null,
         h('div', { className: 'mel-foot' }, deleteControl),
+        tipStyle ? h('div', { className: 'mel-cv-tip', role: 'tooltip', style: tipStyle }, h('b', null, tipPop.title), h('p', null, tipPop.body)) : null),
         shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, shareDefaults, onClose: onCloseShare }) : null)
     }
 

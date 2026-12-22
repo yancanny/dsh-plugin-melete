@@ -1,5 +1,11 @@
 # Notes de version
 
+## [Unreleased]
+
+- L’historique de revue a cinq étapes. La collaboration affiche des cartes de verre dans l’ordre : votre usage, le comportement de l’IA, puis le lien social. Ouvrir une carte affiche une fenêtre de diagnostic que l’on peut feuilleter.
+- Dans la revue libre, la page écrite par l’IA s’appelle « Notice IA » et le contrôle du modèle « Signature IA ».
+- Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Si le contenu suffit, la réflexion libre vise 6 à 9 cartes en mode équilibré et 8 à 12 en avancé. Les colonnes se réorganisent selon la hauteur réelle après dépliage, filtrage ou redimensionnement.

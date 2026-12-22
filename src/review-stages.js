@@ -28,6 +28,9 @@ const ADVICE = {
 const string = value => typeof value === 'string' ? value.trim() : ''
 const list = value => Array.isArray(value) ? value : []
 const plain = value => string(value).replace(/\[E\d{2,}\]|\bE\d{2,}\b/gi, '').trim().replaceAll('**', '').replace(/`([^`\n]+)`/g, '$1').replace(/\s*[（(]\s*[#＃]\d+\s*[）)]/g, '')
+const clipChars = (value, max) => [...plain(value)].slice(0, max).join('').trim()
+const PLACES = new Set(['left', 'mid-left', 'center', 'mid-right', 'right', 'unclear'])
+const MOTIVE_HEALTH = /抑郁|焦虑症|双相|失眠障碍|诊断为|情绪健康|第三方|suicid|depress(?:ion|ive)?|anxiety disorder|bipolar|third party/i
 
 function stripAcademicRefs(text) {
   return String(text || '')
@@ -140,8 +143,15 @@ export function domainPrompt({ domain, lens, digest, intention, lang, attributio
     ADVICE[domain],
     'chapterQuestion 是本章的一句收束问题，有充分观察时填写，' + QUESTION[domain],
     domain === 'A' ? '沿每条出处区分执行者。只有身份对照给出了该条记录的 Agent 或模型时，才在对应行为的正文和判断里带上该名字；字段缺失时直接描述可观察行为。不同模型的回复按记录顺序分别说明。当前复盘主笔的模型不能用于推断历史回复身份。' : '',
-    '{"cards":[{"eventTitle":"","title":"","dimension":"","body":"","shareLine":"","shareDate":"","shareMoment":"","mechanism":"","glossary":[{"term":"","definition":""}],"evidence":[{"id":"","hint":""}],"judgment":"","counterHypothesis":"","ask":""' + (domain === 'A' ? ',"polarity":"mixed"' : '') + '}],"advice":[{"title":"","body":""}],"chapterQuestion":""' +
-      (domain === 'A' ? ',"note_to_ai":""' : domain === 'H' && intention ? ',"experiments":[{"try":"","why":"","check":""}]' : '') + '}',
+    domain === 'I' ? '' : [
+      '可选轻字段，材料不够就留空，不要为了填满而编造。',
+      'position 标出这张卡在定性光谱上的落点：left 与 right 各是不超过 8 个字的两端词，place 只能是 left、mid-left、center、mid-right、right、unclear 之一，word 用位置词写不超过 16 个字的落点。这三项都不写数字、百分数或分数。',
+      'gain 与 cost 各用不超过 14 个字写这次做法带来的好处和代价，没有就留空。',
+      'motiveGuesses 最多一条。只有能从用户自己的原话里看出做事或取舍动机时才写：title 是一句判断，summary 是一句说明，guesses 给出两条都说得通的平行动机，evidence 至少一处原话。只写做事与取舍，解释权留给用户。',
+    ].join('\n'),
+    '{"cards":[{"eventTitle":"","title":"","dimension":"","body":"","shareLine":"","shareDate":"","shareMoment":"","mechanism":"","glossary":[{"term":"","definition":""}],"evidence":[{"id":"","hint":""}],"judgment":"","counterHypothesis":"","ask":""' + (domain === 'A' ? ',"polarity":"mixed"' : '') + (domain === 'I' ? '' : ',"position":{"left":"","right":"","place":"center","word":""},"gain":"","cost":""') + '}],"advice":[{"title":"","body":""}],"chapterQuestion":""' +
+      (domain === 'A' ? ',"note_to_ai":""' : domain === 'H' && intention ? ',"experiments":[{"try":"","why":"","check":""}]' : '') +
+      (domain === 'I' ? '' : ',"motiveGuesses":[{"title":"","summary":"","guesses":["",""],"evidence":[{"id":"","hint":""}]}]') + '}',
   ].filter(Boolean).join('\n\n')
 
   return {
@@ -157,6 +167,63 @@ export function domainPrompt({ domain, lens, digest, intention, lang, attributio
   }
 }
 
+function collectEvidence(entries, byId, byRef, domain, attribution) {
+  const usedRefs = new Set()
+  return list(entries).flatMap(entry => {
+    // 新短编号只在内存里核对，落盘时还原成原话和坐标。
+    const rawId = string(entry?.id).replace(/^\[|\]$/g, '').toUpperCase()
+    if (rawId) {
+      const record = byId.get(rawId)
+      const hint = string(entry?.hint).replace(/^[「『“]|[」』”]$/g, '')
+      if (!record || !hintMatchesQuote(record.quote, hint)) return []
+      if (usedRefs.has(record.key)) return []
+      usedRefs.add(record.key)
+      const identity = domain === 'A' ? attribution?.[record.key] : null
+      return [{ quote: comparable(record.quote), where: record.where, ...(identity ? { identity } : {}) }]
+    }
+    const quote = comparable(string(entry?.quote).replace(/^[「『“]|[」』”]$/g, ''))
+    const ref = citationKey(string(entry?.where))
+    if (!quote) return []
+    const matches = records => records.find(record => comparable(record.quote).includes(quote))
+    let exact = matches(byRef.get(ref) || [])
+    let resolvedRef = ref
+    if (!exact && quote.length >= 8) {
+      const candidates = [...byRef].filter(([, records]) => matches(records))
+      if (candidates.length === 1) {
+        resolvedRef = candidates[0][0]
+        exact = matches(candidates[0][1])
+      }
+    }
+    if (!exact || usedRefs.has(resolvedRef)) return []
+    usedRefs.add(resolvedRef)
+    const identity = domain === 'A' ? attribution?.[resolvedRef] : null
+    return [{ quote, where: exact.where, ...(identity ? { identity } : {}) }]
+  })
+}
+
+function cleanPosition(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const left = clipChars(raw.left, 12).replace(/\d/g, '').trim()
+  const right = clipChars(raw.right, 12).replace(/\d/g, '').trim()
+  const place = PLACES.has(string(raw.place)) ? string(raw.place) : ''
+  const word = clipChars(raw.word, 24).replace(/\d/g, '').trim()
+  if (!left || !right || !place) return null
+  return { left, right, place, ...(word ? { word } : {}) }
+}
+
+function cleanMotiveGuesses(raw, byId, byRef, domain, attribution) {
+  if (domain === 'I') return []
+  return list(raw).flatMap(item => {
+    const title = clipChars(item?.title, 40)
+    const summary = clipChars(item?.summary, 80)
+    const guesses = list(item?.guesses).map(entry => clipChars(entry, 80)).filter(Boolean).slice(0, 2)
+    const evidence = collectEvidence(item?.evidence, byId, byRef, domain, attribution)
+    const blob = [title, summary, ...guesses].join('\n')
+    if (!title || guesses.length < 2 || evidence.length < 1 || MOTIVE_HEALTH.test(blob)) return []
+    return [{ title, ...(summary ? { summary } : {}), guesses, evidence }]
+  }).slice(0, 1)
+}
+
 function normalizeDomain(raw, domain, digest, attribution, invalidTitles = null) {
   const direction = new RegExp(`^${domain}[1-${domain === 'I' ? 6 : 5}](?:\\.\\d+)?$`)
   const { byId, byRef } = indexEvidence(digest, domain)
@@ -165,38 +232,7 @@ function normalizeDomain(raw, domain, digest, attribution, invalidTitles = null)
     const title = plain(card?.title)
     const eventTitle = plain(card?.eventTitle)
     const analysis = plain(card?.body)
-    const usedRefs = new Set()
-    const evidence = list(card?.evidence).flatMap(entry => {
-      // 1. 新短编号格式：{ id: "E01", hint: "3-6字锚词" } -> 内存校验后 1ms 还原为完整 { quote, where, identity }，绝不落盘短编号
-      const rawId = string(entry?.id).replace(/^\[|\]$/g, '').toUpperCase()
-      if (rawId) {
-        const record = byId.get(rawId)
-        const hint = string(entry?.hint).replace(/^[「『“]|[」』”]$/g, '')
-        if (!record || !hintMatchesQuote(record.quote, hint)) return []
-        if (usedRefs.has(record.key)) return []
-        usedRefs.add(record.key)
-        const identity = domain === 'A' ? attribution?.[record.key] : null
-        return [{ quote: comparable(record.quote), where: record.where, ...(identity ? { identity } : {}) }]
-      }
-      // 2. 向后兼容旧格式：{ quote, where }
-      const quote = comparable(string(entry?.quote).replace(/^[「『“]|[」』”]$/g, ''))
-      const ref = citationKey(string(entry?.where))
-      if (!quote) return []
-      const matches = records => records.find(record => comparable(record.quote).includes(quote))
-      let exact = matches(byRef.get(ref) || [])
-      let resolvedRef = ref
-      if (!exact && quote.length >= 8) {
-        const candidates = [...byRef].filter(([, records]) => matches(records))
-        if (candidates.length === 1) {
-          resolvedRef = candidates[0][0]
-          exact = matches(candidates[0][1])
-        }
-      }
-      if (!exact || usedRefs.has(resolvedRef)) return []
-      usedRefs.add(resolvedRef)
-      const identity = domain === 'A' ? attribution?.[resolvedRef] : null
-      return [{ quote, where: exact.where, ...(identity ? { identity } : {}) }]
-    })
+    const evidence = collectEvidence(card?.evidence, byId, byRef, domain, attribution)
     const judgment = plain(card?.judgment)
     const counterHypothesis = plain(card?.counterHypothesis)
     if (!direction.test(dimension) || !analysis || !judgment || !counterHypothesis ||
@@ -216,9 +252,15 @@ function normalizeDomain(raw, domain, digest, attribution, invalidTitles = null)
       .filter(entry => entry.term && entry.definition && mechanism.includes(entry.term))
     const rawPol = string(card?.polarity).toLowerCase()
     const polarity = domain === 'A' && ['positive', 'mixed', 'critical'].includes(rawPol) ? rawPol : ''
+    const position = domain === 'I' ? null : cleanPosition(card?.position)
+    const gain = domain === 'I' ? '' : clipChars(card?.gain, 14)
+    const cost = domain === 'I' ? '' : clipChars(card?.cost, 14)
     return [{ dimension, eventTitle, title, body, shareLine: plain(card?.shareLine).slice(0, 140), ...(typeof card?.shareDate === 'string' ? { shareDate: plain(card.shareDate).slice(0, 32) } : {}),
       ...(typeof card?.shareMoment === 'string' ? { shareMoment: plain(card.shareMoment).slice(0, 80) } : {}),
       ...(polarity ? { polarity } : {}),
+      ...(position ? { position } : {}),
+      ...(gain ? { gain } : {}),
+      ...(cost ? { cost } : {}),
       evidence, judgment, counterHypothesis, mechanism, glossary, ask: plain(card.ask) }]
   })
   return {
@@ -228,6 +270,7 @@ function normalizeDomain(raw, domain, digest, attribution, invalidTitles = null)
     note: cards.length && domain === 'A' ? plain(raw.note_to_ai) : '',
     experiments: cards.length && domain === 'H' ? list(raw.experiments)
       .map(entry => ({ try: plain(entry?.try), why: plain(entry?.why), check: plain(entry?.check) })).filter(entry => entry.try).slice(0, 2) : [],
+    motiveGuesses: cards.length ? cleanMotiveGuesses(raw.motiveGuesses, byId, byRef, domain, attribution) : [],
   }
 }
 
@@ -680,6 +723,9 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
       question: coverText(summary.question), scope: '', who: '', coda: '',
       mirrors: groups.H.cards, ai_side: { mirrors: groups.A.cards, note_to_ai: groups.A.note },
       society: groups.S.cards, self: groups.I.cards,
+      ...((groups.H.motiveGuesses.length || groups.A.motiveGuesses.length || groups.S.motiveGuesses.length) ? {
+        motiveGuesses: Object.fromEntries(['H', 'A', 'S'].flatMap(domain => groups[domain].motiveGuesses.length ? [[domain, groups[domain].motiveGuesses]] : [])),
+      } : {}),
       chapterQuestions: Object.fromEntries(entries.filter(([, group]) => group.question).map(([domain, group]) => [domain, group.question])),
       advice: Object.fromEntries(entries.map(([domain, group]) => [domain, group.advice])),
       experiments: intention ? groups.H.experiments : [], not_covered: [], tooling: {}, share: null,
