@@ -5769,7 +5769,7 @@ button.mel-adv-head {
 
 
 /* Collaboration review: soft glass, scoped so home and settings keep their own surface. */
-.mel-stage { --cv-surface: #ffffff; --cv-solid: #fff; --cv-glass: #f7f8fb; --cv-2: #f4f6f9; --cv-3: #eaeef4; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-accent: #2563eb; --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --cv-h-soft: rgba(37,99,235,.09); --cv-a-soft: rgba(109,40,217,.09); --cv-s-soft: rgba(15,118,110,.09); --cv-tip-bg: rgba(240,253,250,.72); --cv-tip-line: rgba(15,118,110,.24); --cv-ask-bg: rgba(239,246,255,.75); --cv-ask-line: rgba(37,99,235,.22); --cv-guess-bg: rgba(245,243,255,.68); --cv-guess-line: rgba(109,40,217,.22); --cv-warn: #b45309; --cv-warn-soft: rgba(217,119,6,.12); --cv-mix: #475569; --cv-mix-soft: rgba(100,116,139,.13); --cv-ok: #047857; --cv-ok-soft: rgba(5,150,105,.12); --cv-shadow: 0 12px 32px rgba(15,23,42,.048); --cv-shadow-sm: 0 4px 14px rgba(15,23,42,.04); container-type: inline-size; max-width: 100%; min-width: 0; overflow-x: clip; color: var(--cv-ink); }
+.mel-stage { position: relative; z-index: 2; isolation: isolate; --cv-surface: #ffffff; --cv-solid: #fff; --cv-glass: #f7f8fb; --cv-2: #f4f6f9; --cv-3: #eaeef4; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-accent: #2563eb; --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --cv-h-soft: rgba(37,99,235,.09); --cv-a-soft: rgba(109,40,217,.09); --cv-s-soft: rgba(15,118,110,.09); --cv-tip-bg: rgba(240,253,250,.72); --cv-tip-line: rgba(15,118,110,.24); --cv-ask-bg: rgba(239,246,255,.75); --cv-ask-line: rgba(37,99,235,.22); --cv-guess-bg: rgba(245,243,255,.68); --cv-guess-line: rgba(109,40,217,.22); --cv-warn: #b45309; --cv-warn-soft: rgba(217,119,6,.12); --cv-mix: #475569; --cv-mix-soft: rgba(100,116,139,.13); --cv-ok: #047857; --cv-ok-soft: rgba(5,150,105,.12); --cv-shadow: 0 12px 32px rgba(15,23,42,.048); --cv-shadow-sm: 0 4px 14px rgba(15,23,42,.04); container-type: inline-size; max-width: 100%; min-width: 0; overflow-x: clip; color: var(--cv-ink); }
 body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --cv-surface: #171d28; --cv-solid: #171d28; --cv-glass: #1c2431; --cv-2: #1f2735; --cv-3: #273142; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-subtle: #6b7a90; --cv-line: rgba(255,255,255,.06); --cv-line-strong: rgba(255,255,255,.10); --cv-accent: #60a5fa; --cv-h: #60a5fa; --cv-a: #a78bfa; --cv-s: #2dd4bf; --cv-h-soft: rgba(96,165,250,.15); --cv-a-soft: rgba(167,139,250,.15); --cv-s-soft: rgba(45,212,191,.14); --cv-tip-bg: rgba(15,118,110,.11); --cv-tip-line: rgba(45,212,191,.28); --cv-ask-bg: rgba(37,99,235,.11); --cv-ask-line: rgba(96,165,250,.28); --cv-guess-bg: rgba(109,40,217,.10); --cv-guess-line: rgba(167,139,250,.28); --cv-warn: #fdba74; --cv-warn-soft: rgba(251,146,60,.16); --cv-mix: #cbd5e1; --cv-mix-soft: rgba(148,163,184,.18); --cv-ok: #6ee7b7; --cv-ok-soft: rgba(52,211,153,.15); --cv-shadow: 0 16px 40px rgba(0,0,0,.32); --cv-shadow-sm: 0 6px 16px rgba(0,0,0,.22); }
 .mel-stage, .mel-stage * { box-sizing: border-box; }
 :where(.mel-stage) button { appearance: none; -webkit-appearance: none; font: inherit; color: inherit; background: transparent; border: 0; box-shadow: none; }
@@ -5784,6 +5784,15 @@ body[data-ds-dark-theme] .mel .mel-stage .mel-cover-v2 { background: var(--cv-su
 .mel-stage .mel-cover-v2 .mel-emblem { width: 46px; height: 46px; max-width: 46px; overflow: hidden; border-color: var(--cv-line-strong); background: transparent; box-shadow: none; }
 body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rgba(255,255,255,.12); color: var(--cv-ink2); }
 .mel-stage .mel-panel { min-width: 0; max-width: 100%; overflow-x: clip; }
+.mel-sketch { position: relative; z-index: 1; margin: 0 0 16px; padding: 16px 16px 12px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); color: var(--cv-ink); }
+.mel-sketch-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.mel-sketch h2 { margin: 0; font-size: 22px; overflow-wrap: anywhere; }
+.mel-sketch-canvas { width: 100%; height: min(460px, 62vh); display: block; border-radius: 16px; background: #f6f1e8; touch-action: none; }
+body[data-ds-dark-theme] .mel-sketch-canvas { background: #10141b; }
+.mel-sketch-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mel-sketch-tools .mel-step-pill { flex: 0 1 auto; }
+.mel-sketch-credits { padding-left: 18px; }
+.mel-sketch-credits li { margin: 8px 0; overflow-wrap: anywhere; }
 .mel-cv-layout { display: grid; grid-template-columns: minmax(0, 212px) minmax(0, 1fr); gap: 18px; align-items: start; min-width: 0; }
 .mel-cv-rail { position: sticky; top: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .mel-cv-metric { width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--cv-glass); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; min-width: 0; }
@@ -5803,10 +5812,10 @@ body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rg
 .mel-cv-sec-head h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
 .mel-cv-sec-head span { color: var(--cv-muted); font-size: 12.5px; overflow-wrap: anywhere; }
 .mel-cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; }
-.mel-cv-card { min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 18px 18px 14px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; cursor: pointer; }
-.mel-cv-card.sp-tip { background: var(--cv-tip-bg); border-style: dashed; border-color: var(--cv-tip-line); }
-.mel-cv-card.sp-ask { background: var(--cv-ask-bg); border-style: dashed; border-color: var(--cv-ask-line); }
-.mel-cv-card.sp-guess { background: var(--cv-guess-bg); border-style: dashed; border-color: var(--cv-guess-line); }
+.mel-cv-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 18px 18px 14px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; cursor: pointer; }
+.mel-cv-card.sp-tip { background: color-mix(in srgb, var(--cv-s) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-s) 42%, var(--cv-line)); }
+.mel-cv-card.sp-ask { background: color-mix(in srgb, var(--cv-h) 14%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-h) 40%, var(--cv-line)); }
+.mel-cv-card.sp-guess { background: color-mix(in srgb, var(--cv-a) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-a) 42%, var(--cv-line)); }
 .mel-cv-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-width: 0; }
 .mel-cv-rubric { min-width: 0; overflow-wrap: anywhere; text-align: left; font-size: 11.5px; font-weight: 650; color: var(--cv-muted); border-bottom: 1px dotted var(--cv-subtle); background: none; padding: 0 0 1px; cursor: help; }
 .mel-cv-pol { flex: none; font-size: 10.5px; font-weight: 650; padding: 2px 8px; border-radius: 999px; }
@@ -5819,7 +5828,7 @@ body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rg
 .mel-cv-foot b { color: var(--cv-ink2); font-weight: 650; white-space: nowrap; }
 .mel-cv-copy { flex: none; border-radius: 999px; padding: 4px 10px; background: var(--cv-s-soft); color: var(--cv-s); font-size: 11.5px; font-weight: 700; }
 .mel-cv-more, .mel-cv-link { border: 0; background: none; color: var(--cv-ink2); font-weight: 650; padding: 8px 0; cursor: pointer; }
-.mel-cv-quiet { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--cv-glass); border: 1px dashed var(--cv-line-strong); min-width: 0; }
+.mel-cv-quiet { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--cv-surface); border: 1px dashed var(--cv-line-strong); min-width: 0; position: relative; z-index: 1; }
 .mel-cv-quiet h3 { margin: 10px 0 4px; font-size: 14px; overflow-wrap: anywhere; }
 .mel-cv-quiet p, .mel-cv-note { margin: 0; color: var(--cv-ink2); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .mel-cv-preview { padding: 22px 22px 18px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: var(--cv-shadow); min-width: 0; }
@@ -15449,7 +15458,343 @@ ${markup}
               h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onNext }, ui.next)))))
     }
 
-    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld }) {
+
+// Decode Melete .mesh.gz payloads after gzip. Matches the offline preview.
+function decodeSketchMesh(data) {
+  let off = 0
+  const next = () => {
+    let val = 0
+    let shift = 0
+    let bite = 0
+    do {
+      bite = data[off++]
+      val |= (bite & 127) << shift
+      shift += 7
+    } while (bite & 128)
+    return val >>> 0
+  }
+  const count = next()
+  const length = next()
+  const size = count * 3
+  const q = new Float32Array(size)
+  const n = new Float32Array(size)
+  const t = new Uint32Array(length)
+  for (let axis = 0; axis < 3; axis++) {
+    let last = 0
+    for (let i = axis; i < size; i += 3) {
+      const code = next()
+      last += (code >>> 1) ^ -(code & 1)
+      q[i] = last / 32
+    }
+  }
+  let max = -1
+  for (let i = 0; i < t.length; i++) {
+    const index = max + 1 - next()
+    if (index > max) max = index
+    t[i] = index * 3
+  }
+  for (let i = 0; i < t.length; i += 3) {
+    const u = t[i]
+    const v = t[i + 1]
+    const w = t[i + 2]
+    const ax = q[v] - q[u]
+    const ay = q[v + 1] - q[u + 1]
+    const az = q[v + 2] - q[u + 2]
+    const bx = q[w] - q[u]
+    const by = q[w + 1] - q[u + 1]
+    const bz = q[w + 2] - q[u + 2]
+    const nx = ay * bz - az * by
+    const ny = az * bx - ax * bz
+    const nz = ax * by - ay * bx
+    const mag = Math.hypot(nx, ny, nz) || 1
+    n[u] += nx / mag
+    n[u + 1] += ny / mag
+    n[u + 2] += nz / mag
+    n[v] += nx / mag
+    n[v + 1] += ny / mag
+    n[v + 2] += nz / mag
+    n[w] += nx / mag
+    n[w + 1] += ny / mag
+    n[w + 2] += nz / mag
+  }
+  for (let i = 0; i < n.length; i += 3) {
+    const mag = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1
+    n[i] /= mag
+    n[i + 1] /= mag
+    n[i + 2] /= mag
+  }
+  return { q, n, t, vertices: count, faces: length / 3 }
+}
+
+function hashSketch(seed) {
+  let hash = 2166136261
+  for (const ch of String(seed || '')) {
+    hash ^= ch.codePointAt(0)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function paintSketch(canvas, mesh, { yaw = 0, pitch = 0.1, mode = 'plaster', quick = false, slices = false } = {}) {
+  const ctx = canvas.getContext('2d')
+  const viewW = canvas.clientWidth || 320
+  const viewH = canvas.clientHeight || 280
+  if (!viewW || !viewH || !mesh) return
+  const cap = quick ? 280 : mode === 'plaster' ? 420 : 520
+  const ratio = Math.min(quick ? 0.7 : 1.15, cap / Math.min(viewW, viewH))
+  const w = Math.max(80, Math.round(viewW * ratio))
+  const h = Math.max(80, Math.round(viewH * ratio))
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w
+    canvas.height = h
+  }
+  const { q, n, t } = mesh
+  const scale = (Math.min(w, h) / 270)
+  const cx = Math.cos(yaw)
+  const sx = Math.sin(yaw)
+  const cy = Math.cos(pitch)
+  const sy = Math.sin(pitch)
+  if (mode !== 'plaster') {
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, w, h)
+    ctx.fillStyle = mode === 'night' ? '#0e1218' : '#f4efe4'
+    ctx.fillRect(0, 0, w, h)
+    const ink = mode === 'night' ? '#f0d7a4' : '#2a2620'
+    ctx.fillStyle = ink
+    ctx.strokeStyle = ink
+    const step = quick ? 9 : 3
+    const dots = mesh.points || (mesh.points = samplePoints(q, t, mode === 'night' ? 2800 : 4200))
+    for (let i = 0; i < dots.length; i += step) {
+      const x = dots[i]
+      const y = dots[i + 1]
+      const z = dots[i + 2]
+      const a = x * sx + z * cx
+      const px = w / 2 + scale * (x * cx - z * sx)
+      const py = h / 2 - scale * (y * cy - a * sy)
+      ctx.globalAlpha = mode === 'night' ? 0.72 : 0.55
+      ctx.fillRect(px, py, quick ? 1.2 : 1.6, quick ? 1.2 : 1.6)
+    }
+    ctx.globalAlpha = 1
+    if (slices) strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, mode === 'night')
+    return
+  }
+  const p = new Float32Array(q.length)
+  const light = new Float32Array(q.length / 3)
+  const lx = -0.55
+  const inv = 1 / Math.hypot(lx, 0.66, 0.5)
+  for (let i = 0, v = 0; i < q.length; i += 3, v++) {
+    const a = q[i] * sx + q[i + 2] * cx
+    p[i] = w / 2 + scale * (q[i] * cx - q[i + 2] * sx)
+    p[i + 1] = h / 2 - scale * (q[i + 1] * cy - a * sy)
+    p[i + 2] = scale * (q[i + 1] * sy + a * cy)
+    const nx = n[i] * cx - n[i + 2] * sx
+    const k = n[i] * sx + n[i + 2] * cx
+    const ny = n[i + 1] * cy - k * sy
+    const nz = n[i + 1] * sy + k * cy
+    const d = (nx * lx + ny * 0.66 + nz * 0.5) * inv
+    light[v] = 0.34 + 0.62 * Math.pow(Math.max(0, (d + 0.28) / 1.28), 0.8)
+  }
+  const depth = new Float32Array(w * h).fill(-9999)
+  const tone = new Float32Array(w * h)
+  for (let i = 0; i < t.length; i += 3) {
+    const u = t[i]
+    const v = t[i + 1]
+    const m = t[i + 2]
+    const x = p[u]
+    const y = p[u + 1]
+    const ax = p[v] - x
+    const ay = p[v + 1] - y
+    const bx = p[m] - x
+    const by = p[m + 1] - y
+    const det = ax * by - bx * ay
+    if (Math.abs(det) < 1e-6) continue
+    const x0 = Math.max(0, Math.ceil(x + Math.min(0, ax, bx)))
+    const x1 = Math.min(w - 1, x + Math.max(0, ax, bx))
+    const y0 = Math.max(0, Math.ceil(y + Math.min(0, ay, by)))
+    const y1 = Math.min(h - 1, y + Math.max(0, ay, by))
+    const lu = light[u / 3]
+    const lv = light[v / 3]
+    const lm = light[m / 3]
+    for (let yy = y0; yy <= y1; yy++) {
+      for (let xx = x0; xx <= x1; xx++) {
+        const s = ((xx - x) * by - (yy - y) * bx) / det
+        const f = ((yy - y) * ax - (xx - x) * ay) / det
+        if (s < 0 || f < 0 || s + f > 1) continue
+        const z = (1 - s - f) * p[u + 2] + s * p[v + 2] + f * p[m + 2]
+        const off = yy * w + xx
+        if (depth[off] >= z) continue
+        depth[off] = z
+        tone[off] = (1 - s - f) * lu + s * lv + f * lm
+      }
+    }
+  }
+  const image = ctx.createImageData(w, h)
+  for (let i = 0; i < depth.length; i++) {
+    if (depth[i] < -999) continue
+    const val = Math.max(0, Math.min(1, tone[i]))
+    const j = i * 4
+    image.data[j] = 236 * val + 18
+    image.data[j + 1] = 232 * val + 16
+    image.data[j + 2] = 224 * val + 14
+    image.data[j + 3] = 255
+  }
+  ctx.putImageData(image, 0, 0)
+  if (slices) strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, false)
+}
+
+function samplePoints(q, t, count) {
+  const out = new Float32Array(count * 3)
+  const stride = Math.max(3, Math.floor(t.length / count) * 3)
+  let n = 0
+  for (let i = 0; i < t.length && n < count; i += stride) {
+    const u = t[i]
+    out[n * 3] = q[u]
+    out[n * 3 + 1] = q[u + 1]
+    out[n * 3 + 2] = q[u + 2]
+    n++
+  }
+  return out
+}
+
+function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
+  ctx.save()
+  ctx.strokeStyle = night ? 'rgba(240,215,164,.45)' : 'rgba(40,48,42,.35)'
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  const bands = 18
+  let minY = Infinity
+  let maxY = -Infinity
+  for (let i = 1; i < q.length; i += 3) {
+    if (q[i] < minY) minY = q[i]
+    if (q[i] > maxY) maxY = q[i]
+  }
+  const cx = Math.cos(yaw)
+  const sx = Math.sin(yaw)
+  const cy = Math.cos(pitch)
+  const sy = Math.sin(pitch)
+  for (let band = 1; band < bands; band++) {
+    const y = minY + (maxY - minY) * (band / bands)
+    for (let i = 0; i < t.length; i += 12) {
+      const u = t[i]
+      const a = q[u] * sx + q[u + 2] * cx
+      const px = w / 2 + scale * (q[u] * cx - q[u + 2] * sx)
+      const py = h / 2 - scale * (y * cy - a * sy)
+      ctx.moveTo(px - 1.5, py)
+      ctx.lineTo(px + 1.5, py)
+    }
+  }
+  ctx.stroke()
+  ctx.restore()
+}
+
+    const SKETCH_UI = {
+      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', plaster: '白石膏', paper: '宣纸', night: '夜色', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。' },
+      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', plaster: 'Plaster', paper: 'Ink', night: 'Night', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.' },
+      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', plaster: '石膏', paper: '紙', night: '夜', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。' },
+      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', plaster: '석고', paper: '먹', night: '밤', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.' },
+      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', plaster: 'Yeso', paper: 'Tinta', night: 'Noche', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.' },
+      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', plaster: 'Plâtre', paper: 'Encre', night: 'Nuit', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.0). La carte est CC BY 4.0.' },
+      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', plaster: 'Gips', paper: 'Tusche', night: 'Nacht', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.0). Die Karte ist CC BY 4.0.' },
+      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', plaster: 'Гипс', paper: 'Тушь', night: 'Ночь', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.0). Карта — CC BY 4.0.' },
+      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', plaster: 'Gesso', paper: 'Tinta', night: 'Noite', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.0). O mapa é CC BY 4.0.' },
+    }
+    function sketchCopy(lang) { return SKETCH_UI[lang2(lang)] || SKETCH_UI.en }
+
+    function SketchStand({ reviewId, statueId: savedId, seed, lang, onStatue, onCredits }) {
+      const ui = sketchCopy(lang)
+      const canvasRef = useRef(null)
+      const drag = useRef(null)
+      const [catalog, setCatalog] = useState(null)
+      const [mesh, setMesh] = useState(null)
+      const [yaw, setYaw] = useState(0)
+      const [pitch, setPitch] = useState(0.12)
+      const [mode, setMode] = useState('')
+      const [slices, setSlices] = useState(false)
+      const [stroke, setStroke] = useState(0)
+      const [busy, setBusy] = useState(false)
+      const [pickedMode, setPickedMode] = useState(false)
+      const [dark, setDark] = useState(() => typeof document !== 'undefined' && document.body?.hasAttribute('data-ds-dark-theme'))
+      const items = catalog?.items || []
+      const stored = items.some(item => item.id === savedId) ? savedId : ''
+      const statueId = stored || (items.length ? items[hashSketch(seed) % items.length].id : '')
+      const statue = items.find(item => item.id === statueId) || null
+      const liveMode = pickedMode && mode ? mode : (dark ? 'night' : (hashSketch(seed + ':tone') % 2 ? 'paper' : 'plaster'))
+
+      useEffect(() => {
+        let stop = false
+        api('/sculptures').then(data => { if (!stop) setCatalog(data) }).catch(() => { if (!stop) setCatalog({ items: [] }) })
+        const sync = () => setDark(document.body.hasAttribute('data-ds-dark-theme'))
+        const watcher = new MutationObserver(sync)
+        watcher.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme'] })
+        return () => { stop = true; watcher.disconnect() }
+      }, [])
+      useEffect(() => {
+        if (!statue) return undefined
+        let stop = false
+        setMesh(null)
+        fetch('/melete/asset/sculptures/' + statue.file).then(res => res.arrayBuffer()).then(async buf => {
+          const raw = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+          if (!stop) setMesh(decodeSketchMesh(raw))
+        }).catch(() => { if (!stop) setMesh(null) })
+        return () => { stop = true }
+      }, [statue?.id])
+      useEffect(() => {
+        const canvas = canvasRef.current
+        if (!canvas || !mesh || !statue) return
+        paintSketch(canvas, mesh, { yaw, pitch, mode: liveMode, slices, quick: Boolean(drag.current) })
+      }, [mesh, yaw, pitch, liveMode, slices, stroke, statue?.id])
+
+      const yaw0 = (statue?.yaw0Degrees || 0) * Math.PI / 180
+      useEffect(() => { setYaw(yaw0); setPitch(0.12) }, [statue?.id])
+      const turn = (face) => {
+        const front = (statue?.frontOffsetDegrees || 0) * Math.PI / 180
+        const map = { front, side: front + Math.PI / 2, back: front + Math.PI }
+        setYaw(map[face] ?? yaw0)
+        setPitch(0.12)
+      }
+      const swap = async () => {
+        if (!items.length || busy) return
+        const index = items.findIndex(item => item.id === statueId)
+        const next = items[(index + 1) % items.length]
+        setBusy(true)
+        try {
+          await api('/review/statue', { id: reviewId, statueId: next.id })
+          onStatue?.(next.id)
+        } catch {}
+        setBusy(false)
+      }
+      if (!catalog) return h('section', { className: 'mel-sketch' }, h('p', { className: 'mel-cv-summary' }, ui.loading))
+      if (!statue) return h('section', { className: 'mel-sketch' }, h('p', { className: 'mel-cv-summary' }, ui.missing))
+      return h('section', { className: 'mel-sketch' },
+        h('div', { className: 'mel-sketch-head' },
+          h('div', null, h('div', { className: 'mel-cv-kicker' }, ui.kicker), h('h2', null, statue.name)),
+          h('button', { type: 'button', className: 'mel-btn', onClick: onCredits }, ui.source)),
+        h('p', { className: 'mel-cv-summary' }, statue.englishTitle + ' · ' + statue.museum),
+        h('canvas', {
+          ref: canvasRef, className: 'mel-sketch-canvas', width: 640, height: 460,
+          onPointerDown: event => { drag.current = { x: event.clientX, y: event.clientY, yaw, pitch }; event.currentTarget.setPointerCapture?.(event.pointerId) },
+          onPointerMove: event => {
+            if (!drag.current) return
+            setYaw(drag.current.yaw + (event.clientX - drag.current.x) * 0.01)
+            setPitch(Math.max(-0.6, Math.min(0.8, drag.current.pitch + (event.clientY - drag.current.y) * 0.008)))
+          },
+          onPointerUp: () => { drag.current = null; setStroke(value => value + 1) },
+          onDoubleClick: () => turn('front'),
+        }),
+        h('div', { className: 'mel-sketch-tools' },
+          [['plaster', ui.plaster], ['paper', ui.paper], ['night', ui.night]].map(([id, label]) => h('button', {
+            key: id, type: 'button', className: 'mel-step-pill', 'aria-pressed': liveMode === id,
+            onClick: () => { setPickedMode(true); setMode(id) },
+          }, label)),
+          h('button', { type: 'button', className: 'mel-step-pill', 'aria-pressed': slices, onClick: () => setSlices(value => !value) }, ui.slices),
+          h('button', { type: 'button', className: 'mel-btn', onClick: () => turn('front') }, ui.front),
+          h('button', { type: 'button', className: 'mel-btn', onClick: () => turn('side') }, ui.side),
+          h('button', { type: 'button', className: 'mel-btn', onClick: () => turn('back') }, ui.back),
+          h('button', { type: 'button', className: 'mel-btn', onClick: () => { setYaw(yaw0); setPitch(0.12) } }, ui.reset),
+          h('button', { type: 'button', className: 'mel-btn', disabled: busy, onClick: swap }, ui.swap)))
+    }
+
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onCredits }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
@@ -15852,6 +16197,7 @@ ${markup}
             jump('mel-review-scope')
           } }, copy.scope)),
         directions,
+        step === 'portrait' ? h(SketchStand, { reviewId: review?.meta?.id || '', statueId: review?.statueId || '', seed: review?.meta?.id || review?.meta?.createdAt || 'melete', lang, onStatue, onCredits }) : null,
         h('div', { key: `p${step}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
         intentExperiment, domainQuestion, step === 'collab' ? recentUpdate : null, codaBlock,
         toolboxCard,
@@ -16686,9 +17032,29 @@ ${markup}
         pt: ['São exibidas até 10 versões recentes. Consulte o histórico completo no GitHub.', 'Ver o histórico completo no GitHub'],
       }
 
+      function SketchCredits({ lang, onBack }) {
+        const ui = sketchCopy(lang)
+        const [items, setItems] = useState(null)
+        useEffect(() => {
+          let stop = false
+          api('/sculptures').then(data => { if (!stop) setItems(data.items || []) }).catch(() => { if (!stop) setItems([]) })
+          return () => { stop = true }
+        }, [])
+        return h('div', { className: 'mel-card mel-doc-card' },
+          h('button', { type: 'button', className: 'mel-btn', onClick: onBack }, '←'),
+          h('h2', { style: { marginTop: 16 } }, ui.credits),
+          h('p', { className: 'mel-sub' }, ui.creditsLead),
+          h('h3', null, ui.code),
+          h('p', null, ui.codeBody),
+          h('h3', null, ui.kicker),
+          items ? h('ul', { className: 'mel-sketch-credits' }, ...items.map(item => h('li', { key: item.id },
+            h('strong', null, item.name), ' · ', item.englishTitle, ' · ', item.museum, ' ', item.accession, ' · ', item.license,
+            item.source ? h('div', null, h('a', { className: 'mel-ultra-link', href: item.source, target: '_blank', rel: 'noopener noreferrer' }, item.source)) : null))) : h('p', null, ui.loading))
+      }
       function DocPage({ kind, t, version, edition, release, changelog, changelogs, lang, repoUrl, onBack }) {
         const back = h('button', { type: 'button', className: 'mel-btn', onClick: onBack }, '← ' + t('back'))
         const langKey = String(lang || 'en').slice(0, 2).toLowerCase()
+        if (kind === 'credits') return h(SketchCredits, { lang, onBack })
         if (kind === 'changelog') {
           const [intro, historyLink] = changelogLabels[langKey] || changelogLabels.en
           const localized = parseChangelogMarkdown(changelogs?.[langKey])
@@ -17127,7 +17493,7 @@ ${markup}
                   ]
                 })(),
                 h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis')))
-            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, key: review.meta?.id })
+            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
@@ -17241,7 +17607,8 @@ ${markup}
               h('div', { className: 'mel-about-stack' },
                 h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · Prisma Max'}`),
                 h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
-                h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`)),
+                h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`),
+                h('button', { type: 'button', className: 'mel-btn', onClick: () => { setDoc('credits'); setView('doc') } }, sketchCopy(lang).credits)),
               updateKey ? h('label', null, checkUpdate) : null,
               updateKey ? h('div', { className: 'mel-btns', style: { flexWrap: 'wrap', gap: 8 } },
                 h('button', { type: 'button', className: 'mel-btn', disabled: updateBusy || state.updateChannel === 'local',

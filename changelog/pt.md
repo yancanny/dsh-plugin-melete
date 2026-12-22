@@ -5,6 +5,8 @@
 - O histórico da revisão tem cinco passos. A colaboração usa cartões de vidro nesta ordem: seu modo, a IA e o vínculo social. Abrir um cartão mostra uma janela de diagnóstico que dá para folhear.
 - Na revisão livre, a página escrita pela IA chama-se «Perfil IA» e a verificação do modelo, «Assinatura IA».
 - Os cinco passos já não mostram a borda branca do botão do sistema. No claro e no escuro, os cartões e a capa usam uma borda sólida e discreta.
+- O autorretrato tem agora um ateliê por cima da carta, com uma escultura de domínio público. No claro fica gesso ou tinta nessa revisão; no escuro usa o brilho noturno. A carta continua fechada por baixo.
+- Os cartões da colaboração ficaram opacos: o desenho de fundo já não aparece por trás.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

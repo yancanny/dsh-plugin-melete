@@ -287,7 +287,15 @@ window.__run = async () => {
     const kids = stage ? [...stage.children].map(el => (el.className || el.tagName) + ' ' + el.scrollWidth + '/' + el.clientWidth).join('; ') : ''
     if (stageOverflow || local.length) problems.push(lang + ' ' + theme + ' ' + width + ' overflow ' + JSON.stringify(local) + ' stage ' + (stage ? stage.scrollWidth : 0) + ' kids ' + kids)
     else checks.push(lang + ' ' + theme + ' ' + width + ' no overflow')
-    const cards = [...document.querySelectorAll('.mel-cv-card')]
+    const cards = [...document.querySelectorAll('.mel-cv-card, .mel-cv-quiet')]
+    const thin = cards.filter(node => {
+      const color = getComputedStyle(node).backgroundColor
+      const match = color.match(/rgba?\(([^)]+)\)/)
+      if (!match) return false
+      const parts = match[1].split(',').map(part => Number(part))
+      return parts.length === 4 && parts[3] < 0.98
+    })
+    if (thin.length) problems.push(lang + ' ' + theme + ' translucent cards ' + thin.length)
     if (cards.length < 10) problems.push(lang + ' expected cards, got ' + cards.length)
     const steps = [...document.querySelectorAll('.mel-step-pill')].map(node => node.textContent)
     if (steps.length !== 5) problems.push('steps ' + steps.join('|'))

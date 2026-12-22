@@ -5,6 +5,8 @@
 - Der Rückblick hat fünf Schritte. Die Zusammenarbeit zeigt Glaskarten in der Reihenfolge Arbeitsweise, Verhalten der KI, Soziales. Eine Karte öffnet ein Diagnose-Fenster zum Weiterblättern.
 - Im freien Rückblick heißt die Seite der KI jetzt „KI-Skizze“, die Modellzeile darunter „KI-Signatur“.
 - Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.
+- Über dem Brief im Selbstbildnis steht jetzt ein Zeichentisch mit einer gemeinfreien Figur. Hell bleibt bei Gips oder Tusche für diese Nachlese, dunkel nutzt das Nachtlicht. Der Brief darunter bleibt geschlossen.
+- Die Karten der Zusammenarbeit sind jetzt deckend, die Hintergrundzeichnung scheint nicht mehr durch.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

@@ -5,6 +5,8 @@
 - L’historique de revue a cinq étapes. La collaboration affiche des cartes de verre dans l’ordre : votre usage, le comportement de l’IA, puis le lien social. Ouvrir une carte affiche une fenêtre de diagnostic que l’on peut feuilleter.
 - Dans la revue libre, la page écrite par l’IA s’appelle « Notice IA » et le contrôle du modèle « Signature IA ».
 - Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.
+- L’autoportrait a un atelier au-dessus de la lettre, avec une sculpture du domaine public. En clair, plâtre ou encre reste choisi pour cette revue ; en sombre, c’est la lueur nocturne. La lettre reste fermée en dessous.
+- Les cartes de collaboration sont opaques : le dessin de fond ne transparaît plus.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

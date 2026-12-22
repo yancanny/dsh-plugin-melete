@@ -118,6 +118,17 @@ export async function saveReview(review, markdown) {
 }
 
 /** 删除某一期复盘：只删 reviews 文件夹里编号对应的两个文件。 */
+export async function updateReviewStatue(id, statueId) {
+  if (!SAFE_ID.test(String(id)) || !/^[a-z0-9-]{1,40}$/.test(String(statueId))) return false
+  const path = join(REVIEWS, `${id}.json`)
+  let review
+  try { review = JSON.parse(await readFile(path, 'utf8')) } catch { return false }
+  if (!review || typeof review !== 'object' || Array.isArray(review)) return false
+  review.statueId = statueId
+  await writeFile(path, JSON.stringify(review, null, 2))
+  return true
+}
+
 export async function deleteReview(id) {
   if (!SAFE_ID.test(String(id))) return false
   await rm(join(REVIEWS, `${id}.json`), { force: true })

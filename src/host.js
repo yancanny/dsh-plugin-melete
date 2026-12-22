@@ -13,7 +13,7 @@ import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
 import { formatFailureDetail, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
 import { buildCoverMeta, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
-import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, writeDiagnostics } from './store.js'
+import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewStatue, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -451,6 +451,13 @@ async function route(ctx, req, res) {
       'xinjiang-03-foggy-lake.jpg',
       'xinjiang-04-autumn-lake.jpg',
     ])
+    if (filename.startsWith('sculptures/') && /^sculptures\/[a-z0-9-]{1,40}\.mesh\.gz$/.test(filename)) {
+      const file = join(ASSETS_DIR, filename)
+      if (!existsSync(file)) return json(res, 404, { error: 'file-not-found' })
+      const buf = readFileSync(file)
+      res.writeHead(200, { 'Content-Type': 'application/gzip', 'Content-Length': buf.length, 'Cache-Control': 'public, max-age=86400' })
+      return res.end(buf)
+    }
     if (!ALLOWED.has(filename)) return json(res, 404, { error: 'not-found' })
     const file = join(ASSETS_DIR, filename)
     if (!existsSync(file)) return json(res, 404, { error: 'file-not-found' })
@@ -487,6 +494,11 @@ async function route(ctx, req, res) {
     const review = await readReview(url.searchParams.get('id'))
     return review ? json(res, 200, review) : json(res, 404, { error: 'not-found' })
   }
+  if (method === 'GET' && path === '/sculptures') {
+    const file = join(ASSETS_DIR, 'sculptures', 'manifest.json')
+    if (!existsSync(file)) return json(res, 200, { items: [] })
+    return json(res, 200, JSON.parse(readFileSync(file, 'utf8')))
+  }
   if (method === 'GET' && path === '/job') return json(res, 200, job)
   if (method === 'POST' && path === '/cancel') {
     if (!['reading', 'writing', 'saving'].includes(job.state)) return json(res, 409, { error: 'not-running' })
@@ -521,6 +533,13 @@ async function route(ctx, req, res) {
     return json(res, 200, await updates.check(mode))
   }
   if (method === 'POST' && path === '/settings') return json(res, 200, await saveSettings(await readBody(req)))
+  if (method === 'POST' && path === '/review/statue') {
+    const body = await readBody(req)
+    const manifestPath = join(ASSETS_DIR, 'sculptures', 'manifest.json')
+    const ids = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')).items.map(item => item.id) : []
+    if (!ids.includes(body.statueId)) return json(res, 400, { error: 'bad-statue' })
+    return (await updateReviewStatue(body.id, body.statueId)) ? json(res, 200, { ok: true, statueId: body.statueId }) : json(res, 404, { error: 'not-found' })
+  }
   if (method === 'POST' && path === '/delete-review') {
     const body = await readBody(req)
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })

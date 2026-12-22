@@ -7,12 +7,16 @@
 - 复盘记录改为五步。协作复盘用浅雾玻璃卡片，按「你的用法 → AI 的表现 → 社会互动」回看；点开卡片会进入可翻页的诊断窗。
 - 自由复盘里 AI 写的那一页改称「AI 小传」，底部的模型核实小标题改为「AI 落款」。
 - 协作复盘的五步胶囊不再带系统按钮的白边。浅色和深色下，卡片与封面都改用不透明的浅边，避免发白的描边。
+- 第四步「自画像」上方增加写生台，放一尊公有领域塑像。浅色在白石膏和宣纸之间按这一期固定抽一个，深色用夜色微光。信封仍在下面，默认合上。
+- 协作复盘的卡片改成实色，底图线条不再透出来。
 
 ### English
 
 - Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
 - In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet opaque edge in both light and dark.
+- Step 04, Self-portrait, now has a sketch stand above the letter, with one public-domain sculpture. Light mode keeps either plaster or ink for that review; dark mode uses the night glow. The letter stays underneath, sealed by default.
+- Collaboration cards are now solid, so the background drawing no longer shows through.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

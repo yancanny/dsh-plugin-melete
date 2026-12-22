@@ -5,6 +5,8 @@
 - Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
 - In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet solid edge in both light and dark.
+- Self-portrait now has a sketch stand above the letter, with one public-domain sculpture. Light mode keeps plaster or ink for that review; dark mode uses the night glow. The letter stays sealed underneath.
+- Collaboration cards are now solid, so the background drawing no longer shows through.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

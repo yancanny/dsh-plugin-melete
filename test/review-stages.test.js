@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { loadLens, toMarkdown } from '../src/review.js'
-import { domainPrompt, runReviewStages } from '../src/review-stages.js'
+import { domainPrompt, resolveStatueId, runReviewStages } from '../src/review-stages.js'
 import { composeCardBody, titleIssue } from '../src/card-contract.js'
 
 const where1 = '2026-02-09 · 会话 1234abcd #1'
@@ -408,4 +408,24 @@ test('public domains keep optional position, gain, cost and motive guesses, and 
   assert.equal(result.body.self[0].position, undefined)
   assert.equal(result.body.motiveGuesses.I, undefined)
   assert.doesNotMatch(JSON.stringify(result.body.motiveGuesses), /焦虑|第三方/)
+})
+
+test('summary may name a sketch-stand statue and falls back without a forbidden prompt', async () => {
+  const prompt = (await import('../src/review-stages.js')).STATUE_POOL
+  assert.equal(prompt.some(item => item[0] === 'david'), false)
+  assert.equal(resolveStatueId('apollo', 'seed'), 'apollo')
+  assert.equal(resolveStatueId('david', 'seed'), resolveStatueId('', 'seed'))
+  const result = await runReviewStages({
+    lens: loadLens().text, digest, lang: 'zh', enabled: false, parse: JSON.parse,
+    complete: async (prompt, stage) => {
+      if (stage === 'summary') {
+        assert.match(prompt.system, /statueId/)
+        assert.doesNotMatch(prompt.system, /人格|诊断|性格/)
+        return JSON.stringify({ summary: '摘要', question: '', statueId: 'not-a-statue' })
+      }
+      if (stage === 'H') return JSON.stringify({ cards: [makeCard('H1.1')] })
+      return '{"cards":[]}'
+    },
+  })
+  assert.equal(result.body.statueId, resolveStatueId('', `|zh|1|${digest.text.length}`))
 })

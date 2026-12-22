@@ -5,6 +5,8 @@
 - El historial de revisión tiene cinco pasos. La colaboración usa tarjetas de vidrio en este orden: tu manera, la IA y el vínculo social. Al abrir una tarjeta aparece una ventana de diagnóstico que se puede pasar.
 - En la revisión libre, la página escrita por la IA se llama «Semblanza IA» y la comprobación del modelo, «Firma de la IA».
 - Los cinco pasos ya no muestran el borde blanco del botón del sistema. En claro y oscuro, las tarjetas y la portada usan un borde sólido y suave.
+- El autorretrato tiene ahora un taller encima de la carta, con una escultura de dominio público. En claro se queda en yeso o tinta para esa revisión; en oscuro usa el brillo nocturno. La carta sigue cerrada debajo.
+- Las tarjetas de la colaboración son opacas: el dibujo de fondo ya no se transparenta.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

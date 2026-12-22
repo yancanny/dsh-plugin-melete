@@ -4,6 +4,49 @@ import { CARD_BODY_RULE, EVENT_TITLE_RULE, JUDGMENT_TITLE_RULE, titleIssue, comp
 import { COVER_KINDS, deriveParticipantsFromAttribution, drawSelfPortraitDirections, normalizeFreeReview, normalizeModelIdentity, pickFreeLayout, resolveWriterRole, selfPortraitFormLabel } from './free-review.mjs'
 
 const DOMAINS = ['H', 'A', 'S', 'I']
+export const STATUE_POOL = [
+  ['avalokiteshvara', '犍陀罗观音头像', '低眉'],
+  ['lady-crane-squirrel', '仕女与鹤、松鼠', '细物'],
+  ['seated-buddha', '平安佛坐像', '安坐'],
+  ['aphrodite', '阿芙罗狄忒头像', '侧颜'],
+  ['apollo', '阿波罗头像', '清额'],
+  ['octavia', '奥克塔维娅胸像', '肩线'],
+  ['maitreya', '弥勒半跏像', '支颐'],
+  ['blue-crown', '蓝冠头像', '冠影'],
+  ['eleven-guanyin', '十一面观音', '层冠'],
+  ['bolo-ram', '公羊面具', '兽面'],
+  ['jaina-warrior', '可卸头饰的武士俑', '盔甲'],
+  ['chola-ganesha', '象头神', '象首'],
+  ['gigaku-boy', '伎乐面具', '少年'],
+  ['hittite-priest', '祭司王头像', '厚须'],
+  ['senufo-mother', '哺乳的母亲', '怀抱'],
+  ['animal-helmet', '兽盔头像', '兽盔'],
+  ['he-xiangu', '何仙姑', '立像'],
+  ['angkor-deva', '吴哥天神头像', '巨面'],
+  ['vespasian', '韦斯帕芗头像', '短发'],
+  ['cosmic-buddha', '宇宙大佛', '巨佛'],
+  ['winged-monster', '响堂山翼兽', '翼兽'],
+  ['dancer', '舞者素瓷', '舞姿'],
+  ['girl-skating', '溜冰少女', '滑行'],
+  ['lincoln-hand', '林肯右手', '手模'],
+  ['helen-waterston', '海伦胸像', '胸像'],
+  ['untitled-woman-child', '母与子', '相依'],
+  ['old-arrow-maker', '制箭老人', '制箭'],
+]
+export function hashSketch(seed) {
+  let hash = 2166136261
+  for (const ch of String(seed || '')) {
+    hash ^= ch.codePointAt(0)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+export function resolveStatueId(raw, seed) {
+  const ids = STATUE_POOL.map(item => item[0])
+  const id = String(raw || '').trim()
+  if (ids.includes(id)) return id
+  return ids[hashSketch(seed) % ids.length]
+}
 const QUESTION = {
   H: '围绕用户的目标与分工，问下一次值得保留或验证的一个具体动作。',
   A: '围绕一项 AI 行为与其结果，问下一次值得核对的一条交付条件。',
@@ -585,7 +628,9 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
       'shareCoverNote 写 3 到 4 句（约 80 到 110 字）：从真实的协作取舍与默默较真的时刻落笔，温暖克制、有余韵；只写人与这段时光，不写采样范围、来源缺失或未复核等审计说明。',
       '另外写 methodIdeas：从你确实了解的 GitHub 开源项目、官方文档和高质量公开社区中，挑 3 到 5 个真正适合这个人的开源 Skill、AI 工作流或可马上试的做法，用输出语言写 name、why、try、url。必须结合上面的具体协作模式，而不是给泛泛的工具榜；why 要指向卡片里的一个实际需要，try 要是一个今天就能做的第一步。不要声称你刚联网检索过，不要编造星标、热度或已验证的效果；不确定官方地址时把 url 留空。url 只放你确信的官方 GitHub 仓库、官方文档或原始发布页。',
       enabled ? '可选：挑真正值得记住的完整原句作为 highlight，照抄卡片 body 中的句子；从词库中选贴切的 maximId，只用给出的编号。两者都可以省略或留空，无须覆盖每张卡。' : '',
-      '{"title":"","coverKind":"book","summary":"","shareCoverNote":"","question":"","methodIdeas":[{"name":"","why":"","try":"","url":""}]' + (enabled ? ',"annotations":[{"id":"","highlight":"","maximId":""}]' : '') + '}',
+      '另外从写生台名单里按这一期协作留下的整体意象挑一尊，把 id 写入 statueId。名单每条是 id｜名称｜意象。',
+      STATUE_POOL.map(item => item.join('｜')).join('\n'),
+      '{"title":"","coverKind":"book","summary":"","shareCoverNote":"","question":"","statueId":"","methodIdeas":[{"name":"","why":"","try":"","url":""}]' + (enabled ? ',"annotations":[{"id":"","highlight":"","maximId":""}]' : '') + '}',
     ].filter(Boolean).join('\n'),
     user: JSON.stringify({ cards: input, ...(enabled ? { maxims: maximBank } : {}) }),
   }, 'summary') : {}
@@ -717,6 +762,7 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
     ...(freeReviewSource ? { freeReviewSource } : {}),
     body: {
       title: finalTitle,
+      statueId: resolveStatueId(summary?.statueId, `${freeReviewSeed}|${lang}|${input.length}|${String(digest?.text || '').length}`),
       ...(coverKind ? { coverKind } : {}),
       prelude: withoutEvidence(plain(summary.summary), evidence).trim(),
       shareCoverNote: coverText(summary.shareCoverNote),
