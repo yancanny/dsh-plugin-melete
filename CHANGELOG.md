@@ -7,9 +7,15 @@
 - 复盘记录改为五步。协作复盘用浅雾玻璃卡片，按「你的用法 → AI 的表现 → 社会互动」回看；点开卡片会进入可翻页的诊断窗。
 - 自由复盘里 AI 写的那一页改称「AI 小传」，底部的模型核实小标题改为「AI 落款」。
 - 协作复盘的五步胶囊不再带系统按钮的白边。浅色和深色下，卡片与封面都改用不透明的浅边，避免发白的描边。
-- 第四步「自画像」上方增加写生台，放一尊公有领域塑像。浅色在白石膏和宣纸之间按这一期固定抽一个，深色用夜色微光。信封仍在下面，默认合上。
+- 第四步「自画像」改为以写生台为中心的无框布局：塑像居中，启封前四周显示淡化的维度占位并配紧凑火漆按钮，启封后前 6 张观察卡环绕两侧、其余卡落入下方网格；去掉本页重复的协作封面卡。
+- 修复写生台「宣纸 / 夜色」点云呈不透明方块与平面噪点的问题，改为透明底法线光照与轮廓高光点云，并在白石膏模式补上轻量环境光遮蔽。
+- 修复「等高切片」出现竖向毛绒圆柱体和斜向飞线的问题，改为真实三角面—水平面求交并对齐白石膏与点云两种投影，开启切片时自动微俯视角并支持换一尊后保持倾角。
 - 协作复盘的卡片改成实色，底图线条不再透出来。
 - 点开协作卡后，说明窗盖住整个画面并居中，不再停在页面下半截，底图也不会从窗里透出来。
+- 第四步「自画像」改为直接展开的双层结构（移除信封启封与「重新封上」）：上方以塑像为中心环绕最多 8 枚暖色博物馆展签（从旁观视角呈现气质、偏好、口头禅、雷区、绝活、节气、软肋与彩蛋签，点开可看原话依据与另一张签），下方改为冷静客观的行为与心理分析档案（点击打开居中详情窗，支持翻页、证据核对、另一种专业解释与边界提示）。旧复盘自动将现有自我观察映射为展签，无需重跑。
+- 写生台移除「宣纸」风格，仅保留「白石膏 / 夜色 / 等高切片」；「夜色」点云与两种材质的等高切片改为按三角面深度缓冲严格遮挡剔除，不再透出背面被挡住的点或线条。
+- 上线第三步「AI 的信」（半开放式搭档来信，仅使用公开三域记录，不碰自我观察）：支持自由组合段落、小标题、引用、旁白、清单与附言，内嵌可点击的「原话旁注」并盖有宿主实测的「AI 落款」；新复盘默认并行生成（可在设置关闭），已有复盘点开栏目即可一键补写或换个角度重写。
+- 修复复盘详情窗剥离 `eventTitle` 后可能残留句首句号的问题，并统一深浅色下弹窗与页脚卡片的底色和对比度。
 - 维度标签的说明在鼠标离开后会自己收起。感谢 Clever530 指出这个问题。
 
 ### English
@@ -17,9 +23,15 @@
 - Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
 - In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet opaque edge in both light and dark.
-- Step 04, Self-portrait, now has a sketch stand above the letter, with one public-domain sculpture. Light mode keeps either plaster or ink for that review; dark mode uses the night glow. The letter stays underneath, sealed by default.
+- Step 04 (Self-portrait) is now a frameless sketch-stand layout: the sculpture sits at the center, flanked by veiled dimension stubs and a compact wax-seal button while sealed, then by up to six orbiting observation cards once opened (with remaining cards laid out below). The redundant collaboration cover card is hidden on this step.
+- Replaced the opaque rectangular flat-dot point cloud in Ink and Night modes with a transparent normal-shaded, rim-lit depth-buffered point cloud, and added lightweight ambient occlusion to Plaster mode.
+- Fixed both Contour slice bugs (solid vertical cylinder artifact and diagonal stray spikes) by replacing vertex dashes with true plane–triangle intersection using the exact Z coordinate, matching orthographic vs. perspective projection across finishes, and keeping a gentle tilt angle when toggling contours or swapping sculptures.
 - Collaboration cards are now solid, so the background drawing no longer shows through.
 - Opening a collaboration card now covers the screen and centers the note. The background drawing no longer shows through the window.
+- Step 04 (Self-portrait) now opens directly without a wax seal or “Seal again” action, splitting clearly into two layers: up to 8 warm museum-style observer placards flanking the sculpture (aura, taste, tell, hard no, craft, rhythm, soft spot, and playful footnote — click to reveal source quote and flip side), and a cool, objective behavioral & psychological analytical dossier below (opens a centered paged dialog with supporting basis, alternative interpretation, quotes, and boundaries). Existing reviews project their current notes into placards automatically.
+- Removed the Ink (“Xuan paper”) finish from the sketch stand, keeping Plaster, Night, and Contours. Night point clouds and Contour slices across both finishes now perform strict triangle depth-buffer occlusion culling so hidden back-side points and lines never show through.
+- Completed Step 03 (Letter from AI) as a semi-open candid partner letter strictly on the public collaboration layer (never reading self-observation): flexible blocks (prose, headings, pull quotes, asides, lists, dividers, P.S.), clickable underlined margin notes backed by verified public quotes, and a host-stamped verified AI signature. Enabled by default for new reviews (toggleable in Settings), and older reviews can draft or rewrite a letter on demand.
+- Fixed a stray leading period left behind when stripping `eventTitle` in card detail views, and aligned dark/light surface tokens inside portaled dossier dialogs and footer cards.
 - The dimension note closes when the pointer leaves the label. Thanks to Clever530 for reporting this.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max

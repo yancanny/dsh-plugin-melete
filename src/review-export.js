@@ -254,9 +254,10 @@ export function exportReviewHtml(review, { hideProjects = false, showVerifiedSou
     ...array(review.self), ...array(review.inner),
     ...candidates.filter(isPrivateObservation),
   ].filter(card => card && typeof card === 'object')
+  const privateTraits = array(review.portraitTraits)
   const privateLetter = typeof review.self_letter === 'string' ? review.self_letter.trim() : ''
   const projs = collectProjects(review, [...allMirrors, ...privateCards])
-  const excerpts = new Set([...allMirrors, ...privateCards].flatMap(card => array(card.evidence).map(item => item.quote))
+  const excerpts = new Set([...allMirrors, ...privateCards, ...privateTraits].flatMap(card => array(card.evidence).map(item => item.quote))
     .filter(quote => typeof quote === 'string' && quote.trim().length >= 8))
   if (!includeSelf && privateLetter) {
     for (const part of privateLetter.split(/[\r\n。！？!?]+/).map(s => s.trim()).filter(s => s.length >= 8)) {

@@ -10,10 +10,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDigestAsync, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
-import { formatFailureDetail, runReviewStages } from './review-stages.js'
+import { formatFailureDetail, generateAiLetterForReview, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
-import { buildCoverMeta, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
-import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewStatue, writeDiagnostics } from './store.js'
+import { buildPublicLetterInput } from './ai-letter.js'
+import { buildCoverMeta, deriveParticipantsFromAttribution, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
+import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewAiLetter, updateReviewStatue, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -252,7 +253,7 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true, freeReviewMode = 'balanced', recentForms = [] }) {
+async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true, aiLetterEnabled = true, freeReviewMode = 'balanced', recentForms = [] }) {
   const runId = ++activeRunId
   const controller = new AbortController()
   jobAbort = controller
@@ -313,9 +314,9 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, fr
     currentStage = 'writing'
     job.state = 'writing'
     job.reading = null
-    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued', ...(freeReviewEnabled ? { free: 'queued' } : {}) }
+    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued', ...(aiLetterEnabled ? { letter: 'queued' } : {}), ...(freeReviewEnabled ? { free: 'queued' } : {}) }
     const { body, completions, freeReviewSource } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, freeReviewMode, recentForms,
+      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, includeAiLetter: aiLetterEnabled, freeReviewMode, recentForms,
       writerIdentity: {
         displayName: info.label || info.model,
         modelId: info.model,
@@ -522,8 +523,9 @@ async function route(ctx, req, res) {
     if (body.model && !modelOverride) return json(res, 400, { error: 'no-model' })
     const savedSettings = await readSettings()
     const freeReviewEnabled = typeof body.freeReview === 'boolean' ? body.freeReview : savedSettings.enableFreeReview !== false
+    const aiLetterEnabled = typeof body.aiLetter === 'boolean' ? body.aiLetter : savedSettings.enableAiLetter !== false
     const freeReviewMode = (body.freeReviewMode === 'flagship' || body.freeReviewMode === 'balanced') ? body.freeReviewMode : (savedSettings.freeReviewMode === 'flagship' ? 'flagship' : 'balanced')
-    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled, freeReviewMode, recentForms: Array.isArray(savedSettings.lastFreeForms) ? savedSettings.lastFreeForms : [] })
+    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled, aiLetterEnabled, freeReviewMode, recentForms: Array.isArray(savedSettings.lastFreeForms) ? savedSettings.lastFreeForms : [] })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/check-update') {
@@ -539,6 +541,47 @@ async function route(ctx, req, res) {
     const ids = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')).items.map(item => item.id) : []
     if (!ids.includes(body.statueId)) return json(res, 400, { error: 'bad-statue' })
     return (await updateReviewStatue(body.id, body.statueId)) ? json(res, 200, { ok: true, statueId: body.statueId }) : json(res, 404, { error: 'not-found' })
+  }
+  if (method === 'POST' && path === '/review/letter') {
+    const body = await readBody(req)
+    const review = await readReview(body?.id)
+    if (!review || review.format === 'markdown' || review.meta?.generation?.stages !== 2) return json(res, 404, { error: 'not-found' })
+    const publicInput = buildPublicLetterInput(review)
+    if (!publicInput.text) return json(res, 400, { error: 'no-public-cards' })
+    const info = modelInfo(ctx)
+    if (!info) return json(res, 400, { error: 'no-model' })
+    const lang = typeof body?.lang === 'string' ? body.lang : (review.meta?.lang || 'en')
+    const attribMap = {}
+    for (const card of [...(review.ai_side?.mirrors || [])]) {
+      for (const ev of (card?.evidence || [])) {
+        if (ev?.identity?.model || ev?.identity?.agent) attribMap[String(ev.where || Math.random())] = ev.identity
+      }
+    }
+    const participants = deriveParticipantsFromAttribution(attribMap)
+    const seed = `${review.meta?.id || body.id}-${Date.now()}-${randomBytes(2).toString('hex')}`
+    try {
+      const { letter } = await generateAiLetterForReview({
+        publicInput,
+        lang,
+        sparkSeed: seed,
+        writerIdentity: {
+          displayName: info.label || info.model,
+          modelId: info.model,
+          provider: info.provider || '',
+          host: 'DeepSeek Harness',
+          basis: info.model ? 'host-selected' : 'platform-only',
+        },
+        participants,
+        rangeLabel: review.meta?.range || '',
+        complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 4200 }),
+        parse: extractJson,
+      })
+      if (!letter) return json(res, 502, { error: 'bad-output' })
+      await updateReviewAiLetter(review.meta.id, letter)
+      return json(res, 200, { ok: true, aiLetter: letter })
+    } catch (err) {
+      return json(res, 502, { error: 'bad-output', detail: formatFailureDetail(err, { stage: 'letter' }) })
+    }
   }
   if (method === 'POST' && path === '/delete-review') {
     const body = await readBody(req)

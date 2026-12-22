@@ -5,7 +5,10 @@
 - Der Rückblick hat fünf Schritte. Die Zusammenarbeit zeigt Glaskarten in der Reihenfolge Arbeitsweise, Verhalten der KI, Soziales. Eine Karte öffnet ein Diagnose-Fenster zum Weiterblättern.
 - Im freien Rückblick heißt die Seite der KI jetzt „KI-Skizze“, die Modellzeile darunter „KI-Signatur“.
 - Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.
-- Über dem Brief im Selbstbildnis steht jetzt ein Zeichentisch mit einer gemeinfreien Figur. Hell bleibt bei Gips oder Tusche für diese Nachlese, dunkel nutzt das Nachtlicht. Der Brief darunter bleibt geschlossen.
+- Schritt 04 (Selbstbild) öffnet sich nun direkt ohne Siegel in zwei klaren Ebenen: bis zu 8 spielerische Ausstellungstafeln neben der Figur und darunter ein sachliches Verhaltens- und Psychologie-Dossier mit zentriertem Dialog.
+- Der Tusche-Stil wurde entfernt (Gips, Nacht und Höhenlinien bleiben). Punktwolke und Höhenlinien blenden verdeckte Rückseiten strikt per Tiefenpuffer aus.
+- Schritt 03 (Brief der KI) ist als halboffener Partnerbrief auf der öffentlichen Schicht umgesetzt: freie Blöcke, belegte Randnotizen, geprüfte KI-Signatur sowie Erstellen/Neuschreiben für ältere Nachlesen.
+- Überzähliger Punkt nach dem Entfernen der Ereigniszeile behoben und Hell/Dunkel-Kontraste in Dialog und Fußbereich vereinheitlicht.
 - Die Karten der Zusammenarbeit sind jetzt deckend, die Hintergrundzeichnung scheint nicht mehr durch.
 - Eine geöffnete Karte deckt den Bildschirm und sitzt in der Mitte. Der Hinweis am Maß verschwindet, wenn der Zeiger ihn verlässt. Danke an Clever530 für diesen Hinweis.
 

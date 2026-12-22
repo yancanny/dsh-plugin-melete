@@ -5,7 +5,10 @@
 - El historial de revisión tiene cinco pasos. La colaboración usa tarjetas de vidrio en este orden: tu manera, la IA y el vínculo social. Al abrir una tarjeta aparece una ventana de diagnóstico que se puede pasar.
 - En la revisión libre, la página escrita por la IA se llama «Semblanza IA» y la comprobación del modelo, «Firma de la IA».
 - Los cinco pasos ya no muestran el borde blanco del botón del sistema. En claro y oscuro, las tarjetas y la portada usan un borde sólido y suave.
-- El autorretrato tiene ahora un taller encima de la carta, con una escultura de dominio público. En claro se queda en yeso o tinta para esa revisión; en oscuro usa el brillo nocturno. La carta sigue cerrada debajo.
+- El paso 04 (Autorretrato) se abre ahora directamente sin sello de cera y en dos capas claras: hasta 8 cartelas lúdicas de museo junto a la escultura y un dossier conductual y psicológico objetivo debajo con ventana centrada.
+- Se eliminó el acabado de tinta del taller (quedan yeso, noche y curvas). La nube de puntos nocturna y las curvas aplican oclusión estricta por profundidad para ocultar lo que queda detrás.
+- Se completó el paso 03 (Carta de la IA) como carta semiabierta basada solo en la capa pública: bloques libres, notas al margen verificadas, firma real de la IA y redacción bajo demanda para revisiones anteriores.
+- Se corrigió un punto suelto al quitar la frase de evento en el diálogo y se unificaron los colores en modo claro y oscuro para ventanas y pie.
 - Las tarjetas de la colaboración son opacas: el dibujo de fondo ya no se transparenta.
 - Al abrir una tarjeta, la nota cubre la pantalla y queda centrada. La nota de la etiqueta se cierra al salir el puntero. Gracias a Clever530 por señalar esto último.
 

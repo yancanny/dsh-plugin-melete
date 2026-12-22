@@ -2,6 +2,8 @@
 // Model-independent orchestration. The platform supplies its own model and excerpt reader.
 import { CARD_BODY_RULE, EVENT_TITLE_RULE, JUDGMENT_TITLE_RULE, titleIssue, composeCardBody, bodyMatchesEventTitle } from './card-contract.js'
 import { COVER_KINDS, deriveParticipantsFromAttribution, drawSelfPortraitDirections, normalizeFreeReview, normalizeModelIdentity, pickFreeLayout, resolveWriterRole, selfPortraitFormLabel } from './free-review.mjs'
+import { aiLetterPrompt, buildPublicLetterInput, normalizeAiLetter, pickLetterSpark } from './ai-letter.js'
+import { PORTRAIT_TRAIT_PROMPT, normalizePortraitTraits } from './portrait-traits.js'
 
 const DOMAINS = ['H', 'A', 'S', 'I']
 export const STATUE_POOL = [
@@ -60,7 +62,7 @@ const TITLE_TARGET = {
   H: '【你的用法 · 口气与标题】用干脆可靠的副驾口吻，直白讲出你的抓手、习惯与节奏。多数卡片平实克制；在证据确凿的个别「代价 / 盲区」卡上，允许偶尔直白点破一句（点出以为省心或稳妥、其实付出了什么代价），保持稀有更有分量。标题形态自然变化（短钉、反差张力、动作落点，或偶用贴切简短的称呼），长短错落做出段落感。',
   A: '【AI 的表现 · 查账视角与去术语】换作直白查账的同行视角，像翻开 AI 旧账的内部观察笔记，只摆动作记录与前后反差；主语写 AI 或已确认的 Agent / 模型名。优先挑四类最有看点的切片（有则写，无则不凑）：① 嘴上说的和手上做或空材料对不上；② 你一质疑或喊停，态度与依据变了多少；③ 同一段里一边敢自作主张或爱讲道理、一边又顺从改口；④ 抢在你犯错前主动拦住或查证的难得清醒。正文末尾自然交代当时结局（你当场拦下 / 当时放过去了 / 记录到这还没验）。全程用日常动作大白话（如材料不够也硬填满、顺着你说、没让你改 AI 偏动了、改尺子凑通过、爱讲道理），不堆学术词或硬造“XX型X者”。本域卡片额外填 polarity：指出毛病或越界标 "critical"，好坏参半标 "mixed"，难得清醒或确实靠谱标 "positive"。judgment 写实证反差在哪，counterHypothesis 写公道话（替 AI 辩一句，好卡则提醒别急着夸）。',
   S: '【社会互动 · 口气与标题】用替你看稿的编辑视角，克制地贴着具体对外产出、把关动作和外部反馈来写；只观察记录中的你，不分析第三方本人。标题轻一点，长短错落。',
-  I: '【自我观察 · 伙伴口气与标题】这是合在火漆信封里、只给用户自己打开看的私信。像熟识多年、直白可靠的伙伴：在证据确实照见消耗、硬扛、反复纠结或把别人排在自己前面时，允许标题与开头说一句直白、略带刺痛但本质是在关心你的真话；普通的兴趣、新知和轻松记录照常温和写，不必每张都扎心。详情里的 judgment 和 counterHypothesis 保持冷静、讲证据，把最终解释权留给你。',
+  I: '【自我观察 · 下方专业分析档案】与上方轻松趣味的博物馆展签不同，这里的每张 cards 都走冷静、客观、克制的专业分析口径——可从行为学、认知心理、习惯回路、情绪调节、学习科学、动机与价值等视角拆解用户亲手写下的话，清晰区分情境、想法/感受与实际行为，并交代另一种同样站得住脚的专业解释。严禁贴临床或医疗诊断标签；涉及情绪或身体线索时保持中性描述，整理出现时机、持续情况与日常影响。每张卡可选填 perspective（≤8字分析视角，如「行为模式」「认知策略」「情绪调节」「学习科学」「动机价值」「节律线索」）与 signals（1–3 条简短可观察线索，各≤24字）。',
 }
 const ADVICE = {
   H: '给出能让用户用得更顺手或更省力的选项。如果写了意图且能对照到一个具体差距，可以附一条「试试这么做」。',
@@ -186,15 +188,15 @@ export function domainPrompt({ domain, lens, digest, intention, lang, attributio
     ADVICE[domain],
     'chapterQuestion 是本章的一句收束问题，有充分观察时填写，' + QUESTION[domain],
     domain === 'A' ? '沿每条出处区分执行者。只有身份对照给出了该条记录的 Agent 或模型时，才在对应行为的正文和判断里带上该名字；字段缺失时直接描述可观察行为。不同模型的回复按记录顺序分别说明。当前复盘主笔的模型不能用于推断历史回复身份。' : '',
-    domain === 'I' ? '' : [
+    domain === 'I' ? PORTRAIT_TRAIT_PROMPT : [
       '可选轻字段，材料不够就留空，不要为了填满而编造。',
       'position 标出这张卡在定性光谱上的落点：left 与 right 各是不超过 8 个字的两端词，place 只能是 left、mid-left、center、mid-right、right、unclear 之一，word 用位置词写不超过 16 个字的落点。这三项都不写数字、百分数或分数。',
       'gain 与 cost 各用不超过 14 个字写这次做法带来的好处和代价，没有就留空。',
       'motiveGuesses 最多一条。只有能从用户自己的原话里看出做事或取舍动机时才写：title 是一句判断，summary 是一句说明，guesses 给出两条都说得通的平行动机，evidence 至少一处原话。只写做事与取舍，解释权留给用户。',
     ].join('\n'),
-    '{"cards":[{"eventTitle":"","title":"","dimension":"","body":"","shareLine":"","shareDate":"","shareMoment":"","mechanism":"","glossary":[{"term":"","definition":""}],"evidence":[{"id":"","hint":""}],"judgment":"","counterHypothesis":"","ask":""' + (domain === 'A' ? ',"polarity":"mixed"' : '') + (domain === 'I' ? '' : ',"position":{"left":"","right":"","place":"center","word":""},"gain":"","cost":""') + '}],"advice":[{"title":"","body":""}],"chapterQuestion":""' +
+    '{"cards":[{"eventTitle":"","title":"","dimension":"","body":"","shareLine":"","shareDate":"","shareMoment":"","mechanism":"","glossary":[{"term":"","definition":""}],"evidence":[{"id":"","hint":""}],"judgment":"","counterHypothesis":"","ask":""' + (domain === 'A' ? ',"polarity":"mixed"' : '') + (domain === 'I' ? ',"perspective":"","signals":[""]' : ',"position":{"left":"","right":"","place":"center","word":""},"gain":"","cost":""') + '}],"advice":[{"title":"","body":""}],"chapterQuestion":""' +
       (domain === 'A' ? ',"note_to_ai":""' : domain === 'H' && intention ? ',"experiments":[{"try":"","why":"","check":""}]' : '') +
-      (domain === 'I' ? '' : ',"motiveGuesses":[{"title":"","summary":"","guesses":["",""],"evidence":[{"id":"","hint":""}]}]') + '}',
+      (domain === 'I' ? ',"portraitTraits":[{"slot":"aura","badge":"","title":"","blurb":"","altRead":"","evidence":[{"id":"","hint":""}]}]' : ',"motiveGuesses":[{"title":"","summary":"","guesses":["",""],"evidence":[{"id":"","hint":""}]}]') + '}',
   ].filter(Boolean).join('\n\n')
 
   return {
@@ -298,16 +300,24 @@ function normalizeDomain(raw, domain, digest, attribution, invalidTitles = null)
     const position = domain === 'I' ? null : cleanPosition(card?.position)
     const gain = domain === 'I' ? '' : clipChars(card?.gain, 14)
     const cost = domain === 'I' ? '' : clipChars(card?.cost, 14)
+    const perspective = domain === 'I' ? clipChars(card?.perspective, 20) : ''
+    const signals = domain === 'I' ? list(card?.signals).map(s => clipChars(s, 40)).filter(Boolean).slice(0, 3) : []
     return [{ dimension, eventTitle, title, body, shareLine: plain(card?.shareLine).slice(0, 140), ...(typeof card?.shareDate === 'string' ? { shareDate: plain(card.shareDate).slice(0, 32) } : {}),
       ...(typeof card?.shareMoment === 'string' ? { shareMoment: plain(card.shareMoment).slice(0, 80) } : {}),
       ...(polarity ? { polarity } : {}),
+      ...(perspective ? { perspective } : {}),
+      ...(signals.length ? { signals } : {}),
       ...(position ? { position } : {}),
       ...(gain ? { gain } : {}),
       ...(cost ? { cost } : {}),
       evidence, judgment, counterHypothesis, mechanism, glossary, ask: plain(card.ask) }]
   })
+  const portraitTraits = domain === 'I'
+    ? normalizePortraitTraits(raw.portraitTraits, entries => collectEvidence(entries, byId, byRef, 'I', null), plain)
+    : []
   return {
     cards,
+    ...(portraitTraits.length ? { portraitTraits } : {}),
     question: cards.length ? plain(raw.chapterQuestion).slice(0, 320) : '',
     advice: cards.length ? list(raw.advice).map(entry => ({ title: plain(entry?.title), body: plain(entry?.body) })).filter(entry => entry.body) : [],
     note: cards.length && domain === 'A' ? plain(raw.note_to_ai) : '',
@@ -347,7 +357,7 @@ const SAFE_DIAG_CODES = new Set([
   'local-model-failed', 'cloud-model-failed', 'cloud-start-failed', 'cloud-hook-unavailable',
   'invalid-json', 'missing-cards', 'missing-summary', 'bad-output', 'EACCES', 'ENOSPC',
 ])
-const SAFE_DIAG_STAGE = /^(?:reading|writing|saving|summary|domain [HASI]|[HASI])$/
+const SAFE_DIAG_STAGE = /^(?:reading|writing|saving|summary|free|letter|domain [HASI]|[HASI])$/
 
 function normalizeDiagStage(stage) {
   if (typeof stage !== 'string') return ''
@@ -470,7 +480,52 @@ export function freeReviewPrompt({ digest, intention, lang, menuSeed = '', freeR
   }
 }
 
-export async function runReviewStages({ lens, digest, intention, lang, enabled, includeFreeReview = false, freeReviewMode = 'balanced', freeReviewSeed = '', recentForms = [], writerIdentity = null, onFreeForms = () => {}, complete, parse, maximBank = [], parallel = false, signal = null, progress = () => {}, onDomain = () => {}, onStage = () => {} }) {
+export async function generateAiLetterForReview({ publicInput, lang = 'zh', sparkSeed = '', writerIdentity = null, participants = [], rangeLabel = '', countHint = '', complete, parse, signal = null }) {
+  if (!publicInput?.text) return { letter: null, reply: null }
+  const seed = String(sparkSeed || `${publicInput.count}-${Date.now()}`)
+  const spark = pickLetterSpark(seed)
+  const writerRole = resolveWriterRole(writerIdentity, participants)
+  const prompt = aiLetterPrompt({
+    publicText: publicInput.text,
+    lang,
+    sparkSeed: seed,
+    writerRole,
+    rangeLabel,
+    countHint,
+  })
+  const reply = await complete(prompt, 'letter')
+  if (signal?.aborted) throw makeAbortError()
+  const parsed = parse(typeof reply === 'string' ? reply : reply.text)
+  const replyObj = reply && typeof reply === 'object' ? reply : {}
+  const displayName = string(replyObj.displayName || writerIdentity?.displayName || replyObj.model || writerIdentity?.modelId || '')
+  const modelId = string(replyObj.modelId || replyObj.model || writerIdentity?.modelId || '')
+  const version = string(replyObj.version || writerIdentity?.version || '')
+  const provider = string(replyObj.provider || writerIdentity?.provider || '')
+  const host = string(replyObj.host || writerIdentity?.host || '')
+  const basis = string(replyObj.modelBasis || writerIdentity?.basis || (modelId ? 'host-selected' : (host ? 'platform-only' : 'unknown')))
+  const finalRole = resolveWriterRole({ displayName, modelId }, participants)
+  const colophon = normalizeModelIdentity({
+    displayName,
+    modelId,
+    version,
+    provider,
+    host,
+    generatedAt: new Date().toISOString().slice(0, 10),
+    basis,
+    writerRole: finalRole,
+    participants,
+  })
+  const letter = normalizeAiLetter(parsed, {
+    byId: publicInput.byId,
+    byRef: publicInput.byRef,
+    plain,
+    colophon,
+    sparkId: spark.id,
+  })
+  return { letter, reply }
+}
+
+export async function runReviewStages({ lens, digest, intention, lang, enabled, includeFreeReview = false, includeAiLetter = false, aiLetterSeed = '', freeReviewMode = 'balanced', freeReviewSeed = '', recentForms = [], writerIdentity = null, onFreeForms = () => {}, complete, parse, maximBank = [], parallel = false, signal = null, progress = () => {}, onDomain = () => {}, onStage = () => {} }) {
   const completions = []
   const ensureActive = () => {
     if (signal?.aborted) throw makeAbortError()
@@ -637,33 +692,36 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
   if (input.length && (typeof summary?.summary !== 'string' || typeof summary?.question !== 'string')) {
     throw Object.assign(new Error('bad-output'), { stage: 'summary', diagCode: 'missing-summary' })
   }
-  const totalSteps = includeFreeReview ? 6 : 5
-  progress(5, totalSteps)
+  const totalSteps = 5 + (includeAiLetter ? 1 : 0) + (includeFreeReview ? 1 : 0)
+  let postDone = 5
+  progress(postDone, totalSteps)
   onStage('summary', 'done')
   let freeReview = null
   let freeReviewSource = null
-  if (includeFreeReview) {
+  let aiLetter = null
+  const participants = deriveParticipantsFromAttribution(digest.attribution)
+  const publicMeatInput = [...cards].map(([id, card]) => {
+    const shortQuotes = list(card.evidence)
+      .map(e => string(e?.quote).slice(0, 120))
+      .filter(Boolean)
+      .slice(0, 2)
+    return {
+      id,
+      dimension: card.dimension,
+      event: string(card.eventTitle || card.title).slice(0, 120),
+      ...(card.shareDate ? { date: string(card.shareDate).slice(0, 32) } : {}),
+      ...(card.shareMoment ? { moment: string(card.shareMoment).slice(0, 80) } : {}),
+      ...(shortQuotes.length ? { quotes: shortQuotes } : {}),
+    }
+  })
+
+  const runFreeTask = async () => {
     ensureActive()
     onStage('free', 'running')
     try {
       // 去肥留肉：只喂公共三域（H/A/S）已通过校验的事件标题 + 精选脱敏短原话 + 现场微切片，砍掉冗长二手分析，严禁接触 I 域
-      const publicMeatInput = [...cards].map(([id, card]) => {
-        const shortQuotes = list(card.evidence)
-          .map(e => string(e?.quote).slice(0, 120))
-          .filter(Boolean)
-          .slice(0, 2)
-        return {
-          id,
-          dimension: card.dimension,
-          event: string(card.eventTitle || card.title).slice(0, 120),
-          ...(card.shareDate ? { date: string(card.shareDate).slice(0, 32) } : {}),
-          ...(card.shareMoment ? { moment: string(card.shareMoment).slice(0, 80) } : {}),
-          ...(shortQuotes.length ? { quotes: shortQuotes } : {}),
-        }
-      })
       if (publicMeatInput.length) {
         const seed = String(freeReviewSeed || `${publicMeatInput.length}-${Date.now()}`)
-        const participants = deriveParticipantsFromAttribution(digest.attribution)
         const drawnDirs = drawSelfPortraitDirections(seed, recentForms)
         const drawnLabels = drawnDirs.map(d => d.labels[String(lang || 'zh').slice(0, 2).toLowerCase()] || d.labels.en)
         const baseWriterRole = resolveWriterRole(writerIdentity, participants)
@@ -733,9 +791,48 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
       freeReview = null
       freeReviewSource = null
     }
-    progress(6, totalSteps)
+    progress(++postDone, totalSteps)
     onStage('free', 'done')
   }
+
+  const runLetterTask = async () => {
+    ensureActive()
+    onStage('letter', 'running')
+    try {
+      const publicInput = buildPublicLetterInput({
+        mirrors: groups.H.cards,
+        ai_side: { mirrors: groups.A.cards, note_to_ai: groups.A.note },
+        society: groups.S.cards,
+        chapterQuestions: Object.fromEntries(['H', 'A', 'S'].filter(d => groups[d].question).map(d => [d, groups[d].question])),
+      })
+      if (publicInput.text) {
+        const seed = String(aiLetterSeed || freeReviewSeed || `${publicMeatInput.length}-${Date.now()}`)
+        const { letter, reply } = await generateAiLetterForReview({
+          publicInput,
+          lang,
+          sparkSeed: seed,
+          writerIdentity,
+          participants,
+          countHint: `${publicMeatInput.length} observations`,
+          complete,
+          parse,
+          signal,
+        })
+        if (reply) completions.push(reply)
+        if (letter) aiLetter = letter
+      }
+    } catch (err) {
+      if (signal?.aborted || err?.name === 'AbortError') throw err
+      aiLetter = null
+    }
+    progress(++postDone, totalSteps)
+    onStage('letter', 'done')
+  }
+
+  const postTasks = []
+  if (includeAiLetter) postTasks.push(runLetterTask())
+  if (includeFreeReview) postTasks.push(runFreeTask())
+  if (postTasks.length) await Promise.all(postTasks)
   if (enabled) {
     const maxims = new Map(maximBank.map(quote => [quote.id, quote]))
     for (const item of list(summary.annotations)) {
@@ -769,6 +866,8 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
       question: coverText(summary.question), scope: '', who: '', coda: '',
       mirrors: groups.H.cards, ai_side: { mirrors: groups.A.cards, note_to_ai: groups.A.note },
       society: groups.S.cards, self: groups.I.cards,
+      ...(groups.I.portraitTraits?.length ? { portraitTraits: groups.I.portraitTraits } : {}),
+      ...(aiLetter ? { aiLetter } : {}),
       ...((groups.H.motiveGuesses.length || groups.A.motiveGuesses.length || groups.S.motiveGuesses.length) ? {
         motiveGuesses: Object.fromEntries(['H', 'A', 'S'].flatMap(domain => groups[domain].motiveGuesses.length ? [[domain, groups[domain].motiveGuesses]] : [])),
       } : {}),

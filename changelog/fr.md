@@ -5,7 +5,10 @@
 - L’historique de revue a cinq étapes. La collaboration affiche des cartes de verre dans l’ordre : votre usage, le comportement de l’IA, puis le lien social. Ouvrir une carte affiche une fenêtre de diagnostic que l’on peut feuilleter.
 - Dans la revue libre, la page écrite par l’IA s’appelle « Notice IA » et le contrôle du modèle « Signature IA ».
 - Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.
-- L’autoportrait a un atelier au-dessus de la lettre, avec une sculpture du domaine public. En clair, plâtre ou encre reste choisi pour cette revue ; en sombre, c’est la lueur nocturne. La lettre reste fermée en dessous.
+- L’étape 04 (Autoportrait) s’ouvre désormais directement sans sceau, en deux couches distinctes : jusqu’à 8 cartels ludiques de musée autour de la sculpture et un dossier comportemental et psychologique objectif en dessous.
+- La finition encre a été retirée de l’atelier (plâtre, nuit et courbes conservés). Le nuage de points et les courbes masquent strictement les parties arrière cachées.
+- L’étape 03 (Lettre de l’IA) devient une lettre semi-ouverte fondée uniquement sur la couche publique : blocs libres, notes en marge vérifiées, signature réelle de l’IA et rédaction à la demande pour les revues existantes.
+- Correction d’un point isolé après retrait de la phrase d’événement et alignement des contrastes clair/sombre dans la modale et le pied de page.
 - Les cartes de collaboration sont opaques : le dessin de fond ne transparaît plus.
 - Ouvrir une carte couvre l’écran et centre la note. La note de l’étiquette se ferme quand le pointeur part. Merci à Clever530 pour ce signalement.
 

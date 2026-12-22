@@ -29,7 +29,8 @@ const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, bui
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
   if (Array.isArray(parent)) return parent.flatMap(nodes)
-  return [parent, ...(parent.children || []).flatMap(nodes)]
+  const slots = [parent.props?.leftWing, parent.props?.rightWing, parent.props?.centerFooter]
+  return [parent, ...slots.flatMap(nodes), ...(parent.children || []).flatMap(nodes)]
 }
 
 function render(count, modern = true) {
@@ -119,36 +120,56 @@ test('share moment tags use plain speech, privacy expand button stays nowrap, an
   assert.match(source, /function stripMomentPrefix\(text\)/)
 })
 
-test('switching away from Self-observation seals it again and each chapter gets its own question', () => {
+test('self-portrait opens directly without wax seal, caps museum placards at 8, and opens analytical dossier modal', () => {
+  const selfCards = Array.from({ length: 10 }, (_, i) => ({
+    dimension: `I${(i % 6) + 1}.1`,
+    eventTitle: `Event ${i}`,
+    title: `Analytical card ${i}`,
+    body: `Event ${i}\n\nCalm behavioral analysis ${i}.`,
+    judgment: `Observed basis ${i}.`,
+    counterHypothesis: `Alternative explanation ${i}.`,
+    mechanism: `Cognitive mechanism ${i}.`,
+    evidence: [{ quote: `Self quote ${i}`, where: `2026-12-0${(i % 9) + 1} · 会话 abcd1234 #${i + 1}` }],
+  }))
   const props = {
     review: {
-      meta: { id: 'four-question-fixture', generation: { stages: 2 } },
+      meta: { id: 'portrait-direct-fixture', generation: { stages: 2 } },
       mirrors: [{ dimension: 'H1.1', title: 'Synthetic usage card' }],
-      self: [{ dimension: 'I1.1', title: 'Synthetic private card' }],
+      self: selfCards,
       question: 'Legacy overview question',
       chapterQuestions: { H: 'Synthetic usage question', I: 'Synthetic private question' },
     },
-    t: key => key, style: 'greek', lang: 'en',
+    t: key => key, style: 'greek', lang: 'zh',
   }
   const get = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
   const tab = (tree, key) => tree.find(node => node.props?.id === 'mel-step-' + key)
-  const envelope = tree => tree.find(node => node.props?.className === 'mel-card mel-envelope')
   hookState = []
   try {
     const home = get()
     assert.match(JSON.stringify(home), /Synthetic usage question/)
     tab(home, 'portrait').props.onClick()
-    const firstVisit = get()
-    assert.doesNotMatch(JSON.stringify(firstVisit), /Synthetic private question/)
-    envelope(firstVisit).props.onClick()
-    const open = get()
-    assert.match(JSON.stringify(open), /Synthetic private question/)
-    assert.doesNotMatch(JSON.stringify(open), /Synthetic usage question/)
-    tab(open, 'collab').props.onClick()
-    tab(get(), 'portrait').props.onClick()
-    assert.ok(envelope(get()))
-    assert.doesNotMatch(JSON.stringify(get()), /Synthetic private question/)
-  } finally { hookState = null }
+    const portrait = get()
+    assert.equal(portrait.some(n => String(n.props?.className || '').includes('mel-envelope')), false)
+    assert.doesNotMatch(JSON.stringify(portrait), /重新封上|点击启封/)
+    const placards = portrait.filter(n => String(n.props?.className || '').startsWith('mel-placard'))
+    assert.equal(placards.length, 8)
+    const dossierCards = portrait.filter(n => n.props?.className === 'mel-pf-card')
+    assert.equal(dossierCards.length, 10)
+    assert.match(JSON.stringify(portrait), /Synthetic private question/)
+    assert.doesNotMatch(JSON.stringify(portrait), /Synthetic usage question/)
+    // Click a museum placard to reveal its quote & flip side
+    placards[0].props.onClick()
+    const afterPlacard = get()
+    assert.match(JSON.stringify(afterPlacard), /原话依据/)
+    // Click a bottom analytical card to open centered diagnostic modal
+    afterPlacard.find(n => n.props?.className === 'mel-pf-card').props.onClick()
+    const modalTree = get()
+    assert.ok(modalTree.some(n => n.props?.className === 'mel-cv-dialog'))
+    assert.match(JSON.stringify(modalTree), /Alternative explanation 0/)
+    assert.match(JSON.stringify(modalTree), /医生诊断为准/)
+    // Paper mode removed from sketch stand UI
+    assert.doesNotMatch(source, /paper:\s*'宣纸'|mat-paper/)
+  } finally { hookState = null; hookIndex = 0 }
 })
 
 test('multi-page share data excludes self by default, opts in via includeSelf, matches methods, and builds safe multilingual filenames', async () => {
@@ -335,14 +356,61 @@ test('expanded details no longer navigate to another card with buttons or arrow 
  }
 })
 
-test('envelope shows click-to-open hint when content exists, Scheme B right-rail labels vary by domain and polarity, and reviewer model stays in expanded details', () => {
-  const envTree = nodes(ReviewCards({
-    review: { meta: { id: 'env', generation: { stages: 2 } }, self: [{ dimension: 'I1.1', title: 'Quiet note' }] },
-    t: k => k, style: 'greek', lang: 'zh',
-  }))
-  const env = envTree.find(n => n.props?.className === 'mel-card mel-envelope')
-  assert.equal(env.props['aria-describedby'], 'mel-envelope-hint')
-  assert.ok(envTree.some(n => n.props?.id === 'mel-envelope-hint' && JSON.stringify(n.children).includes('点击启封')))
+test('AI letter tab supports invite state and rich semi-open stationery with marginalia, while Scheme B labels stay intact', () => {
+  const inviteProps = {
+    review: { meta: { id: 'lt-invite', generation: { stages: 2 } }, mirrors: [{ dimension: 'H1.1', title: 'Public card' }] },
+    t: key => key, style: 'greek', lang: 'zh',
+  }
+  hookState = []
+  try {
+    hookIndex = 0
+    const home = nodes(ReviewCards(inviteProps))
+    home.find(n => n.props?.id === 'mel-step-letter').props.onClick()
+    hookIndex = 0
+    const invite = nodes(ReviewCards(inviteProps))
+    assert.ok(invite.some(n => n.props?.className === 'mel-lt-invite'))
+    assert.match(JSON.stringify(invite), /写这期 AI 的信/)
+  } finally { hookState = null; hookIndex = 0 }
+
+  const letterProps = {
+    review: {
+      meta: { id: 'lt-rich', generation: { stages: 2 } },
+      mirrors: [{ dimension: 'H1.1', title: 'Public card' }],
+      aiLetter: {
+        title: '收工后的几句真话',
+        toneTag: '坦白局',
+        dateLine: '2026 年冬',
+        salutation: '见字如面，',
+        blocks: [
+          { kind: 'p', text: '你每次说先别动的时候，其实是在替后面省返工。' },
+          { kind: 'aside', text: '顺便说一句，我差点又自作主张了。' },
+        ],
+        highlights: [{ phrase: '先别动', quote: '先别动旧目录，只改这一处。', where: '2026-12-20 · 会话 abcd1234 #2', alt: '也可能是想先看最小改动' }],
+        signoff: '你的读档搭档',
+        ps: '下次还这么配合挺好。',
+        closingQuestion: '哪些事你其实更想早点放手？',
+        colophon: { displayName: 'Test Writer', modelId: 'test-writer-1', writerRole: 'reviewer-only', generatedAt: '2026-12-23' },
+      },
+    },
+    t: key => key, style: 'greek', lang: 'zh',
+  }
+  hookState = []
+  try {
+    hookIndex = 0
+    const home = nodes(ReviewCards(letterProps))
+    home.find(n => n.props?.id === 'mel-step-letter').props.onClick()
+    hookIndex = 0
+    const view = nodes(ReviewCards(letterProps))
+    assert.ok(view.some(n => n.props?.className === 'mel-lt-sheet'))
+    const hlBtn = view.find(n => String(n.props?.className || '').startsWith('mel-lt-hl'))
+    assert.ok(hlBtn)
+    hlBtn.props.onClick()
+    hookIndex = 0
+    const opened = nodes(ReviewCards(letterProps))
+    assert.match(JSON.stringify(opened), /先别动旧目录，只改这一处/)
+    assert.match(JSON.stringify(opened), /也可能是想先看最小改动/)
+    assert.match(JSON.stringify(opened), /读档搭档（仅参与复盘）/)
+  } finally { hookState = null; hookIndex = 0 }
 
   const expectPair = (dim, polarity, jLabel, cLabel) => {
     const m = { dimension: dim, polarity, title: 'T', body: 'B', judgment: 'J', counterHypothesis: 'C', evidence: [{ quote: 'Q', where: 'a #1' }] }

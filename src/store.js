@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   occasionalSwitch: true,
   highlightsAndMaxims: true,
   enableFreeReview: true,
+  enableAiLetter: true,
   freeReviewMode: 'balanced',
   lastFreeForms: [],
   defaultDays: 30, // 0 = 全部
@@ -49,6 +50,7 @@ export async function saveSettings(patch) {
     if (STYLES.has(patch.style)) next.style = patch.style
     if (typeof patch.highlightsAndMaxims === 'boolean') next.highlightsAndMaxims = patch.highlightsAndMaxims
     if (typeof patch.enableFreeReview === 'boolean') next.enableFreeReview = patch.enableFreeReview
+    if (typeof patch.enableAiLetter === 'boolean') next.enableAiLetter = patch.enableAiLetter
     if (patch.freeReviewMode === 'balanced' || patch.freeReviewMode === 'flagship') next.freeReviewMode = patch.freeReviewMode
     if (Array.isArray(patch.lastFreeForms)) {
       next.lastFreeForms = [...new Set(patch.lastFreeForms.filter(id => typeof id === 'string' && /^[a-z0-9_-]{1,32}$/i.test(id)))].slice(0, 4)
@@ -125,6 +127,17 @@ export async function updateReviewStatue(id, statueId) {
   try { review = JSON.parse(await readFile(path, 'utf8')) } catch { return false }
   if (!review || typeof review !== 'object' || Array.isArray(review)) return false
   review.statueId = statueId
+  await writeFile(path, JSON.stringify(review, null, 2))
+  return true
+}
+
+export async function updateReviewAiLetter(id, aiLetter) {
+  if (!SAFE_ID.test(String(id)) || !aiLetter || typeof aiLetter !== 'object' || Array.isArray(aiLetter)) return false
+  const path = join(REVIEWS, `${id}.json`)
+  let review
+  try { review = JSON.parse(await readFile(path, 'utf8')) } catch { return false }
+  if (!review || typeof review !== 'object' || Array.isArray(review)) return false
+  review.aiLetter = aiLetter
   await writeFile(path, JSON.stringify(review, null, 2))
   return true
 }

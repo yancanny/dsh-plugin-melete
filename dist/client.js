@@ -5789,15 +5789,211 @@ body[data-ds-dark-theme] .mel .mel-stage .mel-cover-v2 { background: var(--cv-su
 .mel-stage .mel-cover-v2 .mel-emblem { width: 46px; height: 46px; max-width: 46px; overflow: hidden; border-color: var(--cv-line-strong); background: transparent; box-shadow: none; }
 body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rgba(255,255,255,.12); color: var(--cv-ink2); }
 .mel-stage .mel-panel { min-width: 0; max-width: 100%; overflow-x: clip; }
-.mel-sketch { position: relative; z-index: 1; margin: 0 0 16px; padding: 16px 16px 12px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); color: var(--cv-ink); }
-.mel-sketch-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.mel-sketch h2 { margin: 0; font-size: 22px; overflow-wrap: anywhere; }
-.mel-sketch-canvas { width: 100%; height: min(460px, 62vh); display: block; border-radius: 16px; background: #f6f1e8; touch-action: none; }
-body[data-ds-dark-theme] .mel-sketch-canvas { background: #10141b; }
-.mel-sketch-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.mel-sketch-tools .mel-step-pill { flex: 0 1 auto; }
 .mel-sketch-credits { padding-left: 18px; }
 .mel-sketch-credits li { margin: 8px 0; overflow-wrap: anywhere; }
+.mel-portrait-constellation {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(215px, 286px) minmax(290px, 430px) minmax(215px, 286px);
+  justify-content: center; align-items: center;
+  gap: 8px 20px;
+  padding: 6px 0 12px;
+  margin: 0 0 4px;
+}
+.mel-pc-center { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.mel-pc-head { margin-bottom: 2px; max-width: 100%; }
+.mel-pc-kicker { display: inline-block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--cv-accent); font-weight: 650; }
+.mel-pc-title { margin: 2px 0 3px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 560; letter-spacing: .02em; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-pc-sub { margin: 0; font-size: 12px; color: var(--cv-muted); line-height: 1.5; }
+.mel-pc-source { margin-left: 6px; padding: 0 1px !important; font-size: 11.5px !important; color: var(--cv-accent) !important; border-bottom: 1px dashed currentColor !important; border-radius: 0 !important; cursor: pointer; }
+.mel-pc-canvas-wrap {
+  position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--cv-accent) 9%, transparent) 0%, transparent 68%);
+  transition: background .22s ease;
+}
+.mel-pc-canvas-wrap.mat-night { border-radius: 28px; background: radial-gradient(ellipse at 50% 46%, #181c26 0%, #0d1016 74%, transparent 100%); box-shadow: inset 0 0 0 1px rgba(240,210,156,.14); }
+.mel-pc-caption { margin: 10px 0 0; font-size: 11.5px; color: var(--cv-muted); letter-spacing: .04em; opacity: .88; max-width: 340px; }
+.mel-sketch-canvas { width: 100%; height: 100%; display: block; background: transparent; cursor: grab; touch-action: none; }
+.mel-sketch-canvas:active { cursor: grabbing; }
+.mel-sketch-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; max-width: 100%; }
+.mel-sketch-tools .mel-sk-pill { flex: 0 1 auto; padding: 5px 12px; font-size: 12px; font-weight: 560; background: var(--cv-surface); border: 1px solid var(--cv-line); color: var(--cv-muted); }
+.mel-sketch-tools .mel-sk-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--cv-accent) 16%, var(--cv-surface)); color: var(--cv-ink); border-color: color-mix(in srgb, var(--cv-accent) 44%, transparent); }
+.mel-sketch-angles { margin-top: 6px; gap: 5px; }
+.mel-sk-act { padding: 4px 10px !important; font-size: 11.5px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: transparent !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-sk-act:hover { color: var(--cv-ink) !important; border-color: var(--cv-accent) !important; }
+.mel-sk-act:disabled { opacity: .45; cursor: default; }
+
+/* Top exhibition zone: warm museum specimen placards (distinct from cool analytical dossier below) */
+.mel-stage { --pl-bg: #fdfaf3; --pl-bg-on: #f8f1e2; --pl-ink: #2c2419; --pl-muted: #70624c; --pl-brass: #9f722d; --pl-brass-soft: rgba(159,114,45,.11); --pl-line: rgba(145,107,46,.28); --pl-pin: #a97c36; --lt-bg: #fcf9f2; --lt-edge: rgba(120,96,62,.20); --lt-accent: #8c5a2b; --lt-aside: rgba(140,90,43,.07); --lt-hl: rgba(196,138,44,.22); --lt-hl-on: rgba(196,138,44,.38); --pf-accent: #0f766e; --pf-soft: rgba(15,118,110,.10); --pf-line: rgba(15,118,110,.26); }
+body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --pl-bg: #1b1d23; --pl-bg-on: #232328; --pl-ink: #f3ede0; --pl-muted: #b0a48d; --pl-brass: #dfb76c; --pl-brass-soft: rgba(223,183,108,.13); --pl-line: rgba(223,183,108,.26); --pl-pin: #dfb76c; --lt-bg: #181d26; --lt-edge: rgba(226,204,164,.16); --lt-accent: #e0b873; --lt-aside: rgba(224,184,115,.08); --lt-hl: rgba(224,184,115,.22); --lt-hl-on: rgba(224,184,115,.36); --pf-accent: #2dd4bf; --pf-soft: rgba(45,212,191,.13); --pf-line: rgba(45,212,191,.28); }
+.mel-pc-wing { display: flex; flex-direction: column; gap: 11px; position: relative; z-index: 2; min-width: 0; }
+.mel-pc-wing-l { text-align: right; padding-right: 14px; }
+.mel-pc-wing-r { text-align: left; padding-left: 14px; }
+.mel-placard {
+  position: relative; width: 100%; padding: 10px 13px !important; border-radius: 6px !important;
+  background: var(--pl-bg) !important; border: 1px solid var(--pl-line) !important;
+  color: var(--pl-ink) !important; cursor: pointer;
+  box-shadow: 0 3px 12px rgba(45,32,12,.05) !important;
+  transition: border-color .16s, background .16s, box-shadow .16s, transform .16s;
+}
+body[data-ds-dark-theme] .mel-placard { box-shadow: 0 4px 16px rgba(0,0,0,.28) !important; }
+.mel-pc-wing-l .mel-placard { text-align: right; border-right: 2px solid var(--pl-brass) !important; }
+.mel-pc-wing-r .mel-placard { text-align: left; border-left: 2px solid var(--pl-brass) !important; }
+.mel-placard:hover, .mel-placard.is-active {
+  background: var(--pl-bg-on) !important;
+  border-color: var(--pl-brass) !important;
+  box-shadow: 0 6px 20px rgba(159,114,45,.14) !important;
+}
+.mel-pc-wing-l .mel-placard::after, .mel-pc-wing-r .mel-placard::after {
+  content: ""; position: absolute; top: 20px; width: 20px; height: 1px; background: var(--pl-line);
+}
+.mel-pc-wing-l .mel-placard::after { right: -21px; }
+.mel-pc-wing-r .mel-placard::after { left: -21px; }
+.mel-pc-wing-l .mel-placard::before, .mel-pc-wing-r .mel-placard::before {
+  content: ""; position: absolute; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--pl-pin); opacity: .75;
+}
+.mel-pc-wing-l .mel-placard::before { right: -24px; }
+.mel-pc-wing-r .mel-placard::before { left: -24px; }
+.mel-placard.is-active::after, .mel-placard:hover::after,
+.mel-placard.is-active::before, .mel-placard:hover::before { background: var(--pl-brass); opacity: 1; }
+.mel-pl-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+.mel-pc-wing-l .mel-pl-head { justify-content: flex-end; }
+.mel-pc-wing-r .mel-pl-head { justify-content: flex-start; }
+.mel-pl-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; letter-spacing: .12em; color: var(--pl-muted); opacity: .82; }
+.mel-pl-slot { font-size: 10px; letter-spacing: .08em; color: var(--pl-brass); font-weight: 650; }
+.mel-pl-badge { font-size: 9.5px; padding: 1px 6px; border-radius: 999px; background: var(--pl-brass-soft); color: var(--pl-brass); font-weight: 600; }
+.mel-pl-t { display: block; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 14.5px; font-weight: 650; line-height: 1.35; color: var(--pl-ink); overflow-wrap: anywhere; }
+.mel-pl-p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--pl-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mel-placard.is-active .mel-pl-p { -webkit-line-clamp: unset; display: block; }
+.mel-pl-foot { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--pl-line); text-align: left; }
+.mel-pl-quote { margin: 0; font-size: 11px; line-height: 1.52; color: var(--pl-ink); opacity: .9; }
+.mel-pl-where { display: block; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--pl-muted); }
+.mel-pl-alt { margin: 5px 0 0; font-size: 11px; line-height: 1.45; color: var(--pl-brass); font-style: italic; }
+.mel-pc-empty { margin: 12px 0 0; font-size: 12.5px; color: var(--cv-muted); }
+
+/* Threshold divider: playful museum wall above -> objective analytical dossier below */
+.mel-pf-threshold { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; margin: 18px 0 12px; padding: 14px 12px 6px; position: relative; }
+.mel-pf-threshold::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, var(--cv-line-strong) 18%, var(--pf-line) 50%, var(--cv-line-strong) 82%, transparent 100%); }
+.mel-pf-kicker { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pf-accent); font-weight: 700; }
+.mel-pf-sub { margin: 0; max-width: 560px; font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
+
+/* Bottom zone: cool, objective behavioral & psychological dossier */
+.mel-pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 6px; min-width: 0; }
+.mel-pf-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 16px 18px 13px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line-strong); border-top: 2px solid color-mix(in srgb, var(--pf-accent) 52%, transparent); color: var(--cv-ink); cursor: pointer; transition: border-color .16s, box-shadow .16s; }
+.mel-pf-card:hover { border-color: var(--pf-accent); box-shadow: 0 0 0 2px var(--pf-soft); }
+.mel-pf-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; min-width: 0; }
+.mel-pf-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--pf-accent); }
+.mel-pf-persp { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--pf-soft); color: var(--pf-accent); }
+.mel-pf-card h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.38; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-pf-summary { margin: 0 0 10px; font-size: 13px; line-height: 1.62; color: var(--cv-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.mel-pf-signals { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.mel-pf-sig { font-size: 10.5px; color: var(--cv-ink2); background: var(--cv-2); border: 1px solid var(--cv-line); border-radius: 6px; padding: 2px 7px; }
+.mel-pf-foot { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--cv-line); display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 11.5px; color: var(--cv-subtle); }
+.mel-pf-foot b { color: var(--pf-accent); font-weight: 650; }
+.mel-pf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mel-pf-box { padding: 11px 13px; border-radius: 12px; background: var(--cv-2); border: 1px solid var(--cv-line); border-left: 3px solid var(--pf-accent); min-width: 0; }
+.mel-pf-box.is-alt { border-left-color: var(--cv-subtle); }
+.mel-pf-box small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--pf-accent); margin-bottom: 5px; }
+.mel-pf-box.is-alt small { color: var(--cv-muted); }
+.mel-pf-box p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--cv-ink2); overflow-wrap: anywhere; }
+.mel-pf-disclaimer { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--cv-2); border: 1px solid var(--cv-line); font-size: 11.5px; line-height: 1.55; color: var(--cv-muted); }
+.mel-stage .mel-domain-advice,
+.mel-stage .mel-qcard,
+.mel-stage .mel-scope-details,
+body[data-ds-dark-theme] .mel-stage .mel-domain-advice,
+body[data-ds-dark-theme] .mel-stage .mel-qcard,
+body[data-ds-dark-theme] .mel-stage .mel-scope-details {
+  background: var(--cv-surface) !important;
+  color: var(--cv-ink) !important;
+  border: 1px solid var(--cv-line-strong) !important;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.mel-stage .mel-domain-advice { margin-top: 18px; padding: 18px 20px; border-top: 2px solid color-mix(in srgb, var(--pf-accent) 55%, var(--cv-line-strong)) !important; }
+.mel-stage .mel-advice-head h2, .mel-stage .mel-qcard h2 { color: var(--cv-ink) !important; margin: 4px 0 0; }
+.mel-stage .mel-advice-count, .mel-stage .mel-scope-details > summary, .mel-stage .mel-scope-details > p { color: var(--cv-muted) !important; }
+.mel-stage .mel-advice-item { background: var(--cv-2) !important; border: 1px solid var(--cv-line) !important; border-radius: 12px; padding: 13px 15px; }
+.mel-stage .mel-advice-item h3 { color: var(--cv-ink) !important; }
+.mel-stage .mel-advice-item p { color: var(--cv-ink2) !important; }
+.mel-stage .mel-advice-num { color: var(--pf-accent) !important; background: var(--pf-soft) !important; border-radius: 6px; padding: 1px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mel-stage .mel-advice-medical { background: var(--cv-2) !important; border: 1px solid var(--cv-line) !important; color: var(--cv-muted) !important; border-radius: 10px; }
+.mel-stage .mel-qcard { margin-top: 14px; padding: 18px 20px; }
+.mel-stage .mel-qcard .mel-kicker { color: var(--pf-accent) !important; }
+.mel-stage .mel-scope-details { margin-top: 14px; padding: 14px 18px; }
+.mel-stage .mel-foot { background: transparent !important; max-width: none; padding: 6px 0 0; }
+.mel-stage .mel-direction-index { border-bottom-color: var(--cv-line-strong); color: var(--cv-muted); }
+
+/* Step 03: AI Letter — warm cotton stationery & sticky marginalia rail */
+.mel-lt-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 272px); gap: 18px; align-items: start; min-width: 0; }
+.mel-lt-sheet { position: relative; min-width: 0; padding: clamp(22px, 4cqw, 44px); border-radius: 16px; background: var(--lt-bg); border: 1px solid var(--lt-edge); border-top: 3px solid var(--lt-accent); color: var(--cv-ink); box-shadow: var(--cv-shadow); }
+.mel-lt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-bottom: 14px; }
+.mel-lt-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
+.mel-lt-shield { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--pf-soft); color: var(--pf-accent); font-weight: 600; }
+.mel-lt-tone { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--lt-aside); color: var(--lt-accent); font-weight: 600; }
+.mel-lt-date { font-size: 12px; color: var(--cv-muted); margin: -6px 0 18px; }
+.mel-lt-title { margin: 0 0 16px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; line-height: 1.32; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-lt-sal { margin: 0 0 14px; font-size: 15.5px; font-weight: 650; color: var(--cv-ink); }
+.mel-lt-prose { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mel-lt-p { margin: 0; font-size: 15px; line-height: 1.92; color: var(--cv-ink2); overflow-wrap: anywhere; }
+.mel-lt-h { margin: 10px 0 0; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 17px; font-weight: 620; color: var(--cv-ink); }
+.mel-lt-quote { margin: 4px 0; padding: 12px 16px; border-left: 3px solid var(--lt-accent); background: var(--lt-aside); border-radius: 0 10px 10px 0; }
+.mel-lt-quote p { margin: 0; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 15px; line-height: 1.72; color: var(--cv-ink); }
+.mel-lt-quote small { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: var(--cv-muted); }
+.mel-lt-aside { margin: 2px 0; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--lt-edge); background: color-mix(in srgb, var(--lt-aside) 72%, transparent); font-size: 13.5px; line-height: 1.7; color: var(--cv-ink2); }
+.mel-lt-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.75; color: var(--cv-ink2); }
+.mel-lt-div { text-align: center; letter-spacing: .5em; font-size: 12px; color: var(--lt-accent); opacity: .58; margin: 6px 0; }
+.mel-lt-hl { display: inline; padding: 0 2px !important; margin: 0 1px !important; border-radius: 3px !important; background: var(--lt-hl) !important; border-bottom: 1.5px solid var(--lt-accent) !important; color: var(--cv-ink) !important; cursor: pointer; font: inherit !important; line-height: inherit !important; transition: background .15s; }
+.mel-lt-hl:hover, .mel-lt-hl.is-on { background: var(--lt-hl-on) !important; }
+.mel-lt-hl sup { font-size: 9px; margin-left: 1px; color: var(--lt-accent); font-weight: 700; }
+.mel-lt-qbox { margin-top: 18px; padding: 13px 16px; border-radius: 12px; background: var(--cv-2); border: 1px solid var(--cv-line); }
+.mel-lt-qbox small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; margin-bottom: 5px; }
+.mel-lt-qbox p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--cv-ink); }
+.mel-lt-sign { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--lt-edge); text-align: right; }
+.mel-lt-sign b { display: block; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 16px; color: var(--cv-ink); }
+.mel-lt-ps { margin-top: 12px; font-size: 13.5px; line-height: 1.72; color: var(--cv-muted); text-align: left; padding: 10px 13px; border-radius: 10px; background: var(--lt-aside); }
+.mel-lt-colo { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--cv-line); font-size: 11.5px; color: var(--cv-muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.mel-lt-colo strong { color: var(--cv-ink2); font-weight: 650; }
+.mel-lt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+.mel-lt-btn { padding: 7px 14px !important; border-radius: 999px !important; border: 1px solid var(--lt-edge) !important; background: var(--cv-surface) !important; color: var(--cv-ink) !important; font-size: 12.5px !important; font-weight: 600 !important; cursor: pointer; }
+.mel-lt-btn:hover { border-color: var(--lt-accent) !important; color: var(--lt-accent) !important; }
+.mel-lt-btn.is-primary { background: var(--lt-accent) !important; border-color: var(--lt-accent) !important; color: #fffdf8 !important; }
+body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
+.mel-lt-btn:disabled { opacity: .55; cursor: default; }
+.mel-lt-rail { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mel-lt-marg { padding: 16px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line-strong); border-left: 3px solid var(--lt-accent); min-width: 0; }
+.mel-lt-marg.is-idle { border-left-color: var(--lt-edge); color: var(--cv-muted); }
+.mel-lt-marg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.mel-lt-marg-head small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
+.mel-lt-marg q { display: block; font-size: 13px; line-height: 1.65; color: var(--cv-ink); margin: 0 0 8px; overflow-wrap: anywhere; }
+.mel-lt-marg-where { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-muted); margin-bottom: 6px; overflow-wrap: anywhere; }
+.mel-lt-marg p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--cv-muted); overflow-wrap: anywhere; }
+.mel-lt-marg-inline { display: none; margin: 8px 0 4px; }
+.mel-lt-invite { max-width: 680px; margin: 0 auto; padding: clamp(26px, 4cqw, 46px); border-radius: 18px; background: var(--lt-bg); border: 1px solid var(--lt-edge); border-top: 3px solid var(--lt-accent); text-align: left; }
+.mel-lt-invite h2 { margin: 8px 0 10px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(21px, 2.5vw, 27px); color: var(--cv-ink); }
+.mel-lt-invite p { margin: 0 0 14px; font-size: 14px; line-height: 1.75; color: var(--cv-muted); text-wrap: pretty; }
+.mel-lt-err { margin-top: 10px; font-size: 12.5px; color: var(--cv-warn); }
+
+@media (max-width: 1020px) {
+  .mel-portrait-constellation { grid-template-columns: 1fr; gap: 14px; }
+  .mel-pc-center { order: -1; }
+  .mel-pc-canvas-wrap { max-width: 340px; }
+  .mel-pc-wing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0; text-align: left; }
+  .mel-pc-wing-l { padding-right: 0; text-align: left; }
+  .mel-pc-wing-r { padding-left: 0; }
+  .mel-pc-wing-l .mel-placard, .mel-pc-wing-r .mel-placard { text-align: left; border-right: 1px solid var(--pl-line) !important; border-left: 2px solid var(--pl-brass) !important; }
+  .mel-pc-wing-l .mel-pl-head { justify-content: flex-start; }
+  .mel-placard::before, .mel-placard::after { display: none; }
+}
+@media (max-width: 860px) {
+  .mel-lt-layout { grid-template-columns: 1fr; }
+  .mel-lt-rail { display: none; }
+  .mel-lt-marg-inline { display: block; }
+}
+@media (max-width: 660px) {
+  .mel-pc-wing, .mel-pf-grid, .mel-pf-pair { grid-template-columns: minmax(0, 1fr); }
+}
 .mel-cv-layout { display: grid; grid-template-columns: minmax(0, 212px) minmax(0, 1fr); gap: 18px; align-items: start; min-width: 0; }
 .mel-cv-rail { position: sticky; top: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .mel-cv-metric { width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--cv-glass); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; min-width: 0; }
@@ -5839,8 +6035,8 @@ body[data-ds-dark-theme] .mel-sketch-canvas { background: #10141b; }
 .mel-cv-preview { padding: 22px 22px 18px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: var(--cv-shadow); min-width: 0; }
 .mel-cv-preview h2 { margin: 0 0 8px; font-size: 20px; overflow-wrap: anywhere; }
 .mel-cv-kicker { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--cv-subtle); margin-bottom: 6px; }
-.mel-cv-mask { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 28px 18px; background: rgba(15,23,42,.62); overflow: auto; --cv-solid: #fff; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --cv-surface: #fff; }
-body[data-ds-dark-theme] .mel-cv-mask { background: rgba(5,7,12,.78); --cv-solid: #171d28; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-line: rgba(255,255,255,.08); --cv-line-strong: rgba(255,255,255,.16); --cv-h: #60a5fa; --cv-a: #a78bfa; --cv-s: #2dd4bf; --cv-surface: #171d28; }
+.mel-cv-mask { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 28px 18px; background: rgba(15,23,42,.62); overflow: auto; --cv-solid: #fff; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-3: #eaeef4; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-accent: #2563eb; --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --pf-accent: #0f766e; --pf-soft: rgba(15,118,110,.10); --pf-line: rgba(15,118,110,.26); }
+body[data-ds-dark-theme] .mel-cv-mask { background: rgba(5,7,12,.78); --cv-solid: #171d28; --cv-surface: #171d28; --cv-2: #1f2735; --cv-3: #273142; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-subtle: #6b7a90; --cv-line: rgba(255,255,255,.08); --cv-line-strong: rgba(255,255,255,.16); --cv-accent: #60a5fa; --cv-h: #60a5fa; --cv-a: #a78bfa; --cv-s: #2dd4bf; --pf-accent: #2dd4bf; --pf-soft: rgba(45,212,191,.13); --pf-line: rgba(45,212,191,.28); }
 .mel-cv-dialog { width: min(720px, 100%); max-height: min(84vh, 840px); display: flex; flex-direction: column; min-width: 0; margin: auto; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.28); overflow: hidden; }
 .mel-cv-top, .mel-cv-bottom { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 18px; background: var(--cv-2); }
 .mel-cv-top { border-bottom: 1px solid var(--cv-line); }
@@ -15168,7 +15364,7 @@ ${markup}
       const states = job?.stages
       if (!states || typeof states !== 'object') return []
       const labels = reviewCopy(lang).domains
-      return [['H', labels[0]], ['A', labels[1]], ['S', labels[2]], ['I', labels[3]], ['summary', t('stageSummary')], ['free', freeLabelsOf(lang).tab]]
+      return [['H', labels[0]], ['A', labels[1]], ['S', labels[2]], ['I', labels[3]], ['summary', t('stageSummary')], ['letter', stageCopy(lang).letterTitle], ['free', freeLabelsOf(lang).tab]]
         .filter(([key]) => states[key] !== undefined)
         .map(([key, label]) => ({ key, label, state: states[key] }))
     }
@@ -15191,15 +15387,15 @@ ${markup}
       S5: 'Was nimmst du auf, und was gibst du zurück?',
     }
     const STAGE_UI = {
-      zh: { steps: [['memory','01','记忆空间','预告'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','公开 · 预告'],['portrait','04','自画像','现有'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，以后只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。现在还没有这封信。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
-      en: { steps: [['memory','01','Memory','Preview'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Public · Preview'],['portrait','04','Self-portrait','Current'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer. It will draw only on your approach, AI behavior, and social interaction, not self-observation. There is no letter yet.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
-      ja: { steps: [['memory','01','記憶空間','予告'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','公開 · 予告'],['portrait','04','自画像','現行'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。まだ手紙はありません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
-      ko: { steps: [['memory','01','기억 공간','예고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','공개 · 예고'],['portrait','04','자화상','현재'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다. 아직 편지가 없습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
-      es: { steps: [['memory','01','Memoria','Avance'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Pública · Avance'],['portrait','04','Autorretrato','Actual'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública. Usará tu manera, la IA y el vínculo social, no la autoobservación. Todavía no existe.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
-      fr: { steps: [['memory','01','Mémoire','Aperçu'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Publique · Aperçu'],['portrait','04','Autoportrait','Actuel'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique. Elle s’appuiera sur votre usage, l’IA et le lien social, pas sur l’observation de soi. Elle n’existe pas encore.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
-      de: { steps: [['memory','01','Erinnerung','Vorschau'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Öffentlich · Vorschau'],['portrait','04','Selbstbild','Bestehend'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht. Er nutzt nur Arbeitsweise, KI-Verhalten und Soziales, nicht die Selbstbeobachtung. Es gibt ihn noch nicht.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
-      ru: { steps: [['memory','01','Память','Анонс'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Открытый слой · Анонс'],['portrait','04','Автопортрет','Как сейчас'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою. Оно опирается на ваш способ, поведение ИИ и социальное, без самонаблюдения. Письма ещё нет.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
-      pt: { steps: [['memory','01','Memória','Prévia'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Pública · Prévia'],['portrait','04','Autorretrato','Atual'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública. Usará seu modo, a IA e o vínculo social, não a auto-observação. Ainda não existe.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
+      zh: { steps: [['memory','01','记忆空间','预告'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','公开 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
+      en: { steps: [['memory','01','Memory','Preview'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Public · Note'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
+      ja: { steps: [['memory','01','記憶空間','予告'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','公開 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
+      ko: { steps: [['memory','01','기억 공간','예고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','공개 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
+      es: { steps: [['memory','01','Memoria','Avance'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Pública · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
+      fr: { steps: [['memory','01','Mémoire','Aperçu'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Publique · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
+      de: { steps: [['memory','01','Erinnerung','Vorschau'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Öffentlich · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
+      ru: { steps: [['memory','01','Память','Анонс'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Открытый · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
+      pt: { steps: [['memory','01','Memória','Prévia'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Pública · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
     }
     function stageCopy(lang) {
       const pack = STAGE_UI[lang2(lang)] || STAGE_UI.en
@@ -15241,7 +15437,7 @@ ${markup}
     function collabAnalysis(m) {
       const body = stripCodeTicks(m?.body || '').trim()
       const event = stripCodeTicks(m?.eventTitle || '').trim()
-      if (event && body.startsWith(event)) return body.slice(event.length).trim()
+      if (event && body.startsWith(event)) return body.slice(event.length).replace(/^[。．.：:]\s*/, '').trim()
       return body
     }
     function evidenceKey(item) {
@@ -15542,86 +15738,282 @@ function hashSketch(seed) {
   return hash >>> 0
 }
 
-function paintSketch(canvas, mesh, { yaw = 0, pitch = 0.1, mode = 'plaster', quick = false, slices = false } = {}) {
-  const ctx = canvas.getContext('2d')
-  const viewW = canvas.clientWidth || 320
-  const viewH = canvas.clientHeight || 280
-  if (!viewW || !viewH || !mesh) return
-  const cap = quick ? 280 : mode === 'plaster' ? 420 : 520
-  const ratio = Math.min(quick ? 0.7 : 1.15, cap / Math.min(viewW, viewH))
-  const w = Math.max(80, Math.round(viewW * ratio))
-  const h = Math.max(80, Math.round(viewH * ratio))
-  if (canvas.width !== w || canvas.height !== h) {
-    canvas.width = w
-    canvas.height = h
-  }
+const SKETCH_RING = Array.from({ length: 12 }, (_, i) => [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)])
+
+function getSketchCloud(mesh, count = 22000) {
+  if (mesh.cloud && mesh.cloud.length === count * 6) return mesh.cloud
   const { q, n, t } = mesh
-  const scale = (Math.min(w, h) / 270)
-  const cx = Math.cos(yaw)
-  const sx = Math.sin(yaw)
-  const cy = Math.cos(pitch)
-  const sy = Math.sin(pitch)
-  if (mode !== 'plaster') {
-    ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.clearRect(0, 0, w, h)
-    ctx.fillStyle = mode === 'night' ? '#0e1218' : '#f4efe4'
-    ctx.fillRect(0, 0, w, h)
-    const ink = mode === 'night' ? '#f0d7a4' : '#2a2620'
+  const fCount = t.length / 3
+  const cdf = new Float64Array(fCount)
+  let area = 0
+  for (let f = 0; f < fCount; f++) {
+    const u = t[f * 3], v = t[f * 3 + 1], w = t[f * 3 + 2]
+    const ax = q[v] - q[u], ay = q[v + 1] - q[u + 1], az = q[v + 2] - q[u + 2]
+    const bx = q[w] - q[u], by = q[w + 1] - q[u + 1], bz = q[w + 2] - q[u + 2]
+    area += Math.hypot(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx)
+    cdf[f] = area
+  }
+  let s = (mesh.vertices * 2654435761) >>> 0 || 12345
+  const rnd = () => ((s = (Math.imul(1664525, s) + 1013904223) >>> 0) / 4294967296)
+  const out = new Float32Array(count * 6)
+  for (let i = 0; i < count; i++) {
+    const target = rnd() * area
+    let lo = 0, hi = fCount - 1
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cdf[m] < target) lo = m + 1; else hi = m }
+    const u = t[lo * 3], v = t[lo * 3 + 1], w = t[lo * 3 + 2]
+    const r1 = Math.sqrt(rnd()), r2 = rnd()
+    const wa = 1 - r1, wb = r1 * (1 - r2), wc = r1 * r2
+    const o = i * 6
+    out[o] = wa * q[u] + wb * q[v] + wc * q[w]
+    out[o + 1] = wa * q[u + 1] + wb * q[v + 1] + wc * q[w + 1]
+    out[o + 2] = wa * q[u + 2] + wb * q[v + 2] + wc * q[w + 2]
+    const nx = wa * n[u] + wb * n[v] + wc * n[w]
+    const ny = wa * n[u + 1] + wb * n[v + 1] + wc * n[w + 1]
+    const nz = wa * n[u + 2] + wb * n[v + 2] + wc * n[w + 2]
+    const nl = Math.hypot(nx, ny, nz) || 1
+    out[o + 3] = nx / nl
+    out[o + 4] = ny / nl
+    out[o + 5] = nz / nl
+  }
+  mesh.cloud = out
+  return out
+}
+
+function rasterizeDepthBuffer(q, t, zw, zh, scale, yaw, pitch, persp) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw)
+  const cp = Math.cos(pitch), sp = Math.sin(pitch)
+  const p = new Float32Array(q.length)
+  for (let i = 0; i < q.length; i += 3) {
+    const a = q[i] * sy + q[i + 2] * cy
+    const rx = q[i] * cy - q[i + 2] * sy
+    const ry = q[i + 1] * cp - a * sp
+    const rz = q[i + 1] * sp + a * cp
+    const f = persp ? (scale * 1100) / (1100 - rz) : scale
+    p[i] = zw / 2 + rx * f
+    p[i + 1] = zh / 2 - ry * f
+    p[i + 2] = rz
+  }
+  const zbuf = new Float32Array(zw * zh).fill(-9999)
+  for (let i = 0; i < t.length; i += 3) {
+    const u = t[i], v = t[i + 1], m = t[i + 2]
+    const x = p[u], y = p[u + 1]
+    const ax = p[v] - x, ay = p[v + 1] - y
+    const bx = p[m] - x, by = p[m + 1] - y
+    const det = ax * by - bx * ay
+    if (Math.abs(det) < 1e-6) continue
+    const x0 = Math.max(0, Math.ceil(x + Math.min(0, ax, bx)))
+    const x1 = Math.min(zw - 1, Math.floor(x + Math.max(0, ax, bx)))
+    const y0 = Math.max(0, Math.ceil(y + Math.min(0, ay, by)))
+    const y1 = Math.min(zh - 1, Math.floor(y + Math.max(0, ay, by)))
+    const zu = p[u + 2], zv = p[v + 2], zm = p[m + 2]
+    for (let yy = y0; yy <= y1; yy++) {
+      const row = yy * zw
+      for (let xx = x0; xx <= x1; xx++) {
+        const s = ((xx - x) * by - (yy - y) * bx) / det
+        const f = ((yy - y) * ax - (xx - x) * ay) / det
+        if (s < 0 || f < 0 || s + f > 1) continue
+        const z = (1 - s - f) * zu + s * zv + f * zm
+        const off = row + xx
+        if (z > zbuf[off]) zbuf[off] = z
+      }
+    }
+  }
+  return zbuf
+}
+
+function isDepthVisible(zbuf, zw, zh, px, py, depth, eps, zUnitScale = 1) {
+  const ix = Math.max(0, Math.min(zw - 1, Math.round(px)))
+  const iy = Math.max(0, Math.min(zh - 1, Math.round(py)))
+  const front = zbuf[iy * zw + ix]
+  if (front < -999) return true
+  return depth >= (front / zUnitScale) - eps
+}
+
+function getSketchSlices(mesh, layers = 26) {
+  if (mesh.sliceCache && mesh.sliceCacheLayers === layers) return mesh.sliceCache
+  const { q, t } = mesh
+  let minY = Infinity, maxY = -Infinity
+  for (let i = 1; i < q.length; i += 3) {
+    if (q[i] < minY) minY = q[i]
+    if (q[i] > maxY) maxY = q[i]
+  }
+  const out = []
+  for (let band = 1; band < layers; band++) {
+    const sy = minY + ((band / layers) * (maxY - minY))
+    const segs = []
+    for (let i = 0; i < t.length; i += 3) {
+      const vs = [t[i], t[i + 1], t[i + 2]]
+      const cr = []
+      for (let e = 0; e < 3; e++) {
+        const a = vs[e], b = vs[(e + 1) % 3]
+        const d1 = q[a + 1] - sy
+        const d2 = q[b + 1] - sy
+        if ((d1 < 0 && d2 > 0) || (d1 > 0 && d2 < 0)) {
+          const tt = d1 / (d1 - d2)
+          cr.push(q[a] + tt * (q[b] - q[a]), q[a + 2] + tt * (q[b + 2] - q[a + 2]))
+        }
+      }
+      if (cr.length === 4) {
+        if (Math.hypot(cr[2] - cr[0], cr[3] - cr[1]) >= 0.75 || segs.length % 12 === 0) {
+          segs.push(cr[0], cr[1], cr[2], cr[3])
+        }
+      }
+    }
+    if (segs.length) out.push({ y: sy, s: Float32Array.from(segs) })
+  }
+  mesh.sliceCache = out
+  mesh.sliceCacheLayers = layers
+  return out
+}
+
+function strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, color, alphaMul = 1, lineWidth = 1, persp = true, zbuf = null, zw = w, zh = h, zUnitScale = 1) {
+  const slices = getSketchSlices(mesh, 26)
+  const cy = Math.cos(yaw), sx = Math.sin(yaw)
+  const cp = Math.cos(pitch), sp = Math.sin(pitch)
+  const kx = zw / w
+  const ky = zh / h
+  const eps = 3.2
+  const bins = [new Path2D(), new Path2D(), new Path2D(), new Path2D()]
+  for (let si = 0; si < slices.length; si++) {
+    const { y, s } = slices[si]
+    for (let i = 0; i < s.length; i += 4) {
+      const x1 = s[i], z1 = s[i + 1], x2 = s[i + 2], z2 = s[i + 3]
+      const rx1 = x1 * cy - z1 * sx, rz1 = x1 * sx + z1 * cy
+      const ry1 = y * cp - rz1 * sp, d1 = y * sp + rz1 * cp
+      const rx2 = x2 * cy - z2 * sx, rz2 = x2 * sx + z2 * cy
+      const ry2 = y * cp - rz2 * sp, d2 = y * sp + rz2 * cp
+      const f1 = persp ? (scale * 1100) / (1100 - d1) : scale
+      const f2 = persp ? (scale * 1100) / (1100 - d2) : scale
+      const px1 = w / 2 + rx1 * f1, py1 = h / 2 - ry1 * f1
+      const px2 = w / 2 + rx2 * f2, py2 = h / 2 - ry2 * f2
+      if (zbuf) {
+        const mx = (px1 + px2) * 0.5, my = (py1 + py2) * 0.5, md = (d1 + d2) * 0.5
+        if (!isDepthVisible(zbuf, zw, zh, mx * kx, my * ky, md, eps, zUnitScale)) continue
+      }
+      const p = bins[Math.min(3, Math.max(0, Math.floor(2 + (d1 + d2) / 65)))]
+      p.moveTo(px1, py1)
+      p.lineTo(px2, py2)
+    }
+  }
+  ctx.save()
+  ctx.strokeStyle = color
+  ctx.lineWidth = lineWidth
+  ctx.lineCap = 'round'
+  const alphas = [0.16, 0.34, 0.64, 0.94]
+  for (let b = 0; b < 4; b++) {
+    ctx.globalAlpha = alphas[b] * alphaMul
+    ctx.stroke(bins[b])
+  }
+  ctx.restore()
+}
+
+function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick = false, slices = false, zoom = 1 } = {}) {
+  const ctx = canvas.getContext('2d')
+  const viewW = canvas.clientWidth || 380
+  const viewH = canvas.clientHeight || 380
+  if (!viewW || !viewH || !mesh) return
+  const safeMode = mode === 'night' ? 'night' : 'plaster'
+  const { q, n, t } = mesh
+  const cy = Math.cos(yaw), sy = Math.sin(yaw)
+  const cp = Math.cos(pitch), sp = Math.sin(pitch)
+
+  if (safeMode === 'night') {
+    const dpr = Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
+    const w = Math.max(80, Math.round(viewW * dpr))
+    const h = Math.max(80, Math.round(viewH * dpr))
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, viewW, viewH)
+    const ink = '#f0d29c'
+    const scale = (Math.min(viewW, viewH) / 276) * zoom
+    const zScaleRatio = Math.min(1, (quick ? 180 : 320) / Math.max(viewW, viewH))
+    const zw = Math.max(120, Math.round(viewW * zScaleRatio))
+    const zh = Math.max(120, Math.round(viewH * zScaleRatio))
+    const zScale = (Math.min(zw, zh) / 276) * zoom
+    const zbuf = rasterizeDepthBuffer(q, t, zw, zh, zScale, yaw, pitch, true)
+    if (slices) {
+      strokeSlices(ctx, mesh, viewW, viewH, scale, yaw, pitch, ink, 0.56, 0.95, true, zbuf, zw, zh, 1)
+    }
+    const pts = getSketchCloud(mesh, quick ? 10000 : 22000)
+    const inv = 1 / Math.hypot(-0.56, 0.62, 0.56)
+    const lx = -0.56 * inv, ly = 0.62 * inv, lz = 0.56 * inv
+    const kx = zw / viewW
+    const ky = zh / viewH
+    const eps = 2.8
+    const bins = Array.from({ length: 10 }, () => new Path2D())
+    const r0 = Math.max(0.45, scale * (quick ? 0.98 : 0.88))
+    for (let i = 0; i < pts.length; i += 6) {
+      const nx0 = pts[i + 3], ny0 = pts[i + 4], nz0 = pts[i + 5]
+      const nx = nx0 * cy - nz0 * sy
+      const nb = nx0 * sy + nz0 * cy
+      const ny = ny0 * cp - nb * sp
+      const nz = ny0 * sp + nb * cp
+      if (nz <= 0.02) continue
+      const x0 = pts[i], y0 = pts[i + 1], z0 = pts[i + 2]
+      const a = x0 * cy - z0 * sy
+      const b = x0 * sy + z0 * cy
+      const c = y0 * cp - b * sp
+      const depth = y0 * sp + b * cp
+      const f = (scale * 1100) / (1100 - depth)
+      const px = viewW / 2 + a * f
+      const py = viewH / 2 - c * f
+      if (!isDepthVisible(zbuf, zw, zh, px * kx, py * ky, depth, eps, 1)) continue
+      const diff = Math.max(0, lx * nx + ly * ny + lz * nz)
+      const rim = Math.max(0, 1 - nz) ** 2.2
+      const val = Math.min(0.999, 0.16 + 0.78 * diff + 0.58 * rim)
+      const k = Math.min(9, Math.floor(val * 10))
+      const r = r0 * (0.80 + 0.36 * val)
+      const path = bins[k]
+      path.moveTo(px + r, py)
+      path.arc(px, py, r, 0, Math.PI * 2)
+    }
     ctx.fillStyle = ink
-    ctx.strokeStyle = ink
-    const step = quick ? 9 : 3
-    const dots = mesh.points || (mesh.points = samplePoints(q, t, mode === 'night' ? 2800 : 4200))
-    for (let i = 0; i < dots.length; i += step) {
-      const x = dots[i]
-      const y = dots[i + 1]
-      const z = dots[i + 2]
-      const a = x * sx + z * cx
-      const px = w / 2 + scale * (x * cx - z * sx)
-      const py = h / 2 - scale * (y * cy - a * sy)
-      ctx.globalAlpha = mode === 'night' ? 0.72 : 0.55
-      ctx.fillRect(px, py, quick ? 1.2 : 1.6, quick ? 1.2 : 1.6)
+    const mul = slices ? 0.82 : 1
+    for (let k = 0; k < 10; k++) {
+      ctx.globalAlpha = (0.09 + k * 0.101) * mul
+      ctx.fill(bins[k])
     }
     ctx.globalAlpha = 1
-    if (slices) strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, mode === 'night')
     return
   }
+
+  const cap = quick ? 340 : 620
+  const ratio = Math.min(quick ? 0.85 : 1.75, cap / Math.min(viewW, viewH))
+  const w = Math.max(80, Math.round(viewW * ratio))
+  const h = Math.max(80, Math.round(viewH * ratio))
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
   const p = new Float32Array(q.length)
   const light = new Float32Array(q.length / 3)
-  const lx = -0.55
+  const scale = (Math.min(w, h) / 270) * zoom
+  const lx = -0.60
   const inv = 1 / Math.hypot(lx, 0.66, 0.5)
   for (let i = 0, v = 0; i < q.length; i += 3, v++) {
-    const a = q[i] * sx + q[i + 2] * cx
-    p[i] = w / 2 + scale * (q[i] * cx - q[i + 2] * sx)
-    p[i + 1] = h / 2 - scale * (q[i + 1] * cy - a * sy)
-    p[i + 2] = scale * (q[i + 1] * sy + a * cy)
-    const nx = n[i] * cx - n[i + 2] * sx
-    const k = n[i] * sx + n[i + 2] * cx
-    const ny = n[i + 1] * cy - k * sy
-    const nz = n[i + 1] * sy + k * cy
+    const a = q[i] * sy + q[i + 2] * cy
+    p[i] = w / 2 + scale * (q[i] * cy - q[i + 2] * sy)
+    p[i + 1] = h / 2 - scale * (q[i + 1] * cp - a * sp)
+    p[i + 2] = scale * (q[i + 1] * sp + a * cp)
+    const nx = n[i] * cy - n[i + 2] * sy
+    const k = n[i] * sy + n[i + 2] * cy
+    const ny = n[i + 1] * cp - k * sp
+    const nz = n[i + 1] * sp + k * cp
     const d = (nx * lx + ny * 0.66 + nz * 0.5) * inv
-    light[v] = 0.34 + 0.62 * Math.pow(Math.max(0, (d + 0.28) / 1.28), 0.8)
+    light[v] = 0.36 + 0.59 * Math.pow(Math.max(0, (d + 0.31) / 1.31), 0.76) + 0.09 * Math.abs(nx) ** 3
   }
   const depth = new Float32Array(w * h).fill(-9999)
   const tone = new Float32Array(w * h)
   for (let i = 0; i < t.length; i += 3) {
-    const u = t[i]
-    const v = t[i + 1]
-    const m = t[i + 2]
-    const x = p[u]
-    const y = p[u + 1]
-    const ax = p[v] - x
-    const ay = p[v + 1] - y
-    const bx = p[m] - x
-    const by = p[m + 1] - y
+    const u = t[i], v = t[i + 1], m = t[i + 2]
+    const x = p[u], y = p[u + 1]
+    const ax = p[v] - x, ay = p[v + 1] - y
+    const bx = p[m] - x, by = p[m + 1] - y
     const det = ax * by - bx * ay
     if (Math.abs(det) < 1e-6) continue
     const x0 = Math.max(0, Math.ceil(x + Math.min(0, ax, bx)))
-    const x1 = Math.min(w - 1, x + Math.max(0, ax, bx))
+    const x1 = Math.min(w - 1, Math.floor(x + Math.max(0, ax, bx)))
     const y0 = Math.max(0, Math.ceil(y + Math.min(0, ay, by)))
-    const y1 = Math.min(h - 1, y + Math.max(0, ay, by))
-    const lu = light[u / 3]
-    const lv = light[v / 3]
-    const lm = light[m / 3]
+    const y1 = Math.min(h - 1, Math.floor(y + Math.max(0, ay, by)))
+    const lu = light[u / 3], lv = light[v / 3], lm = light[m / 3]
     for (let yy = y0; yy <= y1; yy++) {
       for (let xx = x0; xx <= x1; xx++) {
         const s = ((xx - x) * by - (yy - y) * bx) / det
@@ -15635,80 +16027,524 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0.1, mode = 'plaster', qui
       }
     }
   }
+  const doAO = !quick
+  const rays = doAO ? SKETCH_RING.map(([a, b]) => [2, 6, 14, 24].map(d => [Math.round(a * d * scale) + w * Math.round(b * d * scale), d * scale, Math.round(a * d * scale)])) : null
   const image = ctx.createImageData(w, h)
   for (let i = 0; i < depth.length; i++) {
-    if (depth[i] < -999) continue
-    const val = Math.max(0, Math.min(1, tone[i]))
+    const v = depth[i]
+    if (v < -999) continue
+    let ao = 0
+    if (doAO) {
+      const x = i % w
+      for (let j = 0; j < 12; j++) {
+        let hor = 0
+        for (let k = 0; k < 4; k++) {
+          const ray = rays[j][k]
+          const dx = ray[2] + x
+          if (dx < 0 || dx >= w) continue
+          const idx = i + ray[0]
+          if (idx < 0 || idx >= depth.length) continue
+          const dz = depth[idx] - v
+          if (dz > 0 && dz < scale * 65) hor = Math.max(hor, dz / Math.sqrt(ray[1] * ray[1] + dz * dz))
+        }
+        ao += Math.max(0, hor - 0.25)
+      }
+    }
+    const val = Math.max(0, Math.min(1, tone[i] - (doAO ? ao * 0.042 : 0.05)))
     const j = i * 4
-    image.data[j] = 236 * val + 18
-    image.data[j + 1] = 232 * val + 16
-    image.data[j + 2] = 224 * val + 14
+    image.data[j] = 48 + 207 * val
+    image.data[j + 1] = 45 + 205 * val
+    image.data[j + 2] = 41 + 200 * val
     image.data[j + 3] = 255
   }
   ctx.putImageData(image, 0, 0)
-  if (slices) strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, false)
-}
-
-function samplePoints(q, t, count) {
-  const out = new Float32Array(count * 3)
-  const stride = Math.max(3, Math.floor(t.length / count) * 3)
-  let n = 0
-  for (let i = 0; i < t.length && n < count; i += stride) {
-    const u = t[i]
-    out[n * 3] = q[u]
-    out[n * 3 + 1] = q[u + 1]
-    out[n * 3 + 2] = q[u + 2]
-    n++
+  if (slices) {
+    strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, '#33483e', 0.48, Math.max(0.9, w / 540), false, depth, w, h, scale)
   }
-  return out
-}
-
-function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
-  ctx.save()
-  ctx.strokeStyle = night ? 'rgba(240,215,164,.45)' : 'rgba(40,48,42,.35)'
-  ctx.lineWidth = 1
-  ctx.beginPath()
-  const bands = 18
-  let minY = Infinity
-  let maxY = -Infinity
-  for (let i = 1; i < q.length; i += 3) {
-    if (q[i] < minY) minY = q[i]
-    if (q[i] > maxY) maxY = q[i]
-  }
-  const cx = Math.cos(yaw)
-  const sx = Math.sin(yaw)
-  const cy = Math.cos(pitch)
-  const sy = Math.sin(pitch)
-  for (let band = 1; band < bands; band++) {
-    const y = minY + (maxY - minY) * (band / bands)
-    for (let i = 0; i < t.length; i += 12) {
-      const u = t[i]
-      const a = q[u] * sx + q[u + 2] * cx
-      const px = w / 2 + scale * (q[u] * cx - q[u + 2] * sx)
-      const py = h / 2 - scale * (y * cy - a * sy)
-      ctx.moveTo(px - 1.5, py)
-      ctx.lineTo(px + 1.5, py)
-    }
-  }
-  ctx.stroke()
-  ctx.restore()
 }
 
     const SKETCH_UI = {
-      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', plaster: '白石膏', paper: '宣纸', night: '夜色', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。' },
-      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', plaster: 'Plaster', paper: 'Ink', night: 'Night', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.' },
-      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', plaster: '石膏', paper: '紙', night: '夜', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。' },
-      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', plaster: '석고', paper: '먹', night: '밤', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.' },
-      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', plaster: 'Yeso', paper: 'Tinta', night: 'Noche', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.' },
-      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', plaster: 'Plâtre', paper: 'Encre', night: 'Nuit', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.0). La carte est CC BY 4.0.' },
-      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', plaster: 'Gips', paper: 'Tusche', night: 'Nacht', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.0). Die Karte ist CC BY 4.0.' },
-      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', plaster: 'Гипс', paper: 'Тушь', night: 'Ночь', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.0). Карта — CC BY 4.0.' },
-      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', plaster: 'Gesso', paper: 'Tinta', night: 'Noite', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.0). O mapa é CC BY 4.0.' },
+      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', plaster: '白石膏', night: '夜色', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
+      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', plaster: 'Plaster', night: 'Night', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
+      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', plaster: '石膏', night: '夜', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。', closeDetail: '閉じる', dragHint: '360° ドラッグ · ダブルクリックで戻す' },
+      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', plaster: '석고', night: '밤', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.', closeDetail: '닫기', dragHint: '360° 드래그 · 두 번 클릭해 복귀' },
+      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', plaster: 'Yeso', night: 'Noche', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.', closeDetail: 'Cerrar', dragHint: 'Arrastra 360° · Doble clic para volver' },
+      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', plaster: 'Plâtre', night: 'Nuit', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.0). La carte est CC BY 4.0.', closeDetail: 'Fermer', dragHint: 'Glisser 360° · Double-clic pour revenir' },
+      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', plaster: 'Gips', night: 'Nacht', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.0). Die Karte ist CC BY 4.0.', closeDetail: 'Schließen', dragHint: '360° ziehen · Doppelklick zum Zurücksetzen' },
+      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', plaster: 'Гипс', night: 'Ночь', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.0). Карта — CC BY 4.0.', closeDetail: 'Закрыть', dragHint: 'Вращайте 360° · Двойной щелчок — сброс' },
+      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', plaster: 'Gesso', night: 'Noite', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.0). O mapa é CC BY 4.0.', closeDetail: 'Fechar', dragHint: 'Arraste 360° · Clique duplo para voltar' },
     }
     function sketchCopy(lang) { return SKETCH_UI[lang2(lang)] || SKETCH_UI.en }
 
+    const PORTRAIT_UI = {
+      zh: {
+        slots: { aura: '气质 · 像什么', taste: '偏好 · 偏爱', tell: '破绽 · 口头禅', taboo: '雷区 · 忌口', power: '绝活 · 手法', element: '节气 · 气象', compass: '底牌 · 软肋', omen: '签语 · 彩蛋' },
+        badges: { aura: '原型签', taste: '口味签', tell: '习惯签', taboo: '忌口签', power: '绝活签', element: '节气签', compass: '软肋签', omen: '彩蛋签' },
+        persp: { I1: '情绪调节', I2: '学习科学', I3: '动机与好奇', I4: '行为模式', I5: '价值与自我', I6: '节律线索' },
+        caption: n => `旁观侧影 · ${n} 枚展签 · 趣味阅读，点开看依据`,
+        threshold: '↓ 往下 · 客观分析档案',
+        thresholdSub: '上方是带点趣味的博物馆展签；下方回到冷静、可核对的行为与心理分析，点开看完整资料、证据与另一种解释。',
+        openDossier: '查看档案 →',
+        basisTitle: '支撑观察的依据',
+        altTitle: '另一种专业解释',
+        mPersp: '分析视角',
+        mNature: '线索性质',
+        natureSelf: '本人自述线索',
+        natureMulti: '交叉自述线索',
+        altTag: '另一张签',
+        sourceTag: '原话依据',
+        boundary: '边界说明：以上分析基于本段记录中你亲手写下的话，属于行为与认知视角的假设，不是医学或心理诊断。AI 判断并不准确，请以医生诊断为准。',
+      },
+      en: {
+        slots: { aura: 'Aura · Likeness', taste: 'Taste · Drawn to', tell: 'Tell · Habit', taboo: 'Allergy · Hard no', power: 'Craft · Signature', element: 'Climate · Rhythm', compass: 'Anchor · Soft spot', omen: 'Fortune · Footnote' },
+        badges: { aura: 'Archetype', taste: 'Taste', tell: 'Tell', taboo: 'Hard no', power: 'Craft', element: 'Rhythm', compass: 'Soft spot', omen: 'Easter egg' },
+        persp: { I1: 'Emotion regulation', I2: 'Learning science', I3: 'Curiosity & drive', I4: 'Behavioral pattern', I5: 'Values & self-view', I6: 'Schedule clues' },
+        caption: n => `Gallery placards · ${n} notes · Playful read, click for quote`,
+        threshold: '↓ Below · Analytical dossier',
+        thresholdSub: 'Playful museum placards above; calm, evidence-based behavioral & psychological notes below. Click any card for full evidence and an alternative reading.',
+        openDossier: 'Open dossier →',
+        basisTitle: 'Supporting observation',
+        altTitle: 'Alternative interpretation',
+        mPersp: 'Perspective',
+        mNature: 'Basis',
+        natureSelf: 'Self-written clue',
+        natureMulti: 'Cross-referenced clues',
+        altTag: 'Flip side',
+        sourceTag: 'Source quote',
+        boundary: 'Boundary: These notes interpret only what you wrote yourself from behavioral and cognitive perspectives. They are not a medical or clinical diagnosis. Rely on a clinician.',
+      },
+      ja: {
+        slots: { aura: '気配 · たとえ', taste: '好み · ひかれる', tell: 'くせ · 口ぐせ', taboo: '地雷 · 苦手', power: '得意技 · 手口', element: '季候 · リズム', compass: '本心 · やわらかな所', omen: 'みくじ · おまけ' },
+        badges: { aura: '気配', taste: '好み', tell: 'くせ', taboo: '苦手', power: '得意技', element: 'リズム', compass: '本心', omen: 'おまけ' },
+        persp: { I1: '感情調整', I2: '学習科学', I3: '好奇心と動機', I4: '行動パターン', I5: '価値観と自己', I6: '生活リズム' },
+        caption: n => `展示キャプション · ${n} 件 · クリックで出典`,
+        threshold: '↓ 以下 · 客観分析アーカイブ',
+        thresholdSub: '上は少し遊び心のある展示札、下は落ち着いた行動・心理の分析です。開くと根拠と別の解釈を読めます。',
+        openDossier: '詳細を見る →', basisTitle: '判断の根拠', altTitle: '別の専門的解釈', mPersp: '分析視点', mNature: '手がかり', natureSelf: '本人の記述', natureMulti: '複数の記述', altTag: '別の読み方', sourceTag: '出典',
+        boundary: '境界：ご本人の記述に基づく行動・認知面の仮説であり、医療診断ではありません。医師の診断を優先してください。',
+      },
+      ko: {
+        slots: { aura: '기질 · 닮은 결', taste: '취향 · 끌림', tell: '버릇 · 말투', taboo: '지뢰 · 사절', power: '장기 · 손기술', element: '기후 · 리듬', compass: '본심 · 무른 곳', omen: '점괘 · 부록' },
+        badges: { aura: '기질', taste: '취향', tell: '버릇', taboo: '사절', power: '장기', element: '리듬', compass: '본심', omen: '부록' },
+        persp: { I1: '감정 조절', I2: '학습 전략', I3: '호기심·동기', I4: '행동 패턴', I5: '가치·자아', I6: '리듬 단서' },
+        caption: n => `전시 명패 · ${n}개 · 눌러서 근거 보기`,
+        threshold: '↓ 아래 · 객관 분석 아카이브',
+        thresholdSub: '위는 가벼운 관찰 명패이고, 아래는 행동·심리 관점의 차분한 분석입니다. 카드를 누르면 근거와 다른 해석이 열립니다.',
+        openDossier: '자료 보기 →', basisTitle: '근거 관찰', altTitle: '다른 전문 해석', mPersp: '분석 관점', mNature: '단서 성격', natureSelf: '본인 기록', natureMulti: '교차 기록', altTag: '다른 풀이', sourceTag: '원문 근거',
+        boundary: '경계: 직접 쓴 기록에 근거한 가설일 뿐 의학적 진단이 아닙니다. 의사의 진단을 따르세요.',
+      },
+      es: {
+        slots: { aura: 'Aura · Figura', taste: 'Gusto · Afición', tell: 'Tic · Hábito', taboo: 'Alergia · No', power: 'Oficio · Jugada', element: 'Clima · Ritmo', compass: 'Ancla · Punto débil', omen: 'Oráculo · Guiño' },
+        badges: { aura: 'Figura', taste: 'Gusto', tell: 'Hábito', taboo: 'Límite', power: 'Oficio', element: 'Ritmo', compass: 'Ancla', omen: 'Guiño' },
+        persp: { I1: 'Regulación emocional', I2: 'Aprendizaje', I3: 'Curiosidad', I4: 'Patrón conductual', I5: 'Valores y yo', I6: 'Ritmo' },
+        caption: n => `Cartelas de sala · ${n} · Clic para ver la cita`,
+        threshold: '↓ Abajo · Dossier analítico',
+        thresholdSub: 'Arriba, cartelas lúdicas de museo; abajo, análisis conductual y psicológico objetivo. Abre una tarjeta para ver pruebas y otra lectura.',
+        openDossier: 'Ver dossier →', basisTitle: 'Observación base', altTitle: 'Interpretación alternativa', mPersp: 'Perspectiva', mNature: 'Base', natureSelf: 'Texto propio', natureMulti: 'Citas cruzadas', altTag: 'Otra cara', sourceTag: 'Cita',
+        boundary: 'Límite: hipótesis basadas solo en lo que escribiste; no constituyen diagnóstico médico.',
+      },
+      fr: {
+        slots: { aura: 'Aura · Figure', taste: 'Goût · Attrait', tell: 'Tic · Signature', taboo: 'Allergie · Non', power: 'Geste · Art', element: 'Climat · Rythme', compass: 'Ancrage · Point doux', omen: 'Oracle · Clin d’œil' },
+        badges: { aura: 'Figure', taste: 'Goût', tell: 'Tic', taboo: 'Refus', power: 'Art', element: 'Rythme', compass: 'Ancre', omen: 'Bonus' },
+        persp: { I1: 'Régulation émotionnelle', I2: 'Apprentissage', I3: 'Curiosité', I4: 'Comportement', I5: 'Valeurs et soi', I6: 'Rythme' },
+        caption: n => `Cartels de galerie · ${n} · Cliquer pour la citation`,
+        threshold: '↓ Ci-dessous · Dossier analytique',
+        thresholdSub: 'En haut, des cartels ludiques ; en bas, une analyse comportementale et psychologique objective.',
+        openDossier: 'Ouvrir le dossier →', basisTitle: 'Base d’observation', altTitle: 'Autre interprétation', mPersp: 'Angle', mNature: 'Nature', natureSelf: 'Écrit personnel', natureMulti: 'Sources croisées', altTag: 'Revers', sourceTag: 'Citation',
+        boundary: 'Limite : hypothèses tirées de vos seuls écrits, sans valeur de diagnostic médical.',
+      },
+      de: {
+        slots: { aura: 'Aura · Bild', taste: 'Vorliebe · Stil', tell: 'Tick · Muster', taboo: 'No-Go · Grenze', power: 'Griff · Stärke', element: 'Klima · Takt', compass: 'Anker · Punkt', omen: 'Orakel · Notiz' },
+        badges: { aura: 'Bild', taste: 'Stil', tell: 'Tick', taboo: 'Grenze', power: 'Stärke', element: 'Takt', compass: 'Anker', omen: 'Bonus' },
+        persp: { I1: 'Emotionsregulation', I2: 'Lernstrategie', I3: 'Neugier', I4: 'Verhaltensmuster', I5: 'Werte & Selbst', I6: 'Rhythmus' },
+        caption: n => `Ausstellungstafeln · ${n} · Klick für Beleg`,
+        threshold: '↓ Unten · Analytisches Dossier',
+        thresholdSub: 'Oben spielerische Ausstellungstafeln; unten nüchterne verhaltens- und psychologieorientierte Einordnung.',
+        openDossier: 'Dossier öffnen →', basisTitle: 'Grundlage', altTitle: 'Alternative Deutung', mPersp: 'Perspektive', mNature: 'Basis', natureSelf: 'Selbstzeugnis', natureMulti: 'Mehrere Belege', altTag: 'Kehrseite', sourceTag: 'Beleg',
+        boundary: 'Grenze: Hypothesen aus deinen eigenen Texten, keine medizinische Diagnose.',
+      },
+      ru: {
+        slots: { aura: 'Образ · Похожесть', taste: 'Вкус · Тяга', tell: 'Примета · Привычка', taboo: 'Табу · Стоп', power: 'Приём · Почерк', element: 'Климат · Ритм', compass: 'Якорь · Мягкое', omen: 'Знак · Приписка' },
+        badges: { aura: 'Образ', taste: 'Вкус', tell: 'Привычка', taboo: 'Стоп', power: 'Приём', element: 'Ритм', compass: 'Якорь', omen: 'Бонус' },
+        persp: { I1: 'Эмоции', I2: 'Обучение', I3: 'Любопытство', I4: 'Поведение', I5: 'Ценности', I6: 'Ритм' },
+        caption: n => `Музейные таблички · ${n} · Нажмите для цитаты`,
+        threshold: '↓ Ниже · Аналитическое досье',
+        thresholdSub: 'Сверху — лёгкие таблички наблюдения; снизу — спокойный поведенческий и психологический разбор.',
+        openDossier: 'Открыть досье →', basisTitle: 'Основание', altTitle: 'Другая трактовка', mPersp: 'Ракурс', mNature: 'Основа', natureSelf: 'Личная запись', natureMulti: 'Несколько мест', altTag: 'Оборот', sourceTag: 'Цитата',
+        boundary: 'Граница: гипотезы по вашим текстам, не медицинский диагноз.',
+      },
+      pt: {
+        slots: { aura: 'Aura · Figura', taste: 'Gosto · Afeto', tell: 'Sinal · Mania', taboo: 'Alergia · Não', power: 'Ofício · Golpe', element: 'Clima · Ritmo', compass: 'Âncora · Ponto', omen: 'Oráculo · Nota' },
+        badges: { aura: 'Figura', taste: 'Gosto', tell: 'Sinal', taboo: 'Limite', power: 'Ofício', element: 'Ritmo', compass: 'Âncora', omen: 'Bônus' },
+        persp: { I1: 'Regulação emocional', I2: 'Aprendizagem', I3: 'Curiosidade', I4: 'Comportamento', I5: 'Valores e eu', I6: 'Ritmo' },
+        caption: n => `Placas da sala · ${n} · Clique para a citação`,
+        threshold: '↓ Abaixo · Dossiê analítico',
+        thresholdSub: 'Acima, placas lúdicas de museu; abaixo, análise comportamental e psicológica objetiva.',
+        openDossier: 'Abrir dossiê →', basisTitle: 'Base', altTitle: 'Interpretação alternativa', mPersp: 'Perspectiva', mNature: 'Base', natureSelf: 'Escrito próprio', natureMulti: 'Fontes cruzadas', altTag: 'Outro lado', sourceTag: 'Citação',
+        boundary: 'Limite: hipóteses baseadas apenas no que você escreveu; não é diagnóstico médico.',
+      },
+    }
+    function portraitCopy(lang) { return PORTRAIT_UI[lang2(lang)] || PORTRAIT_UI.en }
+
+    const LETTER_UI = {
+      zh: {
+        kicker: '03 · AI 的信', shield: '公开协作层 · 不含自我观察',
+        inviteTitle: '这期还没写那封信',
+        inviteBody: '这是一封半开放式的搭档来信：不套八股提纲，只依据这期的公开协作记录（你的用法 / AI 的表现 / 社会互动），由你当前选中的模型直白写给你的几段话。不会打开「自画像」里的私人观察。',
+        noPublic: '这期没有可用来写信的公开协作记录。',
+        writeBtn: '✦ 写这期 AI 的信', writing: '正在落笔…', rewriteBtn: '换个角度重写',
+        errText: '这次没写成，请稍后重试。', copyBtn: '复制信件', copiedBtn: '已复制',
+        qLabel: '留给你的一句，不催回答',
+        railKicker: '原话旁注',
+        railIdle: '点击信里带底色的短句，这里会翻出对应的公开记录原话与另一种读法。',
+        railPriv: '本封信严格隔离于 04 自画像，可独立分享或留档。',
+        closeNote: '收起', altLabel: '另一种读法',
+        coloTitle: 'AI 落款', roleCollab: '共同参与过协作', roleReviewer: '读档搭档（仅参与复盘）', roleUnknown: '执笔读者',
+        settingToggle: '生成 AI 的信（半开放搭档来信）', settingHint: '默认开启。仅用公开三域记录写一封独立短笺，也可在已有复盘里随时补写。',
+      },
+      en: {
+        kicker: '03 · Letter from AI', shield: 'Public layer · No self-observation',
+        inviteTitle: 'No letter drafted for this review yet',
+        inviteBody: 'A semi-open candid note from a partner: no rigid template, grounded strictly in your public collaboration record (your approach, AI behavior, and social interaction). Written with your currently selected model — self-observation stays untouched.',
+        noPublic: 'There are no public collaboration findings to write from in this review.',
+        writeBtn: '✦ Write this letter', writing: 'Drafting…', rewriteBtn: 'Try another angle',
+        errText: 'Could not draft the letter this time. Try again in a moment.', copyBtn: 'Copy letter', copiedBtn: 'Copied',
+        qLabel: 'One lingering question',
+        railKicker: 'Margin note',
+        railIdle: 'Click any highlighted phrase in the letter to inspect the matching public quote and an alternative reading.',
+        railPriv: 'Strictly separated from Step 04 Self-portrait.',
+        closeNote: 'Close', altLabel: 'Another reading',
+        coloTitle: 'AI signature', roleCollab: 'Collaborator in this log', roleReviewer: 'Archival reader (review only)', roleUnknown: 'Writer',
+        settingToggle: 'Generate AI letter (semi-open partner note)', settingHint: 'On by default. Draws only on public collaboration findings and can also be drafted on demand for older reviews.',
+      },
+      ja: {
+        kicker: '03 · AI の手紙', shield: '公開層 · 自己観察は含まない',
+        inviteTitle: 'この回の手紙はまだありません',
+        inviteBody: '決まりきった枠にとらわれず、公開の協働記録（使い方・AI の振る舞い・社会との関わり）だけを元に書く相棒の手紙です。自己観察は開きません。',
+        noPublic: '手紙に使える公開の協働記録がありません。',
+        writeBtn: '✦ この回の手紙を書く', writing: '執筆中…', rewriteBtn: '別の角度で書き直す',
+        errText: '今回はうまく書けませんでした。もう一度お試しください。', copyBtn: 'コピー', copiedBtn: 'コピー済み',
+        qLabel: '返事を急がない問い', railKicker: '余白のメモ',
+        railIdle: '本文のハイライトを押すと、元の公開引用と別の読み方が開きます。',
+        railPriv: '04 自画像の自己観察とは分離されています。', closeNote: '閉じる', altLabel: '別の読み方',
+        coloTitle: 'AI 署名', roleCollab: '協働に参加', roleReviewer: '記録の読み手', roleUnknown: '執筆者',
+        settingToggle: 'AI の手紙を生成する', settingHint: '既定でオン。公開の協働記録だけを使い、過去の振り返りにも後から書けます。',
+      },
+      ko: {
+        kicker: '03 · AI의 편지', shield: '공개 층 · 자기 관찰 제외',
+        inviteTitle: '아직 이 회차의 편지가 없습니다',
+        inviteBody: '형식에 얽매이지 않고 공개 협업 기록(사용·AI의 모습·사회적 상호작용)만으로 쓰는 파트너의 편지입니다. 자기 관찰은 열지 않습니다.',
+        noPublic: '편지에 쓸 공개 협업 기록이 없습니다.',
+        writeBtn: '✦ 이 편지 쓰기', writing: '작성 중…', rewriteBtn: '다른 각도로 다시 쓰기',
+        errText: '이번에는 작성하지 못했습니다. 잠시 후 다시 시도하세요.', copyBtn: '복사', copiedBtn: '복사됨',
+        qLabel: '답을 재촉하지 않는 질문', railKicker: '여백 메모',
+        railIdle: '밑줄 친 문구를 누르면 실제 공개 원문과 다른 읽기가 열립니다.',
+        railPriv: '04 자화상의 자기 관찰과 엄격히 분리됩니다.', closeNote: '닫기', altLabel: '다른 읽기',
+        coloTitle: 'AI 서명', roleCollab: '협업 참여', roleReviewer: '기록 독자', roleUnknown: '작성자',
+        settingToggle: 'AI의 편지 생성', settingHint: '기본 켜짐. 공개 협업 기록만 사용하며 기존 복기에서도 나중에 쓸 수 있습니다.',
+      },
+      es: {
+        kicker: '03 · Carta de la IA', shield: 'Capa pública · Sin autoobservación',
+        inviteTitle: 'Aún no hay carta para esta revisión',
+        inviteBody: 'Una nota semiabierta de compañero basada solo en tus registros públicos de colaboración. Nunca abre la autoobservación.',
+        noPublic: 'No hay hallazgos públicos para escribir esta carta.',
+        writeBtn: '✦ Escribir esta carta', writing: 'Escribiendo…', rewriteBtn: 'Otro ángulo',
+        errText: 'No se pudo escribir ahora. Inténtalo de nuevo.', copyBtn: 'Copiar carta', copiedBtn: 'Copiado',
+        qLabel: 'Una pregunta abierta', railKicker: 'Nota al margen',
+        railIdle: 'Haz clic en una frase subrayada para ver la cita pública y otra lectura.',
+        railPriv: 'Separada de la autoobservación del paso 04.', closeNote: 'Cerrar', altLabel: 'Otra lectura',
+        coloTitle: 'Firma de la IA', roleCollab: 'Colaborador', roleReviewer: 'Lector del archivo', roleUnknown: 'Autor',
+        settingToggle: 'Generar carta de la IA', settingHint: 'Activado por defecto. Solo usa hallazgos públicos.',
+      },
+      fr: {
+        kicker: '03 · Lettre de l’IA', shield: 'Couche publique · Sans observation de soi',
+        inviteTitle: 'Aucune lettre pour cette revue',
+        inviteBody: 'Une lettre semi-ouverte fondée uniquement sur les observations publiques de collaboration. Jamais sur l’observation de soi.',
+        noPublic: 'Aucune observation publique disponible.',
+        writeBtn: '✦ Écrire cette lettre', writing: 'Rédaction…', rewriteBtn: 'Un autre angle',
+        errText: 'Impossible de rédiger maintenant. Réessayez.', copyBtn: 'Copier', copiedBtn: 'Copié',
+        qLabel: 'Une question ouverte', railKicker: 'Note en marge',
+        railIdle: 'Cliquez sur une phrase soulignée pour voir la citation et une autre lecture.',
+        railPriv: 'Séparée de l’observation de soi (étape 04).', closeNote: 'Fermer', altLabel: 'Autre lecture',
+        coloTitle: 'Signature IA', roleCollab: 'Collaborateur', roleReviewer: 'Lecteur', roleUnknown: 'Auteur',
+        settingToggle: 'Générer la lettre de l’IA', settingHint: 'Activé par défaut. Couche publique uniquement.',
+      },
+      de: {
+        kicker: '03 · Brief der KI', shield: 'Öffentlich · Ohne Selbstbeobachtung',
+        inviteTitle: 'Noch kein Brief für diese Nachlese',
+        inviteBody: 'Ein halboffener Brief aus Partnersicht — nur aus den öffentlichen Befunden zur Zusammenarbeit, ohne Selbstbeobachtung.',
+        noPublic: 'Keine öffentlichen Befunde vorhanden.',
+        writeBtn: '✦ Brief schreiben', writing: 'Schreibt…', rewriteBtn: 'Anderer Blickwinkel',
+        errText: 'Der Brief konnte nicht erstellt werden. Bitte erneut versuchen.', copyBtn: 'Brief kopieren', copiedBtn: 'Kopiert',
+        qLabel: 'Eine offene Frage', railKicker: 'Randnotiz',
+        railIdle: 'Klicke auf eine markierte Stelle, um das Originalzitat und eine zweite Lesart zu sehen.',
+        railPriv: 'Strikt getrennt von Schritt 04.', closeNote: 'Schließen', altLabel: 'Andere Lesart',
+        coloTitle: 'KI-Signatur', roleCollab: 'Mitwirkend', roleReviewer: 'Archivleser', roleUnknown: 'Autor',
+        settingToggle: 'Brief der KI erstellen', settingHint: 'Standardmäßig aktiv. Nur öffentliche Daten.',
+      },
+      ru: {
+        kicker: '03 · Письмо ИИ', shield: 'Открытый слой · Без самонаблюдения',
+        inviteTitle: 'Письмо ещё не написано',
+        inviteBody: 'Полуоткрытое письмо от партнёра только по открытым наблюдениям о совместной работе, без самонаблюдения.',
+        noPublic: 'Нет открытых наблюдений для письма.',
+        writeBtn: '✦ Написать письмо', writing: 'Пишет…', rewriteBtn: 'Другой угол',
+        errText: 'Не удалось написать письмо. Попробуйте позже.', copyBtn: 'Копировать', copiedBtn: 'Скопировано',
+        qLabel: 'Открытый вопрос', railKicker: 'Заметка на полях',
+        railIdle: 'Нажмите на выделенную фразу, чтобы открыть цитату и другое чтение.',
+        railPriv: 'Отделено от шага 04.', closeNote: 'Закрыть', altLabel: 'Другой взгляд',
+        coloTitle: 'Подпись ИИ', roleCollab: 'Участник', roleReviewer: 'Читатель архива', roleUnknown: 'Автор',
+        settingToggle: 'Создавать письмо ИИ', settingHint: 'Включено по умолчанию. Только открытый слой.',
+      },
+      pt: {
+        kicker: '03 · Carta da IA', shield: 'Camada pública · Sem auto-observação',
+        inviteTitle: 'Ainda não há carta para esta revisão',
+        inviteBody: 'Uma carta semiaberta de parceria baseada apenas nos achados públicos de colaboração, sem auto-observação.',
+        noPublic: 'Sem achados públicos para escrever.',
+        writeBtn: '✦ Escrever carta', writing: 'Escrevendo…', rewriteBtn: 'Outro ângulo',
+        errText: 'Não foi possível escrever agora. Tente novamente.', copyBtn: 'Copiar', copiedBtn: 'Copiado',
+        qLabel: 'Uma pergunta em aberto', railKicker: 'Nota de margem',
+        railIdle: 'Clique em uma frase destacada para ver a citação e outra leitura.',
+        railPriv: 'Separada do passo 04.', closeNote: 'Fechar', altLabel: 'Outra leitura',
+        coloTitle: 'Assinatura IA', roleCollab: 'Colaborador', roleReviewer: 'Leitor', roleUnknown: 'Autor',
+        settingToggle: 'Gerar carta da IA', settingHint: 'Ativo por padrão. Apenas camada pública.',
+      },
+    }
+    function letterCopy(lang) { return LETTER_UI[lang2(lang)] || LETTER_UI.en }
+
+    function deriveMuseumPlacards(review, iCards, lang) {
+      const slotOrder = ['aura', 'taste', 'tell', 'taboo', 'power', 'element', 'compass', 'omen']
+      const stored = Array.isArray(review?.portraitTraits) ? review.portraitTraits.filter(x => x && x.title && x.blurb) : []
+      if (stored.length) {
+        return stored.slice(0, 8).map((item, idx) => ({
+          key: 'pt-' + idx,
+          slot: slotOrder.includes(item.slot) ? item.slot : slotOrder[idx % slotOrder.length],
+          badge: stripCodeTicks(item.badge || ''),
+          title: stripCodeTicks(item.title || ''),
+          blurb: stripCodeTicks(item.blurb || ''),
+          altRead: stripCodeTicks(item.altRead || ''),
+          evidence: Array.isArray(item.evidence) ? item.evidence : [],
+        }))
+      }
+      // Graceful fallback for older reports without portraitTraits: project domain I cards into museum placards without inventing facts.
+      const dimToSlot = dim => {
+        const d = String(dim || '').toUpperCase()
+        if (d.startsWith('I3')) return 'taste'
+        if (d.startsWith('I4.1') || d.startsWith('I4.2')) return 'power'
+        if (d.startsWith('I4.3')) return 'tell'
+        if (d.startsWith('I1.1') || d.startsWith('I1.2')) return 'element'
+        if (d.startsWith('I5.1')) return 'compass'
+        if (d.startsWith('I5.2')) return 'aura'
+        if (d.startsWith('I1.3') || d.startsWith('I6.1')) return 'taboo'
+        return 'omen'
+      }
+      const used = new Set()
+      return (iCards || []).slice(0, 8).map((m, idx) => {
+        let slot = dimToSlot(m.dimension)
+        if (used.has(slot)) slot = slotOrder.find(s => !used.has(s)) || slotOrder[idx % slotOrder.length]
+        used.add(slot)
+        const raw = stripCodeTicks(m.shareLine || m.judgment || collabAnalysis(m) || '')
+        const blurb = [...raw].slice(0, 56).join('') + ([...raw].length > 56 ? '…' : '')
+        return {
+          key: 'pfb-' + idx,
+          slot,
+          badge: '',
+          title: stripCodeTicks(m.title || ''),
+          blurb,
+          altRead: stripCodeTicks(m.counterHypothesis || '').slice(0, 64),
+          evidence: Array.isArray(m.evidence) ? m.evidence : [],
+        }
+      })
+    }
+
+    function letterPlainForCopy(letter) {
+      if (!letter || typeof letter !== 'object') return ''
+      const out = []
+      if (letter.title) out.push(letter.title)
+      if (letter.dateLine) out.push(letter.dateLine)
+      if (letter.salutation) out.push('', letter.salutation)
+      for (const b of (letter.blocks || [])) {
+        if (b.kind === 'h') out.push('', b.text)
+        else if (b.kind === 'p') out.push('', b.text)
+        else if (b.kind === 'quote') out.push('', '“' + b.text + '”' + (b.note ? ' — ' + b.note : ''))
+        else if (b.kind === 'aside') out.push('', b.text)
+        else if (b.kind === 'divider') out.push('', '· · ·')
+        else if (b.kind === 'list') out.push('', ...(b.items || []).map(x => '• ' + x))
+      }
+      if (letter.closingQuestion) out.push('', letter.closingQuestion)
+      if (letter.signoff) out.push('', '— ' + letter.signoff)
+      if (letter.ps) out.push('', 'P.S. ' + letter.ps)
+      return out.join('\n').trim()
+    }
+
+    function renderAnnotatedLine(text, highlights, activeIdx, onPick) {
+      const list = Array.isArray(highlights) ? highlights : []
+      if (!text || !list.length) return text
+      const hits = []
+      list.forEach((hl, idx) => {
+        if (!hl?.phrase) return
+        const pos = text.indexOf(hl.phrase)
+        if (pos >= 0) hits.push({ pos, end: pos + hl.phrase.length, idx, hl })
+      })
+      if (!hits.length) return text
+      hits.sort((a, b) => a.pos - b.pos || b.end - a.end)
+      const nodes = []
+      let cursor = 0
+      for (const hit of hits) {
+        if (hit.pos < cursor) continue
+        if (hit.pos > cursor) nodes.push(text.slice(cursor, hit.pos))
+        const on = activeIdx === hit.idx
+        nodes.push(h('button', {
+          key: 'hl-' + hit.idx + '-' + hit.pos,
+          type: 'button',
+          className: 'mel-lt-hl' + (on ? ' is-on' : ''),
+          'aria-pressed': on,
+          onClick: () => onPick(on ? -1 : hit.idx),
+        }, hit.hl.phrase, h('sup', { 'aria-hidden': true }, String(hit.idx + 1))))
+        cursor = hit.end
+      }
+      if (cursor < text.length) nodes.push(text.slice(cursor))
+      return nodes
+    }
+
+    function renderAiLetterSurface({ review, groups, lang, onAiLetter, onCopy, copiedKey, letterState, onWriteLetter, activeHl, onPickHl }) {
+      const lui = letterCopy(lang)
+      const letter = review?.aiLetter && (Array.isArray(review.aiLetter.blocks) && review.aiLetter.blocks.length || review.aiLetter.body)
+        ? review.aiLetter
+        : null
+      const hasPublic = Boolean(groups.H.length || groups.A.length || groups.S.length)
+      if (!letter) {
+        return h('section', { className: 'mel-lt-invite', id: 'mel-panel-L', role: 'tabpanel', 'aria-labelledby': 'mel-step-letter' },
+          h('div', { className: 'mel-lt-top' },
+            h('span', { className: 'mel-lt-kicker' }, lui.kicker),
+            h('span', { className: 'mel-lt-shield' }, lui.shield)),
+          h('h2', null, lui.inviteTitle),
+          h('p', null, hasPublic ? lui.inviteBody : lui.noPublic),
+          hasPublic ? h('div', { className: 'mel-lt-actions' },
+            h('button', {
+              type: 'button', className: 'mel-lt-btn is-primary', disabled: letterState.busy,
+              onClick: onWriteLetter,
+            }, letterState.busy ? lui.writing : lui.writeBtn)) : null,
+          letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null)
+      }
+      const blocks = Array.isArray(letter.blocks) && letter.blocks.length
+        ? letter.blocks
+        : String(letter.body || '').split(/\n{2,}/).filter(Boolean).map(text => ({ kind: 'p', text }))
+      const hls = Array.isArray(letter.highlights) ? letter.highlights : []
+      const activeObj = activeHl >= 0 && activeHl < hls.length ? hls[activeHl] : null
+      const inlineNote = hlIdx => {
+        if (activeHl !== hlIdx || !activeObj) return null
+        return h('aside', { className: 'mel-lt-marg mel-lt-marg-inline' },
+          h('div', { className: 'mel-lt-marg-head' },
+            h('small', null, lui.railKicker + ' · ' + (hlIdx + 1)),
+            h('button', { type: 'button', className: 'mel-cv-link', onClick: () => onPickHl(-1) }, lui.closeNote)),
+          activeObj.where ? h('span', { className: 'mel-lt-marg-where' }, activeObj.where) : null,
+          h('q', null, activeObj.quote),
+          activeObj.alt ? h('p', null, lui.altLabel + '：' + activeObj.alt) : null)
+      }
+      const colo = letter.colophon
+      const roleText = colo?.writerRole === 'collaborator' ? lui.roleCollab : colo?.writerRole === 'reviewer-only' ? lui.roleReviewer : lui.roleUnknown
+      return h('div', { className: 'mel-lt-layout', id: 'mel-panel-L', role: 'tabpanel', 'aria-labelledby': 'mel-step-letter' },
+        h('article', { className: 'mel-lt-sheet' },
+          h('div', { className: 'mel-lt-top' },
+            h('span', { className: 'mel-lt-kicker' }, lui.kicker),
+            h('span', { className: 'mel-lt-shield' }, lui.shield),
+            letter.toneTag ? h('span', { className: 'mel-lt-tone' }, letter.toneTag) : null),
+          letter.title ? h('h2', { className: 'mel-lt-title' }, letter.title) : null,
+          letter.dateLine ? h('p', { className: 'mel-lt-date' }, letter.dateLine) : null,
+          letter.salutation ? h('p', { className: 'mel-lt-sal' }, letter.salutation) : null,
+          h('div', { className: 'mel-lt-prose' },
+            ...blocks.map((b, bi) => {
+              if (b.kind === 'divider') return h('div', { key: 'ltb-' + bi, className: 'mel-lt-div', 'aria-hidden': true }, '· · ·')
+              if (b.kind === 'h') return h('h3', { key: 'ltb-' + bi, className: 'mel-lt-h' }, b.text)
+              if (b.kind === 'aside') {
+                const hasAsideHl = activeObj && b.text && b.text.includes(activeObj.phrase)
+                return h(React.Fragment, { key: 'ltb-' + bi },
+                  h('aside', { className: 'mel-lt-aside' }, renderAnnotatedLine(b.text, hls, activeHl, onPickHl)),
+                  hasAsideHl ? inlineNote(activeHl) : null)
+              }
+              if (b.kind === 'quote') return h('blockquote', { key: 'ltb-' + bi, className: 'mel-lt-quote' },
+                h('p', null, b.text),
+                b.note ? h('small', null, b.note) : null)
+              if (b.kind === 'list') return h('ul', { key: 'ltb-' + bi, className: 'mel-lt-list' },
+                ...(b.items || []).map((item, ii) => h('li', { key: ii }, item)))
+              const hasActiveInside = activeObj && b.text && b.text.includes(activeObj.phrase)
+              return h(React.Fragment, { key: 'ltb-' + bi },
+                h('p', { className: 'mel-lt-p' }, renderAnnotatedLine(b.text, hls, activeHl, onPickHl)),
+                hasActiveInside ? inlineNote(activeHl) : null)
+            })),
+          letter.closingQuestion ? h('div', { className: 'mel-lt-qbox' },
+            h('small', null, lui.qLabel),
+            h('p', null, letter.closingQuestion)) : null,
+          letter.signoff ? h('div', { className: 'mel-lt-sign' }, h('b', null, '— ' + letter.signoff)) : null,
+          letter.ps ? h('div', { className: 'mel-lt-ps' }, h('strong', null, 'P.S. '), letter.ps) : null,
+          colo ? h('footer', { className: 'mel-lt-colo' },
+            h('strong', null, lui.coloTitle),
+            colo.displayName || colo.modelId ? h('span', null, colo.displayName || colo.modelId) : null,
+            colo.modelId && colo.modelId !== colo.displayName ? h('span', null, colo.modelId) : null,
+            h('span', null, roleText),
+            colo.generatedAt ? h('span', null, colo.generatedAt) : null) : null,
+          h('div', { className: 'mel-lt-actions' },
+            h('button', { type: 'button', className: 'mel-lt-btn', onClick: () => onCopy('ai-letter', letterPlainForCopy(letter)) }, copiedKey === 'ai-letter' ? '✓ ' + lui.copiedBtn : lui.copyBtn),
+            hasPublic && onAiLetter ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: letterState.busy, onClick: onWriteLetter }, letterState.busy ? lui.writing : lui.rewriteBtn) : null),
+          letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null),
+        h('aside', { className: 'mel-lt-rail' },
+          activeObj
+            ? h('div', { className: 'mel-lt-marg' },
+                h('div', { className: 'mel-lt-marg-head' },
+                  h('small', null, lui.railKicker + ' · ' + (activeHl + 1)),
+                  h('button', { type: 'button', className: 'mel-cv-link', onClick: () => onPickHl(-1) }, lui.closeNote)),
+                activeObj.where ? h('span', { className: 'mel-lt-marg-where' }, activeObj.where) : null,
+                h('q', null, activeObj.quote),
+                activeObj.alt ? h('p', null, lui.altLabel + '：' + activeObj.alt) : null)
+            : h('div', { className: 'mel-lt-marg is-idle' },
+                h('div', { className: 'mel-lt-marg-head' }, h('small', null, lui.railKicker)),
+                h('p', null, lui.railIdle),
+                h('p', { style: { marginTop: 10, fontSize: 11.5, opacity: 0.85 } }, lui.railPriv))))
+    }
+
+    function renderPortraitDialog(m, index, total, lang, ui, pui, ctx) {
+      const code = String(m.dimension || '').toUpperCase().match(/^I[1-6](?:\.\d+)?/)?.[0] || 'I'
+      const parent = code.slice(0, 2)
+      const persp = stripCodeTicks(m.perspective || '') || pui.persp[parent] || ui.dom?.I || code
+      const title = stripCodeTicks(m.title || '')
+      const analysis = collabAnalysis(m)
+      const evidence = Array.isArray(m.evidence) ? m.evidence : []
+      const mechanism = stripCodeTicks(m.mechanism || '')
+      const judgment = stripCodeTicks(m.judgment || '')
+      const counter = stripCodeTicks(m.counterHypothesis || '')
+      const signals = Array.isArray(m.signals) ? m.signals.filter(Boolean) : []
+      const ask = stripCodeTicks(m.ask || '')
+      return h('div', { className: 'mel-cv-mask', onClick: ctx.onClose },
+        h('div', { className: 'mel-cv-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, onClick: event => event.stopPropagation() },
+          h('div', { className: 'mel-cv-top' },
+            h('span', { className: 'mel-pf-code' }, code + ' · ' + persp),
+            h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onClose }, ui.close)),
+          h('div', { className: 'mel-cv-scroll' },
+            h('div', { className: 'mel-cv-meta' },
+              h('div', null, h('small', null, pui.mPersp), h('b', null, persp)),
+              h('div', null, h('small', null, ui.mEv), h('b', null, evidence.length <= 1 ? ui.evSingle : ui.evMulti(evidence.length))),
+              h('div', null, h('small', null, pui.mNature), h('b', null, evidence.length >= 2 ? pui.natureMulti : pui.natureSelf))),
+            h('h2', null, title),
+            signals.length ? h('div', { className: 'mel-pf-signals' }, ...signals.map((sig, i) => h('span', { key: i, className: 'mel-pf-sig' }, stripCodeTicks(sig)))) : null,
+            analysis ? h('p', { className: 'mel-cv-body' }, analysis) : null,
+            (judgment || counter) ? h('div', { className: 'mel-pf-pair' },
+              judgment ? h('div', { className: 'mel-pf-box' }, h('small', null, pui.basisTitle), h('p', null, judgment)) : null,
+              counter ? h('div', { className: 'mel-pf-box is-alt' }, h('small', null, pui.altTitle), h('p', null, counter)) : null) : null,
+            renderQuoteBlock(evidence, ui, ctx),
+            mechanism ? h('div', null,
+              h('button', { type: 'button', className: 'mel-cv-link', 'aria-expanded': ctx.mechOpen, onClick: ctx.onToggleMech }, ui.foldMech),
+              ctx.mechOpen ? h('p', { className: 'mel-cv-body' }, mechanism) : null) : null,
+            ask ? h('div', { className: 'mel-lt-qbox', style: { marginTop: 0 } }, h('small', null, ui.askTitle), h('p', null, ask)) : null,
+            h('p', { className: 'mel-pf-disclaimer' }, pui.boundary)),
+          h('div', { className: 'mel-cv-bottom' },
+            h('span', null, (index + 1) + ' / ' + total),
+            h('div', { className: 'mel-cv-nav' },
+              h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onPrev }, ui.prev),
+              h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onNext }, ui.next)))))
+    }
+
 const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩萨头像", "englishTitle": "Head of Bodhisattva Avalokiteshvara", "museum": "Cleveland Museum of Art", "accession": "1985.31", "license": "CC0 1.0", "file": "avalokiteshvara.mesh.gz", "yaw0Degrees": -18, "frontOffsetDegrees": 0}, {"id": "lady-crane-squirrel", "name": "仕女与鹤、松鼠", "englishTitle": "Female Figure with Crane and Squirrel", "museum": "Cleveland Museum of Art", "accession": "1964.240", "license": "CC0 1.0", "file": "lady-crane-squirrel.mesh.gz", "yaw0Degrees": -15, "frontOffsetDegrees": 0}, {"id": "seated-buddha", "name": "佛坐像（平安时代）", "englishTitle": "Seated Buddha (sculpture)", "museum": "Cleveland Museum of Art", "accession": "1973.85.a", "license": "CC0 1.0", "file": "seated-buddha.mesh.gz", "yaw0Degrees": 21, "frontOffsetDegrees": 0}, {"id": "aphrodite", "name": "阿芙罗狄忒头像", "englishTitle": "Head of Aphrodite", "museum": "Cleveland Museum of Art", "accession": "1926.53", "license": "CC0 1.0", "file": "aphrodite.mesh.gz", "yaw0Degrees": -29, "frontOffsetDegrees": 0}, {"id": "apollo", "name": "阿波罗头像", "englishTitle": "Head of Apollo", "museum": "Cleveland Museum of Art", "accession": "2023.108", "license": "CC0 1.0", "file": "apollo.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "octavia", "name": "奥克塔维娅皇后胸像", "englishTitle": "Portrait Bust of the Empress Claudia Octavia", "museum": "Cleveland Museum of Art", "accession": "1925.943", "license": "CC0 1.0", "file": "octavia.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "maitreya", "name": "弥勒菩萨半跏思惟像", "englishTitle": "Buddha of the Future (Miroku Bosatsu)", "museum": "Cleveland Museum of Art", "accession": "1950.86", "license": "CC0 1.0", "file": "maitreya.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "blue-crown", "name": "蓝冠阿蒙霍特普三世", "englishTitle": "Head of Amenhotep III Wearing the Blue Crown", "museum": "Cleveland Museum of Art", "accession": "1952.513", "license": "CC0 1.0", "file": "blue-crown.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "eleven-guanyin", "name": "十一面观音", "englishTitle": "Eleven-Headed Guanyin", "museum": "Cleveland Museum of Art", "accession": "1981.53", "license": "CC0 1.0", "file": "eleven-guanyin.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "bolo-ram", "name": "公羊面具", "englishTitle": "Ram Mask (Bolo)", "museum": "Cleveland Museum of Art", "accession": "2016.56", "license": "CC0 1.0", "file": "bolo-ram.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "jaina-warrior", "name": "戴可卸头饰的武士俑", "englishTitle": "Warrior Figurine with Removable Headdress", "museum": "Cleveland Museum of Art", "accession": "1963.93", "license": "CC0 1.0", "file": "jaina-warrior.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "chola-ganesha", "name": "象头神伽内舍", "englishTitle": "Ganesha", "museum": "Cleveland Museum of Art", "accession": "1970.62", "license": "CC0 1.0", "file": "chola-ganesha.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "gigaku-boy", "name": "伎乐面具 · 波斯少年", "englishTitle": "Gigaku Mask of Young Persian Boy (Taikōji)", "museum": "Cleveland Museum of Art", "accession": "1949.158", "license": "CC0 1.0", "file": "gigaku-boy.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "hittite-priest", "name": "祭司王或神祇", "englishTitle": "Priest-King or Deity", "museum": "Cleveland Museum of Art", "accession": "1971.45", "license": "CC0 1.0", "file": "hittite-priest.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "senufo-mother", "name": "哺乳的母亲与孩子", "englishTitle": "Nursing Woman with Child", "museum": "Cleveland Museum of Art", "accession": "1961.198", "license": "CC0 1.0", "file": "senufo-mother.mesh.gz", "yaw0Degrees": -60, "frontOffsetDegrees": -60}, {"id": "animal-helmet", "name": "戴兽盔的人头像", "englishTitle": "Head with Animal Helmet", "museum": "Cleveland Museum of Art", "accession": "1990.237", "license": "CC0 1.0", "file": "animal-helmet.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "he-xiangu", "name": "何仙姑", "englishTitle": "Figure of Daoist Immortal He Xiangu", "museum": "Cleveland Museum of Art", "accession": "1976.60.a", "license": "CC0 1.0", "file": "he-xiangu.mesh.gz", "yaw0Degrees": 90, "frontOffsetDegrees": 90}, {"id": "angkor-deva", "name": "吴哥天神巨头像", "englishTitle": "Colossal Head of a Deva", "museum": "Cleveland Museum of Art", "accession": "2011.147", "license": "CC0 1.0", "file": "angkor-deva.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "vespasian", "name": "韦斯帕芗皇帝头像", "englishTitle": "Portrait Head of Emperor Vespasian", "museum": "Cleveland Museum of Art", "accession": "1929.998", "license": "CC0 1.0", "file": "vespasian.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "cosmic-buddha", "name": "宇宙大佛（毗卢遮那佛）", "englishTitle": "Cosmic Buddha", "museum": "Smithsonian · Freer Gallery", "accession": "d8c62be8", "license": "CC0 1.0", "file": "cosmic-buddha.mesh.gz", "yaw0Degrees": 140, "frontOffsetDegrees": 140}, {"id": "winged-monster", "name": "响堂山跪姿翼兽", "englishTitle": "Kneeling winged monster", "museum": "Smithsonian · Freer Gallery", "accession": "F1916.345", "license": "CC0 1.0", "file": "winged-monster.mesh.gz", "yaw0Degrees": -18, "frontOffsetDegrees": -18}, {"id": "dancer", "name": "舞者素瓷像", "englishTitle": "Figure of a Dancer", "museum": "Smithsonian Institution", "accession": "1910-41-1", "license": "CC0 1.0", "file": "dancer.mesh.gz", "yaw0Degrees": 26, "frontOffsetDegrees": 0}, {"id": "girl-skating", "name": "溜冰少女", "englishTitle": "Girl Skating", "museum": "Smithsonian American Art Museum", "accession": "2011.29", "license": "CC0 1.0", "file": "girl-skating.mesh.gz", "yaw0Degrees": 135, "frontOffsetDegrees": 135}, {"id": "lincoln-hand", "name": "林肯右手石膏模", "englishTitle": "Abraham Lincoln (right hand cast)", "museum": "National Portrait Gallery", "accession": "NPG.71.6", "license": "CC0 1.0", "file": "lincoln-hand.mesh.gz", "yaw0Degrees": -90, "frontOffsetDegrees": -90}, {"id": "helen-waterston", "name": "海伦·沃特斯顿胸像", "englishTitle": "Helen Ruthven Waterston", "museum": "Smithsonian American Art Museum", "accession": "1983.95.181", "license": "CC0 1.0", "file": "helen-waterston.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "untitled-woman-child", "name": "无题（母与子）", "englishTitle": "Untitled (Woman and Child)", "museum": "Smithsonian American Art Museum", "accession": "2004.20", "license": "CC0 1.0", "file": "untitled-woman-child.mesh.gz", "yaw0Degrees": 60, "frontOffsetDegrees": 60}, {"id": "old-arrow-maker", "name": "制箭老人", "englishTitle": "The Old Arrow Maker", "museum": "Smithsonian American Art Museum", "accession": "SAAM", "license": "CC0 1.0", "file": "old-arrow-maker.mesh.gz", "yaw0Degrees": 20, "frontOffsetDegrees": 20}]
-    function SketchStand({ reviewId, statueId: savedId, seed, lang, onStatue, onCredits }) {
+    function SketchStand({ reviewId, statueId: savedId, seed, lang, onStatue, onCredits, leftWing = null, rightWing = null, centerFooter = null }) {
       const ui = sketchCopy(lang)
       const canvasRef = useRef(null)
       const drag = useRef(null)
@@ -15716,7 +16552,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const [mesh, setMesh] = useState(null)
       const [meshNote, setMeshNote] = useState('')
       const [yaw, setYaw] = useState(0)
-      const [pitch, setPitch] = useState(0.12)
+      const [pitch, setPitch] = useState(0)
       const [mode, setMode] = useState('')
       const [slices, setSlices] = useState(false)
       const [stroke, setStroke] = useState(0)
@@ -15727,7 +16563,8 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const stored = items.some(item => item.id === savedId) ? savedId : ''
       const statueId = stored || (items.length ? items[hashSketch(seed) % items.length].id : '')
       const statue = items.find(item => item.id === statueId) || null
-      const liveMode = pickedMode && mode ? mode : (dark ? 'night' : (hashSketch(seed + ':tone') % 2 ? 'paper' : 'plaster'))
+      const liveMode = pickedMode && (mode === 'plaster' || mode === 'night') ? mode : (dark ? 'night' : 'plaster')
+      const needsMat = (liveMode === 'night' && !dark) ? 'night' : ''
 
       useEffect(() => {
         let stop = false
@@ -15756,12 +16593,19 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       }, [mesh, yaw, pitch, liveMode, slices, stroke, statue?.id])
 
       const yaw0 = (statue?.yaw0Degrees || 0) * Math.PI / 180
-      useEffect(() => { setYaw(yaw0); setPitch(0.12) }, [statue?.id])
+      useEffect(() => { setYaw(yaw0); setPitch(slices ? 0.18 : 0) }, [statue?.id])
       const turn = (face) => {
         const front = (statue?.frontOffsetDegrees || 0) * Math.PI / 180
         const map = { front, side: front + Math.PI / 2, back: front + Math.PI }
         setYaw(map[face] ?? yaw0)
-        setPitch(0.12)
+        setPitch(slices ? 0.18 : 0)
+      }
+      const toggleSlices = () => {
+        setSlices(value => {
+          const next = !value
+          if (next && Math.abs(pitch) < 0.08) setPitch(0.18)
+          return next
+        })
       }
       const swap = async () => {
         if (!items.length || busy) return
@@ -15774,39 +16618,58 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         } catch {}
         setBusy(false)
       }
-      if (!catalog) return h('section', { className: 'mel-sketch' }, h('p', { className: 'mel-cv-summary' }, ui.loading))
-      if (!statue) return h('section', { className: 'mel-sketch' }, h('p', { className: 'mel-cv-summary' }, ui.missing))
-      return h('section', { className: 'mel-sketch' },
-        h('div', { className: 'mel-sketch-head' },
-          h('div', null, h('div', { className: 'mel-cv-kicker' }, ui.kicker), h('h2', null, statue.name)),
-          h('button', { type: 'button', className: 'mel-btn', onClick: onCredits }, ui.source)),
-        h('p', { className: 'mel-cv-summary' }, statue.englishTitle + ' · ' + statue.museum),
-        h('canvas', {
-          ref: canvasRef, className: 'mel-sketch-canvas', width: 640, height: 460,
-          onPointerDown: event => { drag.current = { x: event.clientX, y: event.clientY, yaw, pitch }; event.currentTarget.setPointerCapture?.(event.pointerId) },
-          onPointerMove: event => {
-            if (!drag.current) return
-            setYaw(drag.current.yaw + (event.clientX - drag.current.x) * 0.01)
-            setPitch(Math.max(-0.6, Math.min(0.8, drag.current.pitch + (event.clientY - drag.current.y) * 0.008)))
-          },
-          onPointerUp: () => { drag.current = null; setStroke(value => value + 1) },
-          onDoubleClick: () => turn('front'),
-        }),
-        meshNote ? h('p', { className: 'mel-cv-summary' }, meshNote) : null,
-        h('div', { className: 'mel-sketch-tools' },
-          [['plaster', ui.plaster], ['paper', ui.paper], ['night', ui.night]].map(([id, label]) => h('button', {
-            key: id, type: 'button', className: 'mel-step-pill', 'aria-pressed': liveMode === id,
-            onClick: () => { setPickedMode(true); setMode(id) },
-          }, label)),
-          h('button', { type: 'button', className: 'mel-step-pill', 'aria-pressed': slices, onClick: () => setSlices(value => !value) }, ui.slices),
-          h('button', { type: 'button', className: 'mel-btn', onClick: () => turn('front') }, ui.front),
-          h('button', { type: 'button', className: 'mel-btn', onClick: () => turn('side') }, ui.side),
-          h('button', { type: 'button', className: 'mel-btn', onClick: () => turn('back') }, ui.back),
-          h('button', { type: 'button', className: 'mel-btn', onClick: () => { setYaw(yaw0); setPitch(0.12) } }, ui.reset),
-          h('button', { type: 'button', className: 'mel-btn', disabled: busy, onClick: swap }, ui.swap)))
+
+      const center = !catalog
+        ? h('div', { className: 'mel-pc-center' }, h('p', { className: 'mel-cv-summary' }, ui.loading))
+        : !statue
+          ? h('div', { className: 'mel-pc-center' }, h('p', { className: 'mel-cv-summary' }, ui.missing))
+          : h('div', { className: 'mel-pc-center' },
+              h('div', { className: 'mel-pc-head' },
+                h('span', { className: 'mel-pc-kicker' }, ui.kicker),
+                h('h2', { className: 'mel-pc-title' }, statue.name),
+                h('p', { className: 'mel-pc-sub' },
+                  statue.englishTitle + ' · ' + statue.museum,
+                  ' ',
+                  h('button', { type: 'button', className: 'mel-pc-source', onClick: onCredits }, ui.source))),
+              h('div', { className: 'mel-pc-canvas-wrap' + (needsMat ? ' mat-' + needsMat : '') },
+                h('canvas', {
+                  ref: canvasRef, className: 'mel-sketch-canvas', width: 520, height: 520,
+                  tabIndex: 0, 'aria-label': ui.dragHint || ui.kicker,
+                  onPointerDown: event => {
+                    drag.current = { x: event.clientX, y: event.clientY, yaw, pitch }
+                    event.currentTarget.setPointerCapture?.(event.pointerId)
+                  },
+                  onPointerMove: event => {
+                    if (!drag.current) return
+                    setYaw(drag.current.yaw - (event.clientX - drag.current.x) * 0.011)
+                    setPitch(Math.max(-0.65, Math.min(0.85, drag.current.pitch + (event.clientY - drag.current.y) * 0.009)))
+                  },
+                  onPointerUp: () => { drag.current = null; setStroke(value => value + 1) },
+                  onPointerCancel: () => { drag.current = null; setStroke(value => value + 1) },
+                  onDoubleClick: () => turn('front'),
+                })),
+              meshNote ? h('p', { className: 'mel-cv-summary' }, meshNote) : null,
+              h('div', { className: 'mel-sketch-tools' },
+                [['plaster', ui.plaster], ['night', ui.night]].map(([id, label]) => h('button', {
+                  key: id, type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': liveMode === id,
+                  onClick: () => { setPickedMode(true); setMode(id) },
+                }, label)),
+                h('button', { type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': slices, onClick: toggleSlices }, ui.slices)),
+              h('div', { className: 'mel-sketch-tools mel-sketch-angles' },
+                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => turn('front') }, ui.front),
+                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => turn('side') }, ui.side),
+                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => turn('back') }, ui.back),
+                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => { setYaw(yaw0); setPitch(slices ? 0.18 : 0) } }, ui.reset),
+                h('button', { type: 'button', className: 'mel-sk-act', disabled: busy, onClick: swap }, ui.swap)),
+              centerFooter)
+
+      return h('section', { className: 'mel-portrait-constellation' },
+        leftWing,
+        center,
+        rightWing)
     }
 
-    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onCredits }) {
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onAiLetter, onCredits }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
@@ -15857,20 +16720,21 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const tabGroup = groups[tab] || []
       const positions = new Map(tabGroup.map((m, i) => [m, i]))
       const [expandedCard, setExpandedCard] = useState(null)
-      const [sealed, setSealed] = useState(true)
+      const [activePlacard, setActivePlacard] = useState('')
+      const [activeHl, setActiveHl] = useState(-1)
+      const [letterState, setLetterState] = useState({ busy: false, error: false, detail: '' })
       const [showAll, setShowAll] = useState(false)
       const [dirFilter, setDirFilter] = useState(null)
       const archLabels = archiveLabelsFor(lang)
-      const DEFAULT_CARD_CAP = 4
       const filteredGroup = dirFilter
         ? tabGroup.filter(item => new RegExp('^' + dirFilter + '(?:[^0-9]|$)', 'i').test(item.dimension || ''))
         : tabGroup
-      const visible = (dirFilter || showAll) ? filteredGroup : filteredGroup.slice(0, DEFAULT_CARD_CAP)
-      const hiddenCount = Math.max(0, filteredGroup.length - visible.length)
       useEffect(() => {
         setStep(initialStep)
-        setSealed(true)
         setExpandedCard(null)
+        setActivePlacard('')
+        setActiveHl(-1)
+        setLetterState({ busy: false, error: false, detail: '' })
         setShowAll(false)
         setDirFilter(null)
         setMetric('all')
@@ -15891,23 +16755,37 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const [confirmDel, setConfirmDel] = useState(false)
       useEffect(() => {
         if (shareOpen) {
-          setSealed(true)
           setExpandedCard(null)
+          setModalKey(null)
         }
       }, [shareOpen])
       const [hideProjects, setHideProjects] = useState(Boolean(shareDefaults.shareHideProjects))
 
       const chooseStep = next => {
         setFx({ d: next, n: fx.n + 1, dir: 'r' })
-        if (next !== step) setSealed(true)
         setStep(next)
         setExpandedCard(null)
+        setActivePlacard('')
+        setActiveHl(-1)
         setShowAll(false)
         setDirFilter(null)
         setCopied(false)
         setModalKey(null)
         setShowRest(false)
         setMetric('all')
+      }
+      const writeAiLetterNow = async () => {
+        if (letterState.busy || !meta.id) return
+        setLetterState({ busy: true, error: false, detail: '' })
+        try {
+          const res = await api('/review/letter', { id: meta.id, lang })
+          if (!res?.aiLetter) throw new Error('bad-output')
+          setActiveHl(-1)
+          onAiLetter?.(res.aiLetter)
+          setLetterState({ busy: false, error: false, detail: '' })
+        } catch (err) {
+          setLetterState({ busy: false, error: true, detail: String(err?.code || err?.message || '').slice(0, 60) })
+        }
       }
       useEffect(() => {
         if (!modalKey) return undefined
@@ -15992,11 +16870,96 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
 
       let panel
       let collabDialog = null
-      if (step === 'memory' || step === 'letter') {
+      let portraitConstellation = null
+      const pui = portraitCopy(lang)
+      if (step === 'portrait') {
+        const placards = deriveMuseumPlacards(review, groups.I, lang)
+        const leftItems = placards.filter((_, i) => i % 2 === 0)
+        const rightItems = placards.filter((_, i) => i % 2 === 1)
+        const makePlacard = (item, idx) => {
+          const active = activePlacard === item.key
+          const slotLabel = pui.slots[item.slot] || pui.slots.omen
+          const badge = item.badge || pui.badges[item.slot] || ''
+          const ev = item.evidence?.[0]
+          return h('button', {
+            key: item.key,
+            type: 'button',
+            className: 'mel-placard' + (active ? ' is-active' : ''),
+            'aria-expanded': active,
+            onClick: () => setActivePlacard(prev => prev === item.key ? '' : item.key),
+          },
+            h('div', { className: 'mel-pl-head' },
+              h('span', { className: 'mel-pl-no' }, 'NO.' + String(idx + 1).padStart(2, '0')),
+              h('span', { className: 'mel-pl-slot' }, slotLabel),
+              badge ? h('span', { className: 'mel-pl-badge' }, badge) : null),
+            h('span', { className: 'mel-pl-t' }, item.title),
+            item.blurb ? h('p', { className: 'mel-pl-p' }, item.blurb) : null,
+            active && (ev?.quote || item.altRead) ? h('div', { className: 'mel-pl-foot' },
+              ev?.quote ? h('p', { className: 'mel-pl-quote' }, pui.sourceTag + '：「' + stripCodeTicks(ev.quote) + '」') : null,
+              ev?.where ? h('span', { className: 'mel-pl-where' }, ev.where) : null,
+              item.altRead ? h('p', { className: 'mel-pl-alt' }, pui.altTag + '：' + item.altRead) : null) : null)
+        }
+        const leftWing = leftItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-l' }, ...leftItems.map((item, i) => makePlacard(item, i * 2))) : null
+        const rightWing = rightItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-r' }, ...rightItems.map((item, i) => makePlacard(item, i * 2 + 1))) : null
+        const centerFooter = placards.length
+          ? h('p', { className: 'mel-pc-caption' }, pui.caption(placards.length))
+          : h('p', { className: 'mel-pc-empty' }, t('emptyI'))
+        portraitConstellation = h(SketchStand, {
+          reviewId: review?.meta?.id || '',
+          statueId: review?.statueId || '',
+          seed: review?.meta?.id || review?.meta?.createdAt || 'melete',
+          lang,
+          onStatue,
+          onCredits,
+          leftWing,
+          rightWing,
+          centerFooter,
+        })
+        const dossierList = filteredGroup.map((m, i) => ({ id: 'I-' + (positions.get(m) ?? i), m }))
+        pageRef.current = dossierList
+        const activeEntry = dossierList.find(entry => entry.id === modalKey) || null
+        if (activeEntry) {
+          collabDialog = renderPortraitDialog(activeEntry.m, dossierList.indexOf(activeEntry), dossierList.length, lang, ui, pui, collabCtx)
+        }
+        panel = h('div', { id: 'mel-panel-I', role: 'tabpanel', 'aria-labelledby': 'mel-step-portrait' },
+          dossierList.length
+            ? h('div', { className: 'mel-pf-grid' }, ...dossierList.map(({ id, m }) => {
+                const code = String(m.dimension || '').toUpperCase().match(/^I[1-6](?:\.\d+)?/)?.[0] || 'I'
+                const parent = code.slice(0, 2)
+                const persp = stripCodeTicks(m.perspective || '') || pui.persp[parent] || ''
+                const summary = stripCodeTicks(m.judgment || collabAnalysis(m) || m.body || '')
+                const evCount = Array.isArray(m.evidence) ? m.evidence.length : 0
+                const signals = Array.isArray(m.signals) ? m.signals.filter(Boolean).slice(0, 3) : []
+                return h('article', {
+                  key: id,
+                  id: 'mel-observation-I-' + (positions.get(m) ?? id),
+                  className: 'mel-pf-card',
+                  role: 'button',
+                  tabIndex: 0,
+                  onClick: () => openCard(id),
+                  onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCard(id) } },
+                },
+                  h('div', { className: 'mel-pf-eyebrow' },
+                    h('span', { className: 'mel-pf-code' }, code + (shapeTagFor(m.dimension, lang) ? ' · ' + shapeTagFor(m.dimension, lang) : '')),
+                    persp ? h('span', { className: 'mel-pf-persp' }, persp) : null),
+                  h('h3', null, stripCodeTicks(m.title || '')),
+                  summary ? h('p', { className: 'mel-pf-summary' }, summary) : null,
+                  signals.length ? h('div', { className: 'mel-pf-signals' }, ...signals.map((sig, si) => h('span', { key: si, className: 'mel-pf-sig' }, stripCodeTicks(sig)))) : null,
+                  h('div', { className: 'mel-pf-foot' },
+                    h('span', null, evCount ? ui.count(evCount) : ''),
+                    h('b', null, pui.openDossier)))
+              }))
+            : (!placards.length ? null : h('p', { className: 'mel-cv-summary' }, t('emptyI'))))
+      } else if (step === 'letter') {
+        panel = renderAiLetterSurface({
+          review, groups, lang, onAiLetter, onCopy: copyTip, copiedKey: tipCopied,
+          letterState, onWriteLetter: writeAiLetterNow, activeHl, onPickHl: setActiveHl,
+        })
+      } else if (step === 'memory') {
         panel = h('section', { className: 'mel-cv-preview' },
-          h('div', { className: 'mel-cv-kicker' }, step === 'letter' ? ui.letterTitle : ui.memoryTitle),
-          h('h2', null, step === 'letter' ? ui.letterTitle : ui.memoryTitle),
-          h('p', { className: 'mel-cv-body' }, step === 'letter' ? ui.letterBody : ui.memoryBody))
+          h('div', { className: 'mel-cv-kicker' }, ui.memoryTitle),
+          h('h2', null, ui.memoryTitle),
+          h('p', { className: 'mel-cv-body' }, ui.memoryBody))
       } else if (step === 'collab') {
         const collabView = renderCollabSurface({ ...collabCtx, recentUpdate: null })
         panel = collabView.layout
@@ -16015,65 +16978,19 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
               h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
               freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
               h('p', { className: 'mel-free-attr' }, freeLabels.attr))
-      } else if (step === 'portrait' && sealed && groups.I.length) {
-        panel = h("div", {
-          id: "mel-panel-I",
-          role: "tabpanel",
-          "aria-labelledby": "mel-tab-I",
-          className: "mel-card mel-envelope",
-          tabIndex: 0,
-          "aria-label": t("letterTitle"),
-          "aria-describedby": "mel-envelope-hint",
-          onClick: () => setSealed(false),
-          onKeyDown: e => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault()
-              setSealed(false)
-            }
-          },
-        },
-        h("div", { key: `w${sealTap}`, className: `mel-wax${sealTap ? " mel-wobble" : ""}`, "aria-hidden": true }, WAX_GLYPH[style] || "Ψ"),
-        h("h2", null, t("letterTitle")),
-        h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelopeHintFor(lang)))
-      } else if (step === 'portrait' && !tabGroup.length) {
-        panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}`, className: "mel-card mel-empty" }, t(`empty${tab}`))
-      } else if (step === 'portrait') {
-        panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}` },
-          h('div', { className: 'mel-bento' }, ...visible.map((m, i, cards) => {
-            const basePosition = i === 0 ? 'lead' : cards.length % 2 === 0 && i === cards.length - 1 ? 'tail' : 'regular'
-            const position = (m.judgment || m.counterHypothesis) ? basePosition : 'regular'
-            const expanded = expandedCard?.m === m
-            return h(Mirror, {
-              m, idx: i, seed, region, lang, style, t, reportId: meta.id, modern,
-              onEvidence: (card, focusWhere) => setExpandedCard({ m: card, focusWhere }),
-              onToggle: card => setExpandedCard(prev => prev?.m === card ? null : { m: card }),
-              expanded, focusWhere: expanded ? expandedCard.focusWhere : undefined,
-              onClose: () => setExpandedCard(null),
-              reviewerModel: meta.by || '',
-              cardId: `mel-observation-${tab}-${positions.get(m)}`, key: positions.get(m),
-              position,
-            })
-          })),
-          !dirFilter && tabGroup.length > DEFAULT_CARD_CAP
-            ? h('div', { className: 'mel-archive-wrap' },
-                h('button', {
-                  type: 'button',
-                  className: 'mel-archive-toggle',
-                  'aria-expanded': showAll,
-                  onClick: () => setShowAll(v => !v),
-                }, showAll ? archLabels.hide : archLabels.show(hiddenCount)))
-            : null)
       } else {
         panel = h('section', { className: 'mel-cv-preview' }, h('p', { className: 'mel-cv-body' }, ui.emptyFree))
       }
 
       const extras = []
       const toolboxCard = step === 'collab' && meta.toolbox && meta.toolbox.caps ? h(ToolboxCard, { tb: meta.toolbox, t, key: "toolbox" }) : null
-      const privateClosed = step === 'portrait' && sealed
       const isFreeTab = step === 'free'
       const directionNames = isFreeTab ? [] : (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
       const methodBank = DIRECTION_METHODS[lang === 'zh' ? 'zh' : 'en']
-      const directions = step === 'portrait' && !sealed ? h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
+      const portraitThreshold = step === 'portrait' && groups.I.length ? h('div', { className: 'mel-pf-threshold' },
+        h('span', { className: 'mel-pf-kicker' }, pui.threshold),
+        h('p', { className: 'mel-pf-sub' }, pui.thresholdSub)) : null
+      const directions = step === 'portrait' && groups.I.length ? h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
         ...directionNames.map((label, i) => {
           const code = tab + (i + 1)
           const re = new RegExp('^' + code + '(?:[^0-9]|$)', 'i')
@@ -16084,16 +17001,17 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
             onJump: () => {
               if (!coveredCount) return
               setExpandedCard(null)
+              setModalKey(null)
               setDirFilter(prev => prev === code ? null : code)
             },
           })
         }),
         dirFilter
-          ? h('button', { type: 'button', className: 'mel-dir-reset', onClick: () => { setDirFilter(null); setExpandedCard(null) } }, archLabels.reset)
+          ? h('button', { type: 'button', className: 'mel-dir-reset', onClick: () => { setDirFilter(null); setExpandedCard(null); setModalKey(null) } }, archLabels.reset)
           : h('span', { className: 'mel-dir-hint' }, archLabels.dirHint)) : null
       const advice = step === 'portrait' && Array.isArray(review.advice?.I) ? review.advice.I : []
       const note = tab === 'A' && ai.note_to_ai
-      if (step === 'portrait' && !sealed && (modern || advice.length || note)) {
+      if (step === 'portrait' && groups.I.length && (modern || advice.length || note)) {
         const oddAdvice = advice.length % 2 === 1
         extras.push(h('section', { className: 'mel-card mel-domain-advice', key: 'advice' },
           h('div', { className: 'mel-advice-head' },
@@ -16118,7 +17036,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           tab === 'I' ? h('p', { className: 'mel-advice-medical' }, copy.medical) : null))
       }
 
-      const chapterQuestion = step === 'portrait' && !sealed ? review.chapterQuestions?.I : ''
+      const chapterQuestion = step === 'portrait' && groups.I.length ? review.chapterQuestions?.I : ''
       const domainQuestion = chapterQuestion ? h('div', { className: 'mel-card mel-qcard' },
         h('div', { className: 'mel-kicker' }, t('question')), h('h2', null, chapterQuestion)) : null
       const codaText = typeof review.coda === "string" ? review.coda.trim() : ""
@@ -16204,8 +17122,9 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       return h(React.Fragment, null,
         h('div', { className: 'mel-stage', lang },
         steps,
-        step === 'portrait' ? h(SketchStand, { reviewId: review?.meta?.id || '', statueId: review?.statueId || '', seed: review?.meta?.id || review?.meta?.createdAt || 'melete', lang, onStatue, onCredits }) : null,
-        h('section', { className: 'mel-card mel-cover mel-cover-v2' },
+        portraitConstellation,
+        portraitThreshold,
+        step !== 'portrait' && step !== 'letter' ? h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
           h('h2', { className: 'mel-cover-title' }, review.title),
@@ -16217,7 +17136,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           h('button', { type: 'button', className: 'mel-scope-link', onClick: () => {
             scopeRef.current.open = true
             jump('mel-review-scope')
-          } }, copy.scope)),
+          } }, copy.scope)) : null,
         directions,
         h('div', { key: `p${step}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
         intentExperiment, domainQuestion, step === 'collab' ? recentUpdate : null, codaBlock,
@@ -17353,7 +18272,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           setNotice('')
           setCancelling(false)
           try {
-            await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: true, freeReview: settings.enableFreeReview !== false, freeReviewMode: settings.freeReviewMode === 'flagship' ? 'flagship' : 'balanced',
+            await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: true, freeReview: settings.enableFreeReview !== false, aiLetter: settings.enableAiLetter !== false, freeReviewMode: settings.freeReviewMode === 'flagship' ? 'flagship' : 'balanced',
               ...(selectedModel ? { model: selectedModel } : {}),
               ...(state?.edition === 'Magpie' ? { sources: settings.agents, provider: settings.provider } : {}) })
             setState(s => (s ? { ...s, job: { state: 'reading' } } : s))
@@ -17515,7 +18434,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   ]
                 })(),
                 h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis')))
-            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
+            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onAiLetter: aiLetter => setReview(prev => prev ? { ...prev, aiLetter } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
@@ -17581,6 +18500,13 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                     h('li', null, freeLabelsOf(lang).privacyLine1),
                     h('li', null, freeLabelsOf(lang).privacyLine2),
                     h('li', null, freeLabelsOf(lang).privacyLine3))) : null),
+              h('div', { className: 'mel-hr' }),
+              h('label', null, letterCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')),
+              h('div', null,
+                h('label', { className: 'mel-proj-toggle', style: { margin: 0 } },
+                  h('input', { type: 'checkbox', checked: settings.enableAiLetter !== false, onChange: e => saveSetting({ enableAiLetter: e.target.checked }) }),
+                  h('span', null, letterCopy(lang).settingToggle)),
+                h('p', { className: 'mel-sub', style: { margin: '6px 0 0' } }, letterCopy(lang).settingHint)),
               h('div', { className: 'mel-hr' }),
               h('label', null, isZh ? '隐私与分享默认' : 'Privacy & sharing defaults'),
               h('div', { className: 'mel-share-defaults' },

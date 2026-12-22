@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { freeReviewPlainText, normalizeFreeReview } from './free-review.mjs'
+import { aiLetterPlainText } from './ai-letter.js'
 
 const LENS_FILE = join(dirname(fileURLToPath(import.meta.url)), '..', 'lens', 'lens-for-chat.md')
 
@@ -335,9 +336,17 @@ export function toMarkdown(review) {
     if (review.share.closing) out.push(`- 落款：${review.share.closing}`)
     out.push('')
   }
+  if (review.aiLetter) {
+    const letterText = aiLetterPlainText(review.aiLetter)
+    if (letterText) out.push('', '## AI 的信 / Letter from AI', '', letterText, '')
+  }
   out.push('---', `✉ 自己 · ${meta.lens}`)
-  if (review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
-    out.push('', '## 自我观察 / Self-observation', '', ...(review.self || []).map(mirrorMd))
+  if (review.portraitTraits?.length || review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
+    out.push('', '## 自我观察 / Self-observation', '')
+    if (Array.isArray(review.portraitTraits) && review.portraitTraits.length) {
+      out.push('### 观展侧影 / Portrait placards', '', ...review.portraitTraits.map(tr => `- **${tr.title}**（${tr.slot}）：${tr.blurb}${tr.altRead ? ' / ' + tr.altRead : ''}`), '')
+    }
+    out.push(...(review.self || []).map(mirrorMd))
     if (review.self_letter) out.push(review.self_letter, '')
     for (const item of review.advice?.I || []) out.push(item.title ? '### ' + item.title : '', item.body, '')
     if (review.chapterQuestions?.I) out.push(review.chapterQuestions.I, '')
