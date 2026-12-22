@@ -7,6 +7,7 @@
 - Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.
 - L’autoportrait a un atelier au-dessus de la lettre, avec une sculpture du domaine public. En clair, plâtre ou encre reste choisi pour cette revue ; en sombre, c’est la lueur nocturne. La lettre reste fermée en dessous.
 - Les cartes de collaboration sont opaques : le dessin de fond ne transparaît plus.
+- Ouvrir une carte couvre l’écran et centre la note. La note de l’étiquette se ferme quand le pointeur part. Merci à Clever530 pour ce signalement.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

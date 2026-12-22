@@ -7,6 +7,7 @@
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet solid edge in both light and dark.
 - Self-portrait now has a sketch stand above the letter, with one public-domain sculpture. Light mode keeps plaster or ink for that review; dark mode uses the night glow. The letter stays sealed underneath.
 - Collaboration cards are now solid, so the background drawing no longer shows through.
+- Opening a collaboration card now covers the screen and centers the note. The dimension note closes when the pointer leaves. Thanks to Clever530 for reporting the note.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

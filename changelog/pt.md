@@ -7,6 +7,7 @@
 - Os cinco passos já não mostram a borda branca do botão do sistema. No claro e no escuro, os cartões e a capa usam uma borda sólida e discreta.
 - O autorretrato tem agora um ateliê por cima da carta, com uma escultura de domínio público. No claro fica gesso ou tinta nessa revisão; no escuro usa o brilho noturno. A carta continua fechada por baixo.
 - Os cartões da colaboração ficaram opacos: o desenho de fundo já não aparece por trás.
+- Ao abrir um cartão, a nota cobre o ecrã e fica ao centro. A nota da etiqueta fecha-se quando o ponteiro sai. Obrigado ao Clever530 por apontar isto.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

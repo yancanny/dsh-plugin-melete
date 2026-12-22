@@ -7,6 +7,7 @@
 - Los cinco pasos ya no muestran el borde blanco del botón del sistema. En claro y oscuro, las tarjetas y la portada usan un borde sólido y suave.
 - El autorretrato tiene ahora un taller encima de la carta, con una escultura de dominio público. En claro se queda en yeso o tinta para esa revisión; en oscuro usa el brillo nocturno. La carta sigue cerrada debajo.
 - Las tarjetas de la colaboración son opacas: el dibujo de fondo ya no se transparenta.
+- Al abrir una tarjeta, la nota cubre la pantalla y queda centrada. La nota de la etiqueta se cierra al salir el puntero. Gracias a Clever530 por señalar esto último.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

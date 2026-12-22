@@ -9,6 +9,8 @@
 - 协作复盘的五步胶囊不再带系统按钮的白边。浅色和深色下，卡片与封面都改用不透明的浅边，避免发白的描边。
 - 第四步「自画像」上方增加写生台，放一尊公有领域塑像。浅色在白石膏和宣纸之间按这一期固定抽一个，深色用夜色微光。信封仍在下面，默认合上。
 - 协作复盘的卡片改成实色，底图线条不再透出来。
+- 点开协作卡后，说明窗盖住整个画面并居中，不再停在页面下半截，底图也不会从窗里透出来。
+- 维度标签的说明在鼠标离开后会自己收起。感谢 Clever530 指出这个问题。
 
 ### English
 
@@ -17,6 +19,8 @@
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet opaque edge in both light and dark.
 - Step 04, Self-portrait, now has a sketch stand above the letter, with one public-domain sculpture. Light mode keeps either plaster or ink for that review; dark mode uses the night glow. The letter stays underneath, sealed by default.
 - Collaboration cards are now solid, so the background drawing no longer shows through.
+- Opening a collaboration card now covers the screen and centers the note. The background drawing no longer shows through the window.
+- The dimension note closes when the pointer leaves the label. Thanks to Clever530 for reporting this.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

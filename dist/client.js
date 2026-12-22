@@ -8,6 +8,11 @@ window.__ModuleLoader__.load({
     const React = require('react')
     const h = React.createElement
     const { useState, useEffect, useRef, useSyncExternalStore, useMemo, useLayoutEffect } = React
+    const mountLayer = node => {
+      if (!node) return null
+      if (typeof document !== 'undefined' && document.body && typeof React.createPortal === 'function') return React.createPortal(node, document.body)
+      return node
+    }
 
     const PANEL_ID = 'melete'
     const NS = 'melete'
@@ -5834,8 +5839,9 @@ body[data-ds-dark-theme] .mel-sketch-canvas { background: #10141b; }
 .mel-cv-preview { padding: 22px 22px 18px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: var(--cv-shadow); min-width: 0; }
 .mel-cv-preview h2 { margin: 0 0 8px; font-size: 20px; overflow-wrap: anywhere; }
 .mel-cv-kicker { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--cv-subtle); margin-bottom: 6px; }
-.mel-cv-mask { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(15,23,42,.42); max-width: 100vw; overflow: hidden; }
-.mel-cv-dialog { width: min(720px, 100%); max-height: min(89vh, 840px); display: flex; flex-direction: column; min-width: 0; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: 22px; box-shadow: 0 32px 84px rgba(15,23,42,.2); overflow: hidden; }
+.mel-cv-mask { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 28px 18px; background: rgba(15,23,42,.62); overflow: auto; --cv-solid: #fff; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --cv-surface: #fff; }
+body[data-ds-dark-theme] .mel-cv-mask { background: rgba(5,7,12,.78); --cv-solid: #171d28; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-line: rgba(255,255,255,.08); --cv-line-strong: rgba(255,255,255,.16); --cv-h: #60a5fa; --cv-a: #a78bfa; --cv-s: #2dd4bf; --cv-surface: #171d28; }
+.mel-cv-dialog { width: min(720px, 100%); max-height: min(84vh, 840px); display: flex; flex-direction: column; min-width: 0; margin: auto; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.28); overflow: hidden; }
 .mel-cv-top, .mel-cv-bottom { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 18px; background: var(--cv-2); }
 .mel-cv-top { border-bottom: 1px solid var(--cv-line); }
 .mel-cv-bottom { border-top: 1px solid var(--cv-line); }
@@ -5865,7 +5871,8 @@ body[data-ds-dark-theme] .mel-sketch-canvas { background: #10141b; }
 .mel-cv-index { border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; }
 .mel-cv-index button { width: 100%; text-align: left; padding: 8px 12px; background: transparent; color: inherit; }
 .mel-cv-index p { margin: 0; padding: 0 12px 10px 28px; overflow-wrap: anywhere; }
-.mel-cv-tip { position: fixed; z-index: 90; width: min(290px, calc(100vw - 24px)); padding: 11px 13px; border-radius: 14px; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); box-shadow: 0 14px 36px rgba(15,23,42,.16); pointer-events: none; }
+.mel-cv-tip { position: fixed; z-index: 10001; width: min(290px, calc(100vw - 24px)); padding: 11px 13px; border-radius: 14px; background: var(--cv-solid, #fff); color: var(--cv-ink, #161e2b); border: 1px solid var(--cv-line-strong, rgba(15,23,42,.14)); box-shadow: 0 14px 36px rgba(15,23,42,.16); pointer-events: none; }
+body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; border-color: rgba(255,255,255,.16); }
 .mel-cv-tip b, .mel-cv-tip p { margin: 0; overflow-wrap: anywhere; }
 .mel-cv-tip p { margin-top: 4px; color: var(--cv-ink2); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
 .mel-cv-nav { display: flex; gap: 8px; }
@@ -15358,7 +15365,7 @@ ${markup}
           onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); ctx.onOpen(item.id) } },
         },
           h('div', { className: 'mel-cv-eyebrow' },
-            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
+            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onMouseLeave: ctx.onTipHide, onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
               h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
             regular && item.domain === 'A' && ui.pol[item.m.polarity] ? h('span', { className: 'mel-cv-pol ' + item.m.polarity }, ui.pol[item.m.polarity]) : item.kind === 'guess' ? h('span', { className: 'mel-cv-note' }, ui.guessSub) : null),
           h('h3', null, title),
@@ -15387,7 +15394,7 @@ ${markup}
       }
       const active = ctx.pageRef.current.find(item => item.id === modalKey) || null
       const dialog = active ? renderCollabDialog(active, ui, lang, ctx) : null
-      return h('div', { className: 'mel-cv-layout' },
+      const layout = h('div', { className: 'mel-cv-layout' },
         h('div', { className: 'mel-cv-rail', role: 'tablist' }, ...ui.metrics.map(item => h('button', {
           key: item.id, type: 'button', className: 'mel-cv-metric' + (metric === item.id ? ' on' : ''), 'data-dom': item.id,
           'aria-pressed': metric === item.id, onClick: () => onMetricSafe(ctx, item.id),
@@ -15402,8 +15409,8 @@ ${markup}
               quietFor(section))
           }),
           deck.hidden.length ? h('button', { type: 'button', className: 'mel-cv-more', 'aria-expanded': showRest, onClick: ctx.onToggleRest }, showRest ? ui.lessRest : ui.moreRest(deck.hidden.length)) : null,
-          recentUpdate,
-          dialog))
+          recentUpdate))
+      return { layout, dialog }
     }
     function onMetricSafe(ctx, id) { ctx.onMetric(id) }
     function renderCollabDialog(item, ui, lang, ctx) {
@@ -15423,7 +15430,7 @@ ${markup}
       return h('div', { className: 'mel-cv-mask', onClick: ctx.onClose },
         h('div', { className: 'mel-cv-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, onClick: event => event.stopPropagation() },
           h('div', { className: 'mel-cv-top' },
-            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
+            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onMouseLeave: ctx.onTipHide, onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
               h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
             polarity && ui.pol[polarity] ? h('span', { className: 'mel-cv-pol ' + polarity }, ui.pol[polarity]) : null,
             h('button', { type: 'button', className: 'mel-cv-link', onClick: ctx.onClose }, ui.close)),
@@ -15688,8 +15695,8 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
 }
 
     const SKETCH_UI = {
-      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', plaster: '白石膏', paper: '宣纸', night: '夜色', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。' },
-      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', plaster: 'Plaster', paper: 'Ink', night: 'Night', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.' },
+      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', plaster: '白石膏', paper: '宣纸', night: '夜色', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。' },
+      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', plaster: 'Plaster', paper: 'Ink', night: 'Night', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.' },
       ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', plaster: '石膏', paper: '紙', night: '夜', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。' },
       ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', plaster: '석고', paper: '먹', night: '밤', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.' },
       es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', plaster: 'Yeso', paper: 'Tinta', night: 'Noche', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.' },
@@ -15700,12 +15707,14 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
     }
     function sketchCopy(lang) { return SKETCH_UI[lang2(lang)] || SKETCH_UI.en }
 
+const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩萨头像", "englishTitle": "Head of Bodhisattva Avalokiteshvara", "museum": "Cleveland Museum of Art", "accession": "1985.31", "license": "CC0 1.0", "file": "avalokiteshvara.mesh.gz", "yaw0Degrees": -18, "frontOffsetDegrees": 0}, {"id": "lady-crane-squirrel", "name": "仕女与鹤、松鼠", "englishTitle": "Female Figure with Crane and Squirrel", "museum": "Cleveland Museum of Art", "accession": "1964.240", "license": "CC0 1.0", "file": "lady-crane-squirrel.mesh.gz", "yaw0Degrees": -15, "frontOffsetDegrees": 0}, {"id": "seated-buddha", "name": "佛坐像（平安时代）", "englishTitle": "Seated Buddha (sculpture)", "museum": "Cleveland Museum of Art", "accession": "1973.85.a", "license": "CC0 1.0", "file": "seated-buddha.mesh.gz", "yaw0Degrees": 21, "frontOffsetDegrees": 0}, {"id": "aphrodite", "name": "阿芙罗狄忒头像", "englishTitle": "Head of Aphrodite", "museum": "Cleveland Museum of Art", "accession": "1926.53", "license": "CC0 1.0", "file": "aphrodite.mesh.gz", "yaw0Degrees": -29, "frontOffsetDegrees": 0}, {"id": "apollo", "name": "阿波罗头像", "englishTitle": "Head of Apollo", "museum": "Cleveland Museum of Art", "accession": "2023.108", "license": "CC0 1.0", "file": "apollo.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "octavia", "name": "奥克塔维娅皇后胸像", "englishTitle": "Portrait Bust of the Empress Claudia Octavia", "museum": "Cleveland Museum of Art", "accession": "1925.943", "license": "CC0 1.0", "file": "octavia.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "maitreya", "name": "弥勒菩萨半跏思惟像", "englishTitle": "Buddha of the Future (Miroku Bosatsu)", "museum": "Cleveland Museum of Art", "accession": "1950.86", "license": "CC0 1.0", "file": "maitreya.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "blue-crown", "name": "蓝冠阿蒙霍特普三世", "englishTitle": "Head of Amenhotep III Wearing the Blue Crown", "museum": "Cleveland Museum of Art", "accession": "1952.513", "license": "CC0 1.0", "file": "blue-crown.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "eleven-guanyin", "name": "十一面观音", "englishTitle": "Eleven-Headed Guanyin", "museum": "Cleveland Museum of Art", "accession": "1981.53", "license": "CC0 1.0", "file": "eleven-guanyin.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "bolo-ram", "name": "公羊面具", "englishTitle": "Ram Mask (Bolo)", "museum": "Cleveland Museum of Art", "accession": "2016.56", "license": "CC0 1.0", "file": "bolo-ram.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "jaina-warrior", "name": "戴可卸头饰的武士俑", "englishTitle": "Warrior Figurine with Removable Headdress", "museum": "Cleveland Museum of Art", "accession": "1963.93", "license": "CC0 1.0", "file": "jaina-warrior.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "chola-ganesha", "name": "象头神伽内舍", "englishTitle": "Ganesha", "museum": "Cleveland Museum of Art", "accession": "1970.62", "license": "CC0 1.0", "file": "chola-ganesha.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "gigaku-boy", "name": "伎乐面具 · 波斯少年", "englishTitle": "Gigaku Mask of Young Persian Boy (Taikōji)", "museum": "Cleveland Museum of Art", "accession": "1949.158", "license": "CC0 1.0", "file": "gigaku-boy.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "hittite-priest", "name": "祭司王或神祇", "englishTitle": "Priest-King or Deity", "museum": "Cleveland Museum of Art", "accession": "1971.45", "license": "CC0 1.0", "file": "hittite-priest.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "senufo-mother", "name": "哺乳的母亲与孩子", "englishTitle": "Nursing Woman with Child", "museum": "Cleveland Museum of Art", "accession": "1961.198", "license": "CC0 1.0", "file": "senufo-mother.mesh.gz", "yaw0Degrees": -60, "frontOffsetDegrees": -60}, {"id": "animal-helmet", "name": "戴兽盔的人头像", "englishTitle": "Head with Animal Helmet", "museum": "Cleveland Museum of Art", "accession": "1990.237", "license": "CC0 1.0", "file": "animal-helmet.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "he-xiangu", "name": "何仙姑", "englishTitle": "Figure of Daoist Immortal He Xiangu", "museum": "Cleveland Museum of Art", "accession": "1976.60.a", "license": "CC0 1.0", "file": "he-xiangu.mesh.gz", "yaw0Degrees": 90, "frontOffsetDegrees": 90}, {"id": "angkor-deva", "name": "吴哥天神巨头像", "englishTitle": "Colossal Head of a Deva", "museum": "Cleveland Museum of Art", "accession": "2011.147", "license": "CC0 1.0", "file": "angkor-deva.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "vespasian", "name": "韦斯帕芗皇帝头像", "englishTitle": "Portrait Head of Emperor Vespasian", "museum": "Cleveland Museum of Art", "accession": "1929.998", "license": "CC0 1.0", "file": "vespasian.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "cosmic-buddha", "name": "宇宙大佛（毗卢遮那佛）", "englishTitle": "Cosmic Buddha", "museum": "Smithsonian · Freer Gallery", "accession": "d8c62be8", "license": "CC0 1.0", "file": "cosmic-buddha.mesh.gz", "yaw0Degrees": 140, "frontOffsetDegrees": 140}, {"id": "winged-monster", "name": "响堂山跪姿翼兽", "englishTitle": "Kneeling winged monster", "museum": "Smithsonian · Freer Gallery", "accession": "F1916.345", "license": "CC0 1.0", "file": "winged-monster.mesh.gz", "yaw0Degrees": -18, "frontOffsetDegrees": -18}, {"id": "dancer", "name": "舞者素瓷像", "englishTitle": "Figure of a Dancer", "museum": "Smithsonian Institution", "accession": "1910-41-1", "license": "CC0 1.0", "file": "dancer.mesh.gz", "yaw0Degrees": 26, "frontOffsetDegrees": 0}, {"id": "girl-skating", "name": "溜冰少女", "englishTitle": "Girl Skating", "museum": "Smithsonian American Art Museum", "accession": "2011.29", "license": "CC0 1.0", "file": "girl-skating.mesh.gz", "yaw0Degrees": 135, "frontOffsetDegrees": 135}, {"id": "lincoln-hand", "name": "林肯右手石膏模", "englishTitle": "Abraham Lincoln (right hand cast)", "museum": "National Portrait Gallery", "accession": "NPG.71.6", "license": "CC0 1.0", "file": "lincoln-hand.mesh.gz", "yaw0Degrees": -90, "frontOffsetDegrees": -90}, {"id": "helen-waterston", "name": "海伦·沃特斯顿胸像", "englishTitle": "Helen Ruthven Waterston", "museum": "Smithsonian American Art Museum", "accession": "1983.95.181", "license": "CC0 1.0", "file": "helen-waterston.mesh.gz", "yaw0Degrees": 0, "frontOffsetDegrees": 0}, {"id": "untitled-woman-child", "name": "无题（母与子）", "englishTitle": "Untitled (Woman and Child)", "museum": "Smithsonian American Art Museum", "accession": "2004.20", "license": "CC0 1.0", "file": "untitled-woman-child.mesh.gz", "yaw0Degrees": 60, "frontOffsetDegrees": 60}, {"id": "old-arrow-maker", "name": "制箭老人", "englishTitle": "The Old Arrow Maker", "museum": "Smithsonian American Art Museum", "accession": "SAAM", "license": "CC0 1.0", "file": "old-arrow-maker.mesh.gz", "yaw0Degrees": 20, "frontOffsetDegrees": 20}]
     function SketchStand({ reviewId, statueId: savedId, seed, lang, onStatue, onCredits }) {
       const ui = sketchCopy(lang)
       const canvasRef = useRef(null)
       const drag = useRef(null)
       const [catalog, setCatalog] = useState(null)
       const [mesh, setMesh] = useState(null)
+      const [meshNote, setMeshNote] = useState('')
       const [yaw, setYaw] = useState(0)
       const [pitch, setPitch] = useState(0.12)
       const [mode, setMode] = useState('')
@@ -15722,7 +15731,7 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
 
       useEffect(() => {
         let stop = false
-        api('/sculptures').then(data => { if (!stop) setCatalog(data) }).catch(() => { if (!stop) setCatalog({ items: [] }) })
+        api('/sculptures').then(data => { if (!stop) setCatalog(data?.items?.length ? data : { items: SKETCH_FALLBACK }) }).catch(() => { if (!stop) setCatalog({ items: SKETCH_FALLBACK }) })
         const sync = () => setDark(document.body.hasAttribute('data-ds-dark-theme'))
         const watcher = new MutationObserver(sync)
         watcher.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme'] })
@@ -15732,10 +15741,12 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
         if (!statue) return undefined
         let stop = false
         setMesh(null)
-        fetch('/melete/asset/sculptures/' + statue.file).then(res => res.arrayBuffer()).then(async buf => {
+        fetch('/melete/asset/sculptures/' + statue.file).then(async res => {
+          if (!res.ok) throw new Error('missing')
+          const buf = await res.arrayBuffer()
           const raw = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-          if (!stop) setMesh(decodeSketchMesh(raw))
-        }).catch(() => { if (!stop) setMesh(null) })
+          if (!stop) { setMesh(decodeSketchMesh(raw)); setMeshNote('') }
+        }).catch(() => { if (!stop) { setMesh(null); setMeshNote(ui.meshMiss || SKETCH_UI.en.meshMiss) } })
         return () => { stop = true }
       }, [statue?.id])
       useEffect(() => {
@@ -15781,6 +15792,7 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
           onPointerUp: () => { drag.current = null; setStroke(value => value + 1) },
           onDoubleClick: () => turn('front'),
         }),
+        meshNote ? h('p', { className: 'mel-cv-summary' }, meshNote) : null,
         h('div', { className: 'mel-sketch-tools' },
           [['plaster', ui.plaster], ['paper', ui.paper], ['night', ui.night]].map(([id, label]) => h('button', {
             key: id, type: 'button', className: 'mel-step-pill', 'aria-pressed': liveMode === id,
@@ -15824,6 +15836,12 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
       const [metric, setMetric] = useState('all')
       const [showRest, setShowRest] = useState(false)
       const [modalKey, setModalKey] = useState(null)
+      useEffect(() => {
+        if (!modalKey || typeof document === 'undefined') return undefined
+        const prev = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        return () => { document.body.style.overflow = prev }
+      }, [modalKey])
       const [evOpen, setEvOpen] = useState(false)
       const [mechOpen, setMechOpen] = useState(false)
       const [fullKeys, setFullKeys] = useState({})
@@ -15910,7 +15928,7 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
         document.addEventListener('keydown', onKey)
         return () => document.removeEventListener('keydown', onKey)
       }, [modalKey])
-      const openCard = id => { setModalKey(id); setEvOpen(false); setMechOpen(false); setFullKeys({}); setIdxOpen('') }
+      const openCard = id => { setTipPop(null); setModalKey(id); setEvOpen(false); setMechOpen(false); setFullKeys({}); setIdxOpen('') }
       const turnCard = dir => {
         const list = pageRef.current || []
         const index = list.findIndex(item => item.id === modalKey)
@@ -15973,13 +15991,16 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
       }
 
       let panel
+      let collabDialog = null
       if (step === 'memory' || step === 'letter') {
         panel = h('section', { className: 'mel-cv-preview' },
           h('div', { className: 'mel-cv-kicker' }, step === 'letter' ? ui.letterTitle : ui.memoryTitle),
           h('h2', null, step === 'letter' ? ui.letterTitle : ui.memoryTitle),
           h('p', { className: 'mel-cv-body' }, step === 'letter' ? ui.letterBody : ui.memoryBody))
       } else if (step === 'collab') {
-        panel = renderCollabSurface({ ...collabCtx, recentUpdate: null })
+        const collabView = renderCollabSurface({ ...collabCtx, recentUpdate: null })
+        panel = collabView.layout
+        collabDialog = collabView.dialog
       } else if (step === 'free' && freeReviewData) {
         panel = freeReviewData.mode === 'kaleidoscope' && (freeReviewData.cards?.length || freeReviewData.selfPortrait || freeReviewData.memo)
           ? h(KaleidoscopeFreeReview, { data: freeReviewData, lang })
@@ -16183,6 +16204,7 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
       return h(React.Fragment, null,
         h('div', { className: 'mel-stage', lang },
         steps,
+        step === 'portrait' ? h(SketchStand, { reviewId: review?.meta?.id || '', statueId: review?.statueId || '', seed: review?.meta?.id || review?.meta?.createdAt || 'melete', lang, onStatue, onCredits }) : null,
         h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
@@ -16197,7 +16219,6 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
             jump('mel-review-scope')
           } }, copy.scope)),
         directions,
-        step === 'portrait' ? h(SketchStand, { reviewId: review?.meta?.id || '', statueId: review?.statueId || '', seed: review?.meta?.id || review?.meta?.createdAt || 'melete', lang, onStatue, onCredits }) : null,
         h('div', { key: `p${step}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
         intentExperiment, domainQuestion, step === 'collab' ? recentUpdate : null, codaBlock,
         toolboxCard,
@@ -16214,8 +16235,9 @@ function strokeSlices(ctx, q, t, w, h, scale, yaw, pitch, night) {
           h('p', null, (lang === 'zh' ? '报告依据 · ' : 'Sources covered · ') + (meta.sources || []).map(sourceLabel).join(' / ')),
           meta.failedSources?.length ? h('p', null, (lang === 'zh' ? '本次未能读取 · ' : 'Unavailable for this review · ') + meta.failedSources.map(item => sourceLabel(item.source)).join(' / ')) : null,
           meta.summaryProviderUnavailable ? h('p', null, lang === 'zh' ? '所选汇总供应商暂不可用，已保留来源 Agent 生成的复盘。' : 'The selected summary provider was unavailable. This review retains the source-agent findings.') : null) : null,
-        h('div', { className: 'mel-foot' }, deleteControl),
-        tipStyle ? h('div', { className: 'mel-cv-tip', role: 'tooltip', style: tipStyle }, h('b', null, tipPop.title), h('p', null, tipPop.body)) : null),
+        h('div', { className: 'mel-foot' }, deleteControl)),
+        mountLayer(collabDialog),
+        mountLayer(tipStyle ? h('div', { className: 'mel-cv-tip', role: 'tooltip', style: tipStyle }, h('b', null, tipPop.title), h('p', null, tipPop.body)) : null),
         shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, shareDefaults, onClose: onCloseShare }) : null)
     }
 

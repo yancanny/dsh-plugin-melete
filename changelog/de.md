@@ -7,6 +7,7 @@
 - Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.
 - Über dem Brief im Selbstbildnis steht jetzt ein Zeichentisch mit einer gemeinfreien Figur. Hell bleibt bei Gips oder Tusche für diese Nachlese, dunkel nutzt das Nachtlicht. Der Brief darunter bleibt geschlossen.
 - Die Karten der Zusammenarbeit sind jetzt deckend, die Hintergrundzeichnung scheint nicht mehr durch.
+- Eine geöffnete Karte deckt den Bildschirm und sitzt in der Mitte. Der Hinweis am Maß verschwindet, wenn der Zeiger ihn verlässt. Danke an Clever530 für diesen Hinweis.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

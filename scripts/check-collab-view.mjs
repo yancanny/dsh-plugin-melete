@@ -180,14 +180,22 @@ function createMiniReact() {
       node.children.forEach(child => fragment.appendChild(draw(child)))
       return fragment
     }
+    if (node.type === 'portal') {
+      const placed = draw(node.children[0])
+      document.body.appendChild(placed)
+      portals.push(placed)
+      return document.createTextNode('')
+    }
     const el = document.createElement(node.type)
     for (const [key, value] of Object.entries(node.props || {})) apply(el, key, value)
     node.children.forEach(child => el.appendChild(draw(child)))
     return el
   }
+  const portals = []
   function rerender() {
     cursor = 0
     pending.length = 0
+    portals.splice(0).forEach(node => node.remove())
     host.replaceChildren(draw(render()))
     const batch = pending.splice(0)
     for (const effect of batch) {
@@ -198,7 +206,7 @@ function createMiniReact() {
     }
   }
   return {
-    Fragment, createElement: h, useState, useEffect, useLayoutEffect: useEffect, useRef,
+    Fragment, createElement: h, createPortal(node) { return { type: 'portal', props: {}, children: [node] } }, useState, useEffect, useLayoutEffect: useEffect, useRef,
     useMemo: fn => fn(), useSyncExternalStore: (_sub, get) => { try { return get() } catch { return undefined } },
     Component: class {}, mount(fn, el) { host = el; render = fn; rerender() },
   }
@@ -319,10 +327,22 @@ window.__run = async () => {
     if (!dialog.querySelector('.mel-cv-index')) problems.push('quote index missing')
     if (!dialog.querySelector('q.is-clamp')) problems.push('long quote not clamped')
     checks.push('dialog diagnostic layout')
-    dialog.querySelector('.mel-cv-rubric').dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+    const mask = document.querySelector('.mel-cv-mask')
+    const box = mask?.getBoundingClientRect()
+    const dialogBox = dialog.getBoundingClientRect()
+    const centered = box && box.width > window.innerWidth * 0.9 && box.height > window.innerHeight * 0.9
+      && Math.abs((dialogBox.top + dialogBox.height / 2) - window.innerHeight / 2) < window.innerHeight * 0.2
+    if (!centered) problems.push('dialog not centered ' + JSON.stringify(box))
+    else checks.push('dialog covers and centers')
+    const rubric = dialog.querySelector('.mel-cv-rubric')
+    rubric.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
     await waitPaint()
     if (!document.querySelector('.mel-cv-tip')) problems.push('rubric tooltip missing')
     else checks.push('rubric tooltip')
+    rubric.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+    await waitPaint()
+    if (document.querySelector('.mel-cv-tip')) problems.push('tooltip stayed after mouse leave')
+    else checks.push('tooltip dismisses')
     const before = dialog.querySelector('h2').textContent
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
     await waitPaint()
