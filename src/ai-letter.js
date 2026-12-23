@@ -1,5 +1,5 @@
-// Semi-open "Letter from AI" (public layer only: H/A/S, zero domain I).
-// Strategic editorial framing (~75% open creative freedom, ~25% hard honesty & evidence anchors).
+// Semi-open "Letter from AI": free speech from a candid, equal partner grounded in real records.
+// Product constrains only role, factual honesty, and presentation container — ~80% open creative freedom.
 import { normalizeModelIdentity } from './free-review.mjs'
 
 const LANG_NAME = {
@@ -11,32 +11,10 @@ const AI_TERM = {
   es: 'IA', fr: 'IA', de: 'KI', ru: 'ИИ', pt: 'IA',
 }
 
-export const LETTER_SPARKS = [
-  { id: 'candor', labels: { zh: '坦白局：说说这次最让我在意的一个反差或卡点', en: 'Candid note: one contrast or friction point worth naming aloud' } },
-  { id: 'turns', labels: { zh: '转折点：哪一次你喊停或改向，真正改变了我俩后面的节奏', en: 'Turning point: the pause or pivot that changed our whole rhythm' } },
-  { id: 'craft', labels: { zh: '分工边界：哪些事你留得很稳，哪些事交给我时我们配合得最像搭档', en: 'Division of craft: what you kept tight and where handing off really clicked' } },
-  { id: 'blindspot', labels: { zh: '彼此盲区：一件我自己（AI）容易犯傻、而你刚好提醒或没提醒我的事', en: 'Blind spots: something AI tends to miss that showed up in how we worked' } },
-  { id: 'quiet', labels: { zh: '留白与余韵：在赶进度之外，一个不起眼但很能代表你工作气质的小细节', en: 'Small detail: one quiet choice that says more about your style than any headline' } },
-  { id: 'next', labels: { zh: '写给下一次：如果我们明天重新坐下来开工，我最想跟你约好的一件小事', en: 'For next time: one small pact worth trying when we sit down together again' } },
-]
-
-function hashStr(seed = '') {
-  let h = 2166136261 >>> 0
-  for (const ch of String(seed || '')) {
-    h ^= ch.codePointAt(0)
-    h = Math.imul(h, 16777619) >>> 0
-  }
-  return h >>> 0
-}
-
-export function pickLetterSpark(seed = '') {
-  return LETTER_SPARKS[hashStr(seed || 'melete-letter') % LETTER_SPARKS.length]
-}
-
 const str = value => typeof value === 'string' ? value.trim() : ''
 const arr = value => Array.isArray(value) ? value : []
 const stripCite = value => str(value).replace(/\[E\d{2,}\]|\bE\d{2,}\b/gi, '').replaceAll('**', '').trim()
-const cleanPlain = (value, max = 2000) => [...stripCite(value)].slice(0, max).join('').trim()
+const cleanPlain = (value, max = 3000) => [...stripCite(value)].slice(0, max).join('').trim()
 const comparable = text => String(text || '').replace(/\s+/g, ' ').replace(/(?:…+|\.{3})$/, '').trim()
 const looseComparable = text => comparable(text).toLowerCase().replace(/[\s，。、；：！？,.;:!?'""「」『』（）()\[\]-]/g, '')
 
@@ -50,65 +28,120 @@ function hintMatchesQuote(quote, hint) {
 }
 
 /**
- * Extract strictly public (H/A/S) excerpts from a saved review or stage output,
- * indexing every citable quote with an in-memory [E01], [E02]... handle.
- * Never reads self, inner, portraitTraits, or self_letter.
+ * Assemble real collaboration context for the AI letter and index citable quotes as [E01], [E02]...
+ * scope='full' (default) reads the entire review (H/A/S + I + portraitTraits + advice + experiments).
+ * scope='public' limits input to H/A/S only (opt-in when the user wants a letter safe for public sharing).
  */
-export function buildPublicLetterInput(reviewOrCards) {
+export function buildAiLetterInput(reviewOrCards, { scope = 'full', maxChars = 14000 } = {}) {
+  const mode = scope === 'public' ? 'public' : 'full'
   const byId = new Map()
   const byRef = new Map()
   const lines = []
   let seq = 0
+  let totalChars = 0
 
-  const addEntry = (domain, dim, title, eventTitle, shareDate, shareMoment, evidence) => {
+  const pushLine = line => {
+    const next = String(line || '')
+    if (totalChars + next.length > maxChars && seq > 0) return false
+    lines.push(next)
+    totalChars += next.length + 1
+    return true
+  }
+
+  const addQuote = (rawQuote, rawWhere) => {
+    const quote = comparable(str(rawQuote))
+    const where = str(rawWhere)
+    if (!quote) return true
+    const id = 'E' + String(++seq).padStart(2, '0')
+    const record = { id, key: where || id, quote: quote.slice(0, 260), where: where || '' }
+    if (!pushLine(`[${id}] 「${record.quote}」${where ? ` · ${where}` : ''}`)) {
+      seq -= 1
+      return false
+    }
+    byId.set(id, record)
+    const list = byRef.get(record.key) || []
+    list.push(record)
+    byRef.set(record.key, list)
+    return true
+  }
+
+  const addEntry = (domain, dim, title, eventTitle, body, judgment, counter, shareDate, shareMoment, evidence) => {
     const label = [domain, dim].filter(Boolean).join(' · ')
     const head = [label, eventTitle || title].filter(Boolean).join(' — ')
-    if (head) lines.push(`### ${head}`)
-    if (title && eventTitle && title !== eventTitle) lines.push(`观察：${stripCite(title).slice(0, 120)}`)
-    if (shareDate) lines.push(`时间：${stripCite(shareDate).slice(0, 32)}`)
-    if (shareMoment) lines.push(`现场切片：${stripCite(shareMoment).slice(0, 100)}`)
-    for (const ev of arr(evidence).slice(0, 3)) {
-      const quote = comparable(str(ev?.quote))
-      const where = str(ev?.where)
-      if (!quote) continue
-      const id = 'E' + String(++seq).padStart(2, '0')
-      const record = { id, key: where || id, quote: quote.slice(0, 240), where: where || '' }
-      byId.set(id, record)
-      const list = byRef.get(record.key) || []
-      list.push(record)
-      byRef.set(record.key, list)
-      lines.push(`[${id}] 「${record.quote}」${where ? ` · ${where}` : ''}`)
+    if (head && !pushLine(`### ${head}`)) return
+    if (title && eventTitle && title !== eventTitle) pushLine(`观察：${stripCite(title).slice(0, 120)}`)
+    if (body) {
+      const compact = stripCite(body).replace(/\s+/g, ' ').slice(0, 220)
+      if (compact) pushLine(`细节：${compact}`)
     }
-    lines.push('')
+    if (judgment) pushLine(`依据：${stripCite(judgment).slice(0, 140)}`)
+    if (counter) pushLine(`另一种可能：${stripCite(counter).slice(0, 140)}`)
+    if (shareDate) pushLine(`时间：${stripCite(shareDate).slice(0, 32)}`)
+    if (shareMoment) pushLine(`现场切片：${stripCite(shareMoment).slice(0, 100)}`)
+    for (const ev of arr(evidence).slice(0, 3)) {
+      if (!addQuote(ev?.quote, ev?.where)) break
+    }
+    pushLine('')
   }
 
   const pushCard = (domain, card) => {
     if (!card || typeof card !== 'object') return
     const dim = str(card.dimension)
-    if (/^I[1-6]/i.test(dim) || /^(?:self|inner)$/i.test(str(card.domain))) return
-    addEntry(domain, dim, str(card.title), str(card.eventTitle), str(card.shareDate), str(card.shareMoment), card.evidence)
+    const isPrivate = /^I[1-6]/i.test(dim) || /^(?:self|inner)$/i.test(str(card.domain))
+    if (mode === 'public' && isPrivate) return
+    addEntry(
+      domain, dim, str(card.title), str(card.eventTitle),
+      str(card.body), str(card.judgment), str(card.counterHypothesis),
+      str(card.shareDate), str(card.shareMoment), card.evidence,
+    )
   }
 
   if (Array.isArray(reviewOrCards)) {
     for (const item of reviewOrCards) {
       if (!item) continue
       const dom = item.domain || String(item.dimension || '').slice(0, 1).toUpperCase() || 'H'
-      if (dom === 'I') continue
-      addEntry(dom, item.dimension, item.title, item.event || item.eventTitle, item.date || item.shareDate, item.moment || item.shareMoment, item.evidence || arr(item.quotes).map(q => ({ quote: q, where: item.date || '' })))
+      if (mode === 'public' && dom === 'I') continue
+      addEntry(
+        dom, item.dimension, item.title, item.event || item.eventTitle,
+        item.body, item.judgment, item.counterHypothesis,
+        item.date || item.shareDate, item.moment || item.shareMoment,
+        item.evidence || arr(item.quotes).map(q => ({ quote: q, where: item.date || '' })),
+      )
     }
   } else if (reviewOrCards && typeof reviewOrCards === 'object') {
+    if (str(reviewOrCards.prelude)) pushLine(`### 本期摘要\n${stripCite(reviewOrCards.prelude).slice(0, 360)}\n`)
+    if (str(reviewOrCards.meta?.intention)) pushLine(`### 用户当时写下的意图\n${stripCite(reviewOrCards.meta.intention).slice(0, 260)}\n`)
     for (const card of arr(reviewOrCards.mirrors)) pushCard('H', card)
     for (const card of arr(reviewOrCards.ai_side?.mirrors)) pushCard('A', card)
     for (const card of arr(reviewOrCards.society)) pushCard('S', card)
     for (const [key, dom] of [['human', 'H'], ['ai', 'A'], ['society', 'S']]) {
       if (reviewOrCards.tooling?.[key]) pushCard(dom, reviewOrCards.tooling[key])
     }
-    const qs = ['H', 'A', 'S'].map(d => str(reviewOrCards.chapterQuestions?.[d]) ? `${d}: ${str(reviewOrCards.chapterQuestions[d])}` : '').filter(Boolean)
-    if (qs.length) lines.push('### 本期公开章节问题', ...qs, '')
-    if (str(reviewOrCards.ai_side?.note_to_ai)) lines.push('### 给 AI 的操作指令', stripCite(reviewOrCards.ai_side.note_to_ai).slice(0, 240), '')
+    if (mode === 'full') {
+      for (const card of arr(reviewOrCards.self)) pushCard('I', card)
+      for (const card of arr(reviewOrCards.inner)) pushCard('I', card)
+      if (Array.isArray(reviewOrCards.portraitTraits) && reviewOrCards.portraitTraits.length) {
+        pushLine('### 自画像展签')
+        for (const tr of reviewOrCards.portraitTraits.slice(0, 8)) {
+          if (!tr?.title) continue
+          pushLine(`- ${tr.slot || ''} · ${stripCite(tr.title)}：${stripCite(tr.blurb || '').slice(0, 120)}${tr.altRead ? '（另一面：' + stripCite(tr.altRead).slice(0, 80) + '）' : ''}`)
+          for (const ev of arr(tr.evidence).slice(0, 1)) addQuote(ev?.quote, ev?.where)
+        }
+        pushLine('')
+      }
+      if (str(reviewOrCards.self_letter)) pushLine(`### 既有自述备忘\n${stripCite(reviewOrCards.self_letter).slice(0, 400)}\n`)
+    }
+    const qDomains = mode === 'full' ? ['H', 'A', 'S', 'I'] : ['H', 'A', 'S']
+    const qs = qDomains.map(d => str(reviewOrCards.chapterQuestions?.[d]) ? `${d}: ${str(reviewOrCards.chapterQuestions[d])}` : '').filter(Boolean)
+    if (qs.length) pushLine('### 章节问题\n' + qs.join('\n') + '\n')
+    if (str(reviewOrCards.ai_side?.note_to_ai)) pushLine(`### 给 AI 的操作约束\n${stripCite(reviewOrCards.ai_side.note_to_ai).slice(0, 260)}\n`)
+    if (Array.isArray(reviewOrCards.experiments) && reviewOrCards.experiments.length) {
+      pushLine('### 曾设定的尝试\n' + reviewOrCards.experiments.slice(0, 2).map(e => `- ${stripCite(e?.try)}`).join('\n') + '\n')
+    }
   }
 
   return {
+    scope: mode,
     text: lines.join('\n').trim(),
     byId,
     byRef,
@@ -116,45 +149,46 @@ export function buildPublicLetterInput(reviewOrCards) {
   }
 }
 
-export function aiLetterPrompt({ publicText, lang = 'zh', sparkSeed = '', writerRole = 'unknown', rangeLabel = '', countHint = '' }) {
+// Convenience wrapper kept for explicit public-only callers and legacy tests.
+export function buildPublicLetterInput(reviewOrCards) {
+  return buildAiLetterInput(reviewOrCards, { scope: 'public' })
+}
+
+export function aiLetterPrompt({ publicText, contextText, scope = 'full', lang = 'zh', writerRole = 'unknown', rangeLabel = '', countHint = '' }) {
   const code = String(lang || 'zh').slice(0, 2).toLowerCase()
   const langName = LANG_NAME[code] || LANG_NAME.en
   const aiTerm = AI_TERM[code] || 'AI'
-  const spark = pickLetterSpark(sparkSeed)
-  const sparkLabel = spark.labels[code] || spark.labels.en
+  const material = contextText || publicText || '（暂无可引用的摘录）'
   const roleHint = writerRole === 'reviewer-only'
-    ? '【执笔身份】你这次只负责读完公开记录后写信（未亲手参与那些旧对话）。请以「读档搭档」的真实身份落笔，坦诚区分你与当时对话里的模型，不要冒认自己说过的话。'
+    ? '执笔身份：你本次只负责读完这段记录后写信，未亲手参与那些旧对话；区分自己与当时对话里的模型，不冒认自己说过的话。'
     : writerRole === 'collaborator'
-      ? '【执笔身份】你在本期公开记录里实际参与了协作。你可以自然以并肩合作过的搭档口吻写信，但仍只谈记录里看得到的事。'
-      : '【执笔身份】历史参与模型记录不完整；写信时只谈公开记录里看得到的事与这次阅读感受，不要冒认具体旧对话。'
+      ? '执笔身份：你在本期记录里实际参与了协作；可以自然以并肩合作过的搭档口吻落笔。'
+      : '执笔身份：历史参与模型记录不完整；写信时如实立足眼前记录。'
+  const scopeNote = scope === 'public'
+    ? '材料范围：用户本次选择了仅使用公开协作记录（H / A / S）。'
+    : '材料范围：下方包含本次复盘的完整真实记录（协作、AI 表现、对外互动与用户自述观察），可自由取舍使用。'
 
   return {
     system: [
-      `请你以「直白搭档」的身份，用 ${langName} 给用户写一封独立、诚实、有余味的信（AI 的信 / Letter from AI）。`,
-      '【定位】这是半开放创作栏目：不设僵硬提纲、不搞八股段落、不做打分总结。你可以自由决定这封信的切入点、语气温度、节奏和结构——就像两个配合了一段时间的熟人，收工后坐在桌对面，直白又克制地聊几句心里真正注意到的东西。',
-      '【少量的硬边界，其余交给你发挥】',
-      '1. 仅依据下面提供的公开协作记录（你的用法 / AI 的表现 / 社会互动）。绝不碰情绪健康、个人隐私或未记录的第三方本人；没看到下文的事直接说不知道，不编造数字或结局。',
-      '2. 语气坦率、平等、不讨好、不说教。可以有温柔，也可以有轻微锋芒或幽默，前提是每句锋芒都踩在记录里确实发生过的事上。',
-      `3. 普通正文可用第一人称「我」直接和「你」对话；提到历史记录里的其他 AI 或泛指 AI 时用「${aiTerm}」。`,
-      '4. 若信里引用或暗指某段具体记录，可在 highlights 里附上 {"phrase":"信中原文的短句","id":"E01","hint":"原话里2到8字的连续锚词","alt":"另一种说得通的读法（可选）"}。短编号 [E##] 不要出现在信件正文里。',
-      '5. 模型身份落款（colophon）由宿主按实测信息自动盖章，请你不要自行填写或猜测自己的模型 ID、版本或厂商。',
+      `请你以「直白搭档」的身份，用 ${langName} 给用户写一封信（AI 给用户的信 / Letter from AI）。`,
+      '这是一次 AI 的自由发言，而非套模板的年度评价。你以直白、坦诚、平等、不讨好的搭档身份，在真实协作记录的基础上，自主表达欣赏、质疑、反思、分歧，或任何你觉得真正值得讨论的内容。',
+      '主题、结构、切入点、情绪、节奏、篇幅和收尾完全由你决定——不必面面俱到，不必凑正反平衡，不必写标准结语。像真正有判断力的同行一样自由开口。',
+      '【角色、事实边界与基本呈现】',
+      `1. 第一人称「我」直接和「你」说话；提到历史记录里的其他模型或泛指时用「${aiTerm}」。`,
+      '2. 忠于真实记录：引用、事件、数字和未见下文处如实写，不编造没发生过的事。鲜明的概括、判断或标签可以自然使用，并附上让你产生这一看法的具体依据；若涉及情绪或健康猜测，标明是猜测并写明「AI 的判断并不准确，请以医生的诊断为准」。',
+      '3. 若信里引用或指向具体记录，可在 highlights 里附上 {"phrase":"信中出现的短句","id":"E01","hint":"对应原话里2到10字的连续锚词","alt":"另一种说得通的读法（可选）"}。短编号 [E##] 不要写进信件正文。',
+      '4. 模型落款 colophon 由宿主按实测信息自动盖章，无需自行填写。',
       roleHint,
-      `【可选灵感，仅供参考，随时可以抛开自定角度】${sparkLabel}`,
-      '【形式自由度】篇幅随材料自然决定（一般约 250–900 字或等量；材料很少时写一封干净利落的短笺也很好）。blocks 可自由组合任意顺序：',
-      '- {"kind":"p","text":"一段散文"}',
-      '- {"kind":"h","text":"安静的小标题（可选）"}',
-      '- {"kind":"quote","text":"值得单独拎出来的一句话","note":"你的简短回应（可选）"}',
-      '- {"kind":"aside","text":"一句直白或俏皮的旁白/小吐槽（可选）"}',
-      '- {"kind":"divider"}',
-      '- {"kind":"list","items":["短条目1","短条目2"]}',
-      '如果你更想写一气呵成的纯散文，也可以只填 body 字符串、把 blocks 留空。',
+      scopeNote,
+      '【呈现容器（全部可选，随你组合）】',
+      '你可以只填 body 纯正文，也可以自由混排 blocks（kind 可选：p 正文段落 / h 小标题 / quote 引文含可选 note / aside 旁白或插话 / divider 分隔 / list 短条目列表）；title、dateLine、toneTag、salutation、signoff、ps、closingQuestion、highlights 均可按需填写或留空。',
       '只返回合法 JSON：{"title":"","dateLine":"","toneTag":"","salutation":"","blocks":[{"kind":"p","text":""}],"body":"","signoff":"","ps":"","closingQuestion":"","highlights":[{"phrase":"","id":"","hint":"","alt":""}]}',
     ].join('\n\n'),
     user: [
       rangeLabel ? `本期时间范围：${rangeLabel}` : '',
       countHint ? `参考背景：${countHint}` : '',
-      '【公开协作记录摘录（仅 H / A / S，不含自我观察）】',
-      publicText || '（暂无可引用的摘录）',
+      '【本次协作记录】',
+      material,
     ].filter(Boolean).join('\n\n'),
   }
 }
@@ -172,14 +206,14 @@ function sanitizeBlocks(rawBlocks, rawBody, plainFn) {
       continue
     }
     if (kind === 'list') {
-      const items = arr(item.items).map(x => plainFn(typeof x === 'string' ? x : '', 240)).filter(Boolean).slice(0, 8)
+      const items = arr(item.items).map(x => plainFn(typeof x === 'string' ? x : '', 360)).filter(Boolean).slice(0, 16)
       if (items.length) out.push({ kind: 'list', items })
       continue
     }
-    const text = plainFn(item.text, kind === 'h' ? 80 : 1200)
+    const text = plainFn(item.text, kind === 'h' ? 120 : 3000)
     if (!text) continue
     if (kind === 'quote') {
-      const note = plainFn(item.note, 260)
+      const note = plainFn(item.note, 480)
       out.push({ kind: 'quote', text, ...(note ? { note } : {}) })
     } else {
       out.push({ kind, text })
@@ -187,11 +221,11 @@ function sanitizeBlocks(rawBlocks, rawBody, plainFn) {
   }
   if (!out.length && str(rawBody)) {
     for (const para of str(rawBody).replace(/\r\n?/g, '\n').split(/\n{2,}/)) {
-      const text = plainFn(para, 1200)
+      const text = plainFn(para, 3000)
       if (text) out.push({ kind: 'p', text })
     }
   }
-  return out.slice(0, 24)
+  return out.slice(0, 40)
 }
 
 function letterFullText(blocks, ps, closingQuestion) {
@@ -205,25 +239,25 @@ function letterFullText(blocks, ps, closingQuestion) {
   return parts.join('\n')
 }
 
-export function normalizeAiLetter(raw, { byId = new Map(), byRef = new Map(), plain = null, colophon = null, sparkId = '' } = {}) {
+export function normalizeAiLetter(raw, { byId = new Map(), byRef = new Map(), plain = null, colophon = null, scope = 'full' } = {}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
   const cleanFn = typeof plain === 'function' ? (v, max) => [...stripCite(plain(v))].slice(0, max).join('').trim() : cleanPlain
   const blocks = sanitizeBlocks(raw.blocks, raw.body, cleanFn)
   if (!blocks.length) return null
-  const title = cleanFn(raw.title, 64)
-  const dateLine = cleanFn(raw.dateLine, 80)
-  const toneTag = cleanFn(raw.toneTag, 24)
-  const salutation = cleanFn(raw.salutation, 64)
-  const signoff = cleanFn(raw.signoff, 80)
-  const ps = cleanFn(raw.ps, 360)
-  const closingQuestion = cleanFn(raw.closingQuestion, 240)
+  const title = cleanFn(raw.title, 80)
+  const dateLine = cleanFn(raw.dateLine, 100)
+  const toneTag = cleanFn(raw.toneTag, 28)
+  const salutation = cleanFn(raw.salutation, 80)
+  const signoff = cleanFn(raw.signoff, 100)
+  const ps = cleanFn(raw.ps, 600)
+  const closingQuestion = cleanFn(raw.closingQuestion, 320)
   const bodyBlob = letterFullText(blocks, ps, closingQuestion)
 
   const seenPhrases = new Set()
   const highlights = []
   for (const entry of arr(raw.highlights)) {
     if (!entry || typeof entry !== 'object') continue
-    const phrase = cleanFn(entry.phrase, 100)
+    const phrase = cleanFn(entry.phrase, 120)
     if (!phrase || phrase.length < 2 || seenPhrases.has(phrase) || !bodyBlob.includes(phrase)) continue
     let matched = null
     const rawId = str(entry.id).replace(/^\[|\]$/g, '').toUpperCase()
@@ -239,19 +273,21 @@ export function normalizeAiLetter(raw, { byId = new Map(), byRef = new Map(), pl
     }
     if (!matched) continue
     seenPhrases.add(phrase)
-    const alt = cleanFn(entry.alt, 220)
+    const alt = cleanFn(entry.alt, 280)
     highlights.push({
       phrase,
       quote: matched.quote,
       where: matched.where,
       ...(alt ? { alt } : {}),
     })
-    if (highlights.length >= 10) break
+    if (highlights.length >= 16) break
   }
 
   const verifiedColophon = colophon ? normalizeModelIdentity(colophon) : null
+  const normalizedScope = scope === 'public' ? 'public' : 'full'
   return {
     version: 1,
+    scope: normalizedScope,
     ...(title ? { title } : {}),
     ...(dateLine ? { dateLine } : {}),
     ...(toneTag ? { toneTag } : {}),
@@ -261,7 +297,6 @@ export function normalizeAiLetter(raw, { byId = new Map(), byRef = new Map(), pl
     ...(ps ? { ps } : {}),
     ...(closingQuestion ? { closingQuestion } : {}),
     ...(highlights.length ? { highlights } : {}),
-    ...(sparkId ? { sparkId } : {}),
     ...(verifiedColophon ? { colophon: verifiedColophon } : {}),
   }
 }

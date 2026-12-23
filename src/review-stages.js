@@ -2,7 +2,7 @@
 // Model-independent orchestration. The platform supplies its own model and excerpt reader.
 import { CARD_BODY_RULE, EVENT_TITLE_RULE, JUDGMENT_TITLE_RULE, titleIssue, composeCardBody, bodyMatchesEventTitle } from './card-contract.js'
 import { COVER_KINDS, deriveParticipantsFromAttribution, drawSelfPortraitDirections, normalizeFreeReview, normalizeModelIdentity, pickFreeLayout, resolveWriterRole, selfPortraitFormLabel } from './free-review.mjs'
-import { aiLetterPrompt, buildPublicLetterInput, normalizeAiLetter, pickLetterSpark } from './ai-letter.js'
+import { aiLetterPrompt, buildAiLetterInput, normalizeAiLetter } from './ai-letter.js'
 import { PORTRAIT_TRAIT_PROMPT, normalizePortraitTraits } from './portrait-traits.js'
 
 const DOMAINS = ['H', 'A', 'S', 'I']
@@ -62,7 +62,7 @@ const TITLE_TARGET = {
   H: '【你的用法 · 口气与标题】用干脆可靠的副驾口吻，直白讲出你的抓手、习惯与节奏。多数卡片平实克制；在证据确凿的个别「代价 / 盲区」卡上，允许偶尔直白点破一句（点出以为省心或稳妥、其实付出了什么代价），保持稀有更有分量。标题形态自然变化（短钉、反差张力、动作落点，或偶用贴切简短的称呼），长短错落做出段落感。',
   A: '【AI 的表现 · 查账视角与去术语】换作直白查账的同行视角，像翻开 AI 旧账的内部观察笔记，只摆动作记录与前后反差；主语写 AI 或已确认的 Agent / 模型名。优先挑四类最有看点的切片（有则写，无则不凑）：① 嘴上说的和手上做或空材料对不上；② 你一质疑或喊停，态度与依据变了多少；③ 同一段里一边敢自作主张或爱讲道理、一边又顺从改口；④ 抢在你犯错前主动拦住或查证的难得清醒。正文末尾自然交代当时结局（你当场拦下 / 当时放过去了 / 记录到这还没验）。全程用日常动作大白话（如材料不够也硬填满、顺着你说、没让你改 AI 偏动了、改尺子凑通过、爱讲道理），不堆学术词或硬造“XX型X者”。本域卡片额外填 polarity：指出毛病或越界标 "critical"，好坏参半标 "mixed"，难得清醒或确实靠谱标 "positive"。judgment 写实证反差在哪，counterHypothesis 写公道话（替 AI 辩一句，好卡则提醒别急着夸）。',
   S: '【社会互动 · 口气与标题】用替你看稿的编辑视角，克制地贴着具体对外产出、把关动作和外部反馈来写；只观察记录中的你，不分析第三方本人。标题轻一点，长短错落。',
-  I: '【自我观察 · 下方专业分析档案】与上方轻松趣味的博物馆展签不同，这里的每张 cards 都走冷静、客观、克制的专业分析口径——可从行为学、认知心理、习惯回路、情绪调节、学习科学、动机与价值等视角拆解用户亲手写下的话，清晰区分情境、想法/感受与实际行为，并交代另一种同样站得住脚的专业解释。严禁贴临床或医疗诊断标签；涉及情绪或身体线索时保持中性描述，整理出现时机、持续情况与日常影响。每张卡可选填 perspective（≤8字分析视角，如「行为模式」「认知策略」「情绪调节」「学习科学」「动机价值」「节律线索」）与 signals（1–3 条简短可观察线索，各≤24字）。',
+  I: '【自我观察 · 下方专业分析档案】与上方轻松趣味的博物馆展签不同，这里的每张 cards 都走冷静、客观、克制的专业分析口径——可从行为学、认知心理、习惯回路、情绪调节、学习科学、动机与价值等视角拆解用户亲手写下的话，允许给出贴切的概括或标签，清晰区分情境、想法/感受与实际行为，并交代另一种同样站得住脚的专业解释。若涉及情绪或健康猜测（含可能的相关名词），标明是猜测、附上依据，并写明「AI 的判断并不准确，请以医生的诊断为准」。每张卡可选填 perspective（≤8字分析视角，如「行为模式」「认知策略」「情绪调节」「学习科学」「动机价值」「节律线索」）与 signals（1–3 条简短可观察线索，各≤24字）。',
 }
 const ADVICE = {
   H: '给出能让用户用得更顺手或更省力的选项。如果写了意图且能对照到一个具体差距，可以附一条「试试这么做」。',
@@ -480,15 +480,15 @@ export function freeReviewPrompt({ digest, intention, lang, menuSeed = '', freeR
   }
 }
 
-export async function generateAiLetterForReview({ publicInput, lang = 'zh', sparkSeed = '', writerIdentity = null, participants = [], rangeLabel = '', countHint = '', complete, parse, signal = null }) {
-  if (!publicInput?.text) return { letter: null, reply: null }
-  const seed = String(sparkSeed || `${publicInput.count}-${Date.now()}`)
-  const spark = pickLetterSpark(seed)
+export async function generateAiLetterForReview({ letterInput, publicInput, lang = 'zh', writerIdentity = null, participants = [], rangeLabel = '', countHint = '', complete, parse, signal = null }) {
+  const input = letterInput || publicInput
+  if (!input?.text) return { letter: null, reply: null }
+  const scope = input.scope === 'public' ? 'public' : 'full'
   const writerRole = resolveWriterRole(writerIdentity, participants)
   const prompt = aiLetterPrompt({
-    publicText: publicInput.text,
+    contextText: input.text,
+    scope,
     lang,
-    sparkSeed: seed,
     writerRole,
     rangeLabel,
     countHint,
@@ -516,16 +516,16 @@ export async function generateAiLetterForReview({ publicInput, lang = 'zh', spar
     participants,
   })
   const letter = normalizeAiLetter(parsed, {
-    byId: publicInput.byId,
-    byRef: publicInput.byRef,
+    byId: input.byId,
+    byRef: input.byRef,
     plain,
     colophon,
-    sparkId: spark.id,
+    scope,
   })
   return { letter, reply }
 }
 
-export async function runReviewStages({ lens, digest, intention, lang, enabled, includeFreeReview = false, includeAiLetter = false, aiLetterSeed = '', freeReviewMode = 'balanced', freeReviewSeed = '', recentForms = [], writerIdentity = null, onFreeForms = () => {}, complete, parse, maximBank = [], parallel = false, signal = null, progress = () => {}, onDomain = () => {}, onStage = () => {} }) {
+export async function runReviewStages({ lens, digest, intention, lang, enabled, includeFreeReview = false, includeAiLetter = false, aiLetterScope = 'full', freeReviewMode = 'balanced', freeReviewSeed = '', recentForms = [], writerIdentity = null, onFreeForms = () => {}, complete, parse, maximBank = [], parallel = false, signal = null, progress = () => {}, onDomain = () => {}, onStage = () => {} }) {
   const completions = []
   const ensureActive = () => {
     if (signal?.aborted) throw makeAbortError()
@@ -799,21 +799,24 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
     ensureActive()
     onStage('letter', 'running')
     try {
-      const publicInput = buildPublicLetterInput({
+      const letterScope = aiLetterScope === 'public' ? 'public' : 'full'
+      const letterInput = buildAiLetterInput({
+        meta: { intention: intention || '' },
         mirrors: groups.H.cards,
         ai_side: { mirrors: groups.A.cards, note_to_ai: groups.A.note },
         society: groups.S.cards,
-        chapterQuestions: Object.fromEntries(['H', 'A', 'S'].filter(d => groups[d].question).map(d => [d, groups[d].question])),
-      })
-      if (publicInput.text) {
-        const seed = String(aiLetterSeed || freeReviewSeed || `${publicMeatInput.length}-${Date.now()}`)
+        self: groups.I.cards,
+        portraitTraits: groups.I.portraitTraits || [],
+        chapterQuestions: Object.fromEntries(entries.filter(([, group]) => group.question).map(([domain, group]) => [domain, group.question])),
+        experiments: intention ? groups.H.experiments : [],
+      }, { scope: letterScope })
+      if (letterInput.text) {
         const { letter, reply } = await generateAiLetterForReview({
-          publicInput,
+          letterInput,
           lang,
-          sparkSeed: seed,
           writerIdentity,
           participants,
-          countHint: `${publicMeatInput.length} observations`,
+          countHint: `${publicMeatInput.length + (letterScope === 'full' ? groups.I.cards.length : 0)} observations`,
           complete,
           parse,
           signal,

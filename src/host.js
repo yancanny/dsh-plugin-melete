@@ -12,7 +12,7 @@ import { buildDigestAsync, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
 import { formatFailureDetail, generateAiLetterForReview, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
-import { buildPublicLetterInput } from './ai-letter.js'
+import { buildAiLetterInput } from './ai-letter.js'
 import { buildCoverMeta, deriveParticipantsFromAttribution, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
 import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewAiLetter, updateReviewStatue, writeDiagnostics } from './store.js'
 
@@ -546,8 +546,9 @@ async function route(ctx, req, res) {
     const body = await readBody(req)
     const review = await readReview(body?.id)
     if (!review || review.format === 'markdown' || review.meta?.generation?.stages !== 2) return json(res, 404, { error: 'not-found' })
-    const publicInput = buildPublicLetterInput(review)
-    if (!publicInput.text) return json(res, 400, { error: 'no-public-cards' })
+    const scope = body?.scope === 'public' ? 'public' : 'full'
+    const letterInput = buildAiLetterInput(review, { scope })
+    if (!letterInput.text) return json(res, 400, { error: 'no-records' })
     const info = modelInfo(ctx)
     if (!info) return json(res, 400, { error: 'no-model' })
     const lang = typeof body?.lang === 'string' ? body.lang : (review.meta?.lang || 'en')
@@ -558,12 +559,10 @@ async function route(ctx, req, res) {
       }
     }
     const participants = deriveParticipantsFromAttribution(attribMap)
-    const seed = `${review.meta?.id || body.id}-${Date.now()}-${randomBytes(2).toString('hex')}`
     try {
       const { letter } = await generateAiLetterForReview({
-        publicInput,
+        letterInput,
         lang,
-        sparkSeed: seed,
         writerIdentity: {
           displayName: info.label || info.model,
           modelId: info.model,
@@ -573,7 +572,7 @@ async function route(ctx, req, res) {
         },
         participants,
         rangeLabel: review.meta?.range || '',
-        complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 4200 }),
+        complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 4800 }),
         parse: extractJson,
       })
       if (!letter) return json(res, 502, { error: 'bad-output' })

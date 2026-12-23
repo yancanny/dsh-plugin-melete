@@ -7,7 +7,7 @@
 - Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.
 - Schritt 04 (Selbstbild) öffnet sich nun direkt ohne Siegel in zwei klaren Ebenen: bis zu 8 spielerische Ausstellungstafeln neben der Figur und darunter ein sachliches Verhaltens- und Psychologie-Dossier mit zentriertem Dialog.
 - Der Tusche-Stil wurde entfernt (Gips, Nacht und Höhenlinien bleiben). Punktwolke und Höhenlinien blenden verdeckte Rückseiten strikt per Tiefenpuffer aus.
-- Schritt 03 (Brief der KI) ist als halboffener Partnerbrief auf der öffentlichen Schicht umgesetzt: freie Blöcke, belegte Randnotizen, geprüfte KI-Signatur sowie Erstellen/Neuschreiben für ältere Nachlesen.
+- Schritt 03 (Brief der KI) ist als freie Rede eines offenen Partners umgesetzt: standardmäßig auf Basis der gesamten Nachlese ohne feste Themen oder Struktur (mit Umschalter „Nur öffentlich“), freie Blöcke, belegte Randnotizen, geprüfte KI-Signatur sowie Erstellen/Neuschreiben.
 - Überzähliger Punkt nach dem Entfernen der Ereigniszeile behoben und Hell/Dunkel-Kontraste in Dialog und Fußbereich vereinheitlicht.
 - Die Karten der Zusammenarbeit sind jetzt deckend, die Hintergrundzeichnung scheint nicht mehr durch.
 - Eine geöffnete Karte deckt den Bildschirm und sitzt in der Mitte. Der Hinweis am Maß verschwindet, wenn der Zeiger ihn verlässt. Danke an Clever530 für diesen Hinweis.

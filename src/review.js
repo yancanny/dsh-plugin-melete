@@ -336,13 +336,17 @@ export function toMarkdown(review) {
     if (review.share.closing) out.push(`- 落款：${review.share.closing}`)
     out.push('')
   }
-  if (review.aiLetter) {
+  if (review.aiLetter && review.aiLetter.scope === 'public') {
     const letterText = aiLetterPlainText(review.aiLetter)
     if (letterText) out.push('', '## AI 的信 / Letter from AI', '', letterText, '')
   }
   out.push('---', `✉ 自己 · ${meta.lens}`)
-  if (review.portraitTraits?.length || review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
+  if ((review.aiLetter && review.aiLetter.scope !== 'public') || review.portraitTraits?.length || review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
     out.push('', '## 自我观察 / Self-observation', '')
+    if (review.aiLetter && review.aiLetter.scope !== 'public') {
+      const letterText = aiLetterPlainText(review.aiLetter)
+      if (letterText) out.push('### AI 的信 / Letter from AI', '', letterText, '')
+    }
     if (Array.isArray(review.portraitTraits) && review.portraitTraits.length) {
       out.push('### 观展侧影 / Portrait placards', '', ...review.portraitTraits.map(tr => `- **${tr.title}**（${tr.slot}）：${tr.blurb}${tr.altRead ? ' / ' + tr.altRead : ''}`), '')
     }

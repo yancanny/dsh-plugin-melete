@@ -7,7 +7,7 @@
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet solid edge in both light and dark.
 - Step 04 (Self-portrait) now opens directly without a wax seal, split into two distinct layers: up to 8 playful museum-style observer placards around the sculpture (click for source quote and flip side) and an objective behavioral & psychological dossier below (opens a centered paged dialog).
 - Removed the Ink finish from the sketch stand, keeping Plaster, Night, and Contours. Night point clouds and Contour lines now use strict triangle depth-buffer occlusion culling so back-side points and lines never show through.
-- Added Step 03 (Letter from AI) as a semi-open candid partner letter using only public collaboration findings: flexible prose blocks, clickable margin notes tied to verified quotes, a host-stamped AI signature, and on-demand drafting or rewriting for existing reviews.
+- Added Step 03 (Letter from AI) as an unscripted, candid partner letter: draws on the full review by default with no preset topics, structure, mood, or conclusion (with a “Public only” toggle before drafting or rewriting), flexible prose blocks, clickable margin notes tied to verified quotes, a host-stamped AI signature, and on-demand drafting or rewriting for existing reviews.
 - Fixed a stray leading period after stripping the event line in detail dialogs and aligned light/dark surface tokens for portaled dialogs and footer cards.
 - Collaboration cards are now solid, so the background drawing no longer shows through.
 - Opening a collaboration card now covers the screen and centers the note. The dimension note closes when the pointer leaves. Thanks to Clever530 for reporting the note.

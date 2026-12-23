@@ -7,7 +7,7 @@
 - Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.
 - L’étape 04 (Autoportrait) s’ouvre désormais directement sans sceau, en deux couches distinctes : jusqu’à 8 cartels ludiques de musée autour de la sculpture et un dossier comportemental et psychologique objectif en dessous.
 - La finition encre a été retirée de l’atelier (plâtre, nuit et courbes conservés). Le nuage de points et les courbes masquent strictement les parties arrière cachées.
-- L’étape 03 (Lettre de l’IA) devient une lettre semi-ouverte fondée uniquement sur la couche publique : blocs libres, notes en marge vérifiées, signature réelle de l’IA et rédaction à la demande pour les revues existantes.
+- L’étape 03 (Lettre de l’IA) devient une parole libre d’un partenaire franc : elle s’appuie par défaut sur toute la revue sans thème ni structure imposés (avec option « Publique seule »), blocs libres, notes en marge vérifiées, signature réelle de l’IA et rédaction à la demande.
 - Correction d’un point isolé après retrait de la phrase d’événement et alignement des contrastes clair/sombre dans la modale et le pied de page.
 - Les cartes de collaboration sont opaques : le dessin de fond ne transparaît plus.
 - Ouvrir une carte couvre l’écran et centre la note. La note de l’étiquette se ferme quand le pointeur part. Merci à Clever530 pour ce signalement.

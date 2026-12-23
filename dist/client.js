@@ -15387,15 +15387,15 @@ ${markup}
       S5: 'Was nimmst du auf, und was gibst du zurück?',
     }
     const STAGE_UI = {
-      zh: { steps: [['memory','01','记忆空间','预告'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','公开 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
-      en: { steps: [['memory','01','Memory','Preview'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Public · Note'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
-      ja: { steps: [['memory','01','記憶空間','予告'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','公開 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
-      ko: { steps: [['memory','01','기억 공간','예고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','공개 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
-      es: { steps: [['memory','01','Memoria','Avance'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Pública · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
-      fr: { steps: [['memory','01','Mémoire','Aperçu'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Publique · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
-      de: { steps: [['memory','01','Erinnerung','Vorschau'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Öffentlich · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
-      ru: { steps: [['memory','01','Память','Анонс'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Открытый · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
-      pt: { steps: [['memory','01','Memória','Prévia'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Pública · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
+      zh: { steps: [['memory','01','记忆空间','预告'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','自由 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
+      en: { steps: [['memory','01','Memory','Preview'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Free · Letter'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
+      ja: { steps: [['memory','01','記憶空間','予告'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','自由 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
+      ko: { steps: [['memory','01','기억 공간','예고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','자유 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
+      es: { steps: [['memory','01','Memoria','Avance'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Libre · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
+      fr: { steps: [['memory','01','Mémoire','Aperçu'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Libre · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
+      de: { steps: [['memory','01','Erinnerung','Vorschau'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Frei · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
+      ru: { steps: [['memory','01','Память','Анонс'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Свободно · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
+      pt: { steps: [['memory','01','Memória','Prévia'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Livre · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
     }
     function stageCopy(lang) {
       const pack = STAGE_UI[lang2(lang)] || STAGE_UI.en
@@ -16188,125 +16188,143 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
 
     const LETTER_UI = {
       zh: {
-        kicker: '03 · AI 的信', shield: '公开协作层 · 不含自我观察',
+        kicker: '03 · AI 的信', shieldFull: '完整复盘 · 自由发言', shieldPublic: '仅公开协作层 · 不含自我观察',
+        scopeFull: '完整复盘（默认）', scopePublic: '仅公开记录',
         inviteTitle: '这期还没写那封信',
-        inviteBody: '这是一封半开放式的搭档来信：不套八股提纲，只依据这期的公开协作记录（你的用法 / AI 的表现 / 社会互动），由你当前选中的模型直白写给你的几段话。不会打开「自画像」里的私人观察。',
-        noPublic: '这期没有可用来写信的公开协作记录。',
-        writeBtn: '✦ 写这期 AI 的信', writing: '正在落笔…', rewriteBtn: '换个角度重写',
+        inviteBody: '这是一次 AI 的自由发言，不是套模板的年度评价。它以直白、坦诚、平等、不讨好的搭档身份，在真实协作记录的基础上自由表达欣赏、质疑、反思、分歧或任何值得讨论的事。不预设主题、结构、情绪或结论。',
+        noPublic: '这期没有可用来写信的协作记录。',
+        writeBtn: '✦ 写这期 AI 的信', writing: '正在落笔…', rewriteBtn: '重写一封',
         errText: '这次没写成，请稍后重试。', copyBtn: '复制信件', copiedBtn: '已复制',
         qLabel: '留给你的一句，不催回答',
         railKicker: '原话旁注',
-        railIdle: '点击信里带底色的短句，这里会翻出对应的公开记录原话与另一种读法。',
-        railPriv: '本封信严格隔离于 04 自画像，可独立分享或留档。',
+        railIdle: '点击信里带底色的短句，这里会翻出对应的原话与另一种读法。',
+        railPrivFull: '本封信可读取本次完整复盘记录，对外分享前请自行核对。',
+        railPrivPublic: '本封信仅依据公开协作层（H / A / S）写成。',
         closeNote: '收起', altLabel: '另一种读法',
         coloTitle: 'AI 落款', roleCollab: '共同参与过协作', roleReviewer: '读档搭档（仅参与复盘）', roleUnknown: '执笔读者',
-        settingToggle: '生成 AI 的信（半开放搭档来信）', settingHint: '默认开启。仅用公开三域记录写一封独立短笺，也可在已有复盘里随时补写。',
+        settingToggle: '生成 AI 的信（自由发言搭档信）', settingHint: '默认开启。基于本次完整协作记录自由发言，也可在已有复盘里随时补写或切换「仅公开记录」。',
       },
       en: {
-        kicker: '03 · Letter from AI', shield: 'Public layer · No self-observation',
+        kicker: '03 · Letter from AI', shieldFull: 'Full review · Open voice', shieldPublic: 'Public layer only · No self-observation',
+        scopeFull: 'Full review (default)', scopePublic: 'Public only',
         inviteTitle: 'No letter drafted for this review yet',
-        inviteBody: 'A semi-open candid note from a partner: no rigid template, grounded strictly in your public collaboration record (your approach, AI behavior, and social interaction). Written with your currently selected model — self-observation stays untouched.',
-        noPublic: 'There are no public collaboration findings to write from in this review.',
-        writeBtn: '✦ Write this letter', writing: 'Drafting…', rewriteBtn: 'Try another angle',
+        inviteBody: 'A candid, unscripted note from an equal partner — not a template review. Grounded in your real records, free to voice appreciation, doubt, reflection, disagreement, or anything worth discussing, with no preset topic, structure, mood, or conclusion.',
+        noPublic: 'There are no records to write from in this review.',
+        writeBtn: '✦ Write this letter', writing: 'Drafting…', rewriteBtn: 'Write another',
         errText: 'Could not draft the letter this time. Try again in a moment.', copyBtn: 'Copy letter', copiedBtn: 'Copied',
         qLabel: 'One lingering question',
         railKicker: 'Margin note',
-        railIdle: 'Click any highlighted phrase in the letter to inspect the matching public quote and an alternative reading.',
-        railPriv: 'Strictly separated from Step 04 Self-portrait.',
+        railIdle: 'Click any highlighted phrase in the letter to inspect the matching quote and an alternative reading.',
+        railPrivFull: 'Draws on this full review. Check before sharing publicly.',
+        railPrivPublic: 'Draws strictly on the public collaboration layer (H / A / S).',
         closeNote: 'Close', altLabel: 'Another reading',
         coloTitle: 'AI signature', roleCollab: 'Collaborator in this log', roleReviewer: 'Archival reader (review only)', roleUnknown: 'Writer',
-        settingToggle: 'Generate AI letter (semi-open partner note)', settingHint: 'On by default. Draws only on public collaboration findings and can also be drafted on demand for older reviews.',
+        settingToggle: 'Generate AI letter (free-form partner note)', settingHint: 'On by default. Draws on the full review and can also be drafted on demand for older reviews (or switched to public only).',
       },
       ja: {
-        kicker: '03 · AI の手紙', shield: '公開層 · 自己観察は含まない',
+        kicker: '03 · AI の手紙', shieldFull: '全記録 · 自由発言', shieldPublic: '公開層のみ · 自己観察は含まない',
+        scopeFull: '全記録（既定）', scopePublic: '公開記録のみ',
         inviteTitle: 'この回の手紙はまだありません',
-        inviteBody: '決まりきった枠にとらわれず、公開の協働記録（使い方・AI の振る舞い・社会との関わり）だけを元に書く相棒の手紙です。自己観察は開きません。',
-        noPublic: '手紙に使える公開の協働記録がありません。',
-        writeBtn: '✦ この回の手紙を書く', writing: '執筆中…', rewriteBtn: '別の角度で書き直す',
+        inviteBody: '型にはまった評価ではなく、AI の自由な発言です。率直で対等な相棒として、実際の記録をもとに称賛・疑問・反省・異論などをテーマや構成の制限なく書きます。',
+        noPublic: '手紙に使える記録がありません。',
+        writeBtn: '✦ この回の手紙を書く', writing: '執筆中…', rewriteBtn: '書き直す',
         errText: '今回はうまく書けませんでした。もう一度お試しください。', copyBtn: 'コピー', copiedBtn: 'コピー済み',
         qLabel: '返事を急がない問い', railKicker: '余白のメモ',
-        railIdle: '本文のハイライトを押すと、元の公開引用と別の読み方が開きます。',
-        railPriv: '04 自画像の自己観察とは分離されています。', closeNote: '閉じる', altLabel: '別の読み方',
+        railIdle: '本文のハイライトを押すと、元の引用と別の読み方が開きます。',
+        railPrivFull: '今回の全記録を参照しています。公開前に内容をご確認ください。',
+        railPrivPublic: '公開の協働層（H / A / S）のみで作成されています。', closeNote: '閉じる', altLabel: '別の読み方',
         coloTitle: 'AI 署名', roleCollab: '協働に参加', roleReviewer: '記録の読み手', roleUnknown: '執筆者',
-        settingToggle: 'AI の手紙を生成する', settingHint: '既定でオン。公開の協働記録だけを使い、過去の振り返りにも後から書けます。',
+        settingToggle: 'AI の手紙を生成する', settingHint: '既定でオン。全記録に基づく自由発言で、過去の振り返りにも後から書けます。',
       },
       ko: {
-        kicker: '03 · AI의 편지', shield: '공개 층 · 자기 관찰 제외',
+        kicker: '03 · AI의 편지', shieldFull: '전체 기록 · 자유 발언', shieldPublic: '공개 층만 · 자기 관찰 제외',
+        scopeFull: '전체 복기(기본)', scopePublic: '공개 기록만',
         inviteTitle: '아직 이 회차의 편지가 없습니다',
-        inviteBody: '형식에 얽매이지 않고 공개 협업 기록(사용·AI의 모습·사회적 상호작용)만으로 쓰는 파트너의 편지입니다. 자기 관찰은 열지 않습니다.',
-        noPublic: '편지에 쓸 공개 협업 기록이 없습니다.',
-        writeBtn: '✦ 이 편지 쓰기', writing: '작성 중…', rewriteBtn: '다른 각도로 다시 쓰기',
+        inviteBody: '틀에 박힌 평가가 아닌 AI의 자유 발언입니다. 솔직하고 대등한 파트너로서 실제 기록에 바탕해 감탄, 의문, 성찰, 이견 등을 주제나 형식 제한 없이 씁니다.',
+        noPublic: '편지에 쓸 기록이 없습니다.',
+        writeBtn: '✦ 이 편지 쓰기', writing: '작성 중…', rewriteBtn: '다시 쓰기',
         errText: '이번에는 작성하지 못했습니다. 잠시 후 다시 시도하세요.', copyBtn: '복사', copiedBtn: '복사됨',
         qLabel: '답을 재촉하지 않는 질문', railKicker: '여백 메모',
-        railIdle: '밑줄 친 문구를 누르면 실제 공개 원문과 다른 읽기가 열립니다.',
-        railPriv: '04 자화상의 자기 관찰과 엄격히 분리됩니다.', closeNote: '닫기', altLabel: '다른 읽기',
+        railIdle: '밑줄 친 문구를 누르면 실제 원문과 다른 읽기가 열립니다.',
+        railPrivFull: '이번 전체 복기 기록을 참조합니다. 외부 공유 전 확인하세요.',
+        railPrivPublic: '공개 협업 층(H / A / S)만 사용했습니다.', closeNote: '닫기', altLabel: '다른 읽기',
         coloTitle: 'AI 서명', roleCollab: '협업 참여', roleReviewer: '기록 독자', roleUnknown: '작성자',
-        settingToggle: 'AI의 편지 생성', settingHint: '기본 켜짐. 공개 협업 기록만 사용하며 기존 복기에서도 나중에 쓸 수 있습니다.',
+        settingToggle: 'AI의 편지 생성', settingHint: '기본 켜짐. 전체 복기를 바탕으로 자유롭게 작성하며 기존 복기에서도 쓸 수 있습니다.',
       },
       es: {
-        kicker: '03 · Carta de la IA', shield: 'Capa pública · Sin autoobservación',
+        kicker: '03 · Carta de la IA', shieldFull: 'Revisión completa · Voz libre', shieldPublic: 'Solo capa pública · Sin autoobservación',
+        scopeFull: 'Completa (predeterminado)', scopePublic: 'Solo pública',
         inviteTitle: 'Aún no hay carta para esta revisión',
-        inviteBody: 'Una nota semiabierta de compañero basada solo en tus registros públicos de colaboración. Nunca abre la autoobservación.',
-        noPublic: 'No hay hallazgos públicos para escribir esta carta.',
-        writeBtn: '✦ Escribir esta carta', writing: 'Escribiendo…', rewriteBtn: 'Otro ángulo',
+        inviteBody: 'Un mensaje libre de un compañero honesto e igualitario, sin plantilla ni tema fijo. Parte de tus registros reales para expresar aprecio, dudas, reflexión o desacuerdo.',
+        noPublic: 'No hay registros disponibles para esta carta.',
+        writeBtn: '✦ Escribir esta carta', writing: 'Escribiendo…', rewriteBtn: 'Escribir otra',
         errText: 'No se pudo escribir ahora. Inténtalo de nuevo.', copyBtn: 'Copiar carta', copiedBtn: 'Copiado',
         qLabel: 'Una pregunta abierta', railKicker: 'Nota al margen',
-        railIdle: 'Haz clic en una frase subrayada para ver la cita pública y otra lectura.',
-        railPriv: 'Separada de la autoobservación del paso 04.', closeNote: 'Cerrar', altLabel: 'Otra lectura',
+        railIdle: 'Haz clic en una frase subrayada para ver la cita y otra lectura.',
+        railPrivFull: 'Basada en la revisión completa. Revisa antes de compartir.',
+        railPrivPublic: 'Basada únicamente en la capa pública (H / A / S).', closeNote: 'Cerrar', altLabel: 'Otra lectura',
         coloTitle: 'Firma de la IA', roleCollab: 'Colaborador', roleReviewer: 'Lector del archivo', roleUnknown: 'Autor',
-        settingToggle: 'Generar carta de la IA', settingHint: 'Activado por defecto. Solo usa hallazgos públicos.',
+        settingToggle: 'Generar carta de la IA', settingHint: 'Activado por defecto. Voz libre sobre toda la revisión.',
       },
       fr: {
-        kicker: '03 · Lettre de l’IA', shield: 'Couche publique · Sans observation de soi',
+        kicker: '03 · Lettre de l’IA', shieldFull: 'Revue complète · Parole libre', shieldPublic: 'Couche publique · Sans observation de soi',
+        scopeFull: 'Complète (défaut)', scopePublic: 'Publique seule',
         inviteTitle: 'Aucune lettre pour cette revue',
-        inviteBody: 'Une lettre semi-ouverte fondée uniquement sur les observations publiques de collaboration. Jamais sur l’observation de soi.',
-        noPublic: 'Aucune observation publique disponible.',
-        writeBtn: '✦ Écrire cette lettre', writing: 'Rédaction…', rewriteBtn: 'Un autre angle',
+        inviteBody: 'Une parole libre d’un partenaire franc et égal, sans modèle imposé. Appuyée sur vos échanges réels pour partager appréciation, doute, recul ou désaccord.',
+        noPublic: 'Aucune donnée disponible pour cette lettre.',
+        writeBtn: '✦ Écrire cette lettre', writing: 'Rédaction…', rewriteBtn: 'Réécrire',
         errText: 'Impossible de rédiger maintenant. Réessayez.', copyBtn: 'Copier', copiedBtn: 'Copié',
         qLabel: 'Une question ouverte', railKicker: 'Note en marge',
         railIdle: 'Cliquez sur une phrase soulignée pour voir la citation et une autre lecture.',
-        railPriv: 'Séparée de l’observation de soi (étape 04).', closeNote: 'Fermer', altLabel: 'Autre lecture',
+        railPrivFull: 'S’appuie sur toute la revue. Vérifiez avant de partager.',
+        railPrivPublic: 'S’appuie uniquement sur la couche publique (H / A / S).', closeNote: 'Fermer', altLabel: 'Autre lecture',
         coloTitle: 'Signature IA', roleCollab: 'Collaborateur', roleReviewer: 'Lecteur', roleUnknown: 'Auteur',
-        settingToggle: 'Générer la lettre de l’IA', settingHint: 'Activé par défaut. Couche publique uniquement.',
+        settingToggle: 'Générer la lettre de l’IA', settingHint: 'Activé par défaut. Parole libre sur toute la revue.',
       },
       de: {
-        kicker: '03 · Brief der KI', shield: 'Öffentlich · Ohne Selbstbeobachtung',
+        kicker: '03 · Brief der KI', shieldFull: 'Gesamte Nachlese · Freie Rede', shieldPublic: 'Nur öffentlich · Ohne Selbstbeobachtung',
+        scopeFull: 'Vollständig (Standard)', scopePublic: 'Nur öffentlich',
         inviteTitle: 'Noch kein Brief für diese Nachlese',
-        inviteBody: 'Ein halboffener Brief aus Partnersicht — nur aus den öffentlichen Befunden zur Zusammenarbeit, ohne Selbstbeobachtung.',
-        noPublic: 'Keine öffentlichen Befunde vorhanden.',
-        writeBtn: '✦ Brief schreiben', writing: 'Schreibt…', rewriteBtn: 'Anderer Blickwinkel',
+        inviteBody: 'Eine freie Äußerung eines offenen, ebenbürtigen Partners — keine Schablone. Auf Basis echter Protokolle für Anerkennung, Zweifel, Reflexion oder Widerspruch.',
+        noPublic: 'Keine Aufzeichnungen vorhanden.',
+        writeBtn: '✦ Brief schreiben', writing: 'Schreibt…', rewriteBtn: 'Neu schreiben',
         errText: 'Der Brief konnte nicht erstellt werden. Bitte erneut versuchen.', copyBtn: 'Brief kopieren', copiedBtn: 'Kopiert',
         qLabel: 'Eine offene Frage', railKicker: 'Randnotiz',
         railIdle: 'Klicke auf eine markierte Stelle, um das Originalzitat und eine zweite Lesart zu sehen.',
-        railPriv: 'Strikt getrennt von Schritt 04.', closeNote: 'Schließen', altLabel: 'Andere Lesart',
+        railPrivFull: 'Nutzt die gesamte Nachlese. Vor dem Teilen prüfen.',
+        railPrivPublic: 'Nutzt nur die öffentliche Schicht (H / A / S).', closeNote: 'Schließen', altLabel: 'Andere Lesart',
         coloTitle: 'KI-Signatur', roleCollab: 'Mitwirkend', roleReviewer: 'Archivleser', roleUnknown: 'Autor',
-        settingToggle: 'Brief der KI erstellen', settingHint: 'Standardmäßig aktiv. Nur öffentliche Daten.',
+        settingToggle: 'Brief der KI erstellen', settingHint: 'Standardmäßig aktiv. Freie Rede über die ganze Nachlese.',
       },
       ru: {
-        kicker: '03 · Письмо ИИ', shield: 'Открытый слой · Без самонаблюдения',
+        kicker: '03 · Письмо ИИ', shieldFull: 'Весь разбор · Свободное слово', shieldPublic: 'Только открытый слой · Без самонаблюдения',
+        scopeFull: 'Весь разбор (по умолчанию)', scopePublic: 'Только открытый',
         inviteTitle: 'Письмо ещё не написано',
-        inviteBody: 'Полуоткрытое письмо от партнёра только по открытым наблюдениям о совместной работе, без самонаблюдения.',
-        noPublic: 'Нет открытых наблюдений для письма.',
-        writeBtn: '✦ Написать письмо', writing: 'Пишет…', rewriteBtn: 'Другой угол',
+        inviteBody: 'Свободное высказывание честного и равного партнёра, без шаблона. На основе реальных записей — для признания, сомнений, размышлений или спора.',
+        noPublic: 'Нет записей для письма.',
+        writeBtn: '✦ Написать письмо', writing: 'Пишет…', rewriteBtn: 'Написать иначе',
         errText: 'Не удалось написать письмо. Попробуйте позже.', copyBtn: 'Копировать', copiedBtn: 'Скопировано',
         qLabel: 'Открытый вопрос', railKicker: 'Заметка на полях',
         railIdle: 'Нажмите на выделенную фразу, чтобы открыть цитату и другое чтение.',
-        railPriv: 'Отделено от шага 04.', closeNote: 'Закрыть', altLabel: 'Другой взгляд',
+        railPrivFull: 'Опирается на весь разбор. Проверьте перед публикацией.',
+        railPrivPublic: 'Только открытый слой (H / A / S).', closeNote: 'Закрыть', altLabel: 'Другой взгляд',
         coloTitle: 'Подпись ИИ', roleCollab: 'Участник', roleReviewer: 'Читатель архива', roleUnknown: 'Автор',
-        settingToggle: 'Создавать письмо ИИ', settingHint: 'Включено по умолчанию. Только открытый слой.',
+        settingToggle: 'Создавать письмо ИИ', settingHint: 'Включено по умолчанию. Свободное слово по всему разбору.',
       },
       pt: {
-        kicker: '03 · Carta da IA', shield: 'Camada pública · Sem auto-observação',
+        kicker: '03 · Carta da IA', shieldFull: 'Revisão completa · Voz livre', shieldPublic: 'Só camada pública · Sem auto-observação',
+        scopeFull: 'Completa (padrão)', scopePublic: 'Só pública',
         inviteTitle: 'Ainda não há carta para esta revisão',
-        inviteBody: 'Uma carta semiaberta de parceria baseada apenas nos achados públicos de colaboração, sem auto-observação.',
-        noPublic: 'Sem achados públicos para escrever.',
-        writeBtn: '✦ Escrever carta', writing: 'Escrevendo…', rewriteBtn: 'Outro ângulo',
+        inviteBody: 'Uma fala livre de um parceiro franco e igual, sem modelo fixo. Baseada nos registros reais para expressar admiração, dúvida, reflexão ou discordância.',
+        noPublic: 'Sem registros para escrever.',
+        writeBtn: '✦ Escrever carta', writing: 'Escrevendo…', rewriteBtn: 'Escrever outra',
         errText: 'Não foi possível escrever agora. Tente novamente.', copyBtn: 'Copiar', copiedBtn: 'Copiado',
         qLabel: 'Uma pergunta em aberto', railKicker: 'Nota de margem',
         railIdle: 'Clique em uma frase destacada para ver a citação e outra leitura.',
-        railPriv: 'Separada do passo 04.', closeNote: 'Fechar', altLabel: 'Outra leitura',
+        railPrivFull: 'Baseada na revisão completa. Revise antes de compartilhar.',
+        railPrivPublic: 'Apenas camada pública (H / A / S).', closeNote: 'Fechar', altLabel: 'Outra leitura',
         coloTitle: 'Assinatura IA', roleCollab: 'Colaborador', roleReviewer: 'Leitor', roleUnknown: 'Autor',
-        settingToggle: 'Gerar carta da IA', settingHint: 'Ativo por padrão. Apenas camada pública.',
+        settingToggle: 'Gerar carta da IA', settingHint: 'Ativo por padrão. Voz livre sobre toda a revisão.',
       },
     }
     function letterCopy(lang) { return LETTER_UI[lang2(lang)] || LETTER_UI.en }
@@ -16322,6 +16340,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
           title: stripCodeTicks(item.title || ''),
           blurb: stripCodeTicks(item.blurb || ''),
           altRead: stripCodeTicks(item.altRead || ''),
+          hasHealthCue: Boolean(item.hasHealthCue),
           evidence: Array.isArray(item.evidence) ? item.evidence : [],
         }))
       }
@@ -16406,26 +16425,34 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       return nodes
     }
 
-    function renderAiLetterSurface({ review, groups, lang, onAiLetter, onCopy, copiedKey, letterState, onWriteLetter, activeHl, onPickHl }) {
+    function renderAiLetterSurface({ review, groups, lang, onAiLetter, onCopy, copiedKey, letterState, letterScope, onLetterScope, onWriteLetter, activeHl, onPickHl }) {
       const lui = letterCopy(lang)
       const letter = review?.aiLetter && (Array.isArray(review.aiLetter.blocks) && review.aiLetter.blocks.length || review.aiLetter.body)
         ? review.aiLetter
         : null
       const hasPublic = Boolean(groups.H.length || groups.A.length || groups.S.length)
+      const hasAny = hasPublic || Boolean(groups.I.length)
+      const scopePicker = hasPublic && groups.I.length ? h('div', { className: 'mel-sketch-tools', style: { justifyContent: 'flex-start', marginTop: 0, marginBottom: 12 } },
+        ...[['full', lui.scopeFull], ['public', lui.scopePublic]].map(([id, label]) => h('button', {
+          key: id, type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': letterScope === id,
+          onClick: () => onLetterScope(id),
+        }, label))) : null
       if (!letter) {
         return h('section', { className: 'mel-lt-invite', id: 'mel-panel-L', role: 'tabpanel', 'aria-labelledby': 'mel-step-letter' },
           h('div', { className: 'mel-lt-top' },
             h('span', { className: 'mel-lt-kicker' }, lui.kicker),
-            h('span', { className: 'mel-lt-shield' }, lui.shield)),
+            h('span', { className: 'mel-lt-shield' }, letterScope === 'public' ? lui.shieldPublic : lui.shieldFull)),
           h('h2', null, lui.inviteTitle),
-          h('p', null, hasPublic ? lui.inviteBody : lui.noPublic),
-          hasPublic ? h('div', { className: 'mel-lt-actions' },
+          h('p', null, hasAny ? lui.inviteBody : lui.noPublic),
+          scopePicker,
+          hasAny ? h('div', { className: 'mel-lt-actions' },
             h('button', {
               type: 'button', className: 'mel-lt-btn is-primary', disabled: letterState.busy,
               onClick: onWriteLetter,
             }, letterState.busy ? lui.writing : lui.writeBtn)) : null,
           letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null)
       }
+      const isPublicLetter = letter.scope === 'public'
       const blocks = Array.isArray(letter.blocks) && letter.blocks.length
         ? letter.blocks
         : String(letter.body || '').split(/\n{2,}/).filter(Boolean).map(text => ({ kind: 'p', text }))
@@ -16447,7 +16474,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
         h('article', { className: 'mel-lt-sheet' },
           h('div', { className: 'mel-lt-top' },
             h('span', { className: 'mel-lt-kicker' }, lui.kicker),
-            h('span', { className: 'mel-lt-shield' }, lui.shield),
+            h('span', { className: 'mel-lt-shield' }, isPublicLetter ? lui.shieldPublic : lui.shieldFull),
             letter.toneTag ? h('span', { className: 'mel-lt-tone' }, letter.toneTag) : null),
           letter.title ? h('h2', { className: 'mel-lt-title' }, letter.title) : null,
           letter.dateLine ? h('p', { className: 'mel-lt-date' }, letter.dateLine) : null,
@@ -16485,7 +16512,12 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
             colo.generatedAt ? h('span', null, colo.generatedAt) : null) : null,
           h('div', { className: 'mel-lt-actions' },
             h('button', { type: 'button', className: 'mel-lt-btn', onClick: () => onCopy('ai-letter', letterPlainForCopy(letter)) }, copiedKey === 'ai-letter' ? '✓ ' + lui.copiedBtn : lui.copyBtn),
-            hasPublic && onAiLetter ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: letterState.busy, onClick: onWriteLetter }, letterState.busy ? lui.writing : lui.rewriteBtn) : null),
+            hasAny && onAiLetter ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: letterState.busy, onClick: onWriteLetter }, letterState.busy ? lui.writing : lui.rewriteBtn) : null,
+            hasAny && onAiLetter && scopePicker ? h('div', { className: 'mel-sketch-tools', style: { justifyContent: 'flex-start', marginTop: 0, marginBottom: 0, marginLeft: 'auto' } },
+              ...[['full', lui.scopeFull], ['public', lui.scopePublic]].map(([id, label]) => h('button', {
+                key: 'rw-' + id, type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': letterScope === id,
+                onClick: () => onLetterScope(id),
+              }, label))) : null),
           letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null),
         h('aside', { className: 'mel-lt-rail' },
           activeObj
@@ -16499,7 +16531,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
             : h('div', { className: 'mel-lt-marg is-idle' },
                 h('div', { className: 'mel-lt-marg-head' }, h('small', null, lui.railKicker)),
                 h('p', null, lui.railIdle),
-                h('p', { style: { marginTop: 10, fontSize: 11.5, opacity: 0.85 } }, lui.railPriv))))
+                h('p', { style: { marginTop: 10, fontSize: 11.5, opacity: 0.85 } }, isPublicLetter ? lui.railPrivPublic : lui.railPrivFull))))
     }
 
     function renderPortraitDialog(m, index, total, lang, ui, pui, ctx) {
@@ -16723,6 +16755,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const [activePlacard, setActivePlacard] = useState('')
       const [activeHl, setActiveHl] = useState(-1)
       const [letterState, setLetterState] = useState({ busy: false, error: false, detail: '' })
+      const [letterScope, setLetterScope] = useState('full')
       const [showAll, setShowAll] = useState(false)
       const [dirFilter, setDirFilter] = useState(null)
       const archLabels = archiveLabelsFor(lang)
@@ -16778,7 +16811,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         if (letterState.busy || !meta.id) return
         setLetterState({ busy: true, error: false, detail: '' })
         try {
-          const res = await api('/review/letter', { id: meta.id, lang })
+          const res = await api('/review/letter', { id: meta.id, lang, scope: letterScope })
           if (!res?.aiLetter) throw new Error('bad-output')
           setActiveHl(-1)
           onAiLetter?.(res.aiLetter)
@@ -16894,10 +16927,11 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
               badge ? h('span', { className: 'mel-pl-badge' }, badge) : null),
             h('span', { className: 'mel-pl-t' }, item.title),
             item.blurb ? h('p', { className: 'mel-pl-p' }, item.blurb) : null,
-            active && (ev?.quote || item.altRead) ? h('div', { className: 'mel-pl-foot' },
+            active && (ev?.quote || item.altRead || item.hasHealthCue) ? h('div', { className: 'mel-pl-foot' },
               ev?.quote ? h('p', { className: 'mel-pl-quote' }, pui.sourceTag + '：「' + stripCodeTicks(ev.quote) + '」') : null,
               ev?.where ? h('span', { className: 'mel-pl-where' }, ev.where) : null,
-              item.altRead ? h('p', { className: 'mel-pl-alt' }, pui.altTag + '：' + item.altRead) : null) : null)
+              item.altRead ? h('p', { className: 'mel-pl-alt' }, pui.altTag + '：' + item.altRead) : null,
+              item.hasHealthCue ? h('p', { className: 'mel-pl-where', style: { marginTop: 4 } }, copy.medical) : null) : null)
         }
         const leftWing = leftItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-l' }, ...leftItems.map((item, i) => makePlacard(item, i * 2))) : null
         const rightWing = rightItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-r' }, ...rightItems.map((item, i) => makePlacard(item, i * 2 + 1))) : null
@@ -16953,7 +16987,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       } else if (step === 'letter') {
         panel = renderAiLetterSurface({
           review, groups, lang, onAiLetter, onCopy: copyTip, copiedKey: tipCopied,
-          letterState, onWriteLetter: writeAiLetterNow, activeHl, onPickHl: setActiveHl,
+          letterState, letterScope, onLetterScope: setLetterScope, onWriteLetter: writeAiLetterNow, activeHl, onPickHl: setActiveHl,
         })
       } else if (step === 'memory') {
         panel = h('section', { className: 'mel-cv-preview' },

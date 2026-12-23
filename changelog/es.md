@@ -7,7 +7,7 @@
 - Los cinco pasos ya no muestran el borde blanco del botón del sistema. En claro y oscuro, las tarjetas y la portada usan un borde sólido y suave.
 - El paso 04 (Autorretrato) se abre ahora directamente sin sello de cera y en dos capas claras: hasta 8 cartelas lúdicas de museo junto a la escultura y un dossier conductual y psicológico objetivo debajo con ventana centrada.
 - Se eliminó el acabado de tinta del taller (quedan yeso, noche y curvas). La nube de puntos nocturna y las curvas aplican oclusión estricta por profundidad para ocultar lo que queda detrás.
-- Se completó el paso 03 (Carta de la IA) como carta semiabierta basada solo en la capa pública: bloques libres, notas al margen verificadas, firma real de la IA y redacción bajo demanda para revisiones anteriores.
+- Se completó el paso 03 (Carta de la IA) como voz libre de un compañero franco: parte por defecto de toda la revisión sin temas ni estructura prefijados (con opción «Solo pública»), bloques libres, notas al margen verificadas, firma real de la IA y redacción bajo demanda.
 - Se corrigió un punto suelto al quitar la frase de evento en el diálogo y se unificaron los colores en modo claro y oscuro para ventanas y pie.
 - Las tarjetas de la colaboración son opacas: el dibujo de fondo ya no se transparenta.
 - Al abrir una tarjeta, la nota cubre la pantalla y queda centrada. La nota de la etiqueta se cierra al salir el puntero. Gracias a Clever530 por señalar esto último.

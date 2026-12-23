@@ -1,5 +1,6 @@
 // Museum-placard observer traits for Step 04 (Self-Portrait) top constellation.
-// Strictly derived from user-only evidence in domain I (zero AI replies, zero clinical diagnosis).
+// Grounded in user-only evidence in domain I; bold labels and tentative guesses are welcome.
+// When health/condition terms appear, mark hasHealthCue so the UI displays the clinician reminder.
 
 export const PORTRAIT_TRAIT_SLOTS = [
   'aura',
@@ -106,21 +107,21 @@ export const PORTRAIT_SLOT_LABELS = {
 }
 
 export const PORTRAIT_TRAIT_PROMPT = [
-  '除了 cards（下方客观专业分析档案），请在同一个 JSON 中额外返回 portraitTraits（4–8 张，上限 8 张）：',
-  '它们是陈列在雕塑两侧的「博物馆展签 / 旁观者侧影铭牌」，从别人站在展厅外观察你的视角出发，带点 MBTI / 星座 / 签语般的趣味性和画面感，但每条都必须踩在你真实写下的话上（严禁编造、严禁贴医疗诊断）。',
+  '除了 cards（下方客观专业分析档案），请在同一个 JSON 中额外返回 portraitTraits（最多 8 张）：',
+  '它们是陈列在雕塑两侧的「博物馆展签 / 旁观者侧影铭牌」，从别人站在展厅外观察你的视角出发，欢迎鲜明、有画面感的标签、原型概括与 MBTI / 星座 / 签语般的趣味表达，每条踩在你真实写下的话上（若提及情绪或健康猜测，标明是猜测并附上依据，界面会自动附医生诊断提醒）。',
   '字数像博物馆铭牌一样短而准：',
-  '- slot：从以下 8 个角度中挑选，不重复：aura（气质·像什么）/ taste（偏好·偏爱）/ tell（破绽·口头禅）/ taboo（雷区·忌口）/ power（绝活·手法）/ element（节气·气象）/ compass（底牌·软肋）/ omen（签语·彩蛋，好玩为主，标明图个乐呵）',
+  '- slot：从以下 8 个角度中挑选，不重复：aura（气质·像什么）/ taste（偏好·偏爱）/ tell（破绽·口头禅）/ taboo（雷区·忌口）/ power（绝活·手法）/ element（节气·气象）/ compass（底牌·软肋）/ omen（签语·彩蛋，轻松好玩）',
   '- badge：可选极短趣味角标（2–6 字，如「守门签」「口味签」「彩蛋签」）',
-  '- title：3–10 字有画面感的展签标题（如「先封闸的造桥人」「『顺便』从来不顺便」）',
+  '- title：3–10 字有画面感的展签标题或鲜明标签（如「先封闸的造桥人」「『顺便』从来不顺便」）',
   '- blurb：18–48 字简洁一句，像策展人写的旁注，有趣但不浮夸',
-  '- altRead：可选一句轻松的反转/另一种读法（≤36 字，如「也可能是纯怕返工」）',
+  '- altRead：可选一句轻松的反转/另一种读法（≤36 字）',
   '- evidence：1–2 条来自用户亲述的 [{"id":"E01","hint":"3到6字锚词"}]',
 ].join('\n')
 
 const SLOT_SET = new Set(PORTRAIT_TRAIT_SLOTS)
 const str = value => typeof value === 'string' ? value.trim() : ''
 const list = value => Array.isArray(value) ? value : []
-const HEALTH_DIAG_RE = /抑郁症|焦虑症|双相|精神分裂|ADHD|自闭症|diagnos(?:ed|is)|clinical disorder/i
+const HEALTH_CUE_RE = /抑郁|焦虑|双相|精神分裂|失眠|ADHD|自闭|病|症|药|医生|临床|diagnos|depress|anxiety|bipolar|insomnia|disorder|medical|clinic/i
 
 export function normalizePortraitTraits(rawTraits, collectEvidenceFn, plainFn) {
   const seen = new Set()
@@ -131,12 +132,12 @@ export function normalizePortraitTraits(rawTraits, collectEvidenceFn, plainFn) {
     const slot = SLOT_SET.has(rawSlot) ? rawSlot : PORTRAIT_TRAIT_SLOTS.find(s => !seen.has(s)) || ''
     if (!slot || seen.has(slot)) continue
     const title = [...plainFn(item.title)].slice(0, 28).join('').trim()
-    const blurb = [...plainFn(item.blurb)].slice(0, 120).join('').trim()
+    const blurb = [...plainFn(item.blurb)].slice(0, 140).join('').trim()
     const badge = [...plainFn(item.badge)].slice(0, 16).join('').trim()
-    const altRead = [...plainFn(item.altRead)].slice(0, 96).join('').trim()
+    const altRead = [...plainFn(item.altRead)].slice(0, 100).join('').trim()
     const evidence = collectEvidenceFn(item.evidence)
     if (!title || !blurb || !evidence.length) continue
-    if (HEALTH_DIAG_RE.test(`${title}\n${blurb}\n${altRead}`)) continue
+    const hasHealthCue = HEALTH_CUE_RE.test(`${title}\n${blurb}\n${altRead}`)
     seen.add(slot)
     out.push({
       slot,
@@ -144,6 +145,7 @@ export function normalizePortraitTraits(rawTraits, collectEvidenceFn, plainFn) {
       title,
       blurb,
       ...(altRead ? { altRead } : {}),
+      ...(hasHealthCue ? { hasHealthCue: true } : {}),
       evidence: evidence.slice(0, 2),
     })
     if (out.length >= 8) break

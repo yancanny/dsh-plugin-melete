@@ -12,9 +12,9 @@
 - 修复「等高切片」出现竖向毛绒圆柱体和斜向飞线的问题，改为真实三角面—水平面求交并对齐白石膏与点云两种投影，开启切片时自动微俯视角并支持换一尊后保持倾角。
 - 协作复盘的卡片改成实色，底图线条不再透出来。
 - 点开协作卡后，说明窗盖住整个画面并居中，不再停在页面下半截，底图也不会从窗里透出来。
-- 第四步「自画像」改为直接展开的双层结构（移除信封启封与「重新封上」）：上方以塑像为中心环绕最多 8 枚暖色博物馆展签（从旁观视角呈现气质、偏好、口头禅、雷区、绝活、节气、软肋与彩蛋签，点开可看原话依据与另一张签），下方改为冷静客观的行为与心理分析档案（点击打开居中详情窗，支持翻页、证据核对、另一种专业解释与边界提示）。旧复盘自动将现有自我观察映射为展签，无需重跑。
+- 第四步「自画像」改为直接展开的双层结构（移除信封启封与「重新封上」）：上方以塑像为中心环绕最多 8 枚暖色博物馆展签（从旁观视角呈现气质、偏好、口头禅、雷区、绝活、节气、软肋与彩蛋签，欢迎鲜明标签并点开看原话依据、另一张签与必要健康提醒），下方改为冷静客观的行为与心理分析档案（点击打开居中详情窗，支持翻页、证据核对、另一种专业解释与边界提示）。旧复盘自动将现有自我观察映射为展签，无需重跑。
 - 写生台移除「宣纸」风格，仅保留「白石膏 / 夜色 / 等高切片」；「夜色」点云与两种材质的等高切片改为按三角面深度缓冲严格遮挡剔除，不再透出背面被挡住的点或线条。
-- 上线第三步「AI 的信」（半开放式搭档来信，仅使用公开三域记录，不碰自我观察）：支持自由组合段落、小标题、引用、旁白、清单与附言，内嵌可点击的「原话旁注」并盖有宿主实测的「AI 落款」；新复盘默认并行生成（可在设置关闭），已有复盘点开栏目即可一键补写或换个角度重写。
+- 上线第三步「AI 的信」：作为 AI 的自由发言（不套模板、不预设主题/结构/情绪/结论），以直白、坦诚、平等、不讨好的搭档身份基于本次完整复盘记录表达欣赏、质疑、反思或分歧；也可在写作前或重写时切换「仅公开记录」。支持自由组合段落与旁白、点击下划线查看原话旁注及宿主实测落款，已有复盘可一键补写或重写。
 - 修复复盘详情窗剥离 `eventTitle` 后可能残留句首句号的问题，并统一深浅色下弹窗与页脚卡片的底色和对比度。
 - 维度标签的说明在鼠标离开后会自己收起。感谢 Clever530 指出这个问题。
 
@@ -28,9 +28,9 @@
 - Fixed both Contour slice bugs (solid vertical cylinder artifact and diagonal stray spikes) by replacing vertex dashes with true plane–triangle intersection using the exact Z coordinate, matching orthographic vs. perspective projection across finishes, and keeping a gentle tilt angle when toggling contours or swapping sculptures.
 - Collaboration cards are now solid, so the background drawing no longer shows through.
 - Opening a collaboration card now covers the screen and centers the note. The background drawing no longer shows through the window.
-- Step 04 (Self-portrait) now opens directly without a wax seal or “Seal again” action, splitting clearly into two layers: up to 8 warm museum-style observer placards flanking the sculpture (aura, taste, tell, hard no, craft, rhythm, soft spot, and playful footnote — click to reveal source quote and flip side), and a cool, objective behavioral & psychological analytical dossier below (opens a centered paged dialog with supporting basis, alternative interpretation, quotes, and boundaries). Existing reviews project their current notes into placards automatically.
+- Step 04 (Self-portrait) now opens directly without a wax seal or “Seal again” action, splitting clearly into two layers: up to 8 warm museum-style observer placards flanking the sculpture (aura, taste, tell, hard no, craft, rhythm, soft spot, and playful footnote — bold labels welcome, click to reveal source quote, flip side, and clinician reminder when relevant), and a cool, objective behavioral & psychological analytical dossier below (opens a centered paged dialog with supporting basis, alternative interpretation, quotes, and boundaries). Existing reviews project their current notes into placards automatically.
 - Removed the Ink (“Xuan paper”) finish from the sketch stand, keeping Plaster, Night, and Contours. Night point clouds and Contour slices across both finishes now perform strict triangle depth-buffer occlusion culling so hidden back-side points and lines never show through.
-- Completed Step 03 (Letter from AI) as a semi-open candid partner letter strictly on the public collaboration layer (never reading self-observation): flexible blocks (prose, headings, pull quotes, asides, lists, dividers, P.S.), clickable underlined margin notes backed by verified public quotes, and a host-stamped verified AI signature. Enabled by default for new reviews (toggleable in Settings), and older reviews can draft or rewrite a letter on demand.
+- Completed Step 03 (Letter from AI) as an unscripted, candid partner letter: draws on the full review by default with no preset topics, structure, mood, or conclusion (with a “Public only” toggle before drafting or rewriting). Supports flexible blocks, clickable margin notes tied to verified quotes, a host-stamped AI signature, and on-demand drafting or rewriting for older reviews.
 - Fixed a stray leading period left behind when stripping `eventTitle` in card detail views, and aligned dark/light surface tokens inside portaled dossier dialogs and footer cards.
 - The dimension note closes when the pointer leaves the label. Thanks to Clever530 for reporting this.
 
