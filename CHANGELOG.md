@@ -4,6 +4,7 @@
 
 ### 中文
 
+- 「02 协作复盘」新增四类零额外 token 特殊卡片并启用双列空位自动补齐（仅当本域卡片为奇数且有真实数据时补入 1 张）：`H` 域「隐形规矩 / 如果重来」、`A` 域「一句判词（实证反差 vs 公道话）」、`S` 域「没拍到的下文」。
 - 修复「AI 的信」客户端 SVG 消毒误拦标准 `xmlns="http://www.w3.org/2000/svg"` 导致真实生成的 AI 小礼物全部不显示的问题；补齐 `.mel-lt-gift svg` 默认线稿描边样式；补齐九语 `emptyI` 文案并针对被跳过的 `I` 域给出明确人话说明。
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
 - 自适应并发与单域容错（零额外 token）：新增并发闸门（本地/单通道固定 `1`，云端默认 `5`，遇 `429` 限流自动降档 `5 → 2 → 1` 并重试一次）；「01 记忆空间」前移至第 1 波并发提速；单域（如 `S`）两次解析仍失败时跳过该域并保留其余已完成卡片，不再整轮报废。
@@ -35,6 +36,7 @@
 
 ### English
 
+- Added 4 zero-extra-token special cards with automatic odd-slot balancing in Step 02 (only when a section has an odd card count and real backing data): Unspoken rule / Replay (`H`), One-line contrast (`A`), and Open thread (`S`).
 - Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
 - Adaptive concurrency & single-domain resilience (zero extra tokens): added a lightweight concurrency gate (`1` for sequential/local hosts, up to `5` for parallel cloud calls, automatically stepping down `5 → 2 → 1` on `429` rate limits); moved Memory Space into Wave 1 alongside the four domains; when a single domain (such as `S`) fails after JSON retries, it is skipped while preserving all completed cards instead of discarding the whole run.

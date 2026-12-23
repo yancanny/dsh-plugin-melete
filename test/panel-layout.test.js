@@ -541,3 +541,26 @@ test('AiLetterSurface keeps margin notes & quiet 2x2 gifts coexisting, highlight
   assert.equal(tools.children.length, 1)
   assert.match(JSON.stringify(tools), /重置/)
 })
+
+test('ReviewCards fills odd 2-column slots with zero-extra-token special cards (rule / contrast / pending)', () => {
+  const review = {
+    meta: { id: 'fill-test', generation: { stages: 2 } },
+    mirrors: [
+      { dimension: 'H1.1', title: '前置禁区', body: '先锁目录再放手。', evidence: [{ quote: '先别动旧目录', where: 'a #1' }, { quote: '不要删', where: 'a #2' }] },
+      { dimension: 'H2.1', title: '先要草图', body: '没想好先看草图。', evidence: [{ quote: '先画草图', where: 'b #1' }] },
+      { dimension: 'H3.1', title: '查硬数字', body: '要实测。', evidence: [{ quote: '实测一下', where: 'c #1' }] },
+    ],
+    ai_side: {
+      mirrors: [
+        { dimension: 'A1.1', polarity: 'critical', title: '越界', eventTitle: '目录空仍硬写', judgment: '材料空仍交稿', counterHypothesis: '也算样本稿', body: '越界了。', evidence: [{ quote: 'q', where: 'a #1' }] },
+      ],
+    },
+    society: [
+      { dimension: 'S1.1', title: '给上游提 Issue', eventTitle: '草稿 Issue', body: '准备提交 Issue 草稿。', evidence: [{ quote: 'Issue', where: 's #1' }] },
+    ],
+  }
+  const tree = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-rule'), 'H odd slot fills with rule card')
+  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-contrast'), 'A odd slot fills with contrast card')
+  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-pending'), 'S odd slot fills with pending card')
+})
