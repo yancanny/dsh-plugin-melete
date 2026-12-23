@@ -311,7 +311,7 @@ export function buildLocalMemorySkeleton(review) {
     if (!card || typeof card !== 'object') return false
     const dom = str(card.domain).toLowerCase()
     const dim = str(card.dimension).toUpperCase()
-    if (dom === 'self' || dom === 'inner' || /^I[1-6]/i.test(dim) || /自我观察|写给你自己的信/.test(str(card.title))) return false
+    if (dom === 'i' || dom === 'self' || dom === 'inner' || /^I[1-6]/i.test(dim) || /自我观察|写给你自己的信/.test(str(card.title))) return false
     return /^[HAS][1-5](?:\.\d+)?(?:$|[^A-Za-z0-9])/i.test(dim)
   }
   const allPublic = [
