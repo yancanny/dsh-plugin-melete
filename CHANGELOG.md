@@ -4,6 +4,7 @@
 
 ### 中文
 
+- 九语 README 已对齐 Mneme Pro 期号。
 - 「02 协作复盘」新增四类零额外 token 特殊卡片并启用双列空位自动补齐（仅当本域卡片为奇数且有真实数据时补入 1 张）：`H` 域「隐形规矩 / 如果重来」、`A` 域「一句判词（实证反差 vs 公道话）」、`S` 域「没拍到的下文」。
 - 修复「AI 的信」客户端 SVG 消毒误拦标准 `xmlns="http://www.w3.org/2000/svg"` 导致真实生成的 AI 小礼物全部不显示的问题；补齐 `.mel-lt-gift svg` 默认线稿描边样式；补齐九语 `emptyI` 文案并针对被跳过的 `I` 域给出明确人话说明。
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
@@ -36,6 +37,7 @@
 
 ### English
 
+- Updated the edition label to Mneme Pro in all nine READMEs.
 - Added 4 zero-extra-token special cards with automatic odd-slot balancing in Step 02 (only when a section has an odd card count and real backing data): Unspoken rule / Replay (`H`), One-line contrast (`A`), and Open thread (`S`).
 - Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.

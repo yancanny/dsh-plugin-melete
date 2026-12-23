@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Los nueve README muestran la edición actual, Mneme Pro.
 - Concurrencia adaptativa y tolerancia a fallos de un dominio (sin tokens extra): `1` en local y hasta `5` en la nube (`5→2→1` ante `429`); Memoria pasa a la ola 1 y un dominio fallido ya no descarta el resto. Paso 02 prioriza el juicio central, 04 refuerza etiquetas y consejo, 05 evita duplicados y se corrigen error/candado.
 - Espacio de Memoria lee ahora el flujo cronológico real en lugar de resumir tarjetas ya analizadas: elige primero unos pocos hechos memorables, evita repetir `summary` en `beats`, hace `lead` opcional y quita las etiquetas `H1.2 →`.
 - Carta de la IA ahora en dos fases: primero escribe una carta cercana basada en ritmo y anclas curadas (cierre y posdata opcionales); después dibuja 3–4 regalos SVG minimalistas saneados sin iconos preestablecidos.

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Os nove README agora identificam a edição Mneme Pro.
 - Concorrência adaptativa e resiliência por domínio (zero tokens extras): `1` local, até `5` na nuvem (`5→2→1` em `429`); Memória sobe para a onda 1 e uma falha isolada não descarta o restante. Passo 02 destaca o julgamento central, 04 refina etiquetas e recomendação, 05 remove duplicatas e o layout de erro/cadeado foi ajustado.
 - O Espaço de Memória agora lê o fluxo cronológico real em vez de resumir cartões já analisados: escolhe primeiro alguns acontecimentos marcantes, evita repetição entre `summary` e `beats`, torna `lead` opcional e remove os selos `H1.2 →`.
 - Carta da IA agora em duas etapas: primeiro escreve uma carta pessoal guiada pelo ritmo e por âncoras selecionadas (pergunta final e P.S. opcionais); depois desenha 3–4 pequenos presentes SVG saneados sem ícones prontos.
