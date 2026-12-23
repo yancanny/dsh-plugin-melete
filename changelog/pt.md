@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- O Espaço de Memória agora lê o fluxo cronológico real em vez de resumir cartões já analisados: escolhe primeiro alguns acontecimentos marcantes, evita repetição entre `summary` e `beats`, torna `lead` opcional e remove os selos `H1.2 →`.
 - Carta da IA agora em duas etapas: primeiro escreve uma carta pessoal guiada pelo ritmo e por âncoras selecionadas (pergunta final e P.S. opcionais); depois desenha 3–4 pequenos presentes SVG saneados sem ícones prontos.
 - A coluna direita reúne Notas de margem (tracejado frio) e grade 2×2 de presentes (brilho quente na frase correspondente); «Do outro lado» fixa um jogo por edição (75% jogo da velha / avião de papel; 25% minijogo em `<iframe>` isolado, apenas Reiniciar).
 - Base de desenvolvimento atualizada para **0.9.5 · Mneme Pro**.

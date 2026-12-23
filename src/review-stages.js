@@ -4,7 +4,7 @@ import { CARD_BODY_RULE, EVENT_TITLE_RULE, JUDGMENT_TITLE_RULE, titleIssue, comp
 import { COVER_KINDS, deriveParticipantsFromAttribution, drawSelfPortraitDirections, normalizeFreeReview, normalizeModelIdentity, pickFreeLayout, resolveWriterRole, selfPortraitFormLabel } from './free-review.mjs'
 import { aiLetterExtrasPrompt, aiLetterPlainText, aiLetterPrompt, buildAiLetterInput, normalizeAiLetter, normalizeLetterGifts, pickDeskGameAssignment, sanitizeDeskGame } from './ai-letter.js'
 import { PORTRAIT_TRAIT_PROMPT, normalizePortraitTraits } from './portrait-traits.js'
-import { buildMemoryInputFromReview, memoryPrompt, normalizeMemorySpace } from './memory-space.js'
+import { buildMemoryInputFromDigest, buildMemoryInputFromReview, memoryPrompt, normalizeMemorySpace } from './memory-space.js'
 
 const DOMAINS = ['H', 'A', 'S', 'I']
 export const STATUE_POOL = [
@@ -903,13 +903,16 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
     ensureActive()
     onStage('memory', 'running')
     try {
-      const memoryInput = buildMemoryInputFromReview({
-        meta: { intention: intention || '' },
-        mirrors: groups.H.cards,
-        ai_side: { mirrors: groups.A.cards },
-        society: groups.S.cards,
-        self: groups.I.cards,
-      })
+      const digestInput = buildMemoryInputFromDigest(digest, { intention: intention || '' })
+      const memoryInput = digestInput.count > 0
+        ? digestInput
+        : buildMemoryInputFromReview({
+            meta: { intention: intention || '' },
+            mirrors: groups.H.cards,
+            ai_side: { mirrors: groups.A.cards },
+            society: groups.S.cards,
+            self: groups.I.cards,
+          })
       if (memoryInput.text) {
         const { memory: curated, reply } = await generateMemorySpaceForReview({
           memoryInput,

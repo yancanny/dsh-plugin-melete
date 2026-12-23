@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { loadLens, toMarkdown } from '../src/review.js'
-import { buildLocalMemorySkeleton, buildMemoryInputFromReview, filterMemoryForExport, normalizeMemorySpace, sanitizeMemoryEdits } from '../src/memory-space.js'
+import { buildLocalMemorySkeleton, buildMemoryInputFromDigest, buildMemoryInputFromReview, filterMemoryForExport, memoryPrompt, normalizeMemorySpace, sanitizeMemoryEdits } from '../src/memory-space.js'
 import { runReviewStages } from '../src/review-stages.js'
 import { exportReviewHtml } from '../src/review-export.js'
 import { isStaticHtml } from '../src/static-html.mjs'
@@ -110,6 +110,59 @@ test('runReviewStages runs parallel memory stage when includeMemorySpace is true
   assert.ok(stages.includes('memory:running'))
   assert.ok(stages.includes('memory:done'))
   assert.equal(body.memory.headline, '年鉴试跑')
+})
+
+test('buildMemoryInputFromDigest feeds chronological real event stream and memoryPrompt avoids quota-filling / repetition', async () => {
+  const rawDigest = {
+    text: [
+      '- [用户 #2] 「凌晨两点又把切片坐标对了一遍」 · 2026-12-22 · Melete · abcd1234 #2',
+      '- [工具事件 #3] 「run_command」 · 2026-12-22 · Melete · abcd1234 #3',
+      '- [用户 #1] 「先不要直接改旧目录，先画草图」 · 2026-12-18 · Melete · abcd1234 #1',
+      '- [AI #4] 「已把五步草图整理出来」 · 2026-12-20 · Melete · abcd1234 #4',
+    ].join('\n'),
+    stats: { shareStats: { projects: ['Melete', 'Unknown Project'] } },
+  }
+  const input = buildMemoryInputFromDigest(rawDigest, { intention: '想看清自己这周忙了啥' })
+  assert.equal(input.source, 'digest')
+  assert.equal(input.count, 3)
+  assert.deepEqual(input.projects, ['Melete'])
+  assert.ok(input.text.indexOf('2026-12-18') < input.text.indexOf('2026-12-20'))
+  assert.ok(input.text.indexOf('2026-12-20') < input.text.indexOf('2026-12-22'))
+  assert.doesNotMatch(input.text, /run_command/)
+  assert.match(input.text, /想看清自己这周忙了啥/)
+
+  const p = memoryPrompt({ contextText: input.text, rangeLabel: '2026-12-18 ~ 2026-12-22', projects: input.projects, lang: 'zh' })
+  assert.match(p.system, /先定事件/)
+  assert.match(p.system, /绝不复读/)
+  assert.match(p.system, /可以留空/)
+  assert.doesNotMatch(p.system, /linkedDims|H1\.1/)
+
+  let capturedMemoryUser = ''
+  await runReviewStages({
+    lens: loadLens().text,
+    digest: rawDigest,
+    lang: 'zh',
+    enabled: false,
+    includeMemorySpace: true,
+    parse: JSON.parse,
+    complete: async (prompt, stage) => {
+      if (stage === 'summary') return JSON.stringify({ title: '收口', summary: '总结', question: '下次呢？' })
+      if (stage === 'memory') {
+        capturedMemoryUser = prompt.user
+        return JSON.stringify({
+          headline: '十二月修切片那几天',
+          lead: '',
+          threads: [{ id: 'th-1', title: '先把草图画出来', span: '12.18–12.22', status: 'active', summary: '怕误改旧目录，先让人画了草图。', beats: [{ label: '', note: '凌晨两点又核了一遍切片坐标。', date: '2026-12-22', kind: 'turn', evidence: [{ id: 'E03', hint: '切片坐标' }] }] }],
+          drawers: [], scraps: [], openEnds: [],
+        })
+      }
+      return JSON.stringify({
+        cards: [{ dimension: stage + '1.1', eventTitle: '切片排查', title: '核对了坐标', body: '确认了切片坐标。', judgment: '稳。', counterHypothesis: '偶然。', evidence: [{ id: 'E01', hint: '切片坐标' }] }],
+      })
+    },
+  })
+  assert.match(capturedMemoryUser, /### 2026-12-18/)
+  assert.match(capturedMemoryUser, /### 2026-12-22/)
 })
 
 test('exportReviewHtml renders all 5 steps as pure static HTML, embeds PNG safely, and strips private data on includeSelf=false', () => {

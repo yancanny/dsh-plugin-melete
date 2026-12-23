@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Memory Space now reads the real chronological event stream directly instead of re-summarizing analyzed cards: picks a few genuinely memorable events first, avoids repeating `summary` in `beats` or quota-filling phrasing, makes `lead` optional, and drops `H1.2 →` dimension badges from thread cards.
 - Letter from AI now runs in two stages: Stage 1 writes a human-paced letter grounded in rhythm cues and curated anchors (optional closing/P.S., no audit wall, no mention of gifts/games); Stage 2 draws 3–4 sanitized minimalist SVG gifts with zero preset fallback icons.
 - Right rail now keeps cool-dashed Margin Notes alongside a quiet 2×2 AI Gifts shelf (hover/click reveals the note and highlights the sentence with a warm glow). Across the glass locks one game per review (75% Tic-tac-toe or Paper Plane; 25% AI-crafted sandboxed `<iframe>` micro-game, Reset only) with the Tic-tac-toe cursor parked outside the top-right corner.
 - Develop baseline updated to **0.9.5 · Mneme Pro**.

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Der Erinnerungsraum liest nun den echten chronologischen Ereignisstrom statt analysierte Karten erneut zusammenzufassen: wählt erst einige einprägsame Ereignisse, vermeidet Wiederholungen, macht `lead` optional und entfernt `H1.2 →`-Badges.
 - Der Brief der KI entsteht nun in zwei Stufen: erst der persönliche Brief aus Rhythmus und ausgewählten Ankern (Schlussfrage/P.S. optional), danach 3–4 streng bereinigte Linien-SVG-Geschenke ohne Vorgabe-Icons.
 - Rechte Spalte kombiniert Randnotizen (kühl gestrichelt) und eine ruhige 2×2-Geschenkablage (warmes Hervorheben im Brief); „Hinter dem Glas“ wählt pro Ausgabe ein festes Spiel (75% Tic-Tac-Toe / Papierflieger; 25% isoliertes `<iframe>`-Minispiel, nur Zurücksetzen).
 - Entwicklungsstand auf **0.9.5 · Mneme Pro** angehoben.

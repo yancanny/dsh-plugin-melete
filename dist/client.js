@@ -16952,8 +16952,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
                     : content,
                   hasQuote && beatOpen ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null)
               })) : null,
-            th.linkedDims?.length && onJumpCollab ? h('div', { className: 'mel-mem-tools', style: { marginTop: 8 } },
-              ...th.linkedDims.map(dim => h('button', { key: dim, type: 'button', onClick: () => onJumpCollab(dim) }, dim + ' →'))) : null,
             itemTools(th.id)))) : null,
         drawers.length ? h('div', null,
           h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.drawers)),

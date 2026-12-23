@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- L’Espace Mémoire lit désormais le flux chronologique réel au lieu de re-résumer les cartes analysées : il choisit d’abord quelques faits marquants, évite la répétition entre `summary` et `beats`, rend `lead` facultatif et retire les badges `H1.2 →`.
 - La Lettre de l’IA passe en deux étapes : rédaction libre appuyée sur le rythme et quelques repères (question finale et P.S. facultatifs), puis 3 à 4 petits cadeaux SVG minimalistes assainis sans icônes prédéfinies.
 - La colonne droite fait coexister Notes en marge (pointillé froid) et cadeaux 2×2 (lueur chaude sur la phrase associée) ; « Outre-écran » fige un jeu par édition (75% morpion / avion en papier ; 25% micro-jeu dans un `<iframe>` isolé, bouton Réinitialiser seul).
 - Base de développement passée en **0.9.5 · Mneme Pro**.

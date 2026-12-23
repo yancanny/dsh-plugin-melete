@@ -5,6 +5,7 @@
 ### 中文
 
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
+- 改进第一步「记忆空间」喂料与写法：生成时直接读取按时间排序的真实事件流（不再只压缩四域二手卡片），改为先挑出真正值得记住的几件事再自然讲述，不硬凑配额、不让 `summary` 与 `beats` 互相复述、`lead` 可留空，并移除主线卡片上的 `H1.2 →` 等维度角标。
 - 升级「AI 的信」为更像写给人的两阶段设计：第 1 步喂料改用精简摘要、精选锚点与跨时段作息节律，不列审计清单，也不强塞 `closingQuestion`/`ps`；第 2 步信件落盘后单独生成 3–4 件由 AI 当期自绘的极简线条小礼物（无预置图标库，经严格 SVG 消毒并兼容深浅色，校验失败静默省略）。
 - 「AI 的信」右栏重构为原话旁注（冷色虚线）与 2×2 安静小礼物（悬停或点击浮现理由并暖光点亮左栏对应句子）共存分槽，移除多余眉标；「隔屏同桌」每期按确定性哈希固定一个（75% 在「井字棋 / 纸飞机」中二选一，25% 尝试由 AI 自创并隔离在严格沙箱 `<iframe>` 中运行，仅留「重置」按钮），修复井字棋开局光标位置。
 - 上线第一步「记忆空间」：每期独立年鉴快照，采用抽屉档案室结构（主线脉络节点、支线档案盒、旁支小笺含真实状态与偶发插曲、未完线头），支持钉住、隐藏与手写一句注脚（仅存本地），旧复盘自动整理出骨架并可一键策展。
@@ -31,6 +32,7 @@
 ### English
 
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
+- Reworked Step 01 (Memory Space) feeding and voice: reads the real chronological event stream from the digest directly instead of re-summarizing analyzed H/A/S/I cards, picks a few genuinely memorable events first without quota padding, avoids repeating `summary` inside `beats`, makes `lead` optional without parallelized slogans, and removes `H1.2 →` dimension badges from thread cards.
 - Upgraded Letter from AI to a human-paced two-stage flow: Stage 1 feeds concise summaries, curated anchors, and cross-time rhythm cues (no audit walls, optional closing question/P.S., zero mention of gifts or games); Stage 2 draws 3–4 bespoke minimalist SVG gifts strictly sanitized for light/dark themes (no preset icons, silent omit on failure).
 - Coexisting right rail pairs cool-dashed Margin Notes with a quiet 2×2 AI Gifts shelf (hover/click reveals why and warms the matching sentence in the letter) with no extra eyebrows. Across the glass now pins one game per review via deterministic avalanche hash (75% Tic-tac-toe or Paper Plane; 25% AI-crafted micro-game inside a strict `allow-scripts` sandboxed `<iframe>`, Reset-only toolbar) and moves the initial Tic-tac-toe cursor outside the top-right corner.
 - Added Step 01 (Memory Space): a per-issue almanac drawer archive with main threads and turning points, collapsible side drawers, margin scraps (allowing real states and spontaneous moments), and open ends. Supports local pin, hide, and one-line footnotes, plus automatic fallback skeletons and on-demand curation for older reviews.
