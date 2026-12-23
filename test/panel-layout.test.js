@@ -466,7 +466,7 @@ test('kaleidoscope CSS uses border-box without height:100% overflow and Grid-sta
 })
 
 test('AiLetterSurface keeps margin notes & quiet 2x2 gifts coexisting, highlights gifts warmly, and omits extra labels', () => {
-  const goodSvg = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="18" x2="40" y2="62" stroke="currentColor" stroke-width="2"/></svg>'
+  const goodSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="18" x2="40" y2="62" stroke="currentColor" stroke-width="2"/></svg>'
   let aiSeed = 'seed-0'
   for (let i = 0; i < 200; i += 1) {
     if (pickDeskGameClient('ui-ai-' + i).source === 'ai') { aiSeed = 'ui-ai-' + i; break }

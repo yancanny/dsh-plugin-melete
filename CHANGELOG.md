@@ -4,6 +4,7 @@
 
 ### 中文
 
+- 修复「AI 的信」客户端 SVG 消毒误拦标准 `xmlns="http://www.w3.org/2000/svg"` 导致真实生成的 AI 小礼物全部不显示的问题；补齐 `.mel-lt-gift svg` 默认线稿描边样式；补齐九语 `emptyI` 文案并针对被跳过的 `I` 域给出明确人话说明。
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
 - 自适应并发与单域容错（零额外 token）：新增并发闸门（本地/单通道固定 `1`，云端默认 `5`，遇 `429` 限流自动降档 `5 → 2 → 1` 并重试一次）；「01 记忆空间」前移至第 1 波并发提速；单域（如 `S`）两次解析仍失败时跳过该域并保留其余已完成卡片，不再整轮报废。
 - 各章节表达专项调整：`02 协作复盘` 卡片正面改为优先展示核心判断与结论（`eventTitle` 退回弹窗详情），`H / A / S` 三套提示词分开调（`H` 允许鲜明非「XX 者」特征判断）；`04 自画像` 上方展签更贴近签语/铭牌，下方专业分析明确要求给出核心判断、机制、具体建议与边界；`05 自由复盘` 收紧去重并统一松弛口吻。
@@ -34,6 +35,7 @@
 
 ### English
 
+- Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
 - Adaptive concurrency & single-domain resilience (zero extra tokens): added a lightweight concurrency gate (`1` for sequential/local hosts, up to `5` for parallel cloud calls, automatically stepping down `5 → 2 → 1` on `429` rate limits); moved Memory Space into Wave 1 alongside the four domains; when a single domain (such as `S`) fails after JSON retries, it is skipped while preserving all completed cards instead of discarding the whole run.
 - Tailored editorial polish: Step 02 Collaboration cards now show the core judgment/conclusion up front (keeping `eventTitle` inside the dialog), with distinct prompts for `H` (vivid non-“XXer” collaborator traits), `A` (direct verdict & contrast), and `S` (external standards/tradeoffs); Step 04 upper placards read more like punchy fortune slips while the lower dossier commits to judgment → mechanism → concrete suggestion → boundary; Step 05 tightens deduplication and unifies the relaxed partner voice.
