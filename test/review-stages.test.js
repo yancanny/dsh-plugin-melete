@@ -103,6 +103,46 @@ test('persistent invalid JSON still fails after two calls to the affected stage'
   assert.equal(calls, 2)
 })
 
+test('parallel run gracefully skips a single failed domain (S) while preserving H/A/I cards and steps down on 429', async () => {
+  let hit429Once = false
+  const stagesSeen = []
+  const { body } = await runReviewStages({
+    lens: loadLens().text,
+    digest,
+    lang: 'zh',
+    enabled: false,
+    parallel: true,
+    includeMemorySpace: true,
+    maxConcurrency: 5,
+    parse: JSON.parse,
+    onStage: (s, st) => stagesSeen.push(`${s}:${st}`),
+    complete: async (_prompt, stage) => {
+      if (stage === 'memory') {
+        return JSON.stringify({
+          headline: '早期并行记忆',
+          lead: '',
+          threads: [{ id: 'th-1', title: '核对边界', span: '12.09', status: 'active', summary: '先把范围锁住。', beats: [{ label: '', note: '确认了改动范围。', date: '2026-12-09', kind: 'turn', evidence: [{ id: 'E01', hint: 'Check' }] }] }],
+          drawers: [], scraps: [], openEnds: [],
+        })
+      }
+      if (stage === 'S') return '{broken json'
+      if (stage === 'A' && !hit429Once) {
+        hit429Once = true
+        const e = new Error('rate limit')
+        e.httpStatus = 429
+        throw e
+      }
+      if (stage === 'summary') return JSON.stringify({ title: '收口', summary: '总评', question: '' })
+      return JSON.stringify({ cards: [makeCard(stage + '1.1')] })
+    },
+  })
+  assert.deepEqual(body.skippedDomains, ['S'])
+  assert.equal(body.mirrors.length, 1)
+  assert.equal(body.ai_side.mirrors.length, 1)
+  assert.equal(body.society.length, 0)
+  assert.ok(stagesSeen.indexOf('memory:running') < stagesSeen.indexOf('summary:running'))
+})
+
 test('ordinary paired replies can support an AI finding but cannot support a self observation', async () => {
   const first = 'The assistant checked the synthetic date.'
   const second = 'The assistant listed the synthetic changes.'

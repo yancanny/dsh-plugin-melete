@@ -5,6 +5,9 @@
 ### 中文
 
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
+- 自适应并发与单域容错（零额外 token）：新增并发闸门（本地/单通道固定 `1`，云端默认 `5`，遇 `429` 限流自动降档 `5 → 2 → 1` 并重试一次）；「01 记忆空间」前移至第 1 波并发提速；单域（如 `S`）两次解析仍失败时跳过该域并保留其余已完成卡片，不再整轮报废。
+- 各章节表达专项调整：`02 协作复盘` 卡片正面改为优先展示核心判断与结论（`eventTitle` 退回弹窗详情），`H / A / S` 三套提示词分开调（`H` 允许鲜明非「XX 者」特征判断）；`04 自画像` 上方展签更贴近签语/铭牌，下方专业分析明确要求给出核心判断、机制、具体建议与边界；`05 自由复盘` 收紧去重并统一松弛口吻。
+- 修复首页报错原因与「重试一次」按钮挤在一行、以及底部隐私说明锁图标贴着文字的排版瑕疵。
 - 改进第一步「记忆空间」喂料与写法：生成时直接读取按时间排序的真实事件流（不再只压缩四域二手卡片），改为先挑出真正值得记住的几件事再自然讲述，不硬凑配额、不让 `summary` 与 `beats` 互相复述、`lead` 可留空，并移除主线卡片上的 `H1.2 →` 等维度角标。
 - 升级「AI 的信」为更像写给人的两阶段设计：第 1 步喂料改用精简摘要、精选锚点与跨时段作息节律，不列审计清单，也不强塞 `closingQuestion`/`ps`；第 2 步信件落盘后单独生成 3–4 件由 AI 当期自绘的极简线条小礼物（无预置图标库，经严格 SVG 消毒并兼容深浅色，校验失败静默省略）。
 - 「AI 的信」右栏重构为原话旁注（冷色虚线）与 2×2 安静小礼物（悬停或点击浮现理由并暖光点亮左栏对应句子）共存分槽，移除多余眉标；「隔屏同桌」每期按确定性哈希固定一个（75% 在「井字棋 / 纸飞机」中二选一，25% 尝试由 AI 自创并隔离在严格沙箱 `<iframe>` 中运行，仅留「重置」按钮），修复井字棋开局光标位置。
@@ -32,6 +35,9 @@
 ### English
 
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
+- Adaptive concurrency & single-domain resilience (zero extra tokens): added a lightweight concurrency gate (`1` for sequential/local hosts, up to `5` for parallel cloud calls, automatically stepping down `5 → 2 → 1` on `429` rate limits); moved Memory Space into Wave 1 alongside the four domains; when a single domain (such as `S`) fails after JSON retries, it is skipped while preserving all completed cards instead of discarding the whole run.
+- Tailored editorial polish: Step 02 Collaboration cards now show the core judgment/conclusion up front (keeping `eventTitle` inside the dialog), with distinct prompts for `H` (vivid non-“XXer” collaborator traits), `A` (direct verdict & contrast), and `S` (external standards/tradeoffs); Step 04 upper placards read more like punchy fortune slips while the lower dossier commits to judgment → mechanism → concrete suggestion → boundary; Step 05 tightens deduplication and unifies the relaxed partner voice.
+- Stacked the home error cause cleanly above the “Try again” button and fixed lock-icon spacing in the privacy footer note.
 - Reworked Step 01 (Memory Space) feeding and voice: reads the real chronological event stream from the digest directly instead of re-summarizing analyzed H/A/S/I cards, picks a few genuinely memorable events first without quota padding, avoids repeating `summary` inside `beats`, makes `lead` optional without parallelized slogans, and removes `H1.2 →` dimension badges from thread cards.
 - Upgraded Letter from AI to a human-paced two-stage flow: Stage 1 feeds concise summaries, curated anchors, and cross-time rhythm cues (no audit walls, optional closing question/P.S., zero mention of gifts or games); Stage 2 draws 3–4 bespoke minimalist SVG gifts strictly sanitized for light/dark themes (no preset icons, silent omit on failure).
 - Coexisting right rail pairs cool-dashed Margin Notes with a quiet 2×2 AI Gifts shelf (hover/click reveals why and warms the matching sentence in the letter) with no extra eyebrows. Across the glass now pins one game per review via deterministic avalanche hash (75% Tic-tac-toe or Paper Plane; 25% AI-crafted micro-game inside a strict `allow-scripts` sandboxed `<iframe>`, Reset-only toolbar) and moves the initial Tic-tac-toe cursor outside the top-right corner.

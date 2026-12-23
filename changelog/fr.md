@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Concurrence adaptative et résilience par domaine (zéro token en plus) : `1` en local, jusqu’à `5` dans le cloud (`5→2→1` sur `429`) ; Mémoire passe en vague 1 et un domaine en échec n’annule plus les autres. L’étape 02 affiche d’abord le jugement, 04 affine cartels et conseils, 05 déduplique et l’alignement erreur/cadenas est corrigé.
 - L’Espace Mémoire lit désormais le flux chronologique réel au lieu de re-résumer les cartes analysées : il choisit d’abord quelques faits marquants, évite la répétition entre `summary` et `beats`, rend `lead` facultatif et retire les badges `H1.2 →`.
 - La Lettre de l’IA passe en deux étapes : rédaction libre appuyée sur le rythme et quelques repères (question finale et P.S. facultatifs), puis 3 à 4 petits cadeaux SVG minimalistes assainis sans icônes prédéfinies.
 - La colonne droite fait coexister Notes en marge (pointillé froid) et cadeaux 2×2 (lueur chaude sur la phrase associée) ; « Outre-écran » fige un jeu par édition (75% morpion / avion en papier ; 25% micro-jeu dans un `<iframe>` isolé, bouton Réinitialiser seul).

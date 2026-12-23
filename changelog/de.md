@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Adaptive Parallelität & Einzelbereich-Fallback (null Extra-Tokens): `1` lokal, bis `5` in der Cloud (`5→2→1` bei `429`); Erinnerung läuft in Welle 1 mit und ein einzelner Fehlschlag verwirft nicht mehr den Rest. Schritt 02 zeigt zuerst das Kernurteil, 04 schärft Schilder und Empfehlung, 05 vermeidet Dubletten und Fehler-/Schloss-Layout wurden bereinigt.
 - Der Erinnerungsraum liest nun den echten chronologischen Ereignisstrom statt analysierte Karten erneut zusammenzufassen: wählt erst einige einprägsame Ereignisse, vermeidet Wiederholungen, macht `lead` optional und entfernt `H1.2 →`-Badges.
 - Der Brief der KI entsteht nun in zwei Stufen: erst der persönliche Brief aus Rhythmus und ausgewählten Ankern (Schlussfrage/P.S. optional), danach 3–4 streng bereinigte Linien-SVG-Geschenke ohne Vorgabe-Icons.
 - Rechte Spalte kombiniert Randnotizen (kühl gestrichelt) und eine ruhige 2×2-Geschenkablage (warmes Hervorheben im Brief); „Hinter dem Glas“ wählt pro Ausgabe ein festes Spiel (75% Tic-Tac-Toe / Papierflieger; 25% isoliertes `<iframe>`-Minispiel, nur Zurücksetzen).
