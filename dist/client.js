@@ -5929,7 +5929,7 @@ body[data-ds-dark-theme] .mel-stage .mel-scope-details {
 .mel-lt-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 272px); gap: 18px; align-items: start; min-width: 0; }
 .mel-lt-sheet { position: relative; min-width: 0; padding: clamp(22px, 4cqw, 44px); border-radius: 16px; background: var(--lt-bg); border: 1px solid var(--lt-edge); border-top: 3px solid var(--lt-accent); color: var(--cv-ink); box-shadow: var(--cv-shadow); }
 .mel-lt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-bottom: 14px; }
-.mel-lt-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
+.mel-lt-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--cv-muted); font-weight: 650; }
 .mel-lt-shield { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--pf-soft); color: var(--pf-accent); font-weight: 600; }
 .mel-lt-tone { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--lt-aside); color: var(--lt-accent); font-weight: 600; }
 .mel-lt-date { font-size: 12px; color: var(--cv-muted); margin: -6px 0 18px; }
@@ -5961,34 +5961,45 @@ body[data-ds-dark-theme] .mel-stage .mel-scope-details {
 .mel-lt-btn.is-primary { background: var(--lt-accent) !important; border-color: var(--lt-accent) !important; color: #fffdf8 !important; }
 body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-btn:disabled { opacity: .55; cursor: default; }
-.mel-lt-rail { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.mel-lt-toc { padding: 14px 15px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line); min-width: 0; }
-.mel-lt-toc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
-.mel-lt-prog { height: 3px; border-radius: 999px; background: var(--cv-2); overflow: hidden; margin-bottom: 10px; }
-.mel-lt-prog > i { display: block; height: 100%; background: var(--lt-accent); border-radius: 999px; transition: width .16s linear; }
-.mel-lt-toc-list { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
-.mel-lt-toc-list button { width: 100%; text-align: left; font-size: 12px; line-height: 1.45; color: var(--cv-muted); padding: 4px 6px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; overflow-wrap: anywhere; }
-.mel-lt-toc-list button:hover { background: var(--cv-2); color: var(--cv-ink); }
+/* Step 03 & Step 01: Frameless quiet margin rail + ruler + open AI cursor */
+.mel-lt-rail { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding-left: 16px; border-left: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); }
+.mel-lt-toc { padding: 2px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
+.mel-lt-toc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cv-muted); font-weight: 650; }
+.mel-lt-ruler-wrap { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; align-items: stretch; min-height: 76px; }
+.mel-lt-ruler { position: relative; width: 2px; margin: 4px auto; background: color-mix(in srgb, var(--cv-line-strong) 85%, transparent); border-radius: 999px; }
+.mel-lt-ruler > i.mel-lt-rfill { position: absolute; top: 0; left: 0; width: 100%; background: var(--lt-accent); border-radius: 999px; transition: height .16s linear; }
+.mel-lt-rdot { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 10px !important; height: 10px !important; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 1.5px solid var(--lt-accent) !important; background: var(--cv-bg, var(--cv-surface)) !important; cursor: pointer; z-index: 2; }
+.mel-lt-rdot.is-on, .mel-lt-rdot:hover { background: var(--lt-accent) !important; transform: translate(-50%, -50%) scale(1.22); }
+.mel-lt-rtick { position: absolute; left: -3px; width: 8px; height: 1.5px; background: var(--cv-muted); opacity: .55; border-radius: 2px; }
+.mel-lt-prog { display: none; }
+.mel-lt-toc-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.mel-lt-toc-list button { width: 100%; text-align: left; font-size: 12px; line-height: 1.48; color: var(--cv-muted); padding: 3px 4px; border-radius: 5px; border: 0; background: transparent; cursor: pointer; overflow-wrap: anywhere; }
+.mel-lt-toc-list button:hover { background: color-mix(in srgb, var(--cv-2) 70%, transparent); color: var(--cv-ink); }
 .mel-lt-hlnav { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-.mel-lt-hldot { min-width: 24px; height: 24px; padding: 0 6px !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 650 !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-lt-hldot { min-width: 22px; height: 22px; padding: 0 5px !important; border-radius: 999px !important; font-size: 10.5px !important; font-weight: 600 !important; border: 1px solid color-mix(in srgb, var(--cv-line) 80%, transparent) !important; background: transparent !important; color: var(--cv-muted) !important; cursor: pointer; }
 .mel-lt-hldot.is-on, .mel-lt-hldot:hover { border-color: var(--lt-accent) !important; background: var(--lt-hl-on) !important; color: var(--cv-ink) !important; }
-.mel-desk-pet { position: relative; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--lt-bg) 90%, var(--cv-2)); border: 1px dashed var(--lt-edge); overflow: hidden; min-width: 0; }
-.mel-desk-pet-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 10.5px; color: var(--cv-muted); }
-.mel-desk-pet-head b { color: var(--lt-accent); font-weight: 650; letter-spacing: .04em; }
+.mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
+.mel-lt-marg.is-idle { color: var(--cv-muted); }
+.mel-desk-pet { position: relative; padding: 4px 0 0; border-radius: 0; background: transparent; border: 0; overflow: visible; min-width: 0; }
+.mel-desk-pet-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 10.5px; color: var(--cv-subtle); }
+.mel-desk-pet-head b { color: var(--cv-muted); font-weight: 600; letter-spacing: .04em; }
 .mel-desk-pet-tools { display: flex; gap: 4px; }
-.mel-desk-pet-tools button { font-size: 10.5px !important; padding: 1px 7px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-surface) !important; color: var(--cv-muted) !important; cursor: pointer; }
-.mel-desk-stage { position: relative; height: 144px; border-radius: 10px; background: color-mix(in srgb, var(--cv-surface) 76%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); overflow: hidden; }
+.mel-desk-pet-tools button { font-size: 10px !important; padding: 1px 6px !important; border-radius: 999px !important; border: 0 !important; background: color-mix(in srgb, var(--cv-2) 72%, transparent) !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-desk-stage { position: relative; height: 140px; border-radius: 10px; background: transparent; border: 0; overflow: hidden; }
 .mel-desk-svg { display: block; width: 100%; height: 100%; pointer-events: none; }
-.mel-desk-ttt { position: absolute; inset: 14px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4px; }
-.mel-desk-cell { border: 1px solid color-mix(in srgb, var(--lt-edge) 72%, transparent) !important; border-radius: 7px !important; background: color-mix(in srgb, var(--cv-surface) 60%, transparent) !important; color: var(--cv-ink) !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 !important; }
+.mel-desk-ttt { position: absolute; inset: 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5px; }
+.mel-desk-cell { border: 1px solid color-mix(in srgb, var(--lt-edge) 55%, transparent) !important; border-radius: 7px !important; background: color-mix(in srgb, var(--cv-surface) 45%, transparent) !important; color: var(--cv-ink) !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 !important; }
 .mel-desk-cell.is-ai { color: var(--lt-accent) !important; }
 .mel-desk-cell.is-me { color: var(--pf-accent) !important; }
 .mel-desk-cell:hover { background: var(--lt-aside) !important; }
 .mel-desk-cursor { position: absolute; top: 0; left: 0; width: 16px; height: 16px; pointer-events: none; transition: transform 1.15s cubic-bezier(.22,.61,.36,1), opacity .35s; will-change: transform; z-index: 2; }
-.mel-desk-cursor svg { display: block; width: 14px; height: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.22)); }
-.mel-desk-cursor span { position: absolute; left: 12px; top: 10px; font-size: 9px; line-height: 1; padding: 2px 5px; border-radius: 999px; background: var(--lt-accent); color: #fffdf8; white-space: nowrap; font-weight: 650; opacity: .9; }
+.mel-desk-cursor svg { display: block; width: 14px; height: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+.mel-desk-cursor span { position: absolute; left: 12px; top: 10px; font-size: 9px; line-height: 1; padding: 2px 5px; border-radius: 999px; background: var(--lt-accent); color: #fffdf8; white-space: nowrap; font-weight: 600; opacity: .88; }
 body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
-.mel-desk-cap { margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--cv-subtle); text-align: center; }
+.mel-desk-cap { margin: 4px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--cv-subtle); text-align: left; }
+.mel-lt-meta-line { font-size: 11px; color: var(--cv-muted); }
+.mel-lt-scope-link { background: transparent !important; border: 0 !important; padding: 2px 6px !important; font-size: 11.5px !important; color: var(--cv-muted) !important; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.mel-lt-scope-link:hover { color: var(--lt-accent) !important; }
 
 /* Step 01: Memory Space — calm drawer archive */
 .mel-mem { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -5998,13 +6009,56 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-mem-tag { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--cv-2); color: var(--cv-muted); border: 1px solid var(--cv-line); }
 .mel-mem-hero h2 { margin: 0 0 6px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--cv-ink); }
 .mel-mem-hero p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--cv-ink2); max-width: 72ch; }
-.mel-mem-rhythm { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--cv-line); display: flex; flex-direction: column; gap: 6px; }
+.mel-mem-rhythm { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--cv-line); display: flex; flex-direction: column; gap: 8px; }
 .mel-mem-rhythm-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--cv-muted); gap: 8px; flex-wrap: wrap; }
-.mel-mem-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; align-items: end; height: 34px; }
-.mel-mem-bar { display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
-.mel-mem-bar i { display: block; width: 100%; min-height: 3px; border-radius: 3px 3px 1px 1px; background: color-mix(in srgb, var(--lt-accent) 45%, var(--cv-line)); }
-.mel-mem-bar i.is-hot { background: var(--lt-accent); }
-.mel-mem-bar small { font-size: 9px; color: var(--cv-subtle); line-height: 1; }
+.mel-mem-ridge { display: block; width: 100%; height: 48px; overflow: visible; }
+.mel-mem-ridge-months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 9.5px; color: var(--cv-subtle); text-align: center; margin-top: -2px; }
+.mel-mem-prop { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.mel-mem-prop-bar { display: flex; height: 4px; border-radius: 999px; overflow: hidden; gap: 2px; background: transparent; }
+.mel-mem-prop-bar i { display: block; height: 100%; border-radius: 999px; }
+.mel-mem-prop-leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: 10.5px; color: var(--cv-muted); }
+.mel-mem-prop-leg span { display: inline-flex; align-items: center; gap: 4px; }
+.mel-mem-prop-leg em { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+.mel-mem-more { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.mel-mem-more-btn { border: 0 !important; background: transparent !important; color: var(--cv-subtle) !important; font-size: 14px !important; line-height: 1 !important; padding: 2px 6px !important; border-radius: 6px !important; cursor: pointer; opacity: .72; }
+.mel-mem-more-btn:hover, .mel-mem-more-btn.is-on { opacity: 1; background: var(--cv-2) !important; color: var(--cv-ink) !important; }
+.mel-mem-beat-btn { border: 0 !important; background: transparent !important; padding: 0 !important; margin: 0 !important; text-align: left; font: inherit; color: inherit; cursor: pointer; display: block; width: 100%; }
+.mel-mem-beat-btn:hover strong { color: var(--lt-accent); }
+.mel-mem-beat::before { display: none; }
+.mel-mem-bmark { position: absolute; left: -21.5px; top: 3px; width: 11px; text-align: center; font-size: 9.5px; line-height: 1; color: var(--lt-accent); background: var(--cv-surface); }
+.mel-mem-oe-line { font-size: 12.5px; color: var(--cv-muted); margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--cv-line); }
+.mel-mem-oe-line b { color: var(--cv-ink2); font-weight: 600; margin-right: 6px; }
+/* Signal dot matrix + collab card micro spectrum */
+.mel-cv-sigbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--cv-surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); font-size: 11.5px; color: var(--cv-muted); }
+.mel-cv-sigdots { display: inline-flex; align-items: center; gap: 5px; }
+.mel-cv-sigdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.mel-cv-sigdot.is-positive { background: #3b9c71; }
+.mel-cv-sigdot.is-mixed { background: linear-gradient(90deg, #b88428 50%, transparent 50%); border: 1.5px solid #b88428; }
+.mel-cv-sigdot.is-critical { background: #c24c3e; }
+.mel-cv-sigdot.is-neutral { background: var(--cv-line-strong); }
+.mel-cv-microaxis { margin: 8px 0 4px; display: flex; flex-direction: column; gap: 3px; }
+.mel-cv-microaxis-lbls { display: flex; justify-content: space-between; font-size: 10px; color: var(--cv-subtle); }
+.mel-cv-microaxis-line { position: relative; height: 2px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 80%, transparent); margin: 3px 0; }
+.mel-cv-microaxis-line > i { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--cv-accent); transform: translate(-50%, -50%); }
+.mel-cv-gc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--cv-muted); }
+.mel-cv-gc span { display: inline-flex; gap: 3px; align-items: center; }
+.mel-cv-gc b { font-weight: 700; }
+.mel-cv-card[data-pol="critical"] { border-top: 2px solid color-mix(in srgb, #c24c3e 65%, transparent); }
+.mel-cv-card[data-pol="positive"] { border-top: 2px solid color-mix(in srgb, #3b9c71 60%, transparent); }
+/* Portrait dossier summary visual clue bars */
+.mel-pf-clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; margin: 4px 0 18px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--cv-surface) 78%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); }
+.mel-pf-clue { display: flex; flex-direction: column; gap: 5px; }
+.mel-pf-clue-head { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--cv-muted); gap: 8px; }
+.mel-pf-clue-bar { position: relative; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 70%, transparent); }
+.mel-pf-clue-bar > i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--pf-accent) 65%, transparent); }
+.mel-pf-clue-bar > b { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--pf-accent); transform: translate(-50%, -50%); }
+.mel-pf-card { background: color-mix(in srgb, var(--cv-surface) 82%, var(--cv-2)) !important; border: 0 !important; border-top: 1.5px solid color-mix(in srgb, var(--pf-accent) 26%, transparent) !important; box-shadow: none !important; }
+.mel-pf-med-inline { margin: 12px 0 0; font-size: 11.5px; color: var(--cv-subtle); text-align: center; }
+.mel-scope-quiet { margin-top: 10px; font-size: 11.5px; color: var(--cv-subtle); }
+.mel-scope-quiet > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; list-style: none; }
+.mel-scope-quiet > summary:hover { color: var(--cv-ink); background: var(--cv-2); }
+.mel-scope-quiet[open] { padding: 12px 16px; border-radius: 12px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
+.mel-scope-quiet p { margin: 6px 0; color: var(--cv-muted); overflow-wrap: anywhere; }
 .mel-mem-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .mel-mem-sec-head h3 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--cv-muted); font-weight: 680; }
 .mel-mem-thread { padding: 18px 20px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); border-left: 3px solid var(--lt-accent); }
@@ -6017,7 +6071,6 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-mem-sum { margin: 0 0 10px; font-size: 13.5px; line-height: 1.68; color: var(--cv-ink2); }
 .mel-mem-beats { list-style: none; margin: 10px 0 0; padding: 0 0 0 16px; border-left: 1.5px solid color-mix(in srgb, var(--lt-accent) 38%, var(--cv-line)); display: flex; flex-direction: column; gap: 10px; }
 .mel-mem-beat { position: relative; font-size: 13px; line-height: 1.58; color: var(--cv-ink2); }
-.mel-mem-beat::before { content: ""; position: absolute; left: -21px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--cv-surface); border: 2px solid var(--lt-accent); }
 .mel-mem-beat strong { color: var(--cv-ink); margin-right: 6px; }
 .mel-mem-beat small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); margin-right: 6px; }
 .mel-mem-quote { margin: 5px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--cv-2); font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
@@ -6060,8 +6113,8 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .pc-lt-card p { margin: 0 0 16px; font-size: 24px; line-height: 1.68; color: var(--p-ink); }
 .pc-lt-card .pc-lt-sign { text-align: right; font-weight: 700; color: var(--p-ac); margin-top: 20px; margin-bottom: 0; font-size: 24px; }
 .pc-lt-badge { display: inline-block; font-size: 18px; padding: 4px 12px; border-radius: 999px; background: var(--p-soft, rgba(160,120,60,.14)); color: var(--p-ac); margin-bottom: 14px; font-weight: 600; }
-.mel-lt-marg { padding: 16px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line-strong); border-left: 3px solid var(--lt-accent); min-width: 0; }
-.mel-lt-marg.is-idle { border-left-color: var(--lt-edge); color: var(--cv-muted); }
+.mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
+.mel-lt-marg.is-idle { color: var(--cv-muted); }
 .mel-lt-marg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .mel-lt-marg-head small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
 .mel-lt-marg q { display: block; font-size: 13px; line-height: 1.65; color: var(--cv-ink); margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -6271,31 +6324,18 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 .mel-kp-masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .mel-kp-masonry { position: relative; }
 .mel-kp-masonry > .mel-kp-card { position: absolute; inset-inline: 0; min-width: 0; }
-.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 19px; padding: 18px 20px; border: 1px solid rgba(var(--kt),.34); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 9%, var(--paper)), var(--paper) 58%); box-shadow: 0 10px 28px rgba(0,0,0,.16); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
-.mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc, var(--ac)) 14%, transparent), transparent 62%); transition: opacity 220ms ease; }
-.mel-kp-card:hover { transform: translateY(-2px); border-color: rgba(var(--kt),.52); }
+.mel-kp-card { --kt: 140,120,100; --kc: var(--ac); --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 18px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--kc) 22%, var(--line)); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 4%, var(--paper)), var(--paper) 64%); box-shadow: 0 2px 10px rgba(0,0,0,.05); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease; }
+.mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc, var(--ac)) 10%, transparent), transparent 62%); transition: opacity 220ms ease; }
+.mel-kp-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--kc) 42%, var(--line)); }
 .mel-kp-card:hover::after { opacity: 1; }
 .mel-kp-card > * { position: relative; z-index: 1; }
-.mel-kp-card[data-tone="rose"] { --kt: 230,169,188; --kc: #e6a9bc; }
-.mel-kp-card[data-tone="indigo"] { --kt: 168,183,242; --kc: #a8b7f2; }
-.mel-kp-card[data-tone="amber"] { --kt: 233,194,139; --kc: #e9c28b; }
-.mel-kp-card[data-tone="jade"] { --kt: 154,212,196; --kc: #9ad4c4; }
-.mel-kp-card[data-tone="plum"] { --kt: 202,174,227; --kc: #caaee3; }
-.mel-kp-card[data-tone="sky"] { --kt: 158,200,232; --kc: #9ec8e8; }
-.mel[data-theme="light"] .mel-kp-card[data-tone="rose"], .mel.light .mel-kp-card[data-tone="rose"] { --kc: #a94c6a; }
-.mel[data-theme="light"] .mel-kp-card[data-tone="indigo"], .mel.light .mel-kp-card[data-tone="indigo"] { --kc: #4d5fa8; }
-.mel[data-theme="light"] .mel-kp-card[data-tone="amber"], .mel.light .mel-kp-card[data-tone="amber"] { --kc: #9a6d2e; }
-.mel[data-theme="light"] .mel-kp-card[data-tone="jade"], .mel.light .mel-kp-card[data-tone="jade"] { --kc: #2f7d69; }
-.mel[data-theme="light"] .mel-kp-card[data-tone="plum"], .mel.light .mel-kp-card[data-tone="plum"] { --kc: #6f4e94; }
-.mel[data-theme="light"] .mel-kp-card[data-tone="sky"], .mel.light .mel-kp-card[data-tone="sky"] { --kc: #356f99; }
-@media (prefers-color-scheme: light) {
-  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="rose"] { --kc: #a94c6a; }
-  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="indigo"] { --kc: #4d5fa8; }
-  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="amber"] { --kc: #9a6d2e; }
-  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="jade"] { --kc: #2f7d69; }
-  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="plum"] { --kc: #6f4e94; }
-  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="sky"] { --kc: #356f99; }
-}
+/* Harmonized per-issue palette: anchored to active --ac and --ac2 instead of 6 competing hues */
+.mel-kp-card[data-tone="rose"],
+.mel-kp-card[data-tone="amber"],
+.mel-kp-card[data-tone="plum"] { --kc: var(--ac); }
+.mel-kp-card[data-tone="indigo"],
+.mel-kp-card[data-tone="jade"],
+.mel-kp-card[data-tone="sky"] { --kc: var(--ac2, var(--ac)); }
 .mel-kp-card[data-kind="stamp"] { border-style: dashed; border-width: 1.5px; }
 .mel-kp-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .07em; color: var(--kc); }
 .mel-kp-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
@@ -15746,8 +15786,14 @@ ${markup}
         const evidence = regular ? (item.m.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
         const rubric = regular ? (String(item.m.dimension || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || item.domain) : item.kind
         const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || item.domain) : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
+        const pos = regular && item.m.position && (item.m.position.left || item.m.position.right) ? item.m.position : null
+        const shortGC = s => { const chars = [...String(s || '').trim()]; return chars.length > 18 ? chars.slice(0, 18).join('') + '…' : chars.join('') }
+        const gainShort = regular && item.m.gain ? shortGC(item.m.gain) : ''
+        const costShort = regular && item.m.cost ? shortGC(item.m.cost) : ''
         return h('article', {
-          key: item.id, className: 'mel-cv-card' + (regular ? '' : ' sp-' + item.kind), 'data-kind': item.kind, role: 'button', tabIndex: 0,
+          key: item.id, className: 'mel-cv-card' + (regular ? '' : ' sp-' + item.kind), 'data-kind': item.kind,
+          'data-pol': regular && item.domain === 'A' ? (item.m.polarity || undefined) : undefined,
+          role: 'button', tabIndex: 0,
           onClick: event => { if (event.target?.closest?.('button')) return; ctx.onOpen(item.id) },
           onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); ctx.onOpen(item.id) } },
         },
@@ -15757,6 +15803,12 @@ ${markup}
             regular && item.domain === 'A' && ui.pol[item.m.polarity] ? h('span', { className: 'mel-cv-pol ' + item.m.polarity }, ui.pol[item.m.polarity]) : item.kind === 'guess' ? h('span', { className: 'mel-cv-note' }, ui.guessSub) : null),
           h('h3', null, title),
           summary ? h('p', { className: 'mel-cv-summary' }, summary) : null,
+          pos ? h('div', { className: 'mel-cv-microaxis', 'aria-hidden': true },
+            h('div', { className: 'mel-cv-microaxis-lbls' }, h('span', null, pos.left || ''), h('span', null, pos.right || '')),
+            h('div', { className: 'mel-cv-microaxis-line' }, h('i', { style: { left: PLACE_LEFT[pos.place] || '50%' } }))) : null,
+          (gainShort || costShort) ? h('div', { className: 'mel-cv-gc' },
+            gainShort ? h('span', null, h('b', null, '+'), gainShort) : null,
+            costShort ? h('span', null, h('b', null, '−'), costShort) : null) : null,
           h('div', { className: 'mel-cv-foot' },
             h('span', null, evidence.length ? ui.count(evidence.length) : ''),
             item.kind === 'tip'
@@ -15781,12 +15833,27 @@ ${markup}
       }
       const active = ctx.pageRef.current.find(item => item.id === modalKey) || null
       const dialog = active ? renderCollabDialog(active, ui, lang, ctx) : null
+      const aiCards = Array.isArray(groups.A) ? groups.A : []
+      const sigCounts = { positive: 0, mixed: 0, critical: 0 }
+      aiCards.forEach(c => { const p = c?.polarity; if (p in sigCounts) sigCounts[p] += 1 })
+      const sigBar = aiCards.length && (metric === 'all' || metric === 'A')
+        ? h('div', { className: 'mel-cv-sigbar', 'aria-label': ui.dom.A },
+            h('span', null, ui.dom.A),
+            h('span', { className: 'mel-cv-sigdots' },
+              ...aiCards.map((c, si) => {
+                const pol = ['positive', 'mixed', 'critical'].includes(c?.polarity) ? c.polarity : 'neutral'
+                return h('i', { key: si, className: 'mel-cv-sigdot is-' + pol, title: stripCodeTicks(c?.title || '') })
+              })),
+            ...['positive', 'mixed', 'critical'].filter(k => sigCounts[k] > 0 && ui.pol[k]).map(k =>
+              h('span', { key: k }, ui.pol[k] + ' ' + sigCounts[k])))
+        : null
       const layout = h('div', { className: 'mel-cv-layout' },
         h('div', { className: 'mel-cv-rail', role: 'tablist' }, ...ui.metrics.map(item => h('button', {
           key: item.id, type: 'button', className: 'mel-cv-metric' + (metric === item.id ? ' on' : ''), 'data-dom': item.id,
           'aria-pressed': metric === item.id, onClick: () => onMetricSafe(ctx, item.id),
         }, h('b', null, h('i', { className: 'mel-cv-dot', 'data-dom': item.id === 'all' ? '' : item.id }), item.label), h('small', null, item.sub)))),
         h('div', { className: 'mel-cv-main' },
+          sigBar,
           ...sections.map(section => {
             const cards = section.items.filter(item => shownIds.has(item.id))
             if (!cards.length && metric !== section.domain) return null
@@ -16793,6 +16860,8 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       const mui = memoryCopy(lang)
       const [editingId, setEditingId] = useState('')
       const [draftNote, setDraftNote] = useState('')
+      const [openToolId, setOpenToolId] = useState('')
+      const [openBeatKey, setOpenBeatKey] = useState('')
       const mem = deriveMemoryClient(review, lang)
       const curEdits = {
         pinned: Array.isArray(edits?.pinned) ? edits.pinned : [],
@@ -16820,20 +16889,31 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
         setEditingId('')
         setDraftNote('')
       }
-      const itemTools = id => onSaveEdits ? h(React.Fragment, null,
-        curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null,
-        editingId === id ? h('div', { className: 'mel-mem-note-form' },
-          h('input', {
-            type: 'text', value: draftNote, maxLength: 120, placeholder: mui.notePh,
-            onInput: e => setDraftNote(e.target.value),
-            onKeyDown: e => { if (e.key === 'Enter') saveNote(id); else if (e.key === 'Escape') setEditingId('') },
-          }),
-          h('button', { type: 'button', onClick: () => saveNote(id) }, mui.save),
-          h('button', { type: 'button', onClick: () => setEditingId('') }, mui.cancel)) : null,
-        h('div', { className: 'mel-mem-tools' },
-          h('button', { type: 'button', className: pinSet.has(id) ? 'is-on' : '', onClick: () => togglePin(id) }, pinSet.has(id) ? '★ ' + mui.pinned : '☆ ' + mui.pin),
-          h('button', { type: 'button', onClick: () => { setEditingId(id); setDraftNote(curEdits.notes[id] || '') } }, mui.noteBtn),
-          h('button', { type: 'button', onClick: () => toggleHide(id) }, mui.hide))) : (curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null)
+      const itemTools = id => {
+        const toolsOpen = openToolId === id || editingId === id
+        return onSaveEdits ? h(React.Fragment, null,
+          curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null,
+          editingId === id ? h('div', { className: 'mel-mem-note-form' },
+            h('input', {
+              type: 'text', value: draftNote, maxLength: 120, placeholder: mui.notePh,
+              onInput: e => setDraftNote(e.target.value),
+              onKeyDown: e => { if (e.key === 'Enter') saveNote(id); else if (e.key === 'Escape') setEditingId('') },
+            }),
+            h('button', { type: 'button', onClick: () => saveNote(id) }, mui.save),
+            h('button', { type: 'button', onClick: () => setEditingId('') }, mui.cancel)) : null,
+          h('div', { className: 'mel-mem-more', style: { marginTop: 8 } },
+            h('button', {
+              type: 'button',
+              className: 'mel-mem-more-btn' + (toolsOpen ? ' is-on' : ''),
+              'aria-expanded': toolsOpen,
+              'aria-label': mui.pin + ' / ' + mui.noteBtn + ' / ' + mui.hide,
+              onClick: () => setOpenToolId(prev => prev === id ? '' : id),
+            }, '⋯'),
+            toolsOpen ? h('div', { className: 'mel-mem-tools', style: { marginTop: 0 } },
+              h('button', { type: 'button', className: pinSet.has(id) ? 'is-on' : '', onClick: () => togglePin(id) }, pinSet.has(id) ? '★ ' + mui.pinned : '☆ ' + mui.pin),
+              h('button', { type: 'button', onClick: () => { setEditingId(id); setDraftNote(curEdits.notes[id] || '') } }, mui.noteBtn),
+              h('button', { type: 'button', onClick: () => toggleHide(id) }, mui.hide)) : null)) : (curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null)
+      }
 
       if (!mem) {
         return h('section', { className: 'mel-mem-hero' },
@@ -16850,6 +16930,24 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       const drawers = sortPinned(mem.drawers.filter(it => !hideSet.has(it.id)))
       const scraps = sortPinned(mem.scraps.filter(it => !hideSet.has(it.id)))
       const openEnds = sortPinned(mem.openEnds.filter(it => !hideSet.has(it.id)))
+      const totalParts = threads.length + drawers.length + scraps.length
+      const spanMonths = String(threads[0]?.span || '').match(/(?:\d{4}-(\d{1,2})|(\d{1,2})月)/g)
+      let spanStart = -1, spanEnd = -1
+      if (spanMonths && spanMonths.length >= 2) {
+        const ms = spanMonths.map(s => Number(s.includes('-') ? s.split('-')[1] : s.replace('月', '')) - 1).filter(n => n >= 0 && n <= 11)
+        if (ms.length >= 2) { spanStart = Math.min(...ms); spanEnd = Math.max(...ms) }
+      }
+      const ridgePts = monthly ? monthly.map((v, mi) => [Math.round(10 + mi * (220 / 11)), Math.round(38 - (v / maxM) * 28)]) : []
+      const ridgeLine = ridgePts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]).join(' ')
+      const ridgeArea = ridgePts.length ? ridgeLine + ` L${ridgePts[ridgePts.length - 1][0]},40 L${ridgePts[0][0]},40 Z` : ''
+      const peakIdx = monthly ? monthly.indexOf(Math.max(...monthly)) : -1
+      const beatGlyph = (b, bi, total) => {
+        if (b?.kind === 'start') return '○'
+        if (b?.kind === 'turn') return '◆'
+        if (b?.kind === 'pause') return '❚'
+        if (b?.kind === 'land') return '●'
+        return bi === 0 ? '○' : bi === total - 1 ? '●' : '◆'
+      }
 
       return h('section', { className: 'mel-mem', id: 'mel-panel-M', role: 'tabpanel', 'aria-labelledby': 'mel-step-memory' },
         h('header', { className: 'mel-mem-hero' },
@@ -16862,14 +16960,29 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
           mem.headline ? h('h2', null, mem.headline) : null,
           mem.lead ? h('p', null, mem.lead) : null,
           genState?.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, mui.errText) : null,
+          totalParts > 0 ? h('div', { className: 'mel-mem-prop' },
+            h('div', { className: 'mel-mem-prop-bar', 'aria-hidden': true },
+              threads.length ? h('i', { style: { flex: threads.length, background: 'var(--lt-accent)' } }) : null,
+              drawers.length ? h('i', { style: { flex: drawers.length, background: 'var(--cv-muted)' } }) : null,
+              scraps.length ? h('i', { style: { flex: scraps.length, background: 'var(--pf-accent)' } }) : null),
+            h('div', { className: 'mel-mem-prop-leg' },
+              threads.length ? h('span', null, h('em', { style: { background: 'var(--lt-accent)' } }), mui.threads + ' ' + threads.length) : null,
+              drawers.length ? h('span', null, h('em', { style: { background: 'var(--cv-muted)' } }), mui.drawers + ' ' + drawers.length) : null,
+              scraps.length ? h('span', null, h('em', { style: { background: 'var(--pf-accent)' } }), mui.scraps + ' ' + scraps.length) : null)) : null,
           monthly && monthly.some(v => v > 0) ? h('div', { className: 'mel-mem-rhythm' },
             h('div', { className: 'mel-mem-rhythm-head' },
               h('span', null, mui.rhythmTitle),
               anchor ? h('span', null, mui.anchorPrefix + ' · ' + anchor) : null),
-            h('div', { className: 'mel-mem-bars' },
-              ...monthly.map((v, mi) => h('div', { key: mi, className: 'mel-mem-bar' },
-                h('i', { className: v >= maxM * 0.72 ? 'is-hot' : '', style: { height: Math.max(10, Math.round((v / maxM) * 100)) + '%' } }),
-                h('small', null, String(mi + 1)))))) : null),
+            h('div', { style: { position: 'relative', height: 48 } },
+              h('svg', { className: 'mel-mem-ridge', viewBox: '0 0 240 44', preserveAspectRatio: 'none', 'aria-hidden': true },
+                spanStart >= 0 && spanEnd >= spanStart
+                  ? h('rect', { x: 10 + spanStart * (220 / 11) - 4, y: 36, width: Math.max(8, (spanEnd - spanStart) * (220 / 11) + 8), height: 5, rx: 2.5, fill: 'var(--lt-accent)', opacity: 0.22 })
+                  : null,
+                h('path', { d: ridgeArea, fill: 'var(--lt-accent)', opacity: 0.14 }),
+                h('path', { d: ridgeLine, fill: 'none', stroke: 'var(--lt-accent)', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' })),
+              peakIdx >= 0 ? h('i', { 'aria-hidden': true, style: { position: 'absolute', width: 6, height: 6, borderRadius: '50%', background: 'var(--lt-accent)', left: (ridgePts[peakIdx][0] / 240 * 100) + '%', top: (ridgePts[peakIdx][1] / 44 * 100) + '%', transform: 'translate(-50%, -50%)' } }) : null),
+            h('div', { className: 'mel-mem-ridge-months' },
+              ...monthly.map((_, mi) => h('span', { key: mi }, String(mi + 1))))) : null),
         threads.length ? h('div', null,
           h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.threads)),
           ...threads.map(th => h('article', { key: th.id, className: 'mel-mem-thread' },
@@ -16881,11 +16994,22 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
                 th.span ? h('span', null, th.span) : null)),
             th.summary ? h('p', { className: 'mel-mem-sum' }, th.summary) : null,
             Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'mel-mem-beats' },
-              ...th.beats.map((b, bi) => h('li', { key: bi, className: 'mel-mem-beat' },
-                b.date ? h('small', null, b.date) : null,
-                b.label ? h('strong', null, b.label) : null,
-                b.note ? h('span', null, b.note) : null,
-                b.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null))) : null,
+              ...th.beats.map((b, bi) => {
+                const beatKey = th.id + ':b:' + bi
+                const hasQuote = Boolean(b.evidence?.[0]?.quote)
+                const beatOpen = openBeatKey === beatKey
+                const content = h(React.Fragment, null,
+                  b.date ? h('small', null, b.date) : null,
+                  b.label ? h('strong', null, b.label) : null,
+                  b.note ? h('span', null, b.note) : null,
+                  hasQuote && !beatOpen ? h('small', { style: { marginLeft: 4, opacity: 0.65 } }, '▸') : null)
+                return h('li', { key: bi, className: 'mel-mem-beat' },
+                  h('span', { className: 'mel-mem-bmark', 'aria-hidden': true }, beatGlyph(b, bi, th.beats.length)),
+                  hasQuote
+                    ? h('button', { type: 'button', className: 'mel-mem-beat-btn', 'aria-expanded': beatOpen, onClick: () => setOpenBeatKey(prev => prev === beatKey ? '' : beatKey) }, content)
+                    : content,
+                  hasQuote && beatOpen ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null)
+              })) : null,
             th.linkedDims?.length && onJumpCollab ? h('div', { className: 'mel-mem-tools', style: { marginTop: 8 } },
               ...th.linkedDims.map(dim => h('button', { key: dim, type: 'button', onClick: () => onJumpCollab(dim) }, dim + ' →'))) : null,
             itemTools(th.id)))) : null,
@@ -16906,20 +17030,28 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
           h('div', { className: 'mel-mem-scraps' },
             ...scraps.map(sc => h('article', { key: sc.id, className: 'mel-mem-scrap' + (sc.kind === 'mood' ? ' is-mood' : '') },
               h('div', { className: 'mel-mem-meta' },
+                pinSet.has(sc.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★') : null,
                 h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
                 sc.date ? h('span', null, sc.date) : null),
               h('h4', null, sc.title),
               sc.note ? h('p', null, sc.note) : null,
               sc.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(sc.evidence[0].quote) + '」') : null,
               itemTools(sc.id))))) : null,
-        openEnds.length ? h('div', null,
-          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.openEnds)),
-          h('div', { className: 'mel-mem-open' },
-            ...openEnds.map(oe => h('div', { key: oe.id, className: 'mel-mem-oe' },
-              h('strong', { style: { color: 'var(--cv-ink)' } }, oe.title),
-              oe.where ? h('span', { style: { marginLeft: 10, fontSize: 11.5, color: 'var(--cv-muted)' } }, '· ' + oe.where) : null,
-              oe.note ? h('p', { style: { margin: '4px 0 0', fontSize: 12.5 } }, oe.note) : null,
-              itemTools(oe.id))))) : null,
+        openEnds.length === 1
+          ? h('div', { className: 'mel-mem-oe-line' },
+              h('b', null, (pinSet.has(openEnds[0].id) ? '★ ' : '') + mui.openEnds),
+              h('span', null, openEnds[0].title),
+              openEnds[0].where ? h('span', { style: { marginLeft: 8, fontSize: 11.5, opacity: 0.8 } }, '· ' + openEnds[0].where) : null,
+              openEnds[0].note ? h('span', { style: { marginLeft: 8, opacity: 0.85 } }, '— ' + openEnds[0].note) : null,
+              itemTools(openEnds[0].id))
+          : openEnds.length > 1 ? h('div', null,
+              h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.openEnds)),
+              h('div', { className: 'mel-mem-open' },
+                ...openEnds.map(oe => h('div', { key: oe.id, className: 'mel-mem-oe' },
+                  h('strong', { style: { color: 'var(--cv-ink)' } }, (pinSet.has(oe.id) ? '★ ' : '') + oe.title),
+                  oe.where ? h('span', { style: { marginLeft: 10, fontSize: 11.5, color: 'var(--cv-muted)' } }, '· ' + oe.where) : null,
+                  oe.note ? h('p', { style: { margin: '4px 0 0', fontSize: 12.5 } }, oe.note) : null,
+                  itemTools(oe.id))))) : null,
         hiddenItems.length && onSaveEdits ? h('details', { className: 'mel-mem-drawer' },
           h('summary', null, h('b', { style: { fontSize: 12.5, color: 'var(--cv-muted)' } }, `${mui.hiddenBox} (${hiddenItems.length})`)),
           h('div', { className: 'mel-mem-drawer-body', style: { display: 'flex', flexWrap: 'wrap', gap: 6 } },
@@ -17064,7 +17196,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
         return h('section', { className: 'mel-lt-invite', id: 'mel-panel-L', role: 'tabpanel', 'aria-labelledby': 'mel-step-letter' },
           h('div', { className: 'mel-lt-top' },
             h('span', { className: 'mel-lt-kicker' }, lui.kicker),
-            h('span', { className: 'mel-lt-shield' }, letterScope === 'public' ? lui.shieldPublic : lui.shieldFull)),
+            h('span', { className: 'mel-lt-meta-line' }, '· ' + (letterScope === 'public' ? lui.shieldPublic : lui.shieldFull))),
           h('h2', null, lui.inviteTitle),
           h('p', null, hasAny ? lui.inviteBody : lui.noPublic),
           scopePicker,
@@ -17079,8 +17211,25 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       const blocks = Array.isArray(letter.blocks) && letter.blocks.length
         ? letter.blocks
         : String(letter.body || '').split(/\n{2,}/).filter(Boolean).map(text => ({ kind: 'p', text }))
-      const headings = blocks.map((b, bi) => b.kind === 'h' && b.text ? { id: 'lt-h-' + bi, text: b.text } : null).filter(Boolean)
+      const maxBlk = Math.max(1, blocks.length - 1)
+      const headings = blocks.map((b, bi) => b.kind === 'h' && b.text ? { id: 'lt-h-' + bi, text: b.text, pct: Math.max(2, Math.min(98, Math.round((bi / maxBlk) * 100))) } : null).filter(Boolean)
       const hls = Array.isArray(letter.highlights) ? letter.highlights : []
+      const hlRaw = hls.map((hl, hi) => {
+        const idx = hl?.phrase ? blocks.findIndex(b => (b.text || '').includes(hl.phrase)) : -1
+        const pct = idx >= 0 ? Math.max(4, Math.min(96, Math.round((idx / maxBlk) * 100))) : Math.round(((hi + 1) / (hls.length + 1)) * 100)
+        return { hi, pct, phrase: hl?.phrase || '' }
+      }).sort((a, b) => a.pct - b.pct)
+      const hlGap = hlRaw.length > 1 ? Math.min(13, Math.floor(88 / (hlRaw.length - 1))) : 0
+      const hlPositions = []
+      hlRaw.forEach((pos, idx) => {
+        const prev = idx ? hlPositions[idx - 1].pct : -hlGap
+        hlPositions.push({ ...pos, pct: Math.min(96, Math.max(4, prev + hlGap, pos.pct)) })
+      })
+      for (let i = hlPositions.length - 2; i >= 0; i -= 1) {
+        if (hlPositions[i + 1].pct - hlPositions[i].pct < hlGap) {
+          hlPositions[i].pct = Math.max(4, hlPositions[i + 1].pct - hlGap)
+        }
+      }
       const activeObj = activeHl >= 0 && activeHl < hls.length ? hls[activeHl] : null
       const inlineNote = hlIdx => {
         if (activeHl !== hlIdx || !activeObj) return null
@@ -17094,12 +17243,12 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       }
       const colo = letter.colophon
       const roleText = colo?.writerRole === 'collaborator' ? lui.roleCollab : colo?.writerRole === 'reviewer-only' ? lui.roleReviewer : lui.roleUnknown
+      const metaBits = [isPublicLetter ? lui.shieldPublic : lui.shieldFull, letter.toneTag || ''].filter(Boolean).join(' · ')
       return h('div', { className: 'mel-lt-layout', id: 'mel-panel-L', role: 'tabpanel', 'aria-labelledby': 'mel-step-letter' },
         h('article', { className: 'mel-lt-sheet' },
           h('div', { className: 'mel-lt-top' },
             h('span', { className: 'mel-lt-kicker' }, lui.kicker),
-            h('span', { className: 'mel-lt-shield' }, isPublicLetter ? lui.shieldPublic : lui.shieldFull),
-            letter.toneTag ? h('span', { className: 'mel-lt-tone' }, letter.toneTag) : null),
+            metaBits ? h('span', { className: 'mel-lt-meta-line' }, '· ' + metaBits) : null),
           letter.title ? h('h2', { className: 'mel-lt-title' }, letter.title) : null,
           letter.dateLine ? h('p', { className: 'mel-lt-date' }, letter.dateLine) : null,
           letter.salutation ? h('p', { className: 'mel-lt-sal' }, letter.salutation) : null,
@@ -17137,29 +17286,35 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
           h('div', { className: 'mel-lt-actions' },
             h('button', { type: 'button', className: 'mel-lt-btn', onClick: () => onCopy('ai-letter', letterPlainForCopy(letter)) }, copiedKey === 'ai-letter' ? '✓ ' + lui.copiedBtn : lui.copyBtn),
             hasAny && onAiLetter ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: letterState.busy, onClick: onWriteLetter }, letterState.busy ? lui.writing : lui.rewriteBtn) : null,
-            hasAny && onAiLetter && scopePicker ? h('div', { className: 'mel-sketch-tools', style: { justifyContent: 'flex-start', marginTop: 0, marginBottom: 0, marginLeft: 'auto' } },
-              ...[['full', lui.scopeFull], ['public', lui.scopePublic]].map(([id, label]) => h('button', {
-                key: 'rw-' + id, type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': letterScope === id,
-                onClick: () => onLetterScope(id),
-              }, label))) : null),
+            hasAny && onAiLetter && scopePicker ? h('button', {
+              type: 'button',
+              className: 'mel-lt-scope-link',
+              onClick: () => onLetterScope(letterScope === 'full' ? 'public' : 'full'),
+              'aria-label': letterScope === 'full' ? lui.scopeFull : lui.scopePublic,
+            }, letterScope === 'full' ? lui.scopeFull : lui.scopePublic) : null),
           letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null),
         h('aside', { className: 'mel-lt-rail' },
           (headings.length || hls.length) ? h('div', { className: 'mel-lt-toc' },
             h('div', { className: 'mel-lt-toc-head' },
               h('span', null, mui.tocTitle),
               h('span', null, readPct + '%')),
-            h('div', { className: 'mel-lt-prog' }, h('i', { style: { width: Math.max(4, readPct) + '%' } })),
-            headings.length ? h('ul', { className: 'mel-lt-toc-list' },
-              ...headings.map(hd => h('li', { key: hd.id },
-                h('button', { type: 'button', onClick: () => {
-                  if (typeof document !== 'undefined') document.getElementById(hd.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
-                } }, hd.text)))) : null,
-            hls.length ? h('div', { className: 'mel-lt-hlnav', 'aria-label': mui.hlNav },
-              ...hls.map((_, hi) => h('button', {
-                key: hi, type: 'button',
-                className: 'mel-lt-hldot' + (activeHl === hi ? ' is-on' : ''),
-                onClick: () => onPickHl(activeHl === hi ? -1 : hi),
-              }, String(hi + 1)))) : null) : null,
+            h('div', { className: 'mel-lt-ruler-wrap' },
+              h('div', { className: 'mel-lt-ruler', style: { minHeight: Math.max(76, headings.length * 24) + 'px' } },
+                h('i', { className: 'mel-lt-rfill', style: { height: Math.max(4, readPct) + '%' } }),
+                ...headings.map(hd => h('span', { key: 'tk-' + hd.id, className: 'mel-lt-rtick', style: { top: hd.pct + '%' }, 'aria-hidden': true })),
+                ...hlPositions.map(pos => h('button', {
+                  key: 'rd-' + pos.hi, type: 'button',
+                  className: 'mel-lt-rdot' + (activeHl === pos.hi ? ' is-on' : ''),
+                  style: { top: pos.pct + '%' },
+                  title: mui.hlNav + ' ' + (pos.hi + 1) + (pos.phrase ? ' · ' + pos.phrase : ''),
+                  'aria-label': mui.hlNav + ' ' + (pos.hi + 1),
+                  onClick: () => onPickHl(activeHl === pos.hi ? -1 : pos.hi),
+                }))),
+              headings.length ? h('ul', { className: 'mel-lt-toc-list' },
+                ...headings.map(hd => h('li', { key: hd.id },
+                  h('button', { type: 'button', onClick: () => {
+                    if (typeof document !== 'undefined') document.getElementById(hd.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+                  } }, hd.text)))) : h('div', { style: { fontSize: 11.5, color: 'var(--cv-subtle)', alignSelf: 'center' } }, mui.hlNav + ' · ' + hls.length))) : null,
           activeObj
             ? h('div', { className: 'mel-lt-marg' },
                 h('div', { className: 'mel-lt-marg-head' },
@@ -17322,17 +17477,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   onDoubleClick: () => turn('front'),
                 })),
               meshNote ? h('p', { className: 'mel-cv-summary' }, meshNote) : null,
-              h('div', { className: 'mel-sketch-tools' },
-                [['plaster', ui.plaster], ['night', ui.night]].map(([id, label]) => h('button', {
-                  key: id, type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': liveMode === id,
-                  onClick: () => { setPickedMode(true); setMode(id) },
-                }, label)),
-                h('button', { type: 'button', className: 'mel-step-pill mel-sk-pill', 'aria-pressed': slices, onClick: toggleSlices }, ui.slices)),
               h('div', { className: 'mel-sketch-tools mel-sketch-angles' },
-                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => turn('front') }, ui.front),
-                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => turn('side') }, ui.side),
-                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => turn('back') }, ui.back),
-                h('button', { type: 'button', className: 'mel-sk-act', onClick: () => { setYaw(yaw0); setPitch(slices ? 0.18 : 0) } }, ui.reset),
                 h('button', { type: 'button', className: 'mel-sk-act', disabled: busy, onClick: swap }, ui.swap)),
               centerFooter)
 
@@ -17570,14 +17715,18 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       let collabDialog = null
       let portraitConstellation = null
       const pui = portraitCopy(lang)
+      let hasAnyHealthCue = false
       if (step === 'portrait') {
         const placards = deriveMuseumPlacards(review, groups.I, lang)
         const leftItems = placards.filter((_, i) => i % 2 === 0)
         const rightItems = placards.filter((_, i) => i % 2 === 1)
+        hasAnyHealthCue = placards.some(p => p.hasHealthCue) || groups.I.some(m => Boolean(m?.hasHealthCue) || /^I(?:1\.3|6)/i.test(String(m?.dimension || '')))
         const makePlacard = (item, idx) => {
           const active = activePlacard === item.key
           const slotLabel = pui.slots[item.slot] || pui.slots.omen
+          const slotShort = String(slotLabel).split(/\s*·\s*/)[0]
           const badge = item.badge || pui.badges[item.slot] || ''
+          const eyebrow = badge ? slotShort + ' · ' + badge : slotShort
           const ev = item.evidence?.[0]
           return h('button', {
             key: item.key,
@@ -17587,9 +17736,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
             onClick: () => setActivePlacard(prev => prev === item.key ? '' : item.key),
           },
             h('div', { className: 'mel-pl-head' },
-              h('span', { className: 'mel-pl-no' }, 'NO.' + String(idx + 1).padStart(2, '0')),
-              h('span', { className: 'mel-pl-slot' }, slotLabel),
-              badge ? h('span', { className: 'mel-pl-badge' }, badge) : null),
+              h('span', { className: 'mel-pl-slot' }, eyebrow)),
             h('span', { className: 'mel-pl-t' }, item.title),
             item.blurb ? h('p', { className: 'mel-pl-p' }, item.blurb) : null,
             active && (ev?.quote || item.altRead || item.hasHealthCue) ? h('div', { className: 'mel-pl-foot' },
@@ -17620,7 +17767,60 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         if (activeEntry) {
           collabDialog = renderPortraitDialog(activeEntry.m, dossierList.indexOf(activeEntry), dossierList.length, lang, ui, pui, collabCtx)
         }
+        const isZhClue = lang2(lang) === 'zh'
+        const clueRows = []
+        if (groups.I.length) {
+          const moodN = groups.I.filter(m => /^I[16]/i.test(String(m?.dimension || ''))).length
+          const behavN = Math.max(0, groups.I.length - moodN)
+          const totalMB = moodN + behavN
+          if (totalMB > 0) {
+            const leftPct = Math.round((moodN / totalMB) * 100)
+            clueRows.push({
+              key: 'mb',
+              left: (isZhClue ? '心绪 / 身体' : 'Mood / body') + ' ' + moodN,
+              right: behavN + ' ' + (isZhClue ? '行为 / 习性' : 'Habits / behavior'),
+              pct: leftPct,
+              fillLeft: 0,
+              fillWidth: leftPct,
+            })
+          }
+          const multiN = groups.I.filter(m => Array.isArray(m?.evidence) && m.evidence.length >= 2).length
+          const singleN = Math.max(0, groups.I.length - multiN)
+          const totalEV = multiN + singleN
+          if (totalEV > 0) {
+            const leftPct = Math.round((singleN / totalEV) * 100)
+            clueRows.push({
+              key: 'ev',
+              left: ui.evSingle + ' ' + singleN,
+              right: multiN + ' ' + (isZhClue ? '多处互证' : 'Cross-checked'),
+              pct: leftPct,
+              fillLeft: 0,
+              fillWidth: leftPct,
+            })
+          }
+          const h24 = Array.isArray(review?.meta?.rhythmDetail?.hours_24) && review.meta.rhythmDetail.hours_24.length === 24
+            ? review.meta.rhythmDetail.hours_24.map(n => Number(n) || 0) : null
+          const h24Sum = h24 ? h24.reduce((a, b) => a + b, 0) : 0
+          if (h24 && h24Sum > 0) {
+            const dayN = h24.slice(6, 19).reduce((a, b) => a + b, 0)
+            const dayPct = Math.round((dayN / h24Sum) * 100)
+            clueRows.push({
+              key: 'day',
+              left: (isZhClue ? '白天' : 'Day') + ' ' + dayPct + '%',
+              right: (100 - dayPct) + '% ' + (isZhClue ? '晚间' : 'Evening'),
+              pct: dayPct,
+              fillLeft: 0,
+              fillWidth: dayPct,
+            })
+          }
+        }
         panel = h('div', { id: 'mel-panel-I', role: 'tabpanel', 'aria-labelledby': 'mel-step-portrait' },
+          clueRows.length ? h('div', { className: 'mel-pf-clues' },
+            ...clueRows.map(cl => h('div', { key: cl.key, className: 'mel-pf-clue' },
+              h('div', { className: 'mel-pf-clue-head' }, h('span', null, cl.left), h('span', null, cl.right)),
+              h('div', { className: 'mel-pf-clue-bar', 'aria-hidden': true },
+                h('i', { style: { left: cl.fillLeft + '%', width: Math.max(2, cl.fillWidth) + '%' } }),
+                h('b', { style: { left: Math.max(4, Math.min(96, cl.pct)) + '%' } }))))) : null,
           dossierList.length
             ? h('div', { className: 'mel-pf-grid' }, ...dossierList.map(({ id, m }) => {
                 const code = String(m.dimension || '').toUpperCase().match(/^I[1-6](?:\.\d+)?/)?.[0] || 'I'
@@ -17737,7 +17937,10 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                 try { await navigator.clipboard.writeText(note); setCopied(true) } catch {}
               } }, copied ? '✓ ' + copy.copy : copy.copy)),
             h('p', null, note)) : null,
-          tab === 'I' ? h('p', { className: 'mel-advice-medical' }, copy.medical) : null))
+          tab === 'I' && hasAnyHealthCue ? h('p', { className: 'mel-advice-medical' }, copy.medical) : null))
+      }
+      if (step === 'portrait' && groups.I.length && !hasAnyHealthCue) {
+        extras.push(h('p', { className: 'mel-pf-med-inline', key: 'med-inline' }, copy.medical))
       }
 
       const chapterQuestion = step === 'portrait' && groups.I.length ? review.chapterQuestions?.I : ''
@@ -17845,7 +18048,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         h('div', { key: `p${step}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
         intentExperiment, domainQuestion, step === 'collab' ? recentUpdate : null, codaBlock,
         toolboxCard,
-        h('details', { id: 'mel-review-scope', ref: scopeRef, className: 'mel-card mel-scope-details' },
+        h('details', { id: 'mel-review-scope', ref: scopeRef, className: 'mel-scope-quiet' },
           h('summary', null, t('coverScope')),
           meta.range ? h('p', null, meta.range) : null,
           Number.isInteger(sample) && Number.isInteger(total) ? h('p', null, t('reviewSamples', { sample, total })) : null,
@@ -19579,7 +19782,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
               h('span', { style: { display: 'block', marginTop: 4, color: 'var(--t3)' } }, activeVoice.date || '2026.11.08')))) : null
 
         return h('div', { className: 'mel', 'data-style': style, 'data-w': wcls, ref: rootRef, lang },
-          view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, interactiveLife: view === 'home', grow: view === 'cards', lang, showArch: true, timeWarp: view === 'running' })),
+          view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, interactiveLife: view === 'home', grow: view === 'cards', lang, showArch: view !== 'cards', timeWarp: view === 'running' })),
           h('div', { className: 'mel-navbar', ...(canDragWindow ? { 'data-window-drag': true } : {}) }, tabs, reviewActions),
           h('div', { className: view === 'home' ? 'mel-wrap mel-wrap-home' : view === 'cards' ? 'mel-wrap mel-wrap-review' : 'mel-wrap' },
             view === 'cards' || view === 'home' ? null : hero,

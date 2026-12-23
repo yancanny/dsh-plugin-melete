@@ -10,6 +10,7 @@
 - 「AI 的信」右侧改为吸顶桌边栏，补齐信笺目录与阅读进度、旁注编号快跳，以及安静的「隔屏同桌」轻存在小窗（专属 AI 小光标在阅读时轻描极简墨迹或陪你下迷你井字棋，点击引文会抬头指向旁注，支持随时静置）。
 - 舒缓第四步「自画像」下方客观档案的视觉压力：放宽留白、行高与边框对比，保留上方展签与内容口径不变。
 - 重构分享长图与离线 HTML：分享长图统一为 **最多 9 张**（适配朋友圈九宫格），默认纳入记忆空间、AI 的信与自画像中心锚点页（含雕塑静态图与精选展签）；离线 HTML 同步升级为纯静态零脚本五步结构并安全内嵌雕塑 PNG 预览图。
+- 界面减负与微可视化：第一步「记忆空间」改用折线活跃山脊与三分比例条、隐藏默认灰引用条与低频按钮（收进 `⋯`），节点用几何符号区分，单条未完线头改为安静行；第二步「协作复盘」补齐 AI 信号点阵与卡片微光谱，并将覆盖范围收进折叠小字；第三步「AI 的信」改为单色眉标、无框留白右栏与纵向阅读标尺，范围切换收进低调文字链；第四步「自画像」材质跟随明暗主题并仅留「换一尊」按钮，展签眉标收为一行，客观档案顶部加入双极线索条，仅在含健康线索时显示提示框；第五步「自由复盘」统一随本期主题配色协调；复盘记录页隐藏背景静态建筑（保留山脊与光影）。
 - 复盘记录改为五步。协作复盘用浅雾玻璃卡片，按「你的用法 → AI 的表现 → 社会互动」回看；点开卡片会进入可翻页的诊断窗。
 - 自由复盘里 AI 写的那一页改称「AI 小传」，底部的模型核实小标题改为「AI 落款」。
 - 协作复盘的五步胶囊不再带系统按钮的白边。浅色和深色下，卡片与封面都改用不透明的浅边，避免发白的描边。
@@ -32,6 +33,7 @@
 - Upgraded the sticky right rail beside Letter from AI into a calm Desk Rail with outline and reading progress, numbered margin-note jump pills, and a quiet “Across the glass” ambient corner featuring a gentle simulated AI cursor (minimal ink doodles or optional silent tic-tac-toe, glides to point when you click a highlight, pauseable anytime).
 - Eased visual density on Step 04’s lower analytical dossier with gentler borders, softer signal chips, and extra breathing room while keeping the museum placards untouched.
 - Rebuilt both exports for the five-step arc: share decks are capped at **9 images total** for a 3×3 social grid (including Memory Space, AI Letter, and the centered Self-portrait anchor by default), and zero-script offline HTML now renders all five steps with an embedded inline PNG sculpture preview.
+- Visual declutter and micro-visualizations: Memory Space now uses a minimal SVG density ridge, a 3-segment proportion bar, geometric beat markers, click-to-reveal quotes, a compact `⋯` action toggle, and a single borderless line for one open end; Collaboration adds an AI signal dot matrix, micro spectrum axes on card fronts, and a quiet collapsible coverage summary; Letter from AI switches to a monochrome eyebrow, a frameless margin rail with a vertical reading ruler, and a subtle scope link beside Rewrite; Self-portrait follows light/dark finish automatically with a single swap button, one-line placard eyebrows, bidirectional dossier clue bars, and boxed health notices only when health cues are present; Free Review harmonizes card tones to the active theme palette; Review Records hides static background buildings while keeping horizon scenery and lighting.
 - Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
 - In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet opaque edge in both light and dark.

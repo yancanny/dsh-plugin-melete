@@ -7,6 +7,7 @@
 - Indicadores de espera alinhados em grade simétrica `4 + 4` e visual mais leve no dossiê do Autorretrato.
 - Barra lateral fixa na Carta da IA com sumário, progresso, atalhos das notas e canto discreto «Do outro lado» com cursor de IA pausável.
 - Exportações refeitas para 5 passos: máximo de **9 imagens** e HTML estático completo com prévia PNG da escultura.
+- Alívio visual e microvisualizações: Memória usa curva de densidade SVG, barra proporcional de 3 segmentos, marcadores geométricos, citações ao clicar e menu `⋯`; Colaboração adiciona matriz de pontos da IA, microeixos e resumo de cobertura discreto; Carta da IA adota cabeçalho monocromático, margem sem moldura e régua vertical de leitura; Autorretrato segue o tema claro/escuro com apenas o botão de trocar obra, etiquetas de uma linha e barras de pistas; Revisão livre harmoniza as cores com o tema e oculta os prédios estáticos ao fundo.
 
 - O histórico da revisão tem cinco passos. A colaboração usa cartões de vidro nesta ordem: seu modo, a IA e o vínculo social. Abrir um cartão mostra uma janela de diagnóstico que dá para folhear.
 - Na revisão livre, a página escrita pela IA chama-se «Perfil IA» e a verificação do modelo, «Assinatura IA».
