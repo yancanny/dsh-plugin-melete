@@ -5,6 +5,8 @@
 ### 中文
 
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
+- 升级「AI 的信」为更像写给人的两阶段设计：第 1 步喂料改用精简摘要、精选锚点与跨时段作息节律，不列审计清单，也不强塞 `closingQuestion`/`ps`；第 2 步信件落盘后单独生成 3–4 件由 AI 当期自绘的极简线条小礼物（无预置图标库，经严格 SVG 消毒并兼容深浅色，校验失败静默省略）。
+- 「AI 的信」右栏重构为原话旁注（冷色虚线）与 2×2 安静小礼物（悬停或点击浮现理由并暖光点亮左栏对应句子）共存分槽，移除多余眉标；「隔屏同桌」每期按确定性哈希固定一个（75% 在「井字棋 / 纸飞机」中二选一，25% 尝试由 AI 自创并隔离在严格沙箱 `<iframe>` 中运行，仅留「重置」按钮），修复井字棋开局光标位置。
 - 上线第一步「记忆空间」：每期独立年鉴快照，采用抽屉档案室结构（主线脉络节点、支线档案盒、旁支小笺含真实状态与偶发插曲、未完线头），支持钉住、隐藏与手写一句注脚（仅存本地），旧复盘自动整理出骨架并可一键策展。
 - 等待页阶段胶囊改为对称两排网格（`4 + 4`，窄屏 `2 × 4`），不再出现单个胶囊孤立换行。
 - 「AI 的信」右侧改为吸顶桌边栏，补齐信笺目录与阅读进度、旁注编号快跳，以及安静的「隔屏同桌」轻存在小窗（专属 AI 小光标在阅读时轻描极简墨迹或陪你下迷你井字棋，点击引文会抬头指向旁注，支持随时静置）。
@@ -29,6 +31,8 @@
 ### English
 
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
+- Upgraded Letter from AI to a human-paced two-stage flow: Stage 1 feeds concise summaries, curated anchors, and cross-time rhythm cues (no audit walls, optional closing question/P.S., zero mention of gifts or games); Stage 2 draws 3–4 bespoke minimalist SVG gifts strictly sanitized for light/dark themes (no preset icons, silent omit on failure).
+- Coexisting right rail pairs cool-dashed Margin Notes with a quiet 2×2 AI Gifts shelf (hover/click reveals why and warms the matching sentence in the letter) with no extra eyebrows. Across the glass now pins one game per review via deterministic avalanche hash (75% Tic-tac-toe or Paper Plane; 25% AI-crafted micro-game inside a strict `allow-scripts` sandboxed `<iframe>`, Reset-only toolbar) and moves the initial Tic-tac-toe cursor outside the top-right corner.
 - Added Step 01 (Memory Space): a per-issue almanac drawer archive with main threads and turning points, collapsible side drawers, margin scraps (allowing real states and spontaneous moments), and open ends. Supports local pin, hide, and one-line footnotes, plus automatic fallback skeletons and on-demand curation for older reviews.
 - Aligned the waiting-screen stage pills into a symmetric `4 + 4` grid (`2 × 4` on narrow screens) with no orphaned pills.
 - Upgraded the sticky right rail beside Letter from AI into a calm Desk Rail with outline and reading progress, numbered margin-note jump pills, and a quiet “Across the glass” ambient corner featuring a gentle simulated AI cursor (minimal ink doodles or optional silent tic-tac-toe, glides to point when you click a highlight, pauseable anytime).

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- La Lettre de l’IA passe en deux étapes : rédaction libre appuyée sur le rythme et quelques repères (question finale et P.S. facultatifs), puis 3 à 4 petits cadeaux SVG minimalistes assainis sans icônes prédéfinies.
+- La colonne droite fait coexister Notes en marge (pointillé froid) et cadeaux 2×2 (lueur chaude sur la phrase associée) ; « Outre-écran » fige un jeu par édition (75% morpion / avion en papier ; 25% micro-jeu dans un `<iframe>` isolé, bouton Réinitialiser seul).
 - Base de développement passée en **0.9.5 · Mneme Pro**.
 - Ajout de l’étape 01 (Mémoire) en archives à tiroirs : fils principaux, branches, notes libres et fils ouverts avec épinglage, masquage et annotation.
 - Pastilles d’attente alignées en grille symétrique `4 + 4` et allègement visuel du dossier de l’Autoportrait.

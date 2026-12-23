@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Carta de la IA ahora en dos fases: primero escribe una carta cercana basada en ritmo y anclas curadas (cierre y posdata opcionales); después dibuja 3–4 regalos SVG minimalistas saneados sin iconos preestablecidos.
+- La barra derecha combina Notas al margen (subrayado frío) y una rejilla 2×2 de regalos (al pasar o pulsar ilumina la frase en tono cálido); «Al otro lado» fija un juego por revisión (75% tres en raya / avión de papel; 25% microjuego en `<iframe>` aislado, solo Reiniciar).
 - Base de desarrollo actualizada a **0.9.5 · Mneme Pro**.
 - Nuevo paso 01 (Memoria) en formato archivo de cajones: líneas principales, ramas, notas breves e hilos abiertos con fijar, ocultar y nota de una línea.
 - Indicadores de espera alineados en rejilla simétrica `4 + 4` y menor densidad visual en el dossier del Autorretrato.

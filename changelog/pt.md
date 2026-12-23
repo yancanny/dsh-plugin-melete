@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Carta da IA agora em duas etapas: primeiro escreve uma carta pessoal guiada pelo ritmo e por âncoras selecionadas (pergunta final e P.S. opcionais); depois desenha 3–4 pequenos presentes SVG saneados sem ícones prontos.
+- A coluna direita reúne Notas de margem (tracejado frio) e grade 2×2 de presentes (brilho quente na frase correspondente); «Do outro lado» fixa um jogo por edição (75% jogo da velha / avião de papel; 25% minijogo em `<iframe>` isolado, apenas Reiniciar).
 - Base de desenvolvimento atualizada para **0.9.5 · Mneme Pro**.
 - Adicionado o passo 01 (Memória) em gavetas de arquivo: linhas principais, paralelas, bilhetes e pontas abertas com fixar, ocultar e nota curta.
 - Indicadores de espera alinhados em grade simétrica `4 + 4` e visual mais leve no dossiê do Autorretrato.

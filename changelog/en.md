@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Letter from AI now runs in two stages: Stage 1 writes a human-paced letter grounded in rhythm cues and curated anchors (optional closing/P.S., no audit wall, no mention of gifts/games); Stage 2 draws 3–4 sanitized minimalist SVG gifts with zero preset fallback icons.
+- Right rail now keeps cool-dashed Margin Notes alongside a quiet 2×2 AI Gifts shelf (hover/click reveals the note and highlights the sentence with a warm glow). Across the glass locks one game per review (75% Tic-tac-toe or Paper Plane; 25% AI-crafted sandboxed `<iframe>` micro-game, Reset only) with the Tic-tac-toe cursor parked outside the top-right corner.
 - Develop baseline updated to **0.9.5 · Mneme Pro**.
 - Added Step 01 (Memory Space) drawer archive: per-issue snapshot with main threads, side drawers, margin scraps (including real states and moments), and open ends, plus local pin, hide, one-line footnotes, and on-demand curation.
 - Fixed orphaned waiting-screen stage pills with a symmetric `4 + 4` grid (`2 × 4` on narrow screens) and eased visual density on the lower Self-portrait dossier.

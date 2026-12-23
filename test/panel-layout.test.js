@@ -23,8 +23,8 @@ const React = {
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient } = module.factory(() => React)
 
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
@@ -463,4 +463,81 @@ test('kaleidoscope CSS uses border-box without height:100% overflow and Grid-sta
   assert.doesNotMatch(source, /\.mel-kp-grid > \.mel-kp-card \{[^}]*height:\s*100%/)
   assert.match(source, /\.mel-kp-flip-in \{[^}]*display:\s*grid/)
   assert.match(source, /\.mel-kp-face \{[^}]*grid-area:\s*1 \/ 1/)
+})
+
+test('AiLetterSurface keeps margin notes & quiet 2x2 gifts coexisting, highlights gifts warmly, and omits extra labels', () => {
+  const goodSvg = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="18" x2="40" y2="62" stroke="currentColor" stroke-width="2"/></svg>'
+  let aiSeed = 'seed-0'
+  for (let i = 0; i < 200; i += 1) {
+    if (pickDeskGameClient('ui-ai-' + i).source === 'ai') { aiSeed = 'ui-ai-' + i; break }
+  }
+  const letterReview = {
+    meta: { id: aiSeed, generation: { stages: 2 } },
+    aiLetter: {
+      scope: 'full',
+      title: '给你的短笺',
+      blocks: [{ kind: 'p', text: '你先锁住旧目录，然后在夜里慢慢把线收拢。' }],
+      highlights: [{ phrase: '先锁住旧目录', quote: '先锁住旧目录', where: '2026-12-20 #1', alt: '防误伤' }],
+      gifts: [
+        { name: '铜锁', why: '留给稳住边界的习惯。', quotePhrase: '慢慢把线收拢', svg: goodSvg },
+        { name: '坏图', why: '应该被客户端再次拦截', quotePhrase: '先锁住', svg: '<svg viewBox="0 0 80 80"><script>1</script><circle cx="20" cy="20" r="5"/><line x1="1" y1="1" x2="4" y2="4"/></svg>' },
+      ],
+      deskGame: { title: '小拨片', hint: '点一下', html: '<button id="b">拨</button>' },
+    },
+  }
+  hookState = []
+  try {
+    const renderLetter = () => {
+      hookIndex = 0
+      return nodes(AiLetterSurface({
+        review: letterReview,
+        groups: { H: [1], A: [], S: [], I: [] },
+        lang: 'zh',
+        onCopy: () => {},
+        copiedKey: '',
+        letterState: { busy: false, error: false },
+        letterScope: 'full',
+        onLetterScope: () => {},
+        onWriteLetter: () => {},
+        activeHl: -1,
+        onPickHl: () => {},
+      }))
+    }
+    let tree = renderLetter()
+    const json = JSON.stringify(tree)
+    assert.doesNotMatch(json, /MARGIN · GIFTS FROM AI|件小礼|涂鸦|换一个/)
+    assert.ok(tree.some(n => String(n.props?.className || '').includes('mel-lt-hl')))
+    const rail = tree.find(n => n.props?.className === 'mel-lt-rail')
+    const giftBtns = nodes(rail).filter(n => n.type === 'button' && String(n.props?.className || '').includes('mel-lt-gift'))
+    assert.equal(giftBtns.length, 1, 'unsafe SVG gift must be dropped silently in rail')
+
+    // Click gift -> reveals "AI 给你的礼物 · 铜锁" AND lights up matching phrase warmly
+    giftBtns[0].props.onClick()
+    tree = renderLetter()
+    assert.match(JSON.stringify(tree), /AI 给你的礼物 · 铜锁/)
+    assert.ok(tree.some(n => n.type === 'mark' && String(n.props?.className || '').includes('mel-lt-gift-hl is-on')))
+
+    // Sandboxed iframe for 25% AI micro-game (strictly no allow-same-origin)
+    const iframe = tree.find(n => n.type === 'iframe')
+    assert.ok(iframe)
+    assert.equal(iframe.props.sandbox, 'allow-scripts')
+    assert.doesNotMatch(iframe.props.sandbox, /allow-same-origin/)
+    assert.match(iframe.props.srcDoc, /default-src 'none'/)
+  } finally {
+    hookState = null
+    hookIndex = 0
+  }
+
+  // Built-in ttt fallback: cursor rests outside top-right corner, only Reset button shown
+  let tttSeed = 'ttt-0'
+  for (let i = 0; i < 200; i += 1) {
+    const a = pickDeskGameClient('ui-ttt-' + i)
+    if (a.source === 'builtin' && a.builtin === 'ttt') { tttSeed = 'ui-ttt-' + i; break }
+  }
+  const tttTree = nodes(AiPresenceCorner({ lang: 'zh', activeHl: -1, modelLabel: 'DSH', seed: tttSeed, customGame: null }))
+  const cursor = tttTree.find(n => n.props?.className === 'mel-desk-cursor')
+  assert.equal(cursor.props.style.transform, 'translate(196px, 2px)')
+  const tools = tttTree.filter(n => n.props?.className === 'mel-desk-pet-tools')[0]
+  assert.equal(tools.children.length, 1)
+  assert.match(JSON.stringify(tools), /重置/)
 })

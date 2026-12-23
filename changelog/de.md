@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Der Brief der KI entsteht nun in zwei Stufen: erst der persönliche Brief aus Rhythmus und ausgewählten Ankern (Schlussfrage/P.S. optional), danach 3–4 streng bereinigte Linien-SVG-Geschenke ohne Vorgabe-Icons.
+- Rechte Spalte kombiniert Randnotizen (kühl gestrichelt) und eine ruhige 2×2-Geschenkablage (warmes Hervorheben im Brief); „Hinter dem Glas“ wählt pro Ausgabe ein festes Spiel (75% Tic-Tac-Toe / Papierflieger; 25% isoliertes `<iframe>`-Minispiel, nur Zurücksetzen).
 - Entwicklungsstand auf **0.9.5 · Mneme Pro** angehoben.
 - Schritt 01 (Erinnerung) als Schubladen-Archiv ergänzt: Hauptlinien, Nebenlinien, Zettel und offene Enden mit Anpinnen, Verbergen und kurzer Fußnote.
 - Warte-Statuspillen symmetrisch als `4 + 4`-Raster ausgerichtet und Dichte im unteren Selbstbild-Dossier gesenkt.

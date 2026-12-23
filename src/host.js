@@ -317,8 +317,9 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, me
     job.reading = null
     const startRangePreview = `${range.since > 0 ? dayText(range.since) : (digest.stats.earliest || dayText(range.until))} ~ ${dayText(range.until)}`
     job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', ...(memorySpaceEnabled ? { memory: 'queued' } : {}), summary: 'queued', ...(aiLetterEnabled ? { letter: 'queued' } : {}), ...(freeReviewEnabled ? { free: 'queued' } : {}) }
+    const id = new Date().toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19) + '-' + randomBytes(3).toString('hex')
     const { body, completions, freeReviewSource } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, includeMemorySpace: memorySpaceEnabled, includeFreeReview: freeReviewEnabled, includeAiLetter: aiLetterEnabled, freeReviewMode, recentForms, rangeLabel: startRangePreview,
+      lens: lens.text, digest, intention, lang, enabled, includeMemorySpace: memorySpaceEnabled, includeFreeReview: freeReviewEnabled, includeAiLetter: aiLetterEnabled, freeReviewMode, freeReviewSeed: id, recentForms, rangeLabel: startRangePreview,
       writerIdentity: {
         displayName: info.label || info.model,
         modelId: info.model,
@@ -328,7 +329,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, me
       },
       onFreeForms: nextForms => { void saveSettings({ lastFreeForms: nextForms }).catch(() => {}) },
       parallel: true, signal: controller.signal,
-      complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 8500, signal: controller.signal }),
+      complete: (prompt, stage) => callModel(ctx, { ...prompt, info, maxTokens: stage === 'letterExtras' ? 3200 : 8500, signal: controller.signal }),
       parse: extractJson, maximBank: enabled ? reviewMaxims(lang) : [],
       progress: (done, total) => { if (isActive()) job.progress = { done, total } },
       onDomain: (domain, count) => { counts[domain] = count },
@@ -347,7 +348,6 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, me
     }, { estimated: false })
     const now = new Date()
     const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' } })()
-    const id = now.toISOString().replace(/[:.]/g, '-').replace('T', '-').slice(0, 19) + '-' + randomBytes(3).toString('hex')
     const end = dayText(range.until)
     const start = range.since > 0 ? dayText(range.since) : (digest.stats.earliest || end)
     const createdDateLocal = formatDateInTimeZone(now, tz)
@@ -550,7 +550,8 @@ async function route(ctx, req, res) {
     const review = await readReview(body?.id)
     if (!review || review.format === 'markdown' || review.meta?.generation?.stages !== 2) return json(res, 404, { error: 'not-found' })
     const scope = body?.scope === 'public' ? 'public' : 'full'
-    const letterInput = buildAiLetterInput(review, { scope })
+    const rhythmStats = review.meta?.stats || review.meta?.shareStats || null
+    const letterInput = buildAiLetterInput(review, { scope, rhythmStats })
     if (!letterInput.text) return json(res, 400, { error: 'no-records' })
     const info = modelInfo(ctx)
     if (!info) return json(res, 400, { error: 'no-model' })
@@ -562,6 +563,12 @@ async function route(ctx, req, res) {
       }
     }
     const participants = deriveParticipantsFromAttribution(attribMap)
+    const moodHint = scope === 'full'
+      ? [
+        ...(Array.isArray(review.self) ? review.self : []).filter(c => /^I[1-2]/i.test(String(c?.dimension || ''))).slice(0, 2).map(c => c.title || c.eventTitle || ''),
+        ...(Array.isArray(review.portraitTraits) ? review.portraitTraits : []).slice(0, 2).map(t => t?.title || ''),
+      ].filter(Boolean).join('；')
+      : ''
     try {
       const { letter } = await generateAiLetterForReview({
         letterInput,
@@ -575,7 +582,10 @@ async function route(ctx, req, res) {
         },
         participants,
         rangeLabel: review.meta?.range || '',
-        complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 4800 }),
+        seed: review.meta.id,
+        intention: review.meta?.intention || '',
+        moodHint,
+        complete: (prompt, stage) => callModel(ctx, { ...prompt, info, maxTokens: stage === 'letterExtras' ? 3200 : 4800 }),
         parse: extractJson,
       })
       if (!letter) return json(res, 502, { error: 'bad-output' })
