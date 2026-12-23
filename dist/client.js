@@ -5810,7 +5810,7 @@ body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rg
   padding: 6px 0 12px;
   margin: 0 0 4px;
 }
-.mel-pc-center { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.mel-pc-center { grid-column: 2; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
 .mel-pc-head { margin-bottom: 2px; max-width: 100%; }
 .mel-pc-kicker { display: inline-block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--cv-accent); font-weight: 650; }
 .mel-pc-title { margin: 2px 0 3px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 560; letter-spacing: .02em; color: var(--cv-ink); overflow-wrap: anywhere; }
@@ -6157,7 +6157,7 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 
 @media (max-width: 1020px) {
   .mel-portrait-constellation { grid-template-columns: 1fr; gap: 14px; }
-  .mel-pc-center { order: -1; }
+  .mel-pc-center { order: -1; grid-column: auto; }
   .mel-pc-canvas-wrap { max-width: 340px; }
   .mel-pc-wing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0; text-align: left; }
   .mel-pc-wing-l { padding-right: 0; text-align: left; }

@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- Im Selbstporträt bleibt die Punktwolken-Skulptur auch ohne Schilder mittig in voller Breite stehen, statt in die erste Spalte zu rutschen (auf schmalen Bildschirmen weiter einspaltig).
+- Der Abgleich kurzer Zitatanker für Karten und Schilder wurde von 3–6 auf 2–14 Zeichen gelockert, damit leicht abweichende Ausschnitte nicht still verworfen werden.
+- Wenn alle Karten eines Bereichs die Prüfung verfehlen, wird der Bereich einmal mit klaren Formatvorgaben wiederholt und andernfalls in `skippedDomains` vermerkt.
+- Der KI-Brief wiederholt Schritt 2 (Geschenke) bei einem Fehler oder leerem Ergebnis einmal, ohne den fertigen Brieftext zu verändern.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Die Nachlese besteht aus fünf Schritten. Der Erinnerungsraum sammelt Hauptlinien, Nebenprojekte, Notizen und offene Enden, die sich lokal anpinnen, ausblenden und kommentieren lassen.

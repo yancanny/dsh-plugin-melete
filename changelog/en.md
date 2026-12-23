@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- In Self-portrait, when no placard cards are present, the point-cloud sketch stand stays centered at full width instead of shifting into the first grid column (narrow screens keep a single column).
+- Quote anchor matching for review cards and placards is relaxed from 3–6 characters to 2–14 characters, reducing silent drops when a model returns slightly shorter or longer snippets.
+- When a domain returns cards that all fail validation, review generation retries that domain once with explicit formatting guidance; if it still yields zero valid cards, it is recorded in `skippedDomains` instead of silently showing an empty section.
+- Letter from AI automatically retries Stage 2 gift generation once when it fails or returns no valid gifts, without affecting the finished letter body.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Review Records has five steps. Memory Space organizes main threads, side projects, scraps, and loose ends, with local pinning, hiding, and notes.
