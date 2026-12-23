@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { freeReviewPlainText, normalizeFreeReview } from './free-review.mjs'
 import { aiLetterPlainText } from './ai-letter.js'
+import { filterMemoryForExport } from './memory-space.js'
 
 const LENS_FILE = join(dirname(fileURLToPath(import.meta.url)), '..', 'lens', 'lens-for-chat.md')
 
@@ -293,8 +294,22 @@ export function toMarkdown(review) {
     `> ${review.who}`,
     '',
     ...(review.prelude ? [review.prelude, ''] : []),
-    ...review.mirrors.map(mirrorMd),
   ]
+  const mem = filterMemoryForExport(review, { includeSelf: true })
+  if (mem) {
+    out.push('## 记忆空间 / Memory space', '')
+    if (mem.headline) out.push(`### ${mem.headline}`, '')
+    if (mem.lead) out.push(mem.lead, '')
+    for (const th of mem.threads) {
+      out.push(`- **${th.title}**${th.span ? `（${th.span}）` : ''}：${th.summary}${th.userNote ? ` · 注：${th.userNote}` : ''}`)
+      for (const b of th.beats || []) out.push(`  - ${b.date ? b.date + ' · ' : ''}${b.label}${b.note ? '：' + b.note : ''}`)
+    }
+    for (const dr of mem.drawers) out.push(`- [支线] **${dr.title}**${dr.span ? `（${dr.span}）` : ''}：${dr.summary}${dr.userNote ? ` · 注：${dr.userNote}` : ''}`)
+    for (const sc of mem.scraps) out.push(`- [小笺] **${sc.title}**：${sc.note}${sc.userNote ? ` · 注：${sc.userNote}` : ''}`)
+    for (const oe of mem.openEnds) out.push(`- [未完] **${oe.title}**${oe.where ? `（${oe.where}）` : ''}：${oe.note}`)
+    out.push('')
+  }
+  out.push(...review.mirrors.map(mirrorMd))
   if (review.ai_side.mirrors.length || review.ai_side.note_to_ai) {
     out.push('## AI', '', ...review.ai_side.mirrors.map(mirrorMd))
     if (review.ai_side.note_to_ai) out.push(`> ${review.ai_side.note_to_ai}`, '')

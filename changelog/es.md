@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Base de desarrollo actualizada a **0.9.5 · Mneme Pro**.
+- Nuevo paso 01 (Memoria) en formato archivo de cajones: líneas principales, ramas, notas breves e hilos abiertos con fijar, ocultar y nota de una línea.
+- Indicadores de espera alineados en rejilla simétrica `4 + 4` y menor densidad visual en el dossier del Autorretrato.
+- Columna lateral fija en la Carta de la IA con índice, progreso, saltos de notas y un discreto rincón «Al otro lado» con cursor de IA pausable.
+- Exportaciones renovadas para 5 pasos: máximo de **9 imágenes** para compartir y HTML estático completo con vista PNG de la escultura.
+
 - El historial de revisión tiene cinco pasos. La colaboración usa tarjetas de vidrio en este orden: tu manera, la IA y el vínculo social. Al abrir una tarjeta aparece una ventana de diagnóstico que se puede pasar.
 - En la revisión libre, la página escrita por la IA se llama «Semblanza IA» y la comprobación del modelo, «Firma de la IA».
 - Los cinco pasos ya no muestran el borde blanco del botón del sistema. En claro y oscuro, las tarjetas y la portada usan un borde sólido y suave.

@@ -5879,19 +5879,19 @@ body[data-ds-dark-theme] .mel-placard { box-shadow: 0 4px 16px rgba(0,0,0,.28) !
 .mel-pf-kicker { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pf-accent); font-weight: 700; }
 .mel-pf-sub { margin: 0; max-width: 560px; font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
 
-/* Bottom zone: cool, objective behavioral & psychological dossier */
-.mel-pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 6px; min-width: 0; }
-.mel-pf-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 16px 18px 13px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line-strong); border-top: 2px solid color-mix(in srgb, var(--pf-accent) 52%, transparent); color: var(--cv-ink); cursor: pointer; transition: border-color .16s, box-shadow .16s; }
-.mel-pf-card:hover { border-color: var(--pf-accent); box-shadow: 0 0 0 2px var(--pf-soft); }
-.mel-pf-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; min-width: 0; }
-.mel-pf-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--pf-accent); }
-.mel-pf-persp { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--pf-soft); color: var(--pf-accent); }
-.mel-pf-card h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.38; color: var(--cv-ink); overflow-wrap: anywhere; }
-.mel-pf-summary { margin: 0 0 10px; font-size: 13px; line-height: 1.62; color: var(--cv-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.mel-pf-signals { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
-.mel-pf-sig { font-size: 10.5px; color: var(--cv-ink2); background: var(--cv-2); border: 1px solid var(--cv-line); border-radius: 6px; padding: 2px 7px; }
-.mel-pf-foot { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--cv-line); display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 11.5px; color: var(--cv-subtle); }
-.mel-pf-foot b { color: var(--pf-accent); font-weight: 650; }
+/* Bottom zone: cool, objective behavioral & psychological dossier (eased visual pressure) */
+.mel-pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 10px; min-width: 0; }
+.mel-pf-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 20px 22px 16px; border-radius: 16px; background: color-mix(in srgb, var(--cv-surface) 92%, var(--cv-2)); border: 1px solid var(--cv-line); border-top: 2px solid color-mix(in srgb, var(--pf-accent) 32%, transparent); color: var(--cv-ink); cursor: pointer; transition: border-color .18s, background .18s; }
+.mel-pf-card:hover { background: var(--cv-surface); border-color: color-mix(in srgb, var(--pf-accent) 48%, var(--cv-line)); box-shadow: 0 4px 16px rgba(24,32,38,.05); }
+.mel-pf-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; min-width: 0; }
+.mel-pf-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: color-mix(in srgb, var(--pf-accent) 82%, var(--cv-muted)); }
+.mel-pf-persp { font-size: 10.5px; font-weight: 560; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--pf-soft) 72%, transparent); color: color-mix(in srgb, var(--pf-accent) 86%, var(--cv-muted)); }
+.mel-pf-card h3 { margin: 0 0 9px; font-size: 16px; font-weight: 620; line-height: 1.44; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-pf-summary { margin: 0 0 13px; font-size: 13px; line-height: 1.72; color: var(--cv-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.mel-pf-signals { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.mel-pf-sig { font-size: 10.5px; color: var(--cv-muted); background: color-mix(in srgb, var(--cv-2) 85%, transparent); border: 0; border-radius: 999px; padding: 2px 9px; }
+.mel-pf-foot { margin-top: auto; padding-top: 11px; border-top: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 11.5px; color: var(--cv-subtle); }
+.mel-pf-foot b { color: color-mix(in srgb, var(--pf-accent) 86%, var(--cv-muted)); font-weight: 600; }
 .mel-pf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .mel-pf-box { padding: 11px 13px; border-radius: 12px; background: var(--cv-2); border: 1px solid var(--cv-line); border-left: 3px solid var(--pf-accent); min-width: 0; }
 .mel-pf-box.is-alt { border-left-color: var(--cv-subtle); }
@@ -5961,7 +5961,105 @@ body[data-ds-dark-theme] .mel-stage .mel-scope-details {
 .mel-lt-btn.is-primary { background: var(--lt-accent) !important; border-color: var(--lt-accent) !important; color: #fffdf8 !important; }
 body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-btn:disabled { opacity: .55; cursor: default; }
-.mel-lt-rail { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mel-lt-rail { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mel-lt-toc { padding: 14px 15px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line); min-width: 0; }
+.mel-lt-toc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
+.mel-lt-prog { height: 3px; border-radius: 999px; background: var(--cv-2); overflow: hidden; margin-bottom: 10px; }
+.mel-lt-prog > i { display: block; height: 100%; background: var(--lt-accent); border-radius: 999px; transition: width .16s linear; }
+.mel-lt-toc-list { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.mel-lt-toc-list button { width: 100%; text-align: left; font-size: 12px; line-height: 1.45; color: var(--cv-muted); padding: 4px 6px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; overflow-wrap: anywhere; }
+.mel-lt-toc-list button:hover { background: var(--cv-2); color: var(--cv-ink); }
+.mel-lt-hlnav { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.mel-lt-hldot { min-width: 24px; height: 24px; padding: 0 6px !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 650 !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-lt-hldot.is-on, .mel-lt-hldot:hover { border-color: var(--lt-accent) !important; background: var(--lt-hl-on) !important; color: var(--cv-ink) !important; }
+.mel-desk-pet { position: relative; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--lt-bg) 90%, var(--cv-2)); border: 1px dashed var(--lt-edge); overflow: hidden; min-width: 0; }
+.mel-desk-pet-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 10.5px; color: var(--cv-muted); }
+.mel-desk-pet-head b { color: var(--lt-accent); font-weight: 650; letter-spacing: .04em; }
+.mel-desk-pet-tools { display: flex; gap: 4px; }
+.mel-desk-pet-tools button { font-size: 10.5px !important; padding: 1px 7px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-surface) !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-desk-stage { position: relative; height: 144px; border-radius: 10px; background: color-mix(in srgb, var(--cv-surface) 76%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); overflow: hidden; }
+.mel-desk-svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.mel-desk-ttt { position: absolute; inset: 14px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4px; }
+.mel-desk-cell { border: 1px solid color-mix(in srgb, var(--lt-edge) 72%, transparent) !important; border-radius: 7px !important; background: color-mix(in srgb, var(--cv-surface) 60%, transparent) !important; color: var(--cv-ink) !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 !important; }
+.mel-desk-cell.is-ai { color: var(--lt-accent) !important; }
+.mel-desk-cell.is-me { color: var(--pf-accent) !important; }
+.mel-desk-cell:hover { background: var(--lt-aside) !important; }
+.mel-desk-cursor { position: absolute; top: 0; left: 0; width: 16px; height: 16px; pointer-events: none; transition: transform 1.15s cubic-bezier(.22,.61,.36,1), opacity .35s; will-change: transform; z-index: 2; }
+.mel-desk-cursor svg { display: block; width: 14px; height: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.22)); }
+.mel-desk-cursor span { position: absolute; left: 12px; top: 10px; font-size: 9px; line-height: 1; padding: 2px 5px; border-radius: 999px; background: var(--lt-accent); color: #fffdf8; white-space: nowrap; font-weight: 650; opacity: .9; }
+body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
+.mel-desk-cap { margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--cv-subtle); text-align: center; }
+
+/* Step 01: Memory Space — calm drawer archive */
+.mel-mem { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.mel-mem-hero { padding: 22px 24px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); border-top: 3px solid color-mix(in srgb, var(--lt-accent) 72%, transparent); }
+.mel-mem-kicker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mel-mem-kicker span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
+.mel-mem-tag { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--cv-2); color: var(--cv-muted); border: 1px solid var(--cv-line); }
+.mel-mem-hero h2 { margin: 0 0 6px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--cv-ink); }
+.mel-mem-hero p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--cv-ink2); max-width: 72ch; }
+.mel-mem-rhythm { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--cv-line); display: flex; flex-direction: column; gap: 6px; }
+.mel-mem-rhythm-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--cv-muted); gap: 8px; flex-wrap: wrap; }
+.mel-mem-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; align-items: end; height: 34px; }
+.mel-mem-bar { display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.mel-mem-bar i { display: block; width: 100%; min-height: 3px; border-radius: 3px 3px 1px 1px; background: color-mix(in srgb, var(--lt-accent) 45%, var(--cv-line)); }
+.mel-mem-bar i.is-hot { background: var(--lt-accent); }
+.mel-mem-bar small { font-size: 9px; color: var(--cv-subtle); line-height: 1; }
+.mel-mem-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.mel-mem-sec-head h3 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--cv-muted); font-weight: 680; }
+.mel-mem-thread { padding: 18px 20px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); border-left: 3px solid var(--lt-accent); }
+.mel-mem-thread + .mel-mem-thread { margin-top: 12px; }
+.mel-mem-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.mel-mem-head h4 { margin: 0; font-size: 17px; color: var(--cv-ink); font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); overflow-wrap: anywhere; }
+.mel-mem-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--cv-muted); }
+.mel-mem-pill { padding: 1px 8px; border-radius: 999px; background: var(--cv-2); border: 1px solid var(--cv-line); color: var(--cv-muted); font-size: 10.5px; font-weight: 600; }
+.mel-mem-pill.is-pin { background: var(--lt-aside); border-color: color-mix(in srgb, var(--lt-accent) 45%, transparent); color: var(--lt-accent); }
+.mel-mem-sum { margin: 0 0 10px; font-size: 13.5px; line-height: 1.68; color: var(--cv-ink2); }
+.mel-mem-beats { list-style: none; margin: 10px 0 0; padding: 0 0 0 16px; border-left: 1.5px solid color-mix(in srgb, var(--lt-accent) 38%, var(--cv-line)); display: flex; flex-direction: column; gap: 10px; }
+.mel-mem-beat { position: relative; font-size: 13px; line-height: 1.58; color: var(--cv-ink2); }
+.mel-mem-beat::before { content: ""; position: absolute; left: -21px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--cv-surface); border: 2px solid var(--lt-accent); }
+.mel-mem-beat strong { color: var(--cv-ink); margin-right: 6px; }
+.mel-mem-beat small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); margin-right: 6px; }
+.mel-mem-quote { margin: 5px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--cv-2); font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
+.mel-mem-drawers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.mel-mem-drawer { border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line); padding: 14px 16px; min-width: 0; }
+.mel-mem-drawer summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mel-mem-drawer summary::-webkit-details-marker { display: none; }
+.mel-mem-drawer summary b { font-size: 14.5px; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-mem-drawer[open] { border-color: color-mix(in srgb, var(--lt-accent) 44%, var(--cv-line)); }
+.mel-mem-drawer-body { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--cv-line); font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
+.mel-mem-scraps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.mel-mem-scrap { border-radius: 12px; padding: 13px 14px; background: color-mix(in srgb, var(--lt-bg) 88%, var(--cv-surface)); border: 1px solid var(--lt-edge); border-top: 2px solid color-mix(in srgb, var(--lt-accent) 55%, transparent); min-width: 0; }
+.mel-mem-scrap.is-mood { border-top-color: color-mix(in srgb, var(--pf-accent) 62%, transparent); background: color-mix(in srgb, var(--pf-soft) 28%, var(--cv-surface)); }
+.mel-mem-scrap h4 { margin: 4px 0; font-size: 14px; color: var(--cv-ink); }
+.mel-mem-scrap p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--cv-ink2); }
+.mel-mem-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.mel-mem-tools button { font-size: 11px !important; padding: 2px 8px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-mem-tools button.is-on, .mel-mem-tools button:hover { border-color: var(--lt-accent) !important; color: var(--lt-accent) !important; }
+.mel-mem-note { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--lt-aside); font-size: 12px; color: var(--cv-ink); border-left: 2px solid var(--lt-accent); }
+.mel-mem-note-form { display: flex; gap: 6px; margin-top: 8px; }
+.mel-mem-note-form input { flex: 1; min-width: 0; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--cv-line-strong); background: var(--cv-surface); color: var(--cv-ink); font-size: 12px; }
+.mel-mem-open { display: flex; flex-direction: column; gap: 8px; }
+.mel-mem-oe { padding: 11px 14px; border-radius: 12px; background: var(--cv-2); border: 1px dashed var(--cv-line-strong); font-size: 13px; color: var(--cv-ink2); }
+@media (max-width: 660px) { .mel-mem-drawers { grid-template-columns: 1fr; } }
+
+/* Share deck v2: 9-image Moments grid extras */
+.pc-mem-box { padding: 22px 26px; border-radius: 18px; background: var(--p-card); border: 1px solid var(--p-line); border-left: 5px solid var(--p-ac); margin-bottom: 16px; }
+.pc-mem-box h3 { margin: 0 0 8px; font-size: 30px; color: var(--p-ink); }
+.pc-mem-box p { margin: 0; font-size: 23px; line-height: 1.55; color: var(--p-sub); }
+.pc-mem-beats { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--p-ac); display: flex; flex-direction: column; gap: 10px; font-size: 21px; color: var(--p-ink); }
+.pc-anchor-sculp { display: flex; align-items: center; justify-content: center; margin: 8px auto 16px; max-height: 360px; }
+.pc-anchor-sculp img { max-height: 340px; max-width: 72%; object-fit: contain; display: block; }
+.pc-placards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pc-placard { padding: 18px 20px; border-radius: 14px; background: var(--p-card); border: 1px solid var(--p-line); border-top: 4px solid var(--p-ac2, var(--p-ac)); }
+.pc-placard small { display: block; font-size: 17px; color: var(--p-ac2, var(--p-ac)); font-weight: 700; margin-bottom: 4px; letter-spacing: .04em; }
+.pc-placard b { display: block; font-size: 25px; color: var(--p-ink); margin-bottom: 6px; line-height: 1.3; }
+.pc-placard p { margin: 0; font-size: 20px; line-height: 1.48; color: var(--p-sub); }
+.pc-lt-card { padding: 28px 34px; border-radius: 20px; background: var(--p-card); border: 1px solid var(--p-line); border-top: 5px solid var(--p-ac); }
+.pc-lt-card h2 { margin: 0 0 14px; font-size: 38px; line-height: 1.28; color: var(--p-ink); }
+.pc-lt-card p { margin: 0 0 16px; font-size: 24px; line-height: 1.68; color: var(--p-ink); }
+.pc-lt-card .pc-lt-sign { text-align: right; font-weight: 700; color: var(--p-ac); margin-top: 20px; margin-bottom: 0; font-size: 24px; }
+.pc-lt-badge { display: inline-block; font-size: 18px; padding: 4px 12px; border-radius: 999px; background: var(--p-soft, rgba(160,120,60,.14)); color: var(--p-ac); margin-bottom: 14px; font-weight: 600; }
 .mel-lt-marg { padding: 16px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line-strong); border-left: 3px solid var(--lt-accent); min-width: 0; }
 .mel-lt-marg.is-idle { border-left-color: var(--lt-edge); color: var(--cv-muted); }
 .mel-lt-marg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -6731,8 +6829,9 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 }
 .mel-ts-phase { margin: 16px 0 4px; font-size: 15px; font-weight: 500; color: var(--t1); }
 .mel-ts-stats { margin: 2px 0 0; font-size: 12.5px; color: var(--t2); font-variant-numeric: tabular-nums; }
-.mel-ts-domains { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; margin: 12px auto 0; padding: 0; list-style: none; }
-.mel-ts-domains li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; line-height: 1.3; color: var(--t3); background: color-mix(in srgb, var(--card) 70%, transparent); }
+.mel-ts-domains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 580px; margin: 14px auto 0; padding: 0; list-style: none; }
+.mel-ts-domains li { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; line-height: 1.3; color: var(--t3); background: color-mix(in srgb, var(--card) 78%, transparent); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) { .mel-ts-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; } }
 .mel-ts-domains li[data-s="running"] { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 55%, var(--line)); font-weight: 600; }
 .mel-ts-domains li[data-s="done"] { color: var(--t1); }
 .mel-stage-icon { display: inline-flex; width: 13px; justify-content: center; flex: 0 0 auto; font-size: 12px; line-height: 1; color: var(--t3); opacity: .7; }
@@ -12651,15 +12750,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return isZh ? `「${clipped}」` : `“${clipped}”`
     }
     const LEGACY_NOTICE = {
-      zh: { title: '这是一份早期格式的复盘记录', body: '从 Prisma Max 起不再兼容旧版排版。原始文件不会被自动删除；你可以重新生成一轮复盘，或删除这份旧记录。', del: '删除这份旧记录' },
-      en: { title: 'This review uses an earlier format', body: 'Starting with Prisma Max, legacy layouts are no longer rendered. Your file was not deleted; you can generate a new review or remove this older entry.', del: 'Delete this older review' },
-      ja: { title: 'この振り返りは旧形式の記録です', body: 'Prisma Max 以降、旧レイアウトとの互換表示を終了しました。元ファイルは自動削除されません。新しく生成するか、この記録を削除できます。', del: 'この記録を削除' },
-      ko: { title: '이 복기는 이전 형식의 기록입니다', body: 'Prisma Max부터는 이전 레이아웃 호환 표시를 지원하지 않습니다. 원본 파일은 자동 삭제되지 않으며, 새로 생성하거나 이 기록을 삭제할 수 있습니다.', del: '이 기록 삭제' },
-      es: { title: 'Esta revisión usa un formato anterior', body: 'Desde Prisma Max ya no se renderizan diseños antiguos. El archivo no se ha borrado; puedes generar una nueva revisión o eliminar esta entrada.', del: 'Eliminar este registro' },
-      fr: { title: 'Ce bilan utilise un ancien format', body: 'Depuis Prisma Max, les anciennes mises en page ne sont plus affichées. Le fichier n’a pas été supprimé ; vous pouvez générer un nouveau bilan ou retirer cette entrée.', del: 'Supprimer cet ancien bilan' },
-      de: { title: 'Dieser Rückblick nutzt ein älteres Format', body: 'Ab Prisma Max werden alte Layouts nicht mehr dargestellt. Die Datei wurde nicht gelöscht; du kannst einen neuen Rückblick erstellen oder diesen Eintrag entfernen.', del: 'Diesen Eintrag löschen' },
-      ru: { title: 'Этот разбор в устаревшем формате', body: 'Начиная с Prisma Max старая вёрстка больше не поддерживается. Файл не удалён: можно создать новый разбор или удалить эту запись.', del: 'Удалить старую запись' },
-      pt: { title: 'Esta revisão usa um formato anterior', body: 'A partir do Prisma Max, layouts antigos não são mais exibidos. O arquivo não foi apagado; você pode gerar uma nova revisão ou remover este registro.', del: 'Excluir este registro' },
+      zh: { title: '这是一份早期格式的复盘记录', body: '从 Mneme Pro 起不再兼容旧版排版。原始文件不会被自动删除；你可以重新生成一轮复盘，或删除这份旧记录。', del: '删除这份旧记录' },
+      en: { title: 'This review uses an earlier format', body: 'Starting with Mneme Pro, legacy layouts are no longer rendered. Your file was not deleted; you can generate a new review or remove this older entry.', del: 'Delete this older review' },
+      ja: { title: 'この振り返りは旧形式の記録です', body: 'Mneme Pro 以降、旧レイアウトとの互換表示を終了しました。元ファイルは自動削除されません。新しく生成するか、この記録を削除できます。', del: 'この記録を削除' },
+      ko: { title: '이 복기는 이전 형식의 기록입니다', body: 'Mneme Pro부터는 이전 레이아웃 호환 표시를 지원하지 않습니다. 원본 파일은 자동 삭제되지 않으며, 새로 생성하거나 이 기록을 삭제할 수 있습니다.', del: '이 기록 삭제' },
+      es: { title: 'Esta revisión usa un formato anterior', body: 'Desde Mneme Pro ya no se renderizan diseños antiguos. El archivo no se ha borrado; puedes generar una nueva revisión o eliminar esta entrada.', del: 'Eliminar este registro' },
+      fr: { title: 'Ce bilan utilise un ancien format', body: 'Depuis Mneme Pro, les anciennes mises en page ne sont plus affichées. Le fichier n’a pas été supprimé ; vous pouvez générer un nouveau bilan ou retirer cette entrée.', del: 'Supprimer cet ancien bilan' },
+      de: { title: 'Dieser Rückblick nutzt ein älteres Format', body: 'Ab Mneme Pro werden alte Layouts nicht mehr dargestellt. Die Datei wurde nicht gelöscht; du kannst einen neuen Rückblick erstellen oder diesen Eintrag entfernen.', del: 'Diesen Eintrag löschen' },
+      ru: { title: 'Этот разбор в устаревшем формате', body: 'Начиная с Mneme Pro старая вёрстка больше не поддерживается. Файл не удалён: можно создать новый разбор или удалить эту запись.', del: 'Удалить старую запись' },
+      pt: { title: 'Esta revisão usa um formato anterior', body: 'A partir do Mneme Pro, layouts antigos não são mais exibidos. O arquivo não foi apagado; você pode gerar uma nova revisão ou remover este registro.', del: 'Excluir este registro' },
     }
     const MOMENT_TAGS = {
       zh: { H: '当时你是这么说的', A: '当时 AI 是这么做的', S: '当时你是这么对外的', I: '你当时这么写', def: '当时原话' },
@@ -14759,6 +14858,18 @@ ${markup}
     }
     function escapeAttr(s) { return String(s).replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[c]) }
 
+    function captureSculpturePng() {
+      if (typeof document === 'undefined') return ''
+      try {
+        const cvs = document.querySelector('.mel-pc-canvas-wrap canvas')
+        if (cvs && cvs.width > 0 && cvs.height > 0 && typeof cvs.toDataURL === 'function') {
+          const url = cvs.toDataURL('image/png')
+          if (url.startsWith('data:image/png;base64,iVBORw0KGgo') && url.length <= 1500000) return url
+        }
+      } catch {}
+      return ''
+    }
+
     function ShareDrawer({ review, t, style, lang, platform = '', hideProjects = false, onToggleHideProjects, shareDefaults = {}, onClose }) {
       const dark = document.body.hasAttribute('data-ds-dark-theme') || document.body.getAttribute('data-theme') === 'dark'
       const [shareStyle, setShareStyle] = useState(STYLE_IDS.includes(style) ? style : 'greek')
@@ -14767,6 +14878,9 @@ ${markup}
       const [localHideProjects, setLocalHideProjects] = useState(hideProjects)
       const [showVerifiedSources, setShowVerifiedSources] = useState(Boolean(shareDefaults.shareShowVerifiedSources))
       const [includeSelf, setIncludeSelf] = useState(shareDefaults.shareIncludeSelf !== false)
+      const [includeMemory, setIncludeMemory] = useState(true)
+      const [includeLetter, setIncludeLetter] = useState(true)
+      const [sculpturePng, setSculpturePng] = useState(() => captureSculpturePng())
       const [concise, setConcise] = useState(true)
       const [showMoments, setShowMoments] = useState(shareDefaults.shareShowMoments !== false)
       const [drawerOpen, setDrawerOpen] = useState(false)
@@ -14795,15 +14909,40 @@ ${markup}
       const toolName = review?.meta?.edition || (REPO_URL.includes('agy-plugin-melete') ? 'Antigravity' : 'DSH')
 
       const FL = freeLabelsOf(lang)
-      const pageSpecs = [
+      const SHARE_MAX_PAGES = 9
+      const memData = includeMemory ? deriveMemoryClient(review, lang) : null
+      const shareLetter = includeLetter && review?.aiLetter && Array.isArray(review.aiLetter.blocks) && review.aiLetter.blocks.length && (includeSelf || review.aiLetter.scope === 'public')
+        ? review.aiLetter : null
+      const sharePlacards = includeSelf ? deriveMuseumPlacards(review, data.iCards, lang).slice(0, 4) : []
+      const hasPortraitAnchor = includeSelf && (sharePlacards.length > 0 || data.iCards.length > 0 || Boolean(data.iAdvice) || Boolean(data.iQuestion))
+      const rawNonAnchor = [
         { id: 'overview', available: true },
-        ...(data.freePages || []).map((fp, idx) => ({ id: 'free-' + (idx + 1), freePage: fp, available: true })),
+        { id: 'memory', available: Boolean(memData && (memData.threads.length || memData.drawers.length || memData.scraps.length)) },
         { id: 'usage', available: data.hCards.length > 0 || Boolean(data.hAdvice) || Boolean(data.hQuestion) || data.topCapabilities.length > 0 },
         { id: 'ai', available: data.aCards.length > 0 || Boolean(data.noteToAi) || Boolean(data.aAdvice) || Boolean(data.aQuestion) },
         { id: 'society', available: data.sCards.length > 0 || Boolean(data.sAdvice) || Boolean(data.sQuestion) },
-        { id: 'self', available: includeSelf && (data.iCards.length > 0 || Boolean(data.iAdvice) || Boolean(data.iQuestion)) },
+        { id: 'letter', available: Boolean(shareLetter) },
+        ...(data.freePages || []).map((fp, idx) => ({ id: 'free-' + (idx + 1), freePage: fp, available: true })),
         { id: 'newworld', available: data.methodPool.length > 0 },
       ].filter(p => p.available)
+      const maxOther = hasPortraitAnchor ? SHARE_MAX_PAGES - 1 : SHARE_MAX_PAGES
+      let pickedOther = rawNonAnchor.slice(0, maxOther)
+      if (rawNonAnchor.length > maxOther) {
+        // Reserve overview + closing method card when available, trimming overflow free pages first.
+        const head = rawNonAnchor.filter(p => !p.freePage && p.id !== 'newworld')
+        const tail = rawNonAnchor.filter(p => p.id === 'newworld')
+        const freeRoom = Math.max(0, maxOther - head.length - tail.length)
+        const freePicked = rawNonAnchor.filter(p => p.freePage).slice(0, freeRoom)
+        pickedOther = [...head, ...freePicked, ...tail].slice(0, maxOther)
+      }
+      const pageSpecs = hasPortraitAnchor
+        ? (() => {
+            const out = pickedOther.slice()
+            const mid = Math.min(out.length, out.length === 8 ? 4 : Math.floor((out.length + 1) / 2))
+            out.splice(mid, 0, { id: 'self', available: true })
+            return out
+          })()
+        : pickedOther
 
       const activeSpec = pageSpecs.find(p => p.id === activePageId) || pageSpecs[0]
       const currentId = activeSpec ? activeSpec.id : 'overview'
@@ -14920,12 +15059,15 @@ ${markup}
         if (busy) return
         setBusy(true)
         try {
+          const livePng = sculpturePng || captureSculpturePng()
+          if (livePng && !sculpturePng) setSculpturePng(livePng)
           const res = await api('/export/review', {
             id: review?.meta?.id,
             hideProjects: hideProj,
             showVerifiedSources,
             includeSelf,
             style: shareStyle,
+            ...(includeSelf && livePng ? { sculpturePng: livePng } : {}),
           })
           const filename = res?.filename || `Melete-Review-${review?.meta?.id || ''}.html`
           const selfTip = includeSelf && data.hasSelfAvailable
@@ -15103,7 +15245,11 @@ ${markup}
                 eye('toc'),
                 h('div', { className: 'pc-toc' },
                   ...visiblePages.map((p, pi) => h('span', { key: p.id, className: 'pc-toc-pill' },
-                    h('b', null, String(pi + 1).padStart(2, '0')), p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab) : ((D.pages[p.id] || {}).title || p.id))))),
+                    h('b', null, String(pi + 1).padStart(2, '0')),
+                    p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab)
+                    : p.id === 'memory' ? memoryCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
+                    : p.id === 'letter' ? letterCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
+                    : ((D.pages[p.id] || {}).title || p.id))))),
               data.recentStats ? h('section', { className: `blk pc-box${hiddenBlocks.has('recent-stats') ? ' off' : ''}` },
                 eye('recent-stats'),
                 h('p', { className: 'pc-box-text' }, isZh
@@ -15188,19 +15334,52 @@ ${markup}
                 eye('q:S'), h('div', null, data.sQuestion)) : null),
             renderFooter(id, false),
           ]
+        } else if (id === 'memory' && memData) {
+          const mui = memoryCopy(lang)
+          const mThreads = memData.threads.slice(0, 2)
+          const mScraps = memData.scraps.filter(sc => includeSelf || sc.kind !== 'mood').slice(0, 3)
+          content = [
+            renderInnerHead(id, idx, mui.kicker.replace(/^\d+\s*·\s*/, ''), memData.headline || mui.srcCurated),
+            h('div', { key: 'body', className: 'pc-body' },
+              memData.lead ? h('p', { className: 'pc-summary', style: { marginBottom: 16 } }, memData.lead) : null,
+              ...mThreads.map(th => h('div', { key: th.id, className: 'pc-mem-box' },
+                h('h3', null, th.title),
+                th.summary ? h('p', null, th.summary) : null,
+                Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'pc-mem-beats' },
+                  ...th.beats.slice(0, 3).map((b, bi) => h('li', { key: bi }, h('b', null, b.label), b.note ? ' · ' + b.note : ''))) : null)),
+              mScraps.length ? h('div', { className: 'pc-placards' },
+                ...mScraps.map(sc => h('div', { key: sc.id, className: 'pc-placard' },
+                  h('small', null, mui.sk[sc.kind] || sc.kind),
+                  h('b', null, sc.title),
+                  sc.note ? h('p', null, sc.note) : null))) : null),
+            renderFooter(id, false),
+          ]
+        } else if (id === 'letter' && shareLetter) {
+          const lui = letterCopy(lang)
+          const bodyParas = (shareLetter.blocks || []).filter(b => b.kind === 'p' || b.kind === 'quote').slice(0, 4)
+          content = [
+            renderInnerHead(id, idx, lui.kicker.replace(/^\d+\s*·\s*/, ''), shareLetter.dateLine || ''),
+            h('div', { key: 'body', className: 'pc-body' },
+              h('article', { className: 'pc-lt-card' },
+                h('span', { className: 'pc-lt-badge' }, shareLetter.scope === 'public' ? lui.shieldPublic : lui.shieldFull),
+                shareLetter.title ? h('h2', null, shareLetter.title) : null,
+                ...bodyParas.map((b, bi) => h('p', { key: bi }, b.kind === 'quote' ? '“' + b.text + '”' : b.text)),
+                shareLetter.signoff ? h('p', { className: 'pc-lt-sign' }, '— ' + shareLetter.signoff) : null)),
+            renderFooter(id, false),
+          ]
         } else if (id === 'self') {
+          const pui = portraitCopy(lang)
           content = [
             renderInnerHead(id, idx),
             h('div', { key: 'body', className: 'pc-body' },
-              renderDomainCards(data.iCards, 'I'),
-              data.iAdvice ? h('section', { className: `blk pc-box${hiddenBlocks.has('adv:I') ? ' off' : ''}` },
-                eye('adv:I'),
-                h('div', { className: 'pc-box-label' }, D.adviceI),
-                data.iAdvice.title ? h('h3', { className: 'pc-box-title' }, data.iAdvice.title) : null,
-                h('p', { className: 'pc-box-text' }, data.iAdvice.body)) : null,
+              sculpturePng ? h('div', { className: 'pc-anchor-sculp' }, h('img', { src: sculpturePng, alt: '' })) : null,
+              sharePlacards.length ? h('div', { className: 'pc-placards', style: { marginBottom: 16 } },
+                ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-placard' },
+                  h('small', null, pui.slots[pl.slot] || pl.slot),
+                  h('b', null, pl.title),
+                  h('p', null, pl.blurb)))) : renderDomainCards(data.iCards, 'I'),
               data.iQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:I') ? ' off' : ''}` },
                 eye('q:I'), h('div', null, data.iQuestion)) : null,
-              renderChapterGlossary(data.iCards, 'I'),
               h('div', { className: 'pc-health-note' }, D.selfPrivateHint + ' ' + D.healthDisclaimer)),
             renderFooter(id, false),
           ]
@@ -15263,7 +15442,11 @@ ${markup}
                 setActivePageId(p.id)
                 pageRefs.current[p.id]?.scrollIntoView({ block: 'start', behavior: 'smooth' })
               },
-            }, h('span', null, String(i + 1).padStart(2, '0')), p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab) : ((D.pages[p.id] || {}).title || p.id)))),
+            }, h('span', null, String(i + 1).padStart(2, '0')),
+              p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab)
+              : p.id === 'memory' ? memoryCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
+              : p.id === 'letter' ? letterCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
+              : ((D.pages[p.id] || {}).title || p.id)))),
           h('div', { className: 'mel-share-stage' },
             h('div', { className: 'mel-share-long', ref: stageRef }, ...pageSpecs.map((p, i) => renderPage(p, i))))),
         h('aside', { className: 'mel-share-side' },
@@ -15305,7 +15488,15 @@ ${markup}
                     setIncludeSelf(checked)
                     if (!checked && currentId === 'self') setActivePageId('overview')
                   } }),
-                  h('span', null, D.includeSelfLabel)) : null))),
+                  h('span', null, D.includeSelfLabel)) : null,
+                h('label', { className: 'mel-proj-toggle' },
+                  h('input', { type: 'checkbox', checked: includeMemory, onChange: e => setIncludeMemory(e.target.checked) }),
+                  h('span', null, isZh ? '包含「记忆空间」页（九宫格上限 9 张）' : 'Include Memory Space (9-card max)')),
+                review?.aiLetter?.blocks?.length ? h('label', { className: 'mel-proj-toggle' },
+                  h('input', { type: 'checkbox', checked: includeLetter, onChange: e => setIncludeLetter(e.target.checked) }),
+                  h('span', null, isZh
+                    ? (review.aiLetter.scope === 'public' ? '包含「AI 的信」（公开层）' : '包含「AI 的信」（完整复盘，外发前请核对）')
+                    : (review.aiLetter.scope === 'public' ? 'Include AI Letter (public layer)' : 'Include AI Letter (full review — check before sharing)'))) : null))),
           h('div', { className: 'mel-share-side-foot' },
             h('p', { className: 'mel-share-hint' }, t('shareHideBlockHint')),
             h('div', { className: 'mel-share-actions' },
@@ -15364,7 +15555,7 @@ ${markup}
       const states = job?.stages
       if (!states || typeof states !== 'object') return []
       const labels = reviewCopy(lang).domains
-      return [['H', labels[0]], ['A', labels[1]], ['S', labels[2]], ['I', labels[3]], ['summary', t('stageSummary')], ['letter', stageCopy(lang).letterTitle], ['free', freeLabelsOf(lang).tab]]
+      return [['H', labels[0]], ['A', labels[1]], ['S', labels[2]], ['I', labels[3]], ['memory', stageCopy(lang).steps[0]?.label || 'Memory'], ['summary', t('stageSummary')], ['letter', stageCopy(lang).letterTitle], ['free', freeLabelsOf(lang).tab]]
         .filter(([key]) => states[key] !== undefined)
         .map(([key, label]) => ({ key, label, state: states[key] }))
     }
@@ -15387,15 +15578,15 @@ ${markup}
       S5: 'Was nimmst du auf, und was gibst du zurück?',
     }
     const STAGE_UI = {
-      zh: { steps: [['memory','01','记忆空间','预告'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','自由 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
-      en: { steps: [['memory','01','Memory','Preview'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Free · Letter'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
-      ja: { steps: [['memory','01','記憶空間','予告'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','自由 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
-      ko: { steps: [['memory','01','기억 공간','예고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','자유 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
-      es: { steps: [['memory','01','Memoria','Avance'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Libre · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
-      fr: { steps: [['memory','01','Mémoire','Aperçu'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Libre · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
-      de: { steps: [['memory','01','Erinnerung','Vorschau'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Frei · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
-      ru: { steps: [['memory','01','Память','Анонс'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Свободно · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
-      pt: { steps: [['memory','01','Memória','Prévia'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Livre · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
+      zh: { steps: [['memory','01','记忆空间','年鉴 · 档案'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','自由 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
+      en: { steps: [['memory','01','Memory','Almanac'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Free · Letter'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
+      ja: { steps: [['memory','01','記憶空間','年鑑 · 書庫'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','自由 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
+      ko: { steps: [['memory','01','기억 공간','연감 · 서고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','자유 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
+      es: { steps: [['memory','01','Memoria','Archivo'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Libre · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
+      fr: { steps: [['memory','01','Mémoire','Archives'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Libre · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
+      de: { steps: [['memory','01','Erinnerung','Archiv'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Frei · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
+      ru: { steps: [['memory','01','Память','Архив'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Свободно · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
+      pt: { steps: [['memory','01','Memória','Arquivo'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Livre · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
     }
     function stageCopy(lang) {
       const pack = STAGE_UI[lang2(lang)] || STAGE_UI.en
@@ -16425,11 +16616,443 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       return nodes
     }
 
-    function renderAiLetterSurface({ review, groups, lang, onAiLetter, onCopy, copiedKey, letterState, letterScope, onLetterScope, onWriteLetter, activeHl, onPickHl }) {
+    const MEMORY_UI = {
+      zh: {
+        kicker: '01 · 记忆空间', srcCurated: '本期年鉴快照', srcLocal: '整理自本期记录',
+        empty: '这期还没有可整理的记忆记录。', curateBtn: '✦ 策展本期记忆', recurateBtn: '重新策展', curating: '整理中…',
+        errText: '这次没整理好，请稍后重试。', rhythmTitle: '这一段的活跃密度', anchorPrefix: '最常出现',
+        threads: '主线', drawers: '档案盒 · 支线', scraps: '旁支小笺 · 碎片与状态', openEnds: '未完线头', hiddenBox: '已收起',
+        pin: '钉住', pinned: '已钉住', hide: '收起', restore: '恢复', noteBtn: '留注脚', notePh: '写一句只有你知道的注脚…', save: '存下', cancel: '取消',
+        st: { done: '已收尾', active: '进行中', paused: '暂歇', pivoted: '转弯' },
+        sk: { quest: '偶发小事', mood: '当时状态', spark: '灵感碎片', detour: '临时拐弯' },
+        settingLabel: '记忆空间', settingToggle: '生成记忆空间（每期年鉴快照）', settingHint: '默认开启。自动把当期主线、支线与状态碎片整理成抽屉档案，支持钉住、隐藏和留注脚。',
+        tocTitle: '信笺目录', hlNav: '旁注快跳', deskTitle: '隔屏同桌', deskSketch: '涂鸦', deskGame: '井字棋', deskPause: '静置', deskPlay: '动起来', deskHintSketch: '读信的时候，它在一旁轻描几笔', deskHintGame: '点格子，跟它安静下一盘', deskWinAi: '我连成一线啦，再来？', deskWinMe: '你赢啦', deskDraw: '平局，挺默契', deskJump: '↑ 看那条旁注',
+      },
+      en: {
+        kicker: '01 · Memory Space', srcCurated: 'Curated almanac', srcLocal: 'Derived from this review',
+        empty: 'No records available for a memory snapshot yet.', curateBtn: '✦ Curate memory', recurateBtn: 'Re-curate', curating: 'Curating…',
+        errText: 'Could not curate right now. Try again shortly.', rhythmTitle: 'Activity rhythm', anchorPrefix: 'Most active',
+        threads: 'Main threads', drawers: 'Drawer boxes · Side tracks', scraps: 'Margin scraps · Moments & state', openEnds: 'Open ends', hiddenBox: 'Hidden items',
+        pin: 'Pin', pinned: 'Pinned', hide: 'Hide', restore: 'Restore', noteBtn: 'Add note', notePh: 'Add a one-line footnote…', save: 'Save', cancel: 'Cancel',
+        st: { done: 'Done', active: 'Active', paused: 'Paused', pivoted: 'Pivoted' },
+        sk: { quest: 'Side quest', mood: 'State / mood', spark: 'Spark', detour: 'Detour' },
+        settingLabel: 'Memory Space', settingToggle: 'Generate Memory Space (per-issue almanac)', settingHint: 'On by default. Organizes threads, side tracks, and scraps into drawers you can pin, hide, or annotate.',
+        tocTitle: 'Letter outline', hlNav: 'Margin notes', deskTitle: 'Across the glass', deskSketch: 'Doodle', deskGame: 'Tic-tac-toe', deskPause: 'Still', deskPlay: 'Resume', deskHintSketch: 'Quietly sketching while you read', deskHintGame: 'Tap a square to play a move', deskWinAi: 'Three in a row — again?', deskWinMe: 'You got me', deskDraw: 'A quiet draw', deskJump: '↑ Checking that note',
+      },
+      ja: {
+        kicker: '01 · 記憶空間', srcCurated: '今期の年鑑スナップ', srcLocal: '今期記録から整理',
+        empty: '整理できる記録がありません。', curateBtn: '✦ 記憶を編む', recurateBtn: '編み直す', curating: '整理中…',
+        errText: 'うまく整理できませんでした。', rhythmTitle: '活動の密度', anchorPrefix: 'よく動く時間',
+        threads: '本線', drawers: '引き出し · 支線', scraps: '小メモ · 断片と状態', openEnds: '未完の糸口', hiddenBox: '非表示',
+        pin: 'ピン留め', pinned: '留め済み', hide: '隠す', restore: '戻す', noteBtn: '注記', notePh: '一行メモを残す…', save: '保存', cancel: '取消',
+        st: { done: '完了', active: '進行中', paused: '小休止', pivoted: '方向転換' },
+        sk: { quest: '寄り道', mood: 'その時の気分', spark: 'ひらめき', detour: '回り道' },
+        settingLabel: '記憶空間', settingToggle: '記憶空間を生成する', settingHint: '既定でオン。本線・支線・小メモを整理します。',
+        tocTitle: '手紙の見出し', hlNav: '余白メモ', deskTitle: '画面越し', deskSketch: '落書き', deskGame: '三目並べ', deskPause: '静止', deskPlay: '動かす', deskHintSketch: '読んでいる間に静かに描いています', deskHintGame: 'マスをタップして一手どうぞ', deskWinAi: '揃いました、もう一回？', deskWinMe: 'あなたの勝ち', deskDraw: '引き分け', deskJump: '↑ そのメモへ',
+      },
+      ko: {
+        kicker: '01 · 기억 공간', srcCurated: '이번 호 연감', srcLocal: '기록에서 자동 정리',
+        empty: '정리할 기록이 아직 없습니다.', curateBtn: '✦ 기억 정리', recurateBtn: '다시 정리', curating: '정리 중…',
+        errText: '정리에 실패했습니다. 잠시 후 다시 시도하세요.', rhythmTitle: '활동 밀도', anchorPrefix: '잦은 시간',
+        threads: '주선', drawers: '서랍 · 지선', scraps: '쪽지 · 순간과 상태', openEnds: '열린 실마리', hiddenBox: '숨김 항목',
+        pin: '고정', pinned: '고정됨', hide: '숨기기', restore: '복원', noteBtn: '주석', notePh: '한 줄 메모를 남기세요…', save: '저장', cancel: '취소',
+        st: { done: '마무리', active: '진행 중', paused: '잠시 멈춤', pivoted: '선회' },
+        sk: { quest: '곁가지', mood: '당시 상태', spark: '영감 조각', detour: '우회' },
+        settingLabel: '기억 공간', settingToggle: '기억 공간 생성', settingHint: '기본 켜짐. 주선·지선·쪽지를 서랍으로 정리합니다.',
+        tocTitle: '편지 목차', hlNav: '여백 메모', deskTitle: '화면 너머', deskSketch: '낙서', deskGame: '틱택토', deskPause: '멈춤', deskPlay: '움직임', deskHintSketch: '읽는 동안 곁에서 조용히 끄적입니다', deskHintGame: '칸을 눌러 한 수 두세요', deskWinAi: '세 줄 완성!', deskWinMe: '당신 승리', deskDraw: '무승부', deskJump: '↑ 메모 확인',
+      },
+      es: {
+        kicker: '01 · Memoria', srcCurated: 'Almanaque de la edición', srcLocal: 'Extraído de esta revisión',
+        empty: 'Sin registros para crear la memoria.', curateBtn: '✦ Organizar memoria', recurateBtn: 'Reorganizar', curating: 'Organizando…',
+        errText: 'No se pudo organizar ahora.', rhythmTitle: 'Ritmo de actividad', anchorPrefix: 'Pico habitual',
+        threads: 'Líneas principales', drawers: 'Cajones · Ramas', scraps: 'Notas breves · Momentos', openEnds: 'Hilos abiertos', hiddenBox: 'Ocultos',
+        pin: 'Fijar', pinned: 'Fijado', hide: 'Ocultar', restore: 'Restaurar', noteBtn: 'Nota', notePh: 'Una nota breve…', save: 'Guardar', cancel: 'Cancelar',
+        st: { done: 'Cerrado', active: 'Activo', paused: 'En pausa', pivoted: 'Giro' },
+        sk: { quest: 'Desvío', mood: 'Estado', spark: 'Chispa', detour: 'Vuelta' },
+        settingLabel: 'Memoria', settingToggle: 'Generar Espacio de Memoria', settingHint: 'Activo por defecto. Organiza líneas y notas en cajones.',
+        tocTitle: 'Índice', hlNav: 'Notas', deskTitle: 'Al otro lado', deskSketch: 'Trazo', deskGame: 'Tres en raya', deskPause: 'Quietud', deskPlay: 'Activar', deskHintSketch: 'Garabatea suavemente mientras lees', deskHintGame: 'Pulsa una casilla', deskWinAi: '¡Tres en línea!', deskWinMe: 'Ganaste', deskDraw: 'Empate', deskJump: '↑ Viendo la nota',
+      },
+      fr: {
+        kicker: '01 · Mémoire', srcCurated: 'Almanach du numéro', srcLocal: 'Issu de ce bilan',
+        empty: 'Aucun enregistrement pour la mémoire.', curateBtn: '✦ Organiser', recurateBtn: 'Réorganiser', curating: 'En cours…',
+        errText: 'Impossible d’organiser pour l’instant.', rhythmTitle: 'Rythme d’activité', anchorPrefix: 'Pic habituel',
+        threads: 'Fils principaux', drawers: 'Tiroirs · Branches', scraps: 'Papiers libres · États', openEnds: 'Fils ouverts', hiddenBox: 'Masqués',
+        pin: 'Épingler', pinned: 'Épinglé', hide: 'Masquer', restore: 'Restaurer', noteBtn: 'Annoter', notePh: 'Une courte note…', save: 'Enregistrer', cancel: 'Annuler',
+        st: { done: 'Clos', active: 'En cours', paused: 'En pause', pivoted: 'Virage' },
+        sk: { quest: 'Détour', mood: 'État', spark: 'Étincelle', detour: 'Crochet' },
+        settingLabel: 'Mémoire', settingToggle: 'Générer l’Espace Mémoire', settingHint: 'Activé par défaut. Range fils et fragments en tiroirs.',
+        tocTitle: 'Plan', hlNav: 'Notes', deskTitle: 'Outre-écran', deskSketch: 'Esquisse', deskGame: 'Morpion', deskPause: 'Pause', deskPlay: 'Reprendre', deskHintSketch: 'Griffonne en silence pendant votre lecture', deskHintGame: 'Touchez une case', deskWinAi: 'Aligné !', deskWinMe: 'Bravo', deskDraw: 'Égalité', deskJump: '↑ Voir la note',
+      },
+      de: {
+        kicker: '01 · Erinnerung', srcCurated: 'Ausgaben-Almanach', srcLocal: 'Aus dieser Nachlese',
+        empty: 'Noch keine Einträge für eine Erinnerung.', curateBtn: '✦ Kuratieren', recurateBtn: 'Neu ordnen', curating: 'Ordnet…',
+        errText: 'Konnte gerade nicht kuratiert werden.', rhythmTitle: 'Aktivitätsrhythmus', anchorPrefix: 'Aktivste Zeit',
+        threads: 'Hauptlinien', drawers: 'Schubladen · Nebenlinien', scraps: 'Zettel · Momente & Gefühl', openEnds: 'Offene Enden', hiddenBox: 'Ausgeblendet',
+        pin: 'Anpinnen', pinned: 'Angepinnt', hide: 'Verbergen', restore: 'Zeigen', noteBtn: 'Notiz', notePh: 'Eine kurze Fußnote…', save: 'Speichern', cancel: 'Abbrechen',
+        st: { done: 'Abgeschlossen', active: 'Aktiv', paused: 'Pausiert', pivoted: 'Schwenk' },
+        sk: { quest: 'Nebenpfad', mood: 'Stimmung', spark: 'Funke', detour: 'Umweg' },
+        settingLabel: 'Erinnerung', settingToggle: 'Erinnerungsraum erstellen', settingHint: 'Standardmäßig aktiv. Ordnet Linien und Zettel.',
+        tocTitle: 'Gliederung', hlNav: 'Randnotizen', deskTitle: 'Hinter dem Glas', deskSketch: 'Skizze', deskGame: 'Tic-Tac-Toe', deskPause: 'Ruhe', deskPlay: 'Start', deskHintSketch: 'Skizziert leise, während du liest', deskHintGame: 'Klicke ein Feld an', deskWinAi: 'Drei in einer Reihe', deskWinMe: 'Gewonnen', deskDraw: 'Unentschieden', deskJump: '↑ Zur Notiz',
+      },
+      ru: {
+        kicker: '01 · Память', srcCurated: 'Альманах выпуска', srcLocal: 'Собрано из разбора',
+        empty: 'Пока нет записей для памяти.', curateBtn: '✦ Собрать память', recurateBtn: 'Пересобрать', curating: 'Сборка…',
+        errText: 'Сейчас не удалось собрать.', rhythmTitle: 'Ритм активности', anchorPrefix: 'Пиковое время',
+        threads: 'Главные линии', drawers: 'Ящики · Ответвления', scraps: 'Листки · Состояния', openEnds: 'Открытые нити', hiddenBox: 'Скрытое',
+        pin: 'Закрепить', pinned: 'Закреплено', hide: 'Скрыть', restore: 'Вернуть', noteBtn: 'Заметка', notePh: 'Короткая приписка…', save: 'Сохранить', cancel: 'Отмена',
+        st: { done: 'Завершено', active: 'В работе', paused: 'Пауза', pivoted: 'Поворот' },
+        sk: { quest: 'Эпизод', mood: 'Состояние', spark: 'Искра', detour: 'Поворот' },
+        settingLabel: 'Память', settingToggle: 'Создавать Пространство памяти', settingHint: 'Включено по умолчанию. Раскладывает линии и заметки.',
+        tocTitle: 'Оглавление', hlNav: 'Заметки', deskTitle: 'За стеклом', deskSketch: 'Набросок', deskGame: 'Крестики-нолики', deskPause: 'Пауза', deskPlay: 'Оживить', deskHintSketch: 'Тихо рисует, пока вы читаете', deskHintGame: 'Нажмите на клетку', deskWinAi: 'Три в ряд!', deskWinMe: 'Ваша победа', deskDraw: 'Ничья', deskJump: '↑ К заметке',
+      },
+      pt: {
+        kicker: '01 · Memória', srcCurated: 'Almanaque da edição', srcLocal: 'Derivado desta revisão',
+        empty: 'Sem registros para a memória.', curateBtn: '✦ Curar memória', recurateBtn: 'Reorganizar', curating: 'Organizando…',
+        errText: 'Não foi possível organizar agora.', rhythmTitle: 'Ritmo de atividade', anchorPrefix: 'Mais ativo',
+        threads: 'Linhas principais', drawers: 'Gavetas · Paralelas', scraps: 'Bilhetes · Estados', openEnds: 'Pontas abertas', hiddenBox: 'Ocultos',
+        pin: 'Fixar', pinned: 'Fixado', hide: 'Ocultar', restore: 'Restaurar', noteBtn: 'Nota', notePh: 'Uma nota curta…', save: 'Salvar', cancel: 'Cancelar',
+        st: { done: 'Fechado', active: 'Ativo', paused: 'Pausado', pivoted: 'Mudança' },
+        sk: { quest: 'Desvio', mood: 'Estado', spark: 'Faísca', detour: 'Atalho' },
+        settingLabel: 'Memória', settingToggle: 'Gerar Espaço de Memória', settingHint: 'Ativo por padrão. Organiza linhas e bilhetes em gavetas.',
+        tocTitle: 'Sumário', hlNav: 'Notas', deskTitle: 'Do outro lado', deskSketch: 'Rabisco', deskGame: 'Jogo da velha', deskPause: 'Parar', deskPlay: 'Ativar', deskHintSketch: 'Desenha em silêncio enquanto você lê', deskHintGame: 'Toque numa casa', deskWinAi: 'Três seguidas!', deskWinMe: 'Você venceu', deskDraw: 'Empate', deskJump: '↑ Vendo a nota',
+      },
+    }
+    function memoryCopy(lang) { return MEMORY_UI[lang2(lang)] || MEMORY_UI.en }
+
+    function deriveMemoryClient(review, lang) {
+      const m = review?.memory
+      if (m && typeof m === 'object' && ((m.threads || []).length || (m.drawers || []).length || (m.scraps || []).length || (m.openEnds || []).length)) {
+        return {
+          source: m.source || 'curated',
+          headline: stripCodeTicks(m.headline || ''),
+          lead: stripCodeTicks(m.lead || ''),
+          threads: Array.isArray(m.threads) ? m.threads : [],
+          drawers: Array.isArray(m.drawers) ? m.drawers : [],
+          scraps: Array.isArray(m.scraps) ? m.scraps : [],
+          openEnds: Array.isArray(m.openEnds) ? m.openEnds : [],
+        }
+      }
+      // Honest client fallback from existing cards when no curated snapshot exists yet.
+      const pub = [
+        ...(Array.isArray(review?.mirrors) ? review.mirrors : []),
+        ...(Array.isArray(review?.ai_side?.mirrors) ? review.ai_side.mirrors : []),
+        ...(Array.isArray(review?.society) ? review.society : []),
+      ].filter(x => x && typeof x === 'object')
+      const selfList = [
+        ...(Array.isArray(review?.self) ? review.self : []),
+        ...(Array.isArray(review?.inner) ? review.inner : []),
+      ].filter(x => x && typeof x === 'object')
+      if (!pub.length && !selfList.length) return null
+      const byProj = new Map()
+      for (const card of pub) {
+        const where = String(card.evidence?.[0]?.where || '')
+        const parts = where.split(/\s*·\s*/)
+        const proj = parts.length >= 3 && parts[1] ? parts[1].trim() : (String(card.dimension || 'H').slice(0, 1).toUpperCase() || 'H')
+        if (!byProj.has(proj)) byProj.set(proj, [])
+        byProj.get(proj).push(card)
+      }
+      const sorted = [...byProj.entries()].sort((a, b) => b[1].length - a[1].length)
+      const isZh = lang2(lang) === 'zh'
+      const domName = k => ({ H: isZh ? '协作与习惯' : 'Approach', A: isZh ? 'AI 核验' : 'AI behavior', S: isZh ? '对外产出' : 'Social work' }[k] || k)
+      const threads = sorted.slice(0, 1).map(([k, cards]) => ({
+        id: 'local-th-1',
+        title: domName(k),
+        span: String(review?.meta?.range || ''),
+        status: 'active',
+        summary: stripCodeTicks(cards[0]?.eventTitle || cards[0]?.title || ''),
+        linkedDims: [...new Set(cards.map(c => String(c.dimension || '').toUpperCase()).filter(Boolean))].slice(0, 3),
+        beats: cards.slice(0, 4).map((c, bi) => ({
+          label: stripCodeTicks(c.title || domName(k)).slice(0, 24),
+          note: stripCodeTicks(c.eventTitle || collabAnalysis(c) || '').slice(0, 88),
+          date: extractCardDate(c, isZh),
+          kind: bi === 0 ? 'start' : (bi === Math.min(3, cards.length - 1) ? 'land' : 'turn'),
+          evidence: Array.isArray(c.evidence) ? c.evidence.slice(0, 1) : [],
+        })),
+      }))
+      const drawers = sorted.slice(1, 5).map(([k, cards], di) => ({
+        id: 'local-dr-' + (di + 1),
+        title: domName(k),
+        span: extractCardDate(cards[0], isZh),
+        status: 'active',
+        summary: stripCodeTicks(cards[0]?.eventTitle || cards[0]?.title || ''),
+        outcome: isZh ? `${cards.length} 处切片` : `${cards.length} notes`,
+        evidence: Array.isArray(cards[0]?.evidence) ? cards[0].evidence.slice(0, 1) : [],
+      }))
+      const scraps = selfList.slice(0, 3).map((c, si) => ({
+        id: 'local-sc-' + (si + 1),
+        title: stripCodeTicks(c.title || '').slice(0, 26) || (isZh ? '片刻' : 'Moment'),
+        note: stripCodeTicks(c.eventTitle || collabAnalysis(c) || '').slice(0, 96),
+        kind: /^I[16]/i.test(String(c.dimension || '')) ? 'mood' : 'spark',
+        date: extractCardDate(c, isZh),
+        evidence: Array.isArray(c.evidence) ? c.evidence.slice(0, 1) : [],
+      }))
+      return { source: 'local', headline: stripCodeTicks(review?.title || ''), lead: '', threads, drawers, scraps, openEnds: [] }
+    }
+
+    function MemorySpaceView({ review, lang, edits, onSaveEdits, onGenerate, genState, onJumpCollab }) {
+      const mui = memoryCopy(lang)
+      const [editingId, setEditingId] = useState('')
+      const [draftNote, setDraftNote] = useState('')
+      const mem = deriveMemoryClient(review, lang)
+      const curEdits = {
+        pinned: Array.isArray(edits?.pinned) ? edits.pinned : [],
+        hidden: Array.isArray(edits?.hidden) ? edits.hidden : [],
+        notes: edits?.notes && typeof edits.notes === 'object' ? edits.notes : {},
+      }
+      const pinSet = new Set(curEdits.pinned)
+      const hideSet = new Set(curEdits.hidden)
+      const sortPinned = list => [...list].sort((a, b) => (pinSet.has(b.id) ? 1 : 0) - (pinSet.has(a.id) ? 1 : 0))
+      const togglePin = id => {
+        const next = new Set(pinSet)
+        if (next.has(id)) next.delete(id); else next.add(id)
+        onSaveEdits?.({ ...curEdits, pinned: [...next] })
+      }
+      const toggleHide = id => {
+        const next = new Set(hideSet)
+        if (next.has(id)) next.delete(id); else next.add(id)
+        onSaveEdits?.({ ...curEdits, hidden: [...next] })
+      }
+      const saveNote = id => {
+        const val = draftNote.trim().slice(0, 120)
+        const nextNotes = { ...curEdits.notes }
+        if (val) nextNotes[id] = val; else delete nextNotes[id]
+        onSaveEdits?.({ ...curEdits, notes: nextNotes })
+        setEditingId('')
+        setDraftNote('')
+      }
+      const itemTools = id => onSaveEdits ? h(React.Fragment, null,
+        curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null,
+        editingId === id ? h('div', { className: 'mel-mem-note-form' },
+          h('input', {
+            type: 'text', value: draftNote, maxLength: 120, placeholder: mui.notePh,
+            onInput: e => setDraftNote(e.target.value),
+            onKeyDown: e => { if (e.key === 'Enter') saveNote(id); else if (e.key === 'Escape') setEditingId('') },
+          }),
+          h('button', { type: 'button', onClick: () => saveNote(id) }, mui.save),
+          h('button', { type: 'button', onClick: () => setEditingId('') }, mui.cancel)) : null,
+        h('div', { className: 'mel-mem-tools' },
+          h('button', { type: 'button', className: pinSet.has(id) ? 'is-on' : '', onClick: () => togglePin(id) }, pinSet.has(id) ? '★ ' + mui.pinned : '☆ ' + mui.pin),
+          h('button', { type: 'button', onClick: () => { setEditingId(id); setDraftNote(curEdits.notes[id] || '') } }, mui.noteBtn),
+          h('button', { type: 'button', onClick: () => toggleHide(id) }, mui.hide))) : (curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null)
+
+      if (!mem) {
+        return h('section', { className: 'mel-mem-hero' },
+          h('div', { className: 'mel-mem-kicker' }, h('span', null, mui.kicker)),
+          h('p', null, mui.empty))
+      }
+      const monthly = Array.isArray(review?.meta?.rhythmDetail?.monthly_intensity) && review.meta.rhythmDetail.monthly_intensity.length === 12
+        ? review.meta.rhythmDetail.monthly_intensity.map(n => Number(n) || 0) : null
+      const maxM = monthly ? Math.max(1, ...monthly) : 1
+      const anchor = stripCodeTicks(review?.meta?.rhythmDetail?.anchor_moment || '')
+      const allItems = [...mem.threads, ...mem.drawers, ...mem.scraps, ...mem.openEnds]
+      const hiddenItems = allItems.filter(it => hideSet.has(it.id))
+      const threads = sortPinned(mem.threads.filter(it => !hideSet.has(it.id)))
+      const drawers = sortPinned(mem.drawers.filter(it => !hideSet.has(it.id)))
+      const scraps = sortPinned(mem.scraps.filter(it => !hideSet.has(it.id)))
+      const openEnds = sortPinned(mem.openEnds.filter(it => !hideSet.has(it.id)))
+
+      return h('section', { className: 'mel-mem', id: 'mel-panel-M', role: 'tabpanel', 'aria-labelledby': 'mel-step-memory' },
+        h('header', { className: 'mel-mem-hero' },
+          h('div', { className: 'mel-mem-kicker' },
+            h('span', null, mui.kicker),
+            h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } },
+              h('em', { className: 'mel-mem-tag', style: { fontStyle: 'normal' } }, mem.source === 'curated' ? mui.srcCurated : mui.srcLocal),
+              onGenerate ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: genState?.busy, onClick: onGenerate },
+                genState?.busy ? mui.curating : (mem.source === 'curated' ? mui.recurateBtn : mui.curateBtn)) : null)),
+          mem.headline ? h('h2', null, mem.headline) : null,
+          mem.lead ? h('p', null, mem.lead) : null,
+          genState?.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, mui.errText) : null,
+          monthly && monthly.some(v => v > 0) ? h('div', { className: 'mel-mem-rhythm' },
+            h('div', { className: 'mel-mem-rhythm-head' },
+              h('span', null, mui.rhythmTitle),
+              anchor ? h('span', null, mui.anchorPrefix + ' · ' + anchor) : null),
+            h('div', { className: 'mel-mem-bars' },
+              ...monthly.map((v, mi) => h('div', { key: mi, className: 'mel-mem-bar' },
+                h('i', { className: v >= maxM * 0.72 ? 'is-hot' : '', style: { height: Math.max(10, Math.round((v / maxM) * 100)) + '%' } }),
+                h('small', null, String(mi + 1)))))) : null),
+        threads.length ? h('div', null,
+          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.threads)),
+          ...threads.map(th => h('article', { key: th.id, className: 'mel-mem-thread' },
+            h('div', { className: 'mel-mem-head' },
+              h('h4', null, th.title),
+              h('div', { className: 'mel-mem-meta' },
+                pinSet.has(th.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
+                th.status ? h('span', { className: 'mel-mem-pill' }, mui.st[th.status] || th.status) : null,
+                th.span ? h('span', null, th.span) : null)),
+            th.summary ? h('p', { className: 'mel-mem-sum' }, th.summary) : null,
+            Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'mel-mem-beats' },
+              ...th.beats.map((b, bi) => h('li', { key: bi, className: 'mel-mem-beat' },
+                b.date ? h('small', null, b.date) : null,
+                b.label ? h('strong', null, b.label) : null,
+                b.note ? h('span', null, b.note) : null,
+                b.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null))) : null,
+            th.linkedDims?.length && onJumpCollab ? h('div', { className: 'mel-mem-tools', style: { marginTop: 8 } },
+              ...th.linkedDims.map(dim => h('button', { key: dim, type: 'button', onClick: () => onJumpCollab(dim) }, dim + ' →'))) : null,
+            itemTools(th.id)))) : null,
+        drawers.length ? h('div', null,
+          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.drawers)),
+          h('div', { className: 'mel-mem-drawers' },
+            ...drawers.map(dr => h('details', { key: dr.id, className: 'mel-mem-drawer', open: pinSet.has(dr.id) || undefined },
+              h('summary', null,
+                h('b', null, (pinSet.has(dr.id) ? '★ ' : '') + dr.title),
+                h('span', { className: 'mel-mem-pill' }, dr.span || mui.st[dr.status] || '')),
+              h('div', { className: 'mel-mem-drawer-body' },
+                dr.summary ? h('p', { style: { margin: '0 0 6px' } }, dr.summary) : null,
+                dr.outcome ? h('p', { style: { margin: '0 0 6px', fontSize: 12, color: 'var(--cv-muted)' } }, dr.outcome) : null,
+                dr.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(dr.evidence[0].quote) + '」') : null,
+                itemTools(dr.id)))))) : null,
+        scraps.length ? h('div', null,
+          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.scraps)),
+          h('div', { className: 'mel-mem-scraps' },
+            ...scraps.map(sc => h('article', { key: sc.id, className: 'mel-mem-scrap' + (sc.kind === 'mood' ? ' is-mood' : '') },
+              h('div', { className: 'mel-mem-meta' },
+                h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
+                sc.date ? h('span', null, sc.date) : null),
+              h('h4', null, sc.title),
+              sc.note ? h('p', null, sc.note) : null,
+              sc.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(sc.evidence[0].quote) + '」') : null,
+              itemTools(sc.id))))) : null,
+        openEnds.length ? h('div', null,
+          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.openEnds)),
+          h('div', { className: 'mel-mem-open' },
+            ...openEnds.map(oe => h('div', { key: oe.id, className: 'mel-mem-oe' },
+              h('strong', { style: { color: 'var(--cv-ink)' } }, oe.title),
+              oe.where ? h('span', { style: { marginLeft: 10, fontSize: 11.5, color: 'var(--cv-muted)' } }, '· ' + oe.where) : null,
+              oe.note ? h('p', { style: { margin: '4px 0 0', fontSize: 12.5 } }, oe.note) : null,
+              itemTools(oe.id))))) : null,
+        hiddenItems.length && onSaveEdits ? h('details', { className: 'mel-mem-drawer' },
+          h('summary', null, h('b', { style: { fontSize: 12.5, color: 'var(--cv-muted)' } }, `${mui.hiddenBox} (${hiddenItems.length})`)),
+          h('div', { className: 'mel-mem-drawer-body', style: { display: 'flex', flexWrap: 'wrap', gap: 6 } },
+            ...hiddenItems.map(it => h('button', { key: it.id, type: 'button', className: 'mel-lt-btn', onClick: () => toggleHide(it.id) }, it.title + ' · ' + mui.restore)))) : null)
+    }
+
+    const DESK_DOODLES = [
+      'M32,88 C62,56 96,108 134,74 C156,54 176,68 196,60',
+      'M48,42 L74,64 L112,38 L146,72 L176,46',
+      'M68,94 A34,34 0 1,1 136,94',
+      'M44,72 Q78,34 114,72 T184,72',
+    ]
+    const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+    function tttWinner(board) {
+      for (const [a, b, c] of TTT_WINS) if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a]
+      return board.every(Boolean) ? 'draw' : ''
+    }
+    function AiPresenceCorner({ lang, activeHl, modelLabel }) {
+      const mui = memoryCopy(lang)
+      const [mode, setMode] = useState('sketch')
+      const [paused, setPaused] = useState(false)
+      const [pos, setPos] = useState({ x: 112, y: 66 })
+      const [doodleIdx, setDoodleIdx] = useState(0)
+      const [board, setBoard] = useState(() => Array(9).fill(''))
+      const [status, setStatus] = useState('')
+      const reduced = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+      const badge = modelLabel ? String(modelLabel).replace(/^.*\//, '').slice(0, 8) : 'AI'
+
+      useEffect(() => {
+        if (typeof window === 'undefined' || activeHl < 0 || paused || reduced) return undefined
+        setPos({ x: 96, y: 12 })
+        const t = setTimeout(() => setPos({ x: 118, y: 74 }), 1700)
+        return () => clearTimeout(t)
+      }, [activeHl])
+
+      useEffect(() => {
+        if (typeof window === 'undefined' || paused || reduced || mode !== 'sketch') return undefined
+        const pts = [[46, 82], [92, 48], [142, 76], [176, 52], [116, 98], [72, 60]]
+        let step = 0
+        const id = setInterval(() => {
+          step += 1
+          const p = pts[step % pts.length]
+          setPos({ x: p[0], y: p[1] })
+          if (step % 4 === 0) setDoodleIdx(prev => (prev + 1) % DESK_DOODLES.length)
+        }, 2800)
+        return () => clearInterval(id)
+      }, [mode, paused, reduced])
+
+      const playCell = idx => {
+        if (board[idx] || tttWinner(board)) {
+          setBoard(Array(9).fill(''))
+          setStatus('')
+          return
+        }
+        const next = board.slice()
+        next[idx] = '×'
+        const w1 = tttWinner(next)
+        setBoard(next)
+        if (w1 === '×') { setStatus(mui.deskWinMe); return }
+        if (w1 === 'draw') { setStatus(mui.deskDraw); return }
+        const empty = next.map((v, i) => (v ? -1 : i)).filter(i => i >= 0)
+        if (!empty.length) return
+        const pick = empty.includes(4) ? 4 : empty[Math.floor((idx * 3 + empty.length) % empty.length)]
+        const col = pick % 3, row = Math.floor(pick / 3)
+        setPos({ x: 46 + col * 62, y: 34 + row * 38 })
+        setTimeout(() => {
+          setBoard(prev => {
+            if (prev[pick] || tttWinner(prev)) return prev
+            const aiBoard = prev.slice()
+            aiBoard[pick] = '○'
+            const w2 = tttWinner(aiBoard)
+            if (w2 === '○') setStatus(mui.deskWinAi)
+            else if (w2 === 'draw') setStatus(mui.deskDraw)
+            return aiBoard
+          })
+        }, reduced ? 80 : 560)
+      }
+
+      const cap = activeHl >= 0 && !paused
+        ? mui.deskJump
+        : (mode === 'game' ? (status || mui.deskHintGame) : mui.deskHintSketch)
+
+      return h('div', { className: 'mel-desk-pet', 'data-testid': 'ai-presence-corner' },
+        h('div', { className: 'mel-desk-pet-head' },
+          h('b', null, mui.deskTitle),
+          h('div', { className: 'mel-desk-pet-tools' },
+            h('button', { type: 'button', onClick: () => { setMode(m => m === 'sketch' ? 'game' : 'sketch'); setStatus('') } },
+              mode === 'sketch' ? mui.deskGame : mui.deskSketch),
+            h('button', { type: 'button', onClick: () => setPaused(p => !p) }, paused ? mui.deskPlay : mui.deskPause))),
+        h('div', { className: 'mel-desk-stage' },
+          mode === 'sketch'
+            ? h('svg', { className: 'mel-desk-svg', viewBox: '0 0 230 144', 'aria-hidden': true },
+                h('path', { d: DESK_DOODLES[doodleIdx], fill: 'none', stroke: 'var(--lt-accent)', strokeWidth: 1.5, strokeLinecap: 'round', opacity: 0.42, strokeDasharray: '4 4' }),
+                h('circle', { cx: pos.x, cy: pos.y, r: 3, fill: 'var(--lt-accent)', opacity: 0.25 }))
+            : h('div', { className: 'mel-desk-ttt' },
+                ...board.map((cell, ci) => h('button', {
+                  key: ci, type: 'button',
+                  className: 'mel-desk-cell' + (cell === '○' ? ' is-ai' : cell === '×' ? ' is-me' : ''),
+                  onClick: () => playCell(ci),
+                  'aria-label': `cell-${ci + 1}`,
+                }, cell || ''))),
+          !paused && !reduced ? h('div', {
+            className: 'mel-desk-cursor',
+            style: { transform: `translate(${pos.x}px, ${pos.y}px)` },
+            'aria-hidden': true,
+          },
+            h('svg', { viewBox: '0 0 16 16', fill: 'var(--lt-accent)' },
+              h('path', { d: 'M2 1.5l11.5 5.4-5.1 1.6-2 5.1L2 1.5z' })),
+            h('span', null, badge)) : null),
+        h('p', { className: 'mel-desk-cap' }, cap))
+    }
+
+    function AiLetterSurface({ review, groups, lang, onAiLetter, onCopy, copiedKey, letterState, letterScope, onLetterScope, onWriteLetter, activeHl, onPickHl }) {
       const lui = letterCopy(lang)
+      const mui = memoryCopy(lang)
+      const [readPct, setReadPct] = useState(0)
       const letter = review?.aiLetter && (Array.isArray(review.aiLetter.blocks) && review.aiLetter.blocks.length || review.aiLetter.body)
         ? review.aiLetter
         : null
+      useEffect(() => {
+        if (typeof window === 'undefined' || !letter) return undefined
+        const onScroll = () => {
+          const el = document.getElementById('mel-panel-L')
+          if (!el) return
+          const r = el.getBoundingClientRect()
+          const total = Math.max(1, r.height - window.innerHeight * 0.5)
+          const done = Math.max(0, Math.min(total, -r.top + window.innerHeight * 0.25))
+          setReadPct(Math.round((done / total) * 100))
+        }
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+      }, [letter?.title, letter?.blocks?.length])
       const hasPublic = Boolean(groups.H.length || groups.A.length || groups.S.length)
       const hasAny = hasPublic || Boolean(groups.I.length)
       const scopePicker = hasPublic && groups.I.length ? h('div', { className: 'mel-sketch-tools', style: { justifyContent: 'flex-start', marginTop: 0, marginBottom: 12 } },
@@ -16456,6 +17079,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
       const blocks = Array.isArray(letter.blocks) && letter.blocks.length
         ? letter.blocks
         : String(letter.body || '').split(/\n{2,}/).filter(Boolean).map(text => ({ kind: 'p', text }))
+      const headings = blocks.map((b, bi) => b.kind === 'h' && b.text ? { id: 'lt-h-' + bi, text: b.text } : null).filter(Boolean)
       const hls = Array.isArray(letter.highlights) ? letter.highlights : []
       const activeObj = activeHl >= 0 && activeHl < hls.length ? hls[activeHl] : null
       const inlineNote = hlIdx => {
@@ -16482,7 +17106,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
           h('div', { className: 'mel-lt-prose' },
             ...blocks.map((b, bi) => {
               if (b.kind === 'divider') return h('div', { key: 'ltb-' + bi, className: 'mel-lt-div', 'aria-hidden': true }, '· · ·')
-              if (b.kind === 'h') return h('h3', { key: 'ltb-' + bi, className: 'mel-lt-h' }, b.text)
+              if (b.kind === 'h') return h('h3', { key: 'ltb-' + bi, id: 'lt-h-' + bi, className: 'mel-lt-h' }, b.text)
               if (b.kind === 'aside') {
                 const hasAsideHl = activeObj && b.text && b.text.includes(activeObj.phrase)
                 return h(React.Fragment, { key: 'ltb-' + bi },
@@ -16520,6 +17144,22 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
               }, label))) : null),
           letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null),
         h('aside', { className: 'mel-lt-rail' },
+          (headings.length || hls.length) ? h('div', { className: 'mel-lt-toc' },
+            h('div', { className: 'mel-lt-toc-head' },
+              h('span', null, mui.tocTitle),
+              h('span', null, readPct + '%')),
+            h('div', { className: 'mel-lt-prog' }, h('i', { style: { width: Math.max(4, readPct) + '%' } })),
+            headings.length ? h('ul', { className: 'mel-lt-toc-list' },
+              ...headings.map(hd => h('li', { key: hd.id },
+                h('button', { type: 'button', onClick: () => {
+                  if (typeof document !== 'undefined') document.getElementById(hd.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+                } }, hd.text)))) : null,
+            hls.length ? h('div', { className: 'mel-lt-hlnav', 'aria-label': mui.hlNav },
+              ...hls.map((_, hi) => h('button', {
+                key: hi, type: 'button',
+                className: 'mel-lt-hldot' + (activeHl === hi ? ' is-on' : ''),
+                onClick: () => onPickHl(activeHl === hi ? -1 : hi),
+              }, String(hi + 1)))) : null) : null,
           activeObj
             ? h('div', { className: 'mel-lt-marg' },
                 h('div', { className: 'mel-lt-marg-head' },
@@ -16531,7 +17171,8 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick
             : h('div', { className: 'mel-lt-marg is-idle' },
                 h('div', { className: 'mel-lt-marg-head' }, h('small', null, lui.railKicker)),
                 h('p', null, lui.railIdle),
-                h('p', { style: { marginTop: 10, fontSize: 11.5, opacity: 0.85 } }, isPublicLetter ? lui.railPrivPublic : lui.railPrivFull))))
+                h('p', { style: { marginTop: 10, fontSize: 11.5, opacity: 0.85 } }, isPublicLetter ? lui.railPrivPublic : lui.railPrivFull)),
+          h(AiPresenceCorner, { lang, activeHl, modelLabel: colo?.displayName || colo?.modelId || '' })))
     }
 
     function renderPortraitDialog(m, index, total, lang, ui, pui, ctx) {
@@ -16701,7 +17342,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         rightWing)
     }
 
-    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onAiLetter, onCredits }) {
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onAiLetter, onMemory, onMemoryEdits, onCredits }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
@@ -16756,6 +17397,9 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const [activeHl, setActiveHl] = useState(-1)
       const [letterState, setLetterState] = useState({ busy: false, error: false, detail: '' })
       const [letterScope, setLetterScope] = useState('full')
+      const [memGenState, setMemGenState] = useState({ busy: false, error: false })
+      const [memEdits, setMemEdits] = useState(() => review?.memoryEdits || { pinned: [], hidden: [], notes: {} })
+      useEffect(() => { setMemEdits(review?.memoryEdits || { pinned: [], hidden: [], notes: {} }) }, [meta.id, review?.memoryEdits])
       const [showAll, setShowAll] = useState(false)
       const [dirFilter, setDirFilter] = useState(null)
       const archLabels = archiveLabelsFor(lang)
@@ -16818,6 +17462,27 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           setLetterState({ busy: false, error: false, detail: '' })
         } catch (err) {
           setLetterState({ busy: false, error: true, detail: String(err?.code || err?.message || '').slice(0, 60) })
+        }
+      }
+      const saveMemoryEditsNow = async nextEdits => {
+        setMemEdits(nextEdits)
+        onMemoryEdits?.(nextEdits)
+        if (!meta.id || typeof api !== 'function') return
+        try {
+          const res = await api('/review/memory', { id: meta.id, edits: nextEdits })
+          if (res?.memoryEdits) { setMemEdits(res.memoryEdits); onMemoryEdits?.(res.memoryEdits) }
+        } catch {}
+      }
+      const curateMemoryNow = async () => {
+        if (memGenState.busy || !meta.id) return
+        setMemGenState({ busy: true, error: false })
+        try {
+          const res = await api('/review/memory/generate', { id: meta.id, lang })
+          if (!res?.memory) throw new Error('bad-output')
+          onMemory?.(res.memory)
+          setMemGenState({ busy: false, error: false })
+        } catch {
+          setMemGenState({ busy: false, error: true })
         }
       }
       useEffect(() => {
@@ -16985,15 +17650,20 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
               }))
             : (!placards.length ? null : h('p', { className: 'mel-cv-summary' }, t('emptyI'))))
       } else if (step === 'letter') {
-        panel = renderAiLetterSurface({
+        panel = h(AiLetterSurface, {
           review, groups, lang, onAiLetter, onCopy: copyTip, copiedKey: tipCopied,
           letterState, letterScope, onLetterScope: setLetterScope, onWriteLetter: writeAiLetterNow, activeHl, onPickHl: setActiveHl,
         })
       } else if (step === 'memory') {
-        panel = h('section', { className: 'mel-cv-preview' },
-          h('div', { className: 'mel-cv-kicker' }, ui.memoryTitle),
-          h('h2', null, ui.memoryTitle),
-          h('p', { className: 'mel-cv-body' }, ui.memoryBody))
+        panel = h(MemorySpaceView, {
+          review, lang, edits: memEdits, onSaveEdits: saveMemoryEditsNow,
+          onGenerate: onMemory ? curateMemoryNow : null, genState: memGenState,
+          onJumpCollab: dim => {
+            const d = String(dim || '').slice(0, 1).toUpperCase()
+            chooseStep('collab')
+            if (['H', 'A', 'S'].includes(d)) setMetric(d)
+          },
+        })
       } else if (step === 'collab') {
         const collabView = renderCollabSurface({ ...collabCtx, recentUpdate: null })
         panel = collabView.layout
@@ -18468,7 +19138,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   ]
                 })(),
                 h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis')))
-            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onAiLetter: aiLetter => setReview(prev => prev ? { ...prev, aiLetter } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
+            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onAiLetter: aiLetter => setReview(prev => prev ? { ...prev, aiLetter } : prev), onMemory: memory => setReview(prev => prev ? { ...prev, memory } : prev), onMemoryEdits: memoryEdits => setReview(prev => prev ? { ...prev, memoryEdits } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
@@ -18535,6 +19205,13 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                     h('li', null, freeLabelsOf(lang).privacyLine2),
                     h('li', null, freeLabelsOf(lang).privacyLine3))) : null),
               h('div', { className: 'mel-hr' }),
+              h('label', null, memoryCopy(lang).settingLabel),
+              h('div', null,
+                h('label', { className: 'mel-proj-toggle', style: { margin: 0 } },
+                  h('input', { type: 'checkbox', checked: settings.enableMemorySpace !== false, onChange: e => saveSetting({ enableMemorySpace: e.target.checked }) }),
+                  h('span', null, memoryCopy(lang).settingToggle)),
+                h('p', { className: 'mel-sub', style: { margin: '6px 0 0' } }, memoryCopy(lang).settingHint)),
+              h('div', { className: 'mel-hr' }),
               h('label', null, letterCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')),
               h('div', null,
                 h('label', { className: 'mel-proj-toggle', style: { margin: 0 } },
@@ -18587,7 +19264,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   }, t('deleteAll'))),
               h('label', null, t('settingsAbout')),
               h('div', { className: 'mel-about-stack' },
-                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · Prisma Max'}`),
+                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.23 · Mneme Pro'}`),
                 h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
                 h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`),
                 h('button', { type: 'button', className: 'mel-btn', onClick: () => { setDoc('credits'); setView('doc') } }, sketchCopy(lang).credits)),

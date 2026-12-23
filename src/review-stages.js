@@ -4,6 +4,7 @@ import { CARD_BODY_RULE, EVENT_TITLE_RULE, JUDGMENT_TITLE_RULE, titleIssue, comp
 import { COVER_KINDS, deriveParticipantsFromAttribution, drawSelfPortraitDirections, normalizeFreeReview, normalizeModelIdentity, pickFreeLayout, resolveWriterRole, selfPortraitFormLabel } from './free-review.mjs'
 import { aiLetterPrompt, buildAiLetterInput, normalizeAiLetter } from './ai-letter.js'
 import { PORTRAIT_TRAIT_PROMPT, normalizePortraitTraits } from './portrait-traits.js'
+import { buildMemoryInputFromReview, memoryPrompt, normalizeMemorySpace } from './memory-space.js'
 
 const DOMAINS = ['H', 'A', 'S', 'I']
 export const STATUE_POOL = [
@@ -525,7 +526,26 @@ export async function generateAiLetterForReview({ letterInput, publicInput, lang
   return { letter, reply }
 }
 
-export async function runReviewStages({ lens, digest, intention, lang, enabled, includeFreeReview = false, includeAiLetter = false, aiLetterScope = 'full', freeReviewMode = 'balanced', freeReviewSeed = '', recentForms = [], writerIdentity = null, onFreeForms = () => {}, complete, parse, maximBank = [], parallel = false, signal = null, progress = () => {}, onDomain = () => {}, onStage = () => {} }) {
+export async function generateMemorySpaceForReview({ memoryInput, lang = 'zh', rangeLabel = '', complete, parse, signal = null }) {
+  if (!memoryInput?.text) return { memory: null, reply: null }
+  const prompt = memoryPrompt({
+    contextText: memoryInput.text,
+    rangeLabel,
+    projects: memoryInput.projects || [],
+    lang,
+  })
+  const reply = await complete(prompt, 'memory')
+  if (signal?.aborted) throw makeAbortError()
+  const parsed = parse(typeof reply === 'string' ? reply : reply.text)
+  const memory = normalizeMemorySpace(parsed, {
+    byId: memoryInput.byId,
+    byRef: memoryInput.byRef,
+    plain,
+  })
+  return { memory, reply }
+}
+
+export async function runReviewStages({ lens, digest, intention, lang, enabled, includeMemorySpace = false, includeFreeReview = false, includeAiLetter = false, aiLetterScope = 'full', freeReviewMode = 'balanced', freeReviewSeed = '', recentForms = [], writerIdentity = null, rangeLabel = '', onFreeForms = () => {}, complete, parse, maximBank = [], parallel = false, signal = null, progress = () => {}, onDomain = () => {}, onStage = () => {} }) {
   const completions = []
   const ensureActive = () => {
     if (signal?.aborted) throw makeAbortError()
@@ -692,10 +712,11 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
   if (input.length && (typeof summary?.summary !== 'string' || typeof summary?.question !== 'string')) {
     throw Object.assign(new Error('bad-output'), { stage: 'summary', diagCode: 'missing-summary' })
   }
-  const totalSteps = 5 + (includeAiLetter ? 1 : 0) + (includeFreeReview ? 1 : 0)
+  const totalSteps = 5 + (includeMemorySpace ? 1 : 0) + (includeAiLetter ? 1 : 0) + (includeFreeReview ? 1 : 0)
   let postDone = 5
   progress(postDone, totalSteps)
   onStage('summary', 'done')
+  let memory = null
   let freeReview = null
   let freeReviewSource = null
   let aiLetter = null
@@ -832,7 +853,39 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
     onStage('letter', 'done')
   }
 
+  const runMemoryTask = async () => {
+    ensureActive()
+    onStage('memory', 'running')
+    try {
+      const memoryInput = buildMemoryInputFromReview({
+        meta: { intention: intention || '' },
+        mirrors: groups.H.cards,
+        ai_side: { mirrors: groups.A.cards },
+        society: groups.S.cards,
+        self: groups.I.cards,
+      })
+      if (memoryInput.text) {
+        const { memory: curated, reply } = await generateMemorySpaceForReview({
+          memoryInput,
+          lang,
+          rangeLabel,
+          complete,
+          parse,
+          signal,
+        })
+        if (reply) completions.push(reply)
+        if (curated) memory = curated
+      }
+    } catch (err) {
+      if (signal?.aborted || err?.name === 'AbortError') throw err
+      memory = null
+    }
+    progress(++postDone, totalSteps)
+    onStage('memory', 'done')
+  }
+
   const postTasks = []
+  if (includeMemorySpace) postTasks.push(runMemoryTask())
   if (includeAiLetter) postTasks.push(runLetterTask())
   if (includeFreeReview) postTasks.push(runFreeTask())
   if (postTasks.length) await Promise.all(postTasks)
@@ -870,6 +923,7 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
       mirrors: groups.H.cards, ai_side: { mirrors: groups.A.cards, note_to_ai: groups.A.note },
       society: groups.S.cards, self: groups.I.cards,
       ...(groups.I.portraitTraits?.length ? { portraitTraits: groups.I.portraitTraits } : {}),
+      ...(memory ? { memory } : {}),
       ...(aiLetter ? { aiLetter } : {}),
       ...((groups.H.motiveGuesses.length || groups.A.motiveGuesses.length || groups.S.motiveGuesses.length) ? {
         motiveGuesses: Object.fromEntries(['H', 'A', 'S'].flatMap(domain => groups[domain].motiveGuesses.length ? [[domain, groups[domain].motiveGuesses]] : [])),

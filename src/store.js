@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   highlightsAndMaxims: true,
   enableFreeReview: true,
   enableAiLetter: true,
+  enableMemorySpace: true,
   freeReviewMode: 'balanced',
   lastFreeForms: [],
   defaultDays: 30, // 0 = 全部
@@ -51,6 +52,7 @@ export async function saveSettings(patch) {
     if (typeof patch.highlightsAndMaxims === 'boolean') next.highlightsAndMaxims = patch.highlightsAndMaxims
     if (typeof patch.enableFreeReview === 'boolean') next.enableFreeReview = patch.enableFreeReview
     if (typeof patch.enableAiLetter === 'boolean') next.enableAiLetter = patch.enableAiLetter
+    if (typeof patch.enableMemorySpace === 'boolean') next.enableMemorySpace = patch.enableMemorySpace
     if (patch.freeReviewMode === 'balanced' || patch.freeReviewMode === 'flagship') next.freeReviewMode = patch.freeReviewMode
     if (Array.isArray(patch.lastFreeForms)) {
       next.lastFreeForms = [...new Set(patch.lastFreeForms.filter(id => typeof id === 'string' && /^[a-z0-9_-]{1,32}$/i.test(id)))].slice(0, 4)
@@ -138,6 +140,28 @@ export async function updateReviewAiLetter(id, aiLetter) {
   try { review = JSON.parse(await readFile(path, 'utf8')) } catch { return false }
   if (!review || typeof review !== 'object' || Array.isArray(review)) return false
   review.aiLetter = aiLetter
+  await writeFile(path, JSON.stringify(review, null, 2))
+  return true
+}
+
+export async function updateReviewMemory(id, memory) {
+  if (!SAFE_ID.test(String(id)) || !memory || typeof memory !== 'object' || Array.isArray(memory)) return false
+  const path = join(REVIEWS, `${id}.json`)
+  let review
+  try { review = JSON.parse(await readFile(path, 'utf8')) } catch { return false }
+  if (!review || typeof review !== 'object' || Array.isArray(review)) return false
+  review.memory = memory
+  await writeFile(path, JSON.stringify(review, null, 2))
+  return true
+}
+
+export async function updateReviewMemoryEdits(id, memoryEdits) {
+  if (!SAFE_ID.test(String(id)) || !memoryEdits || typeof memoryEdits !== 'object' || Array.isArray(memoryEdits)) return false
+  const path = join(REVIEWS, `${id}.json`)
+  let review
+  try { review = JSON.parse(await readFile(path, 'utf8')) } catch { return false }
+  if (!review || typeof review !== 'object' || Array.isArray(review)) return false
+  review.memoryEdits = memoryEdits
   await writeFile(path, JSON.stringify(review, null, 2))
   return true
 }

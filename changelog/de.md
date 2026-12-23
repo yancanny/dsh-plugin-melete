@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Entwicklungsstand auf **0.9.5 · Mneme Pro** angehoben.
+- Schritt 01 (Erinnerung) als Schubladen-Archiv ergänzt: Hauptlinien, Nebenlinien, Zettel und offene Enden mit Anpinnen, Verbergen und kurzer Fußnote.
+- Warte-Statuspillen symmetrisch als `4 + 4`-Raster ausgerichtet und Dichte im unteren Selbstbild-Dossier gesenkt.
+- Feste Seitenleiste beim Brief der KI mit Gliederung, Fortschritt, Randnotiz-Sprüngen und ruhiger „Hinter dem Glas“-Ecke mit pausierbarem KI-Cursor.
+- Exporte auf fünf Schritte umgestellt: maximal **9 Bilder** zum Teilen und statisches HTML mit eingebetteter PNG-Skulpturvorschau.
+
 - Der Rückblick hat fünf Schritte. Die Zusammenarbeit zeigt Glaskarten in der Reihenfolge Arbeitsweise, Verhalten der KI, Soziales. Eine Karte öffnet ein Diagnose-Fenster zum Weiterblättern.
 - Im freien Rückblick heißt die Seite der KI jetzt „KI-Skizze“, die Modellzeile darunter „KI-Signatur“.
 - Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.

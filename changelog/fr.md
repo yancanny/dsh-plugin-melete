@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Base de développement passée en **0.9.5 · Mneme Pro**.
+- Ajout de l’étape 01 (Mémoire) en archives à tiroirs : fils principaux, branches, notes libres et fils ouverts avec épinglage, masquage et annotation.
+- Pastilles d’attente alignées en grille symétrique `4 + 4` et allègement visuel du dossier de l’Autoportrait.
+- Colonne latérale fixe près de la Lettre de l’IA avec plan, progression, accès aux notes et coin discret « Outre-écran » (curseur IA pausable).
+- Exports refondus sur 5 étapes : **9 images maximum** et HTML statique complet avec aperçu PNG de la sculpture.
+
 - L’historique de revue a cinq étapes. La collaboration affiche des cartes de verre dans l’ordre : votre usage, le comportement de l’IA, puis le lien social. Ouvrir une carte affiche une fenêtre de diagnostic que l’on peut feuilleter.
 - Dans la revue libre, la page écrite par l’IA s’appelle « Notice IA » et le contrôle du modèle « Signature IA ».
 - Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.

@@ -29,6 +29,9 @@ const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, bui
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
   if (Array.isArray(parent)) return parent.flatMap(nodes)
+  if (typeof parent.type === 'function' && ['AiLetterSurface', 'MemorySpaceView', 'AiPresenceCorner'].includes(parent.type.name)) {
+    return nodes(parent.type(parent.props || {}))
+  }
   const slots = [parent.props?.leftWing, parent.props?.rightWing, parent.props?.centerFooter]
   return [parent, ...slots.flatMap(nodes), ...(parent.children || []).flatMap(nodes)]
 }

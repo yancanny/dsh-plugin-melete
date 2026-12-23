@@ -4,6 +4,12 @@
 
 ### 中文
 
+- 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
+- 上线第一步「记忆空间」：每期独立年鉴快照，采用抽屉档案室结构（主线脉络节点、支线档案盒、旁支小笺含真实状态与偶发插曲、未完线头），支持钉住、隐藏与手写一句注脚（仅存本地），旧复盘自动整理出骨架并可一键策展。
+- 等待页阶段胶囊改为对称两排网格（`4 + 4`，窄屏 `2 × 4`），不再出现单个胶囊孤立换行。
+- 「AI 的信」右侧改为吸顶桌边栏，补齐信笺目录与阅读进度、旁注编号快跳，以及安静的「隔屏同桌」轻存在小窗（专属 AI 小光标在阅读时轻描极简墨迹或陪你下迷你井字棋，点击引文会抬头指向旁注，支持随时静置）。
+- 舒缓第四步「自画像」下方客观档案的视觉压力：放宽留白、行高与边框对比，保留上方展签与内容口径不变。
+- 重构分享长图与离线 HTML：分享长图统一为 **最多 9 张**（适配朋友圈九宫格），默认纳入记忆空间、AI 的信与自画像中心锚点页（含雕塑静态图与精选展签）；离线 HTML 同步升级为纯静态零脚本五步结构并安全内嵌雕塑 PNG 预览图。
 - 复盘记录改为五步。协作复盘用浅雾玻璃卡片，按「你的用法 → AI 的表现 → 社会互动」回看；点开卡片会进入可翻页的诊断窗。
 - 自由复盘里 AI 写的那一页改称「AI 小传」，底部的模型核实小标题改为「AI 落款」。
 - 协作复盘的五步胶囊不再带系统按钮的白边。浅色和深色下，卡片与封面都改用不透明的浅边，避免发白的描边。
@@ -20,6 +26,12 @@
 
 ### English
 
+- Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
+- Added Step 01 (Memory Space): a per-issue almanac drawer archive with main threads and turning points, collapsible side drawers, margin scraps (allowing real states and spontaneous moments), and open ends. Supports local pin, hide, and one-line footnotes, plus automatic fallback skeletons and on-demand curation for older reviews.
+- Aligned the waiting-screen stage pills into a symmetric `4 + 4` grid (`2 × 4` on narrow screens) with no orphaned pills.
+- Upgraded the sticky right rail beside Letter from AI into a calm Desk Rail with outline and reading progress, numbered margin-note jump pills, and a quiet “Across the glass” ambient corner featuring a gentle simulated AI cursor (minimal ink doodles or optional silent tic-tac-toe, glides to point when you click a highlight, pauseable anytime).
+- Eased visual density on Step 04’s lower analytical dossier with gentler borders, softer signal chips, and extra breathing room while keeping the museum placards untouched.
+- Rebuilt both exports for the five-step arc: share decks are capped at **9 images total** for a 3×3 social grid (including Memory Space, AI Letter, and the centered Self-portrait anchor by default), and zero-script offline HTML now renders all five steps with an embedded inline PNG sculpture preview.
 - Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
 - In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet opaque edge in both light and dark.

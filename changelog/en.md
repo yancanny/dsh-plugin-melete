@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Develop baseline updated to **0.9.5 · Mneme Pro**.
+- Added Step 01 (Memory Space) drawer archive: per-issue snapshot with main threads, side drawers, margin scraps (including real states and moments), and open ends, plus local pin, hide, one-line footnotes, and on-demand curation.
+- Fixed orphaned waiting-screen stage pills with a symmetric `4 + 4` grid (`2 × 4` on narrow screens) and eased visual density on the lower Self-portrait dossier.
+- Upgraded the sticky rail beside Letter from AI into a Desk Rail with outline/progress, numbered margin-note jump pills, and a quiet pauseable “Across the glass” ambient AI cursor corner.
+- Rebuilt exports for five steps: share decks cap at **9 images total** (including Memory Space, AI Letter, and the centered Self-portrait anchor by default), and zero-script offline HTML renders all five steps with an inline PNG sculpture preview.
+
 - Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
 - In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
 - The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet solid edge in both light and dark.

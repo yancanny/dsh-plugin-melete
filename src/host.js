@@ -10,18 +10,19 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDigestAsync, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
-import { formatFailureDetail, generateAiLetterForReview, runReviewStages } from './review-stages.js'
+import { formatFailureDetail, generateAiLetterForReview, generateMemorySpaceForReview, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
 import { buildAiLetterInput } from './ai-letter.js'
+import { buildMemoryInputFromReview, sanitizeMemoryEdits } from './memory-space.js'
 import { buildCoverMeta, deriveParticipantsFromAttribution, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
-import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewAiLetter, updateReviewStatue, writeDiagnostics } from './store.js'
+import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewAiLetter, updateReviewMemory, updateReviewMemoryEdits, updateReviewStatue, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const updates = createPluginUpdates(fileURLToPath(new URL('../', import.meta.url)), 'npm')
 const VERSION = updates.version
-const RELEASE = '2026.12.21 · Prisma Max'
-const EDITION = 'Prisma Max'
+const RELEASE = '2026.12.23 · Mneme Pro'
+const EDITION = 'Mneme Pro'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
 const CHANGELOG_LANGS = ['en', 'zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
 
@@ -253,7 +254,7 @@ const dayText = ms => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-async function runReview(ctx, { range, intention, lang, modelOverride = null, freeReviewEnabled = true, aiLetterEnabled = true, freeReviewMode = 'balanced', recentForms = [] }) {
+async function runReview(ctx, { range, intention, lang, modelOverride = null, memorySpaceEnabled = true, freeReviewEnabled = true, aiLetterEnabled = true, freeReviewMode = 'balanced', recentForms = [] }) {
   const runId = ++activeRunId
   const controller = new AbortController()
   jobAbort = controller
@@ -314,9 +315,10 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, fr
     currentStage = 'writing'
     job.state = 'writing'
     job.reading = null
-    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', summary: 'queued', ...(aiLetterEnabled ? { letter: 'queued' } : {}), ...(freeReviewEnabled ? { free: 'queued' } : {}) }
+    const startRangePreview = `${range.since > 0 ? dayText(range.since) : (digest.stats.earliest || dayText(range.until))} ~ ${dayText(range.until)}`
+    job.stages = { H: 'queued', A: 'queued', S: 'queued', I: 'queued', ...(memorySpaceEnabled ? { memory: 'queued' } : {}), summary: 'queued', ...(aiLetterEnabled ? { letter: 'queued' } : {}), ...(freeReviewEnabled ? { free: 'queued' } : {}) }
     const { body, completions, freeReviewSource } = await runReviewStages({
-      lens: lens.text, digest, intention, lang, enabled, includeFreeReview: freeReviewEnabled, includeAiLetter: aiLetterEnabled, freeReviewMode, recentForms,
+      lens: lens.text, digest, intention, lang, enabled, includeMemorySpace: memorySpaceEnabled, includeFreeReview: freeReviewEnabled, includeAiLetter: aiLetterEnabled, freeReviewMode, recentForms, rangeLabel: startRangePreview,
       writerIdentity: {
         displayName: info.label || info.model,
         modelId: info.model,
@@ -522,10 +524,11 @@ async function route(ctx, req, res) {
       : null
     if (body.model && !modelOverride) return json(res, 400, { error: 'no-model' })
     const savedSettings = await readSettings()
+    const memorySpaceEnabled = typeof body.memorySpace === 'boolean' ? body.memorySpace : savedSettings.enableMemorySpace !== false
     const freeReviewEnabled = typeof body.freeReview === 'boolean' ? body.freeReview : savedSettings.enableFreeReview !== false
     const aiLetterEnabled = typeof body.aiLetter === 'boolean' ? body.aiLetter : savedSettings.enableAiLetter !== false
     const freeReviewMode = (body.freeReviewMode === 'flagship' || body.freeReviewMode === 'balanced') ? body.freeReviewMode : (savedSettings.freeReviewMode === 'flagship' ? 'flagship' : 'balanced')
-    void runReview(ctx, { range, intention, lang, modelOverride, freeReviewEnabled, aiLetterEnabled, freeReviewMode, recentForms: Array.isArray(savedSettings.lastFreeForms) ? savedSettings.lastFreeForms : [] })
+    void runReview(ctx, { range, intention, lang, modelOverride, memorySpaceEnabled, freeReviewEnabled, aiLetterEnabled, freeReviewMode, recentForms: Array.isArray(savedSettings.lastFreeForms) ? savedSettings.lastFreeForms : [] })
     return json(res, 202, { ok: true })
   }
   if (method === 'POST' && path === '/check-update') {
@@ -582,6 +585,38 @@ async function route(ctx, req, res) {
       return json(res, 502, { error: 'bad-output', detail: formatFailureDetail(err, { stage: 'letter' }) })
     }
   }
+  if (method === 'POST' && path === '/review/memory') {
+    const body = await readBody(req)
+    const review = await readReview(body?.id)
+    if (!review || review.format === 'markdown') return json(res, 404, { error: 'not-found' })
+    const cleanEdits = sanitizeMemoryEdits(body?.edits)
+    const ok = await updateReviewMemoryEdits(review.meta.id, cleanEdits)
+    return ok ? json(res, 200, { ok: true, memoryEdits: cleanEdits }) : json(res, 500, { error: 'save-failed' })
+  }
+  if (method === 'POST' && path === '/review/memory/generate') {
+    const body = await readBody(req)
+    const review = await readReview(body?.id)
+    if (!review || review.format === 'markdown' || review.meta?.generation?.stages !== 2) return json(res, 404, { error: 'not-found' })
+    const memoryInput = buildMemoryInputFromReview(review)
+    if (!memoryInput.text) return json(res, 400, { error: 'no-records' })
+    const info = modelInfo(ctx)
+    if (!info) return json(res, 400, { error: 'no-model' })
+    const lang = typeof body?.lang === 'string' ? body.lang : (review.meta?.lang || 'en')
+    try {
+      const { memory } = await generateMemorySpaceForReview({
+        memoryInput,
+        lang,
+        rangeLabel: review.meta?.range || '',
+        complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 4200 }),
+        parse: extractJson,
+      })
+      if (!memory) return json(res, 502, { error: 'bad-output' })
+      await updateReviewMemory(review.meta.id, memory)
+      return json(res, 200, { ok: true, memory })
+    } catch (err) {
+      return json(res, 502, { error: 'bad-output', detail: formatFailureDetail(err, { stage: 'memory' }) })
+    }
+  }
   if (method === 'POST' && path === '/delete-review') {
     const body = await readBody(req)
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })
@@ -626,11 +661,14 @@ async function route(ctx, req, res) {
     if (!review || review.format === 'markdown') return json(res, 404, { error: 'review-not-found' })
     const includeSelf = body?.includeSelf !== false
     const style = typeof body?.style === 'string' ? body.style : ''
+    const rawPng = typeof body?.sculpturePng === 'string' ? body.sculpturePng : ''
+    const sculpturePng = (rawPng.length <= 1600000 && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(rawPng)) ? rawPng : ''
     const html = exportReviewHtml(review, {
       hideProjects: Boolean(body?.hideProjects),
       showVerifiedSources: body?.showVerifiedSources === true,
       includeSelf,
       style,
+      sculpturePng,
     })
     const filename = `Melete-Review-${review.meta?.id || body.id}.html`
     const savedPath = await saveShareFile({ filename, data: html, isBase64: false })
