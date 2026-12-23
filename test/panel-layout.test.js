@@ -23,13 +23,17 @@ const React = {
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient } = module.factory(() => React)
 
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
   if (Array.isArray(parent)) return parent.flatMap(nodes)
-  return [parent, ...(parent.children || []).flatMap(nodes)]
+  if (typeof parent.type === 'function' && ['AiLetterSurface', 'MemorySpaceView', 'AiPresenceCorner'].includes(parent.type.name)) {
+    return nodes(parent.type(parent.props || {}))
+  }
+  const slots = [parent.props?.leftWing, parent.props?.rightWing, parent.props?.centerFooter]
+  return [parent, ...slots.flatMap(nodes), ...(parent.children || []).flatMap(nodes)]
 }
 
 function render(count, modern = true) {
@@ -44,11 +48,15 @@ function render(count, modern = true) {
   }))
 }
 
-test('layout caps default view at 4 cards with collapsible archive and gives the final visible card both columns when odd', () => {
-  const withTail = render(4).filter(node => node.type === Mirror)
-  assert.deepEqual(withTail.map(node => node.props.position), ['lead', 'regular', 'regular', 'tail'])
-  assert.deepEqual(render(5).filter(node => node.type === Mirror).map(node => node.props.position), ['lead', 'regular', 'regular', 'tail'])
-  assert.equal(render(1).filter(node => node.type === Mirror)[0].props.position, 'lead')
+test('collaboration view keeps equal-width cards and caps the full walk at 12', () => {
+  const cards = tree => tree.filter(node => node.props?.className?.startsWith('mel-cv-card'))
+  assert.equal(cards(render(4)).length, 4)
+  assert.equal(cards(render(5)).length, 5)
+  assert.equal(cards(render(1)).length, 1)
+  assert.ok(!cards(render(4)).some(node => String(node.props.className).includes('wide')))
+  const many = render(14)
+  assert.equal(cards(many).length, 12)
+  assert.match(JSON.stringify(many), /2/)
 })
 
 test('legacy report shows safe Prisma Max notice without crashing and keeps delete action', () => {
@@ -73,8 +81,9 @@ test('cards without right-rail content stay in one grid cell', () => {
   const cards = nodes(ReviewCards({
     review: { meta: { id: 'bare', generation: { stages: 2 } }, mirrors },
     t: key => key, style: 'greek', lang: 'en',
-  })).filter(node => node.type === Mirror)
-  assert.deepEqual(cards.map(node => node.props.position), ['regular', 'regular', 'regular', 'regular'])
+  })).filter(node => node.props?.className?.startsWith('mel-cv-card'))
+  assert.equal(cards.length, 4)
+  assert.ok(cards.every(node => node.props.className === 'mel-cv-card'))
 })
 
 
@@ -114,36 +123,56 @@ test('share moment tags use plain speech, privacy expand button stays nowrap, an
   assert.match(source, /function stripMomentPrefix\(text\)/)
 })
 
-test('switching away from Self-observation seals it again and each chapter gets its own question', () => {
+test('self-portrait opens directly without wax seal, caps museum placards at 8, and opens analytical dossier modal', () => {
+  const selfCards = Array.from({ length: 10 }, (_, i) => ({
+    dimension: `I${(i % 6) + 1}.1`,
+    eventTitle: `Event ${i}`,
+    title: `Analytical card ${i}`,
+    body: `Event ${i}\n\nCalm behavioral analysis ${i}.`,
+    judgment: `Observed basis ${i}.`,
+    counterHypothesis: `Alternative explanation ${i}.`,
+    mechanism: `Cognitive mechanism ${i}.`,
+    evidence: [{ quote: `Self quote ${i}`, where: `2026-12-0${(i % 9) + 1} · 会话 abcd1234 #${i + 1}` }],
+  }))
   const props = {
     review: {
-      meta: { id: 'four-question-fixture', generation: { stages: 2 } },
+      meta: { id: 'portrait-direct-fixture', generation: { stages: 2 } },
       mirrors: [{ dimension: 'H1.1', title: 'Synthetic usage card' }],
-      self: [{ dimension: 'I1.1', title: 'Synthetic private card' }],
+      self: selfCards,
       question: 'Legacy overview question',
       chapterQuestions: { H: 'Synthetic usage question', I: 'Synthetic private question' },
     },
-    t: key => key, style: 'greek', lang: 'en',
+    t: key => key, style: 'greek', lang: 'zh',
   }
   const get = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
-  const tab = (tree, key) => tree.find(node => node.props?.id === 'mel-tab-' + key)
-  const envelope = tree => tree.find(node => node.props?.className === 'mel-card mel-envelope')
+  const tab = (tree, key) => tree.find(node => node.props?.id === 'mel-step-' + key)
   hookState = []
   try {
     const home = get()
     assert.match(JSON.stringify(home), /Synthetic usage question/)
-    tab(home, 'I').props.onClick()
-    const firstVisit = get()
-    assert.doesNotMatch(JSON.stringify(firstVisit), /Synthetic private question/)
-    envelope(firstVisit).props.onClick()
-    const open = get()
-    assert.match(JSON.stringify(open), /Synthetic private question/)
-    assert.doesNotMatch(JSON.stringify(open), /Synthetic usage question/)
-    tab(open, 'H').props.onClick()
-    tab(get(), 'I').props.onClick()
-    assert.ok(envelope(get()))
-    assert.doesNotMatch(JSON.stringify(get()), /Synthetic private question/)
-  } finally { hookState = null }
+    tab(home, 'portrait').props.onClick()
+    const portrait = get()
+    assert.equal(portrait.some(n => String(n.props?.className || '').includes('mel-envelope')), false)
+    assert.doesNotMatch(JSON.stringify(portrait), /重新封上|点击启封/)
+    const placards = portrait.filter(n => String(n.props?.className || '').startsWith('mel-placard'))
+    assert.equal(placards.length, 8)
+    const dossierCards = portrait.filter(n => n.props?.className === 'mel-pf-card')
+    assert.equal(dossierCards.length, 10)
+    assert.match(JSON.stringify(portrait), /Synthetic private question/)
+    assert.doesNotMatch(JSON.stringify(portrait), /Synthetic usage question/)
+    // Click a museum placard to reveal its quote & flip side
+    placards[0].props.onClick()
+    const afterPlacard = get()
+    assert.match(JSON.stringify(afterPlacard), /原话依据/)
+    // Click a bottom analytical card to open centered diagnostic modal
+    afterPlacard.find(n => n.props?.className === 'mel-pf-card').props.onClick()
+    const modalTree = get()
+    assert.ok(modalTree.some(n => n.props?.className === 'mel-cv-dialog'))
+    assert.match(JSON.stringify(modalTree), /Alternative explanation 0/)
+    assert.match(JSON.stringify(modalTree), /医生诊断为准/)
+    // Paper mode removed from sketch stand UI
+    assert.doesNotMatch(source, /paper:\s*'宣纸'|mat-paper/)
+  } finally { hookState = null; hookIndex = 0 }
 })
 
 test('multi-page share data excludes self by default, opts in via includeSelf, matches methods, and builds safe multilingual filenames', async () => {
@@ -228,20 +257,19 @@ test('cards expand in place, keep stable IDs, and drop the mark/filter clutter',
     title, dimension: 'H1', body: 'text', judgment: '依据', counterHypothesis: '解释',
   })) }
   const show = () => { hookIndex = 0; return nodes(ReviewCards({ review, lang: 'zh', style: 'greek', t: k => k })) }
-  const cards = () => show().filter(node => node.type === Mirror)
+  const cards = () => show().filter(node => node.props?.className?.startsWith('mel-cv-card'))
   try {
     const first = cards()
-    assert.deepEqual(first.map(c => c.props.position), ['lead', 'regular', 'regular'])
-    const second = first[1]
-    second.props.onToggle(second.props.m)
-    const opened = cards()
-    assert.equal(opened[1].props.expanded, true)
-    assert.equal(opened[1].props.cardId, second.props.cardId)
-    assert.ok(nodes(Mirror(opened[1].props)).some(n => n.type === ObservationDetails))
-    assert.equal(opened.filter(c => c.props.expanded).length, 1)
-    assert.doesNotMatch(JSON.stringify(show()), /待核对|处对话出处|专业详情与出处/)
-    opened[1].props.onToggle(opened[1].props.m)
-    assert.equal(cards().filter(c => c.props.expanded).length, 0)
+    assert.equal(first.length, 3)
+    first[1].props.onClick({})
+    const opened = show()
+    assert.ok(opened.some(node => node.props?.className === 'mel-cv-dialog'))
+    assert.match(JSON.stringify(opened), /two/)
+    assert.doesNotMatch(JSON.stringify(opened), /解释|另一种可能|待核对|专业详情与出处/)
+    opened.find(node => node.props?.className === 'mel-cv-dialog').props.onClick({ stopPropagation() {} })
+    const dialog = show().find(node => node.props?.className === 'mel-cv-mask')
+    dialog.props.onClick()
+    assert.equal(show().some(node => node.props?.className === 'mel-cv-dialog'), false)
     assert.doesNotMatch(JSON.stringify(review), /marked|待核对/)
   } finally { hookState = null; hookIndex = 0 }
 })
@@ -331,14 +359,61 @@ test('expanded details no longer navigate to another card with buttons or arrow 
  }
 })
 
-test('envelope shows click-to-open hint when content exists, Scheme B right-rail labels vary by domain and polarity, and reviewer model stays in expanded details', () => {
-  const envTree = nodes(ReviewCards({
-    review: { meta: { id: 'env', generation: { stages: 2 } }, self: [{ dimension: 'I1.1', title: 'Quiet note' }] },
-    t: k => k, style: 'greek', lang: 'zh',
-  }))
-  const env = envTree.find(n => n.props?.className === 'mel-card mel-envelope')
-  assert.equal(env.props['aria-describedby'], 'mel-envelope-hint')
-  assert.ok(envTree.some(n => n.props?.id === 'mel-envelope-hint' && JSON.stringify(n.children).includes('点击启封')))
+test('AI letter tab supports invite state and rich semi-open stationery with marginalia, while Scheme B labels stay intact', () => {
+  const inviteProps = {
+    review: { meta: { id: 'lt-invite', generation: { stages: 2 } }, mirrors: [{ dimension: 'H1.1', title: 'Public card' }] },
+    t: key => key, style: 'greek', lang: 'zh',
+  }
+  hookState = []
+  try {
+    hookIndex = 0
+    const home = nodes(ReviewCards(inviteProps))
+    home.find(n => n.props?.id === 'mel-step-letter').props.onClick()
+    hookIndex = 0
+    const invite = nodes(ReviewCards(inviteProps))
+    assert.ok(invite.some(n => n.props?.className === 'mel-lt-invite'))
+    assert.match(JSON.stringify(invite), /写这期 AI 的信/)
+  } finally { hookState = null; hookIndex = 0 }
+
+  const letterProps = {
+    review: {
+      meta: { id: 'lt-rich', generation: { stages: 2 } },
+      mirrors: [{ dimension: 'H1.1', title: 'Public card' }],
+      aiLetter: {
+        title: '收工后的几句真话',
+        toneTag: '坦白局',
+        dateLine: '2026 年冬',
+        salutation: '见字如面，',
+        blocks: [
+          { kind: 'p', text: '你每次说先别动的时候，其实是在替后面省返工。' },
+          { kind: 'aside', text: '顺便说一句，我差点又自作主张了。' },
+        ],
+        highlights: [{ phrase: '先别动', quote: '先别动旧目录，只改这一处。', where: '2026-12-20 · 会话 abcd1234 #2', alt: '也可能是想先看最小改动' }],
+        signoff: '你的读档搭档',
+        ps: '下次还这么配合挺好。',
+        closingQuestion: '哪些事你其实更想早点放手？',
+        colophon: { displayName: 'Test Writer', modelId: 'test-writer-1', writerRole: 'reviewer-only', generatedAt: '2026-12-23' },
+      },
+    },
+    t: key => key, style: 'greek', lang: 'zh',
+  }
+  hookState = []
+  try {
+    hookIndex = 0
+    const home = nodes(ReviewCards(letterProps))
+    home.find(n => n.props?.id === 'mel-step-letter').props.onClick()
+    hookIndex = 0
+    const view = nodes(ReviewCards(letterProps))
+    assert.ok(view.some(n => n.props?.className === 'mel-lt-sheet'))
+    const hlBtn = view.find(n => String(n.props?.className || '').startsWith('mel-lt-hl'))
+    assert.ok(hlBtn)
+    hlBtn.props.onClick()
+    hookIndex = 0
+    const opened = nodes(ReviewCards(letterProps))
+    assert.match(JSON.stringify(opened), /先别动旧目录，只改这一处/)
+    assert.match(JSON.stringify(opened), /也可能是想先看最小改动/)
+    assert.match(JSON.stringify(opened), /读档搭档（仅参与复盘）/)
+  } finally { hookState = null; hookIndex = 0 }
 
   const expectPair = (dim, polarity, jLabel, cLabel) => {
     const m = { dimension: dim, polarity, title: 'T', body: 'B', judgment: 'J', counterHypothesis: 'C', evidence: [{ quote: 'Q', where: 'a #1' }] }
@@ -361,34 +436,24 @@ test('envelope shows click-to-open hint when content exists, Scheme B right-rail
   assert.match(JSON.stringify(expandedA), /本次由 test-model 回看历史记录/)
 })
 
-test('archive toggle reveals cards past the 4-card cap and direction chips filter across archived cards', () => {
+test('all-findings view caps at 12 cards and can reveal the rest without a full-width bar', () => {
   hookState = []
-  const mirrors = Array.from({ length: 6 }, (_, i) => ({
-    dimension: i === 5 ? 'H5.1' : 'H1.1', title: 'Card ' + i, body: 'Body ' + i,
+  const mirrors = Array.from({ length: 14 }, (_, i) => ({
+    dimension: 'H1.1', title: 'Card ' + i, body: 'Body ' + i, shareLine: 'Line ' + i,
     judgment: 'J', counterHypothesis: 'C',
   }))
   const props = { review: { meta: { id: 'cap-test', generation: { stages: 2 } }, mirrors }, t: k => k, style: 'greek', lang: 'zh' }
   const renderNow = () => { hookIndex = 0; return nodes(ReviewCards(props)) }
+  const count = tree => tree.filter(n => n.props?.className?.startsWith('mel-cv-card')).length
   try {
     let tree = renderNow()
-    assert.equal(tree.filter(n => n.type === Mirror).length, 4)
-    const archBtn = tree.find(n => n.props?.className === 'mel-archive-toggle')
-    assert.ok(archBtn)
-    assert.match(JSON.stringify(archBtn.children), /其余 2 条/)
-    archBtn.props.onClick()
+    assert.equal(count(tree), 12)
+    const more = tree.find(n => n.props?.className === 'mel-cv-more')
+    assert.match(JSON.stringify(more.children), /2/)
+    more.props.onClick()
     tree = renderNow()
-    assert.equal(tree.filter(n => n.type === Mirror).length, 6)
-
-    // Collapse back, then click H5 direction chip to pull archived card #5 into view
-    tree.find(n => n.props?.className === 'mel-archive-toggle').props.onClick()
-    tree = renderNow()
-    const h5Chip = tree.find(n => n.props?.code === 'H5')
-    assert.ok(h5Chip)
-    h5Chip.props.onJump()
-    tree = renderNow()
-    const filtered = tree.filter(n => n.type === Mirror)
-    assert.equal(filtered.length, 1)
-    assert.equal(filtered[0].props.m.title, 'Card 5')
+    assert.equal(count(tree), 14)
+    assert.doesNotMatch(JSON.stringify(tree), /mel-cv-wide|通栏/)
   } finally { hookState = null; hookIndex = 0 }
 })
 
@@ -398,4 +463,104 @@ test('kaleidoscope CSS uses border-box without height:100% overflow and Grid-sta
   assert.doesNotMatch(source, /\.mel-kp-grid > \.mel-kp-card \{[^}]*height:\s*100%/)
   assert.match(source, /\.mel-kp-flip-in \{[^}]*display:\s*grid/)
   assert.match(source, /\.mel-kp-face \{[^}]*grid-area:\s*1 \/ 1/)
+})
+
+test('AiLetterSurface keeps margin notes & quiet 2x2 gifts coexisting, highlights gifts warmly, and omits extra labels', () => {
+  const goodSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="18" x2="40" y2="62" stroke="currentColor" stroke-width="2"/></svg>'
+  let aiSeed = 'seed-0'
+  for (let i = 0; i < 200; i += 1) {
+    if (pickDeskGameClient('ui-ai-' + i).source === 'ai') { aiSeed = 'ui-ai-' + i; break }
+  }
+  const letterReview = {
+    meta: { id: aiSeed, generation: { stages: 2 } },
+    aiLetter: {
+      scope: 'full',
+      title: '给你的短笺',
+      blocks: [{ kind: 'p', text: '你先锁住旧目录，然后在夜里慢慢把线收拢。' }],
+      highlights: [{ phrase: '先锁住旧目录', quote: '先锁住旧目录', where: '2026-12-20 #1', alt: '防误伤' }],
+      gifts: [
+        { name: '铜锁', why: '留给稳住边界的习惯。', quotePhrase: '慢慢把线收拢', svg: goodSvg },
+        { name: '坏图', why: '应该被客户端再次拦截', quotePhrase: '先锁住', svg: '<svg viewBox="0 0 80 80"><script>1</script><circle cx="20" cy="20" r="5"/><line x1="1" y1="1" x2="4" y2="4"/></svg>' },
+      ],
+      deskGame: { title: '小拨片', hint: '点一下', html: '<button id="b">拨</button>' },
+    },
+  }
+  hookState = []
+  try {
+    const renderLetter = () => {
+      hookIndex = 0
+      return nodes(AiLetterSurface({
+        review: letterReview,
+        groups: { H: [1], A: [], S: [], I: [] },
+        lang: 'zh',
+        onCopy: () => {},
+        copiedKey: '',
+        letterState: { busy: false, error: false },
+        letterScope: 'full',
+        onLetterScope: () => {},
+        onWriteLetter: () => {},
+        activeHl: -1,
+        onPickHl: () => {},
+      }))
+    }
+    let tree = renderLetter()
+    const json = JSON.stringify(tree)
+    assert.doesNotMatch(json, /MARGIN · GIFTS FROM AI|件小礼|涂鸦|换一个/)
+    assert.ok(tree.some(n => String(n.props?.className || '').includes('mel-lt-hl')))
+    const rail = tree.find(n => n.props?.className === 'mel-lt-rail')
+    const giftBtns = nodes(rail).filter(n => n.type === 'button' && String(n.props?.className || '').includes('mel-lt-gift'))
+    assert.equal(giftBtns.length, 1, 'unsafe SVG gift must be dropped silently in rail')
+
+    // Click gift -> reveals "AI 给你的礼物 · 铜锁" AND lights up matching phrase warmly
+    giftBtns[0].props.onClick()
+    tree = renderLetter()
+    assert.match(JSON.stringify(tree), /AI 给你的礼物 · 铜锁/)
+    assert.ok(tree.some(n => n.type === 'mark' && String(n.props?.className || '').includes('mel-lt-gift-hl is-on')))
+
+    // Sandboxed iframe for 25% AI micro-game (strictly no allow-same-origin)
+    const iframe = tree.find(n => n.type === 'iframe')
+    assert.ok(iframe)
+    assert.equal(iframe.props.sandbox, 'allow-scripts')
+    assert.doesNotMatch(iframe.props.sandbox, /allow-same-origin/)
+    assert.match(iframe.props.srcDoc, /default-src 'none'/)
+  } finally {
+    hookState = null
+    hookIndex = 0
+  }
+
+  // Built-in ttt fallback: cursor rests outside top-right corner, only Reset button shown
+  let tttSeed = 'ttt-0'
+  for (let i = 0; i < 200; i += 1) {
+    const a = pickDeskGameClient('ui-ttt-' + i)
+    if (a.source === 'builtin' && a.builtin === 'ttt') { tttSeed = 'ui-ttt-' + i; break }
+  }
+  const tttTree = nodes(AiPresenceCorner({ lang: 'zh', activeHl: -1, modelLabel: 'DSH', seed: tttSeed, customGame: null }))
+  const cursor = tttTree.find(n => n.props?.className === 'mel-desk-cursor')
+  assert.equal(cursor.props.style.transform, 'translate(196px, 2px)')
+  const tools = tttTree.filter(n => n.props?.className === 'mel-desk-pet-tools')[0]
+  assert.equal(tools.children.length, 1)
+  assert.match(JSON.stringify(tools), /重置/)
+})
+
+test('ReviewCards fills odd 2-column slots with zero-extra-token special cards (rule / contrast / pending)', () => {
+  const review = {
+    meta: { id: 'fill-test', generation: { stages: 2 } },
+    mirrors: [
+      { dimension: 'H1.1', title: '前置禁区', body: '先锁目录再放手。', evidence: [{ quote: '先别动旧目录', where: 'a #1' }, { quote: '不要删', where: 'a #2' }] },
+      { dimension: 'H2.1', title: '先要草图', body: '没想好先看草图。', evidence: [{ quote: '先画草图', where: 'b #1' }] },
+      { dimension: 'H3.1', title: '查硬数字', body: '要实测。', evidence: [{ quote: '实测一下', where: 'c #1' }] },
+    ],
+    ai_side: {
+      mirrors: [
+        { dimension: 'A1.1', polarity: 'critical', title: '越界', eventTitle: '目录空仍硬写', judgment: '材料空仍交稿', counterHypothesis: '也算样本稿', body: '越界了。', evidence: [{ quote: 'q', where: 'a #1' }] },
+      ],
+    },
+    society: [
+      { dimension: 'S1.1', title: '给上游提 Issue', eventTitle: '草稿 Issue', body: '准备提交 Issue 草稿。', evidence: [{ quote: 'Issue', where: 's #1' }] },
+    ],
+  }
+  const tree = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-rule'), 'H odd slot fills with rule card')
+  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-contrast'), 'A odd slot fills with contrast card')
+  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-pending'), 'S odd slot fills with pending card')
 })

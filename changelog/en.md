@@ -1,5 +1,32 @@
 # Changelog
 
+## [Unreleased]
+
+- Updated the edition label to Mneme Pro in all nine READMEs.
+- Added 4 zero-extra-token special cards with automatic odd-slot balancing in Step 02 (only when a section has an odd card count and real backing data): Unspoken rule / Replay (`H`), One-line contrast (`A`), and Open thread (`S`).
+- Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
+- Adaptive concurrency & single-domain resilience (zero extra tokens): `1` for local/sequential hosts, up to `5` for parallel cloud calls stepping down `5→2→1` on `429`; moved Memory Space into Wave 1; skips a single failed domain (e.g. `S`) while keeping completed cards. Step 02 leads with core judgments, Step 04 upper placards feel more like fortune slips while the lower dossier gives judgment/mechanism/suggestion/boundary, Step 05 deduplicates angles, and error/privacy-note layouts are tidied up.
+- Memory Space now reads the real chronological event stream directly instead of re-summarizing analyzed cards: picks a few genuinely memorable events first, avoids repeating `summary` in `beats` or quota-filling phrasing, makes `lead` optional, and drops `H1.2 →` dimension badges from thread cards.
+- Letter from AI now runs in two stages: Stage 1 writes a human-paced letter grounded in rhythm cues and curated anchors (optional closing/P.S., no audit wall, no mention of gifts/games); Stage 2 draws 3–4 sanitized minimalist SVG gifts with zero preset fallback icons.
+- Right rail now keeps cool-dashed Margin Notes alongside a quiet 2×2 AI Gifts shelf (hover/click reveals the note and highlights the sentence with a warm glow). Across the glass locks one game per review (75% Tic-tac-toe or Paper Plane; 25% AI-crafted sandboxed `<iframe>` micro-game, Reset only) with the Tic-tac-toe cursor parked outside the top-right corner.
+- Develop baseline updated to **0.9.5 · Mneme Pro**.
+- Added Step 01 (Memory Space) drawer archive: per-issue snapshot with main threads, side drawers, margin scraps (including real states and moments), and open ends, plus local pin, hide, one-line footnotes, and on-demand curation.
+- Fixed orphaned waiting-screen stage pills with a symmetric `4 + 4` grid (`2 × 4` on narrow screens) and eased visual density on the lower Self-portrait dossier.
+- Upgraded the sticky rail beside Letter from AI into a Desk Rail with outline/progress, numbered margin-note jump pills, and a quiet pauseable “Across the glass” ambient AI cursor corner.
+- Rebuilt exports for five steps: share decks cap at **9 images total** (including Memory Space, AI Letter, and the centered Self-portrait anchor by default), and zero-script offline HTML renders all five steps with an inline PNG sculpture preview.
+- Visual declutter and micro-visualizations: Memory Space uses an SVG density ridge, a 3-segment proportion bar, geometric beat markers, click-to-reveal quotes, and a compact `⋯` menu; Collaboration adds an AI signal dot matrix, micro spectrum axes, and a quiet coverage summary; Letter from AI features a monochrome eyebrow, frameless right rail with a vertical reading ruler, and a subtle scope link; Self-portrait matches light/dark finish automatically with only a swap button, single-line placard eyebrows, and dossier clue bars; Free Review harmonizes card tones to the active theme palette; Review Records hides static background buildings while keeping scenery and light.
+- High-precision point cloud and quieter UI: removed Plaster finish, keeping transparent `40,000`-point stipple shading (charcoal ink on light, warm gold on dark) and Contour slices with identical appearance while dragging or idle; removed three extra Self-portrait helper captions; changed Step 05’s subtitle to “Kaleidoscope”; and limited taste profile, AI sketch, and memo blocks to the “All” filter.
+
+- Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
+- In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
+- The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet solid edge in both light and dark.
+- Step 04 (Self-portrait) now opens directly without a wax seal, split into two distinct layers: up to 8 playful museum-style observer placards around the sculpture (click for source quote and flip side) and an objective behavioral & psychological dossier below (opens a centered paged dialog).
+- Removed the Ink finish from the sketch stand, keeping Plaster, Night, and Contours. Night point clouds and Contour lines now use strict triangle depth-buffer occlusion culling so back-side points and lines never show through.
+- Added Step 03 (Letter from AI) as an unscripted, candid partner letter: draws on the full review by default with no preset topics, structure, mood, or conclusion (with a “Public only” toggle before drafting or rewriting), flexible prose blocks, clickable margin notes tied to verified quotes, a host-stamped AI signature, and on-demand drafting or rewriting for existing reviews.
+- Fixed a stray leading period after stripping the event line in detail dialogs and aligned light/dark surface tokens for portaled dialogs and footer cards.
+- Collaboration cards are now solid, so the background drawing no longer shows through.
+- Opening a collaboration card now covers the screen and centers the note. The dimension note closes when the pointer leaves. Thanks to Clever530 for reporting the note.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - With enough material, Free Review aims for 6–9 cards in Balanced mode and 8–12 in Flagship mode. Masonry uses measured card heights and reflows when you expand, filter, or resize.

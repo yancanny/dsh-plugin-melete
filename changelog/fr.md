@@ -1,5 +1,30 @@
 # Notes de version
 
+## [Unreleased]
+
+- Les neuf README indiquent désormais l’édition Mneme Pro.
+- Concurrence adaptative et résilience par domaine (zéro token en plus) : `1` en local, jusqu’à `5` dans le cloud (`5→2→1` sur `429`) ; Mémoire passe en vague 1 et un domaine en échec n’annule plus les autres. L’étape 02 affiche d’abord le jugement, 04 affine cartels et conseils, 05 déduplique et l’alignement erreur/cadenas est corrigé.
+- L’Espace Mémoire lit désormais le flux chronologique réel au lieu de re-résumer les cartes analysées : il choisit d’abord quelques faits marquants, évite la répétition entre `summary` et `beats`, rend `lead` facultatif et retire les badges `H1.2 →`.
+- La Lettre de l’IA passe en deux étapes : rédaction libre appuyée sur le rythme et quelques repères (question finale et P.S. facultatifs), puis 3 à 4 petits cadeaux SVG minimalistes assainis sans icônes prédéfinies.
+- La colonne droite fait coexister Notes en marge (pointillé froid) et cadeaux 2×2 (lueur chaude sur la phrase associée) ; « Outre-écran » fige un jeu par édition (75% morpion / avion en papier ; 25% micro-jeu dans un `<iframe>` isolé, bouton Réinitialiser seul).
+- Base de développement passée en **0.9.5 · Mneme Pro**.
+- Ajout de l’étape 01 (Mémoire) en archives à tiroirs : fils principaux, branches, notes libres et fils ouverts avec épinglage, masquage et annotation.
+- Pastilles d’attente alignées en grille symétrique `4 + 4` et allègement visuel du dossier de l’Autoportrait.
+- Colonne latérale fixe près de la Lettre de l’IA avec plan, progression, accès aux notes et coin discret « Outre-écran » (curseur IA pausable).
+- Exports refondus sur 5 étapes : **9 images maximum** et HTML statique complet avec aperçu PNG de la sculpture.
+- Allègement visuel et microvisualisations : Mémoire adopte une courbe de densité SVG, une barre en 3 segments, des repères géométriques, des citations au clic et un menu `⋯` ; Collaboration ajoute une matrice de signaux IA, des micro-axes et un résumé de couverture discret ; Lettre de l’IA passe à une en-tête monochrome, une marge sans cadre et une règle verticale ; Autoportrait suit automatiquement le thème clair/sombre avec un seul bouton pour changer de sculpture, des cartels sur une ligne et des barres d’indices ; Revue libre harmonise sa palette et masque les bâtiments statiques d’arrière-plan.
+- Nuage de points haute précision et UI épurée : le rendu Plâtre est retiré au profit de `40 000` points transparents (encre sombre en clair, or chaud en sombre) et des courbes de niveau, identiques en rotation et au repos ; trois légendes de l’Autoportrait sont retirées ; l’étape 05 porte le sous-titre « Kaléidoscope » et le socle, la notice IA et le mémo n’apparaissent que sous « Tout ».
+
+- L’historique de revue a cinq étapes. La collaboration affiche des cartes de verre dans l’ordre : votre usage, le comportement de l’IA, puis le lien social. Ouvrir une carte affiche une fenêtre de diagnostic que l’on peut feuilleter.
+- Dans la revue libre, la page écrite par l’IA s’appelle « Notice IA » et le contrôle du modèle « Signature IA ».
+- Les cinq étapes n’ont plus le liseré blanc du bouton système. En clair comme en sombre, les cartes et la couverture ont un bord plein et discret.
+- L’étape 04 (Autoportrait) s’ouvre désormais directement sans sceau, en deux couches distinctes : jusqu’à 8 cartels ludiques de musée autour de la sculpture et un dossier comportemental et psychologique objectif en dessous.
+- La finition encre a été retirée de l’atelier (plâtre, nuit et courbes conservés). Le nuage de points et les courbes masquent strictement les parties arrière cachées.
+- L’étape 03 (Lettre de l’IA) devient une parole libre d’un partenaire franc : elle s’appuie par défaut sur toute la revue sans thème ni structure imposés (avec option « Publique seule »), blocs libres, notes en marge vérifiées, signature réelle de l’IA et rédaction à la demande.
+- Correction d’un point isolé après retrait de la phrase d’événement et alignement des contrastes clair/sombre dans la modale et le pied de page.
+- Les cartes de collaboration sont opaques : le dessin de fond ne transparaît plus.
+- Ouvrir une carte couvre l’écran et centre la note. La note de l’étiquette se ferme quand le pointeur part. Merci à Clever530 pour ce signalement.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Si le contenu suffit, la réflexion libre vise 6 à 9 cartes en mode équilibré et 8 à 12 en avancé. Les colonnes se réorganisent selon la hauteur réelle après dépliage, filtrage ou redimensionnement.

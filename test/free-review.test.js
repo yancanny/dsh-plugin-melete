@@ -257,16 +257,18 @@ test('client UI places Free Review tab F after I, omits when absent/card-only, a
   }
   const tree = flatten(ReviewCards({ review: reviewWithFree, t: k => k, style: 'greek', lang: 'zh' }))
   const tabs = tree.filter(n => n.props?.role === 'tab').map(n => textOf(n))
+  assert.equal(tabs.length, 5)
   assert.match(tabs[tabs.length - 1], /自由复盘/)
-  assert.match(tabs[tabs.length - 2], /自我观察|domI|给自己的信/)
+  assert.match(tabs[tabs.length - 2], /自画像/)
 
-  // Card-only freeReview -> tab F must NOT appear
+  // A card-only fragment does not become a free page, but the five steps stay visible.
   const treeCardOnly = flatten(ReviewCards({
     review: { ...reviewWithFree, freeReview: { profileCard: { items: [{ label: 'x', text: 'only card' }] } } },
     t: k => k, style: 'greek', lang: 'zh',
   }))
   const tabsCardOnly = treeCardOnly.filter(n => n.props?.role === 'tab').map(n => textOf(n))
-  assert.ok(!tabsCardOnly.some(label => /自由复盘/.test(label)))
+  assert.ok(tabsCardOnly.some(label => /自由复盘/.test(label)))
+  assert.doesNotMatch(JSON.stringify(treeCardOnly), /only card/)
 
   // Share data has cover title, freePages (<=4), and footerYear
   const share = buildShareData(reviewWithFree, 'zh', {}, { includeSelf: true })

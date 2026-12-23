@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { freeReviewPlainText, normalizeFreeReview } from './free-review.mjs'
+import { aiLetterPlainText } from './ai-letter.js'
+import { filterMemoryForExport } from './memory-space.js'
 
 const LENS_FILE = join(dirname(fileURLToPath(import.meta.url)), '..', 'lens', 'lens-for-chat.md')
 
@@ -292,8 +294,22 @@ export function toMarkdown(review) {
     `> ${review.who}`,
     '',
     ...(review.prelude ? [review.prelude, ''] : []),
-    ...review.mirrors.map(mirrorMd),
   ]
+  const mem = filterMemoryForExport(review, { includeSelf: true })
+  if (mem) {
+    out.push('## 记忆空间 / Memory space', '')
+    if (mem.headline) out.push(`### ${mem.headline}`, '')
+    if (mem.lead) out.push(mem.lead, '')
+    for (const th of mem.threads) {
+      out.push(`- **${th.title}**${th.span ? `（${th.span}）` : ''}：${th.summary}${th.userNote ? ` · 注：${th.userNote}` : ''}`)
+      for (const b of th.beats || []) out.push(`  - ${b.date ? b.date + ' · ' : ''}${b.label}${b.note ? '：' + b.note : ''}`)
+    }
+    for (const dr of mem.drawers) out.push(`- [支线] **${dr.title}**${dr.span ? `（${dr.span}）` : ''}：${dr.summary}${dr.userNote ? ` · 注：${dr.userNote}` : ''}`)
+    for (const sc of mem.scraps) out.push(`- [小笺] **${sc.title}**：${sc.note}${sc.userNote ? ` · 注：${sc.userNote}` : ''}`)
+    for (const oe of mem.openEnds) out.push(`- [未完] **${oe.title}**${oe.where ? `（${oe.where}）` : ''}：${oe.note}`)
+    out.push('')
+  }
+  out.push(...review.mirrors.map(mirrorMd))
   if (review.ai_side.mirrors.length || review.ai_side.note_to_ai) {
     out.push('## AI', '', ...review.ai_side.mirrors.map(mirrorMd))
     if (review.ai_side.note_to_ai) out.push(`> ${review.ai_side.note_to_ai}`, '')
@@ -335,9 +351,21 @@ export function toMarkdown(review) {
     if (review.share.closing) out.push(`- 落款：${review.share.closing}`)
     out.push('')
   }
+  if (review.aiLetter && review.aiLetter.scope === 'public') {
+    const letterText = aiLetterPlainText(review.aiLetter)
+    if (letterText) out.push('', '## AI 的信 / Letter from AI', '', letterText, '')
+  }
   out.push('---', `✉ 自己 · ${meta.lens}`)
-  if (review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
-    out.push('', '## 自我观察 / Self-observation', '', ...(review.self || []).map(mirrorMd))
+  if ((review.aiLetter && review.aiLetter.scope !== 'public') || review.portraitTraits?.length || review.self?.length || review.advice?.I?.length || review.chapterQuestions?.I || review.self_letter) {
+    out.push('', '## 自我观察 / Self-observation', '')
+    if (review.aiLetter && review.aiLetter.scope !== 'public') {
+      const letterText = aiLetterPlainText(review.aiLetter)
+      if (letterText) out.push('### AI 的信 / Letter from AI', '', letterText, '')
+    }
+    if (Array.isArray(review.portraitTraits) && review.portraitTraits.length) {
+      out.push('### 观展侧影 / Portrait placards', '', ...review.portraitTraits.map(tr => `- **${tr.title}**（${tr.slot}）：${tr.blurb}${tr.altRead ? ' / ' + tr.altRead : ''}`), '')
+    }
+    out.push(...(review.self || []).map(mirrorMd))
     if (review.self_letter) out.push(review.self_letter, '')
     for (const item of review.advice?.I || []) out.push(item.title ? '### ' + item.title : '', item.body, '')
     if (review.chapterQuestions?.I) out.push(review.chapterQuestions.I, '')

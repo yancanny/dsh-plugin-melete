@@ -1,5 +1,73 @@
 # Changelog
 
+## [Unreleased]
+
+### 中文
+
+- 九语 README 已对齐 Mneme Pro 期号。
+- 「02 协作复盘」新增四类零额外 token 特殊卡片并启用双列空位自动补齐（仅当本域卡片为奇数且有真实数据时补入 1 张）：`H` 域「隐形规矩 / 如果重来」、`A` 域「一句判词（实证反差 vs 公道话）」、`S` 域「没拍到的下文」。
+- 修复「AI 的信」客户端 SVG 消毒误拦标准 `xmlns="http://www.w3.org/2000/svg"` 导致真实生成的 AI 小礼物全部不显示的问题；补齐 `.mel-lt-gift svg` 默认线稿描边样式；补齐九语 `emptyI` 文案并针对被跳过的 `I` 域给出明确人话说明。
+- 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**。
+- 自适应并发与单域容错（零额外 token）：新增并发闸门（本地/单通道固定 `1`，云端默认 `5`，遇 `429` 限流自动降档 `5 → 2 → 1` 并重试一次）；「01 记忆空间」前移至第 1 波并发提速；单域（如 `S`）两次解析仍失败时跳过该域并保留其余已完成卡片，不再整轮报废。
+- 各章节表达专项调整：`02 协作复盘` 卡片正面改为优先展示核心判断与结论（`eventTitle` 退回弹窗详情），`H / A / S` 三套提示词分开调（`H` 允许鲜明非「XX 者」特征判断）；`04 自画像` 上方展签更贴近签语/铭牌，下方专业分析明确要求给出核心判断、机制、具体建议与边界；`05 自由复盘` 收紧去重并统一松弛口吻。
+- 修复首页报错原因与「重试一次」按钮挤在一行、以及底部隐私说明锁图标贴着文字的排版瑕疵。
+- 改进第一步「记忆空间」喂料与写法：生成时直接读取按时间排序的真实事件流（不再只压缩四域二手卡片），改为先挑出真正值得记住的几件事再自然讲述，不硬凑配额、不让 `summary` 与 `beats` 互相复述、`lead` 可留空，并移除主线卡片上的 `H1.2 →` 等维度角标。
+- 升级「AI 的信」为更像写给人的两阶段设计：第 1 步喂料改用精简摘要、精选锚点与跨时段作息节律，不列审计清单，也不强塞 `closingQuestion`/`ps`；第 2 步信件落盘后单独生成 3–4 件由 AI 当期自绘的极简线条小礼物（无预置图标库，经严格 SVG 消毒并兼容深浅色，校验失败静默省略）。
+- 「AI 的信」右栏重构为原话旁注（冷色虚线）与 2×2 安静小礼物（悬停或点击浮现理由并暖光点亮左栏对应句子）共存分槽，移除多余眉标；「隔屏同桌」每期按确定性哈希固定一个（75% 在「井字棋 / 纸飞机」中二选一，25% 尝试由 AI 自创并隔离在严格沙箱 `<iframe>` 中运行，仅留「重置」按钮），修复井字棋开局光标位置。
+- 上线第一步「记忆空间」：每期独立年鉴快照，采用抽屉档案室结构（主线脉络节点、支线档案盒、旁支小笺含真实状态与偶发插曲、未完线头），支持钉住、隐藏与手写一句注脚（仅存本地），旧复盘自动整理出骨架并可一键策展。
+- 等待页阶段胶囊改为对称两排网格（`4 + 4`，窄屏 `2 × 4`），不再出现单个胶囊孤立换行。
+- 「AI 的信」右侧改为吸顶桌边栏，补齐信笺目录与阅读进度、旁注编号快跳，以及安静的「隔屏同桌」轻存在小窗（专属 AI 小光标在阅读时轻描极简墨迹或陪你下迷你井字棋，点击引文会抬头指向旁注，支持随时静置）。
+- 舒缓第四步「自画像」下方客观档案的视觉压力：放宽留白、行高与边框对比，保留上方展签与内容口径不变。
+- 重构分享长图与离线 HTML：分享长图统一为 **最多 9 张**（适配朋友圈九宫格），默认纳入记忆空间、AI 的信与自画像中心锚点页（含雕塑静态图与精选展签）；离线 HTML 同步升级为纯静态零脚本五步结构并安全内嵌雕塑 PNG 预览图。
+- 界面减负与微可视化：第一步「记忆空间」改用折线活跃山脊与三分比例条、隐藏默认灰引用条与低频按钮（收进 `⋯`），节点用几何符号区分，单条未完线头改为安静行；第二步「协作复盘」补齐 AI 信号点阵与卡片微光谱，并将覆盖范围收进折叠小字；第三步「AI 的信」改为单色眉标、无框留白右栏与纵向阅读标尺，范围切换收进低调文字链；第四步「自画像」材质跟随明暗主题并仅留「换一尊」按钮，展签眉标收为一行，客观档案顶部加入双极线索条，仅在含健康线索时显示提示框；第五步「自由复盘」统一随本期主题配色协调；复盘记录页隐藏背景静态建筑（保留山脊与光影）。
+- 雕塑点云精修与界面继续收净：移除白石膏渲染风格，仅保留透明底高精度点云（升至 `40,000` 点、浅色深墨素描点 / 深色暖金点）与等高切片；统一拖转与静止渲染管线，拖转全程画质与点密度完全一致；移除自画像三处冗余说明注释；将 `05 自由复盘` 胶囊副标题由「现有」改为「万花筒」，且「底色 / AI 小传 / 便笺」仅在「全部」筛选下展示。
+- 复盘记录改为五步。协作复盘用浅雾玻璃卡片，按「你的用法 → AI 的表现 → 社会互动」回看；点开卡片会进入可翻页的诊断窗。
+- 自由复盘里 AI 写的那一页改称「AI 小传」，底部的模型核实小标题改为「AI 落款」。
+- 协作复盘的五步胶囊不再带系统按钮的白边。浅色和深色下，卡片与封面都改用不透明的浅边，避免发白的描边。
+- 第四步「自画像」改为以写生台为中心的无框布局：塑像居中，启封前四周显示淡化的维度占位并配紧凑火漆按钮，启封后前 6 张观察卡环绕两侧、其余卡落入下方网格；去掉本页重复的协作封面卡。
+- 修复写生台「宣纸 / 夜色」点云呈不透明方块与平面噪点的问题，改为透明底法线光照与轮廓高光点云，并在白石膏模式补上轻量环境光遮蔽。
+- 修复「等高切片」出现竖向毛绒圆柱体和斜向飞线的问题，改为真实三角面—水平面求交并对齐白石膏与点云两种投影，开启切片时自动微俯视角并支持换一尊后保持倾角。
+- 协作复盘的卡片改成实色，底图线条不再透出来。
+- 点开协作卡后，说明窗盖住整个画面并居中，不再停在页面下半截，底图也不会从窗里透出来。
+- 第四步「自画像」改为直接展开的双层结构（移除信封启封与「重新封上」）：上方以塑像为中心环绕最多 8 枚暖色博物馆展签（从旁观视角呈现气质、偏好、口头禅、雷区、绝活、节气、软肋与彩蛋签，欢迎鲜明标签并点开看原话依据、另一张签与必要健康提醒），下方改为冷静客观的行为与心理分析档案（点击打开居中详情窗，支持翻页、证据核对、另一种专业解释与边界提示）。旧复盘自动将现有自我观察映射为展签，无需重跑。
+- 写生台移除「宣纸」风格，仅保留「白石膏 / 夜色 / 等高切片」；「夜色」点云与两种材质的等高切片改为按三角面深度缓冲严格遮挡剔除，不再透出背面被挡住的点或线条。
+- 上线第三步「AI 的信」：作为 AI 的自由发言（不套模板、不预设主题/结构/情绪/结论），以直白、坦诚、平等、不讨好的搭档身份基于本次完整复盘记录表达欣赏、质疑、反思或分歧；也可在写作前或重写时切换「仅公开记录」。支持自由组合段落与旁白、点击下划线查看原话旁注及宿主实测落款，已有复盘可一键补写或重写。
+- 修复复盘详情窗剥离 `eventTitle` 后可能残留句首句号的问题，并统一深浅色下弹窗与页脚卡片的底色和对比度。
+- 维度标签的说明在鼠标离开后会自己收起。感谢 Clever530 指出这个问题。
+
+### English
+
+- Updated the edition label to Mneme Pro in all nine READMEs.
+- Added 4 zero-extra-token special cards with automatic odd-slot balancing in Step 02 (only when a section has an odd card count and real backing data): Unspoken rule / Replay (`H`), One-line contrast (`A`), and Open thread (`S`).
+- Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
+- Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**.
+- Adaptive concurrency & single-domain resilience (zero extra tokens): added a lightweight concurrency gate (`1` for sequential/local hosts, up to `5` for parallel cloud calls, automatically stepping down `5 → 2 → 1` on `429` rate limits); moved Memory Space into Wave 1 alongside the four domains; when a single domain (such as `S`) fails after JSON retries, it is skipped while preserving all completed cards instead of discarding the whole run.
+- Tailored editorial polish: Step 02 Collaboration cards now show the core judgment/conclusion up front (keeping `eventTitle` inside the dialog), with distinct prompts for `H` (vivid non-“XXer” collaborator traits), `A` (direct verdict & contrast), and `S` (external standards/tradeoffs); Step 04 upper placards read more like punchy fortune slips while the lower dossier commits to judgment → mechanism → concrete suggestion → boundary; Step 05 tightens deduplication and unifies the relaxed partner voice.
+- Stacked the home error cause cleanly above the “Try again” button and fixed lock-icon spacing in the privacy footer note.
+- Reworked Step 01 (Memory Space) feeding and voice: reads the real chronological event stream from the digest directly instead of re-summarizing analyzed H/A/S/I cards, picks a few genuinely memorable events first without quota padding, avoids repeating `summary` inside `beats`, makes `lead` optional without parallelized slogans, and removes `H1.2 →` dimension badges from thread cards.
+- Upgraded Letter from AI to a human-paced two-stage flow: Stage 1 feeds concise summaries, curated anchors, and cross-time rhythm cues (no audit walls, optional closing question/P.S., zero mention of gifts or games); Stage 2 draws 3–4 bespoke minimalist SVG gifts strictly sanitized for light/dark themes (no preset icons, silent omit on failure).
+- Coexisting right rail pairs cool-dashed Margin Notes with a quiet 2×2 AI Gifts shelf (hover/click reveals why and warms the matching sentence in the letter) with no extra eyebrows. Across the glass now pins one game per review via deterministic avalanche hash (75% Tic-tac-toe or Paper Plane; 25% AI-crafted micro-game inside a strict `allow-scripts` sandboxed `<iframe>`, Reset-only toolbar) and moves the initial Tic-tac-toe cursor outside the top-right corner.
+- Added Step 01 (Memory Space): a per-issue almanac drawer archive with main threads and turning points, collapsible side drawers, margin scraps (allowing real states and spontaneous moments), and open ends. Supports local pin, hide, and one-line footnotes, plus automatic fallback skeletons and on-demand curation for older reviews.
+- Aligned the waiting-screen stage pills into a symmetric `4 + 4` grid (`2 × 4` on narrow screens) with no orphaned pills.
+- Upgraded the sticky right rail beside Letter from AI into a calm Desk Rail with outline and reading progress, numbered margin-note jump pills, and a quiet “Across the glass” ambient corner featuring a gentle simulated AI cursor (minimal ink doodles or optional silent tic-tac-toe, glides to point when you click a highlight, pauseable anytime).
+- Eased visual density on Step 04’s lower analytical dossier with gentler borders, softer signal chips, and extra breathing room while keeping the museum placards untouched.
+- Rebuilt both exports for the five-step arc: share decks are capped at **9 images total** for a 3×3 social grid (including Memory Space, AI Letter, and the centered Self-portrait anchor by default), and zero-script offline HTML now renders all five steps with an embedded inline PNG sculpture preview.
+- Visual declutter and micro-visualizations: Memory Space now uses a minimal SVG density ridge, a 3-segment proportion bar, geometric beat markers, click-to-reveal quotes, a compact `⋯` action toggle, and a single borderless line for one open end; Collaboration adds an AI signal dot matrix, micro spectrum axes on card fronts, and a quiet collapsible coverage summary; Letter from AI switches to a monochrome eyebrow, a frameless margin rail with a vertical reading ruler, and a subtle scope link beside Rewrite; Self-portrait follows light/dark finish automatically with a single swap button, one-line placard eyebrows, bidirectional dossier clue bars, and boxed health notices only when health cues are present; Free Review harmonizes card tones to the active theme palette; Review Records hides static background buildings while keeping horizon scenery and lighting.
+- High-precision point cloud and quieter UI: removed the Plaster finish completely, keeping transparent `40,000`-point stipple shading (charcoal ink on light, warm gold on dark) and Contour slices; unified dragging and idle rendering so density and appearance stay identical during rotation; removed three extra Self-portrait helper captions; updated Step 05’s subtitle from “Current” to “Kaleidoscope”; and scoped taste profile, AI sketch, and memo blocks to the “All” filter view.
+- Review history now has five steps. Collaboration uses soft glass cards in the order Your approach, AI behavior, then Social interaction, and opens a diagnostic window you can page through.
+- In Free Review, the AI’s own page is labeled “AI sketch,” and the model check is labeled “AI signature.”
+- The five collaboration steps no longer show the system button’s white rim. Cards and the cover use a quiet opaque edge in both light and dark.
+- Step 04 (Self-portrait) is now a frameless sketch-stand layout: the sculpture sits at the center, flanked by veiled dimension stubs and a compact wax-seal button while sealed, then by up to six orbiting observation cards once opened (with remaining cards laid out below). The redundant collaboration cover card is hidden on this step.
+- Replaced the opaque rectangular flat-dot point cloud in Ink and Night modes with a transparent normal-shaded, rim-lit depth-buffered point cloud, and added lightweight ambient occlusion to Plaster mode.
+- Fixed both Contour slice bugs (solid vertical cylinder artifact and diagonal stray spikes) by replacing vertex dashes with true plane–triangle intersection using the exact Z coordinate, matching orthographic vs. perspective projection across finishes, and keeping a gentle tilt angle when toggling contours or swapping sculptures.
+- Collaboration cards are now solid, so the background drawing no longer shows through.
+- Opening a collaboration card now covers the screen and centers the note. The background drawing no longer shows through the window.
+- Step 04 (Self-portrait) now opens directly without a wax seal or “Seal again” action, splitting clearly into two layers: up to 8 warm museum-style observer placards flanking the sculpture (aura, taste, tell, hard no, craft, rhythm, soft spot, and playful footnote — bold labels welcome, click to reveal source quote, flip side, and clinician reminder when relevant), and a cool, objective behavioral & psychological analytical dossier below (opens a centered paged dialog with supporting basis, alternative interpretation, quotes, and boundaries). Existing reviews project their current notes into placards automatically.
+- Removed the Ink (“Xuan paper”) finish from the sketch stand, keeping Plaster, Night, and Contours. Night point clouds and Contour slices across both finishes now perform strict triangle depth-buffer occlusion culling so hidden back-side points and lines never show through.
+- Completed Step 03 (Letter from AI) as an unscripted, candid partner letter: draws on the full review by default with no preset topics, structure, mood, or conclusion (with a “Public only” toggle before drafting or rewriting). Supports flexible blocks, clickable margin notes tied to verified quotes, a host-stamped AI signature, and on-demand drafting or rewriting for older reviews.
+- Fixed a stray leading period left behind when stripping `eventTitle` in card detail views, and aligned dark/light surface tokens inside portaled dossier dialogs and footer cards.
+- The dimension note closes when the pointer leaves the label. Thanks to Clever530 for reporting this.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 ### 中文

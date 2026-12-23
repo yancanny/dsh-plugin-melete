@@ -1,5 +1,30 @@
 # Historial de cambios
 
+## [Unreleased]
+
+- Los nueve README muestran la edición actual, Mneme Pro.
+- Concurrencia adaptativa y tolerancia a fallos de un dominio (sin tokens extra): `1` en local y hasta `5` en la nube (`5→2→1` ante `429`); Memoria pasa a la ola 1 y un dominio fallido ya no descarta el resto. Paso 02 prioriza el juicio central, 04 refuerza etiquetas y consejo, 05 evita duplicados y se corrigen error/candado.
+- Espacio de Memoria lee ahora el flujo cronológico real en lugar de resumir tarjetas ya analizadas: elige primero unos pocos hechos memorables, evita repetir `summary` en `beats`, hace `lead` opcional y quita las etiquetas `H1.2 →`.
+- Carta de la IA ahora en dos fases: primero escribe una carta cercana basada en ritmo y anclas curadas (cierre y posdata opcionales); después dibuja 3–4 regalos SVG minimalistas saneados sin iconos preestablecidos.
+- La barra derecha combina Notas al margen (subrayado frío) y una rejilla 2×2 de regalos (al pasar o pulsar ilumina la frase en tono cálido); «Al otro lado» fija un juego por revisión (75% tres en raya / avión de papel; 25% microjuego en `<iframe>` aislado, solo Reiniciar).
+- Base de desarrollo actualizada a **0.9.5 · Mneme Pro**.
+- Nuevo paso 01 (Memoria) en formato archivo de cajones: líneas principales, ramas, notas breves e hilos abiertos con fijar, ocultar y nota de una línea.
+- Indicadores de espera alineados en rejilla simétrica `4 + 4` y menor densidad visual en el dossier del Autorretrato.
+- Columna lateral fija en la Carta de la IA con índice, progreso, saltos de notas y un discreto rincón «Al otro lado» con cursor de IA pausable.
+- Exportaciones renovadas para 5 pasos: máximo de **9 imágenes** para compartir y HTML estático completo con vista PNG de la escultura.
+- Alivio visual y microvisualizaciones: Memoria usa cresta SVG, barra proporcional de 3 tramos, marcadores geométricos, citas al hacer clic y menú `⋯`; Colaboración suma matriz de puntos de la IA, microejes y resumen de cobertura discreto; Carta de la IA pasa a cabecera monocroma, margen sin marco y regla vertical de lectura; Autorretrato ajusta el acabado al tema claro/oscuro con solo un botón para cambiar de obra, etiquetas en una línea y barras de pistas; Revisión libre armoniza sus colores con el tema activo y oculta los edificios estáticos de fondo.
+- Nube de puntos de alta precisión y menos texto: se eliminó el acabado Yeso y quedan `40.000` puntos transparentes (tinta oscura en claro, oro cálido en oscuro) más curvas de nivel, idénticos al girar y en reposo; se quitaron tres textos auxiliares del Autorretrato; el subtítulo del paso 05 pasa a «Caleidoscopio» y la base, semblanza IA y nota solo se muestran en «Todo».
+
+- El historial de revisión tiene cinco pasos. La colaboración usa tarjetas de vidrio en este orden: tu manera, la IA y el vínculo social. Al abrir una tarjeta aparece una ventana de diagnóstico que se puede pasar.
+- En la revisión libre, la página escrita por la IA se llama «Semblanza IA» y la comprobación del modelo, «Firma de la IA».
+- Los cinco pasos ya no muestran el borde blanco del botón del sistema. En claro y oscuro, las tarjetas y la portada usan un borde sólido y suave.
+- El paso 04 (Autorretrato) se abre ahora directamente sin sello de cera y en dos capas claras: hasta 8 cartelas lúdicas de museo junto a la escultura y un dossier conductual y psicológico objetivo debajo con ventana centrada.
+- Se eliminó el acabado de tinta del taller (quedan yeso, noche y curvas). La nube de puntos nocturna y las curvas aplican oclusión estricta por profundidad para ocultar lo que queda detrás.
+- Se completó el paso 03 (Carta de la IA) como voz libre de un compañero franco: parte por defecto de toda la revisión sin temas ni estructura prefijados (con opción «Solo pública»), bloques libres, notas al margen verificadas, firma real de la IA y redacción bajo demanda.
+- Se corrigió un punto suelto al quitar la frase de evento en el diálogo y se unificaron los colores en modo claro y oscuro para ventanas y pie.
+- Las tarjetas de la colaboración son opacas: el dibujo de fondo ya no se transparenta.
+- Al abrir una tarjeta, la nota cubre la pantalla y queda centrada. La nota de la etiqueta se cierra al salir el puntero. Gracias a Clever530 por señalar esto último.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Con suficiente material, la reflexión libre propone de 6 a 9 tarjetas en modo equilibrado y de 8 a 12 en avanzado. Las columnas se reorganizan según la altura real al expandir, filtrar o cambiar el tamaño.

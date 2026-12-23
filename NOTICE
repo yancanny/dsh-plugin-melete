@@ -21,6 +21,12 @@ Licensing
 - The architecture, animals, sun and moon in the backgrounds and share images
   are original line drawings made in code for this project.
 
+Sketch-stand sculptures (assets/sculptures/, CC0 1.0)
+- Twenty-seven public-domain scans from the Cleveland Museum of Art and the
+  Smithsonian Institution. Attribution records provenance and does not mean
+  those museums endorse Melete. The full per-item list is assets/sculptures/manifest.json.
+  David (CC BY 4.0) is not included in this package.
+
 Background photos ("Your New World" page, assets/)
 - xinjiang-01-fir-forest.jpg — Xinjiang Fir forest, by lwtt93, CC BY 2.0
   https://commons.wikimedia.org/wiki/File:Xinjiang_Fir_forest_(5211135412).jpg

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { loadLens, toMarkdown } from '../src/review.js'
-import { domainPrompt, runReviewStages } from '../src/review-stages.js'
+import { domainPrompt, resolveStatueId, runReviewStages } from '../src/review-stages.js'
 import { composeCardBody, titleIssue } from '../src/card-contract.js'
 
 const where1 = '2026-02-09 · 会话 1234abcd #1'
@@ -101,6 +101,46 @@ test('persistent invalid JSON still fails after two calls to the affected stage'
     complete: async () => { calls++; return '{broken json' },
   }), { stage: 'H', diagCode: 'invalid-json' })
   assert.equal(calls, 2)
+})
+
+test('parallel run gracefully skips a single failed domain (S) while preserving H/A/I cards and steps down on 429', async () => {
+  let hit429Once = false
+  const stagesSeen = []
+  const { body } = await runReviewStages({
+    lens: loadLens().text,
+    digest,
+    lang: 'zh',
+    enabled: false,
+    parallel: true,
+    includeMemorySpace: true,
+    maxConcurrency: 5,
+    parse: JSON.parse,
+    onStage: (s, st) => stagesSeen.push(`${s}:${st}`),
+    complete: async (_prompt, stage) => {
+      if (stage === 'memory') {
+        return JSON.stringify({
+          headline: '早期并行记忆',
+          lead: '',
+          threads: [{ id: 'th-1', title: '核对边界', span: '12.09', status: 'active', summary: '先把范围锁住。', beats: [{ label: '', note: '确认了改动范围。', date: '2026-12-09', kind: 'turn', evidence: [{ id: 'E01', hint: 'Check' }] }] }],
+          drawers: [], scraps: [], openEnds: [],
+        })
+      }
+      if (stage === 'S') return '{broken json'
+      if (stage === 'A' && !hit429Once) {
+        hit429Once = true
+        const e = new Error('rate limit')
+        e.httpStatus = 429
+        throw e
+      }
+      if (stage === 'summary') return JSON.stringify({ title: '收口', summary: '总评', question: '' })
+      return JSON.stringify({ cards: [makeCard(stage + '1.1')] })
+    },
+  })
+  assert.deepEqual(body.skippedDomains, ['S'])
+  assert.equal(body.mirrors.length, 1)
+  assert.equal(body.ai_side.mirrors.length, 1)
+  assert.equal(body.society.length, 0)
+  assert.ok(stagesSeen.indexOf('memory:running') < stagesSeen.indexOf('summary:running'))
 })
 
 test('ordinary paired replies can support an AI finding but cannot support a self observation', async () => {
@@ -361,4 +401,71 @@ test('one verified quotation is enough for an event-level card', async () => {
   })
   assert.equal(result.body.mirrors.length, 1)
   assert.equal(result.body.mirrors[0].evidence.length, 1)
+})
+
+test('public domains keep optional position, gain, cost and motive guesses, and domain I does not', async () => {
+  const result = await runReviewStages({
+    lens: loadLens().text, digest, lang: 'zh', enabled: false, parse: JSON.parse,
+    complete: async (prompt, stage) => {
+      if (stage === 'I') {
+        assert.doesNotMatch(prompt.user, /motiveGuesses|position/)
+        return JSON.stringify({ cards: [{ ...makeCard('I1.1'), position: { left: '放下', right: '硬扛', place: 'right' }, motiveGuesses: [{ title: '不该出现', summary: '私信', guesses: ['甲', '乙'], evidence: [{ quote: raw1, where: where1 }] }] }] })
+      }
+      if (stage === 'H') {
+        assert.match(prompt.user, /"position"/)
+        assert.match(prompt.user, /motiveGuesses/)
+        const card = {
+          ...makeCard('H1.1'),
+          position: { left: '交给模型', right: '自己收口', place: 'right', word: '偏自己收口 86%' },
+          gain: '一二三四五六七八九十甲乙丙丁戊',
+          cost: '多确认一次',
+        }
+        return JSON.stringify({
+          cards: [card],
+          motiveGuesses: [
+            { title: '先锁目录再动手', summary: '想少引入变量', guesses: ['防顺手改坏旧路径', '这轮只想验一个导出'], evidence: [{ quote: raw1, where: where1 }] },
+            { title: '情绪猜测应丢弃', summary: '诊断为焦虑症', guesses: ['第三方本人很焦虑', '想快点结束'], evidence: [{ quote: raw2, where: where2 }] },
+          ],
+        })
+      }
+      if (stage === 'A') {
+        return JSON.stringify({ cards: [{ ...makeCard('A1.1'), position: { left: '越界', right: '先问', place: 'score' }, gain: '', cost: '   ' }] })
+      }
+      if (stage === 'summary') return JSON.stringify({ summary: '摘要', question: '' })
+      return '{"cards":[]}'
+    },
+  })
+  const card = result.body.mirrors[0]
+  assert.deepEqual(card.position, { left: '交给模型', right: '自己收口', place: 'right', word: '偏自己收口 %' })
+  assert.equal([...card.gain].length, 14)
+  assert.equal(card.cost, '多确认一次')
+  assert.equal(card.counterHypothesis.length > 0, true)
+  assert.equal(result.body.motiveGuesses.H.length, 1)
+  assert.equal(result.body.motiveGuesses.H[0].guesses.length, 2)
+  assert.equal(result.body.motiveGuesses.H[0].evidence[0].quote, raw1)
+  assert.equal(result.body.ai_side.mirrors[0].position, undefined)
+  assert.equal(result.body.ai_side.mirrors[0].gain, undefined)
+  assert.equal(result.body.self[0].position, undefined)
+  assert.equal(result.body.motiveGuesses.I, undefined)
+  assert.doesNotMatch(JSON.stringify(result.body.motiveGuesses), /焦虑|第三方/)
+})
+
+test('summary may name a sketch-stand statue and falls back without a forbidden prompt', async () => {
+  const prompt = (await import('../src/review-stages.js')).STATUE_POOL
+  assert.equal(prompt.some(item => item[0] === 'david'), false)
+  assert.equal(resolveStatueId('apollo', 'seed'), 'apollo')
+  assert.equal(resolveStatueId('david', 'seed'), resolveStatueId('', 'seed'))
+  const result = await runReviewStages({
+    lens: loadLens().text, digest, lang: 'zh', enabled: false, parse: JSON.parse,
+    complete: async (prompt, stage) => {
+      if (stage === 'summary') {
+        assert.match(prompt.system, /statueId/)
+        assert.doesNotMatch(prompt.system, /人格|诊断|性格/)
+        return JSON.stringify({ summary: '摘要', question: '', statueId: 'not-a-statue' })
+      }
+      if (stage === 'H') return JSON.stringify({ cards: [makeCard('H1.1')] })
+      return '{"cards":[]}'
+    },
+  })
+  assert.equal(result.body.statueId, resolveStatueId('', `|zh|1|${digest.text.length}`))
 })
