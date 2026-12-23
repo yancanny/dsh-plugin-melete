@@ -8,6 +8,7 @@
 - Feste Seitenleiste beim Brief der KI mit Gliederung, Fortschritt, Randnotiz-Sprüngen und ruhiger „Hinter dem Glas“-Ecke mit pausierbarem KI-Cursor.
 - Exporte auf fünf Schritte umgestellt: maximal **9 Bilder** zum Teilen und statisches HTML mit eingebetteter PNG-Skulpturvorschau.
 - Visuelle Entlastung und Mikrovisualisierungen: Erinnerung nutzt eine SVG-Dichtekurve, einen dreiteiligen Proportionsbalken, geometrische Marker, Zitate auf Klick und ein `⋯`-Menü; Zusammenarbeit ergänzt eine KI-Signal-Punktmatrix, Mikroachsen und eine dezente Abdeckungszeile; Brief der KI erhält eine monochrome Überschrift, eine rahmenlose Randspalte und ein vertikales Leselineal; Selbstbild folgt automatisch dem hellen/dunklen Thema mit nur einem Wechsel-Button, einzeiligen Etiketten und Hinweisbalken; Freier Rückblick harmonisiert seine Palette und blendet statische Hintergrundgebäude aus.
+- Hochpräzise Punktwolke und weniger Hilfstext: Gips wurde entfernt; es bleiben transparente `40.000`-Punkt-Schattierung (Tinte hell, Gold dunkel) und Höhenlinien mit identischer Darstellung beim Drehen und im Stillstand; drei Zusatztexte im Selbstbild wurden entfernt; Schritt 05 heißt im Untertitel „Kaleidoskop“, und Basis, KI-Skizze sowie Memo erscheinen nur im Filter „Alle“.
 
 - Der Rückblick hat fünf Schritte. Die Zusammenarbeit zeigt Glaskarten in der Reihenfolge Arbeitsweise, Verhalten der KI, Soziales. Eine Karte öffnet ein Diagnose-Fenster zum Weiterblättern.
 - Im freien Rückblick heißt die Seite der KI jetzt „KI-Skizze“, die Modellzeile darunter „KI-Signatur“.

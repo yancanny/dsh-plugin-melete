@@ -8,6 +8,7 @@
 - Columna lateral fija en la Carta de la IA con índice, progreso, saltos de notas y un discreto rincón «Al otro lado» con cursor de IA pausable.
 - Exportaciones renovadas para 5 pasos: máximo de **9 imágenes** para compartir y HTML estático completo con vista PNG de la escultura.
 - Alivio visual y microvisualizaciones: Memoria usa cresta SVG, barra proporcional de 3 tramos, marcadores geométricos, citas al hacer clic y menú `⋯`; Colaboración suma matriz de puntos de la IA, microejes y resumen de cobertura discreto; Carta de la IA pasa a cabecera monocroma, margen sin marco y regla vertical de lectura; Autorretrato ajusta el acabado al tema claro/oscuro con solo un botón para cambiar de obra, etiquetas en una línea y barras de pistas; Revisión libre armoniza sus colores con el tema activo y oculta los edificios estáticos de fondo.
+- Nube de puntos de alta precisión y menos texto: se eliminó el acabado Yeso y quedan `40.000` puntos transparentes (tinta oscura en claro, oro cálido en oscuro) más curvas de nivel, idénticos al girar y en reposo; se quitaron tres textos auxiliares del Autorretrato; el subtítulo del paso 05 pasa a «Caleidoscopio» y la base, semblanza IA y nota solo se muestran en «Todo».
 
 - El historial de revisión tiene cinco pasos. La colaboración usa tarjetas de vidrio en este orden: tu manera, la IA y el vínculo social. Al abrir una tarjeta aparece una ventana de diagnóstico que se puede pasar.
 - En la revisión libre, la página escrita por la IA se llama «Semblanza IA» y la comprobación del modelo, «Firma de la IA».

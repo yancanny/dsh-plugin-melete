@@ -74,10 +74,9 @@ export function hashSketch(seed) {
   return hash >>> 0
 }
 
-const SKETCH_RING = Array.from({ length: 12 }, (_, i) => [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)])
-
 // Deterministic area-weighted surface point cloud with unit normals (cached per mesh).
-function getSketchCloud(mesh, count = 22000) {
+const DEFAULT_CLOUD_POINTS = 40000
+function getSketchCloud(mesh, count = DEFAULT_CLOUD_POINTS) {
   if (mesh.cloud && mesh.cloud.length === count * 6) return mesh.cloud
   const { q, n, t } = mesh
   const fCount = t.length / 3
@@ -247,162 +246,74 @@ function strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, color, alphaMul = 1, l
   ctx.restore()
 }
 
-export function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick = false, slices = false, zoom = 1 } = {}) {
+export function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '', slices = false, zoom = 1 } = {}) {
   const ctx = canvas.getContext('2d')
   const viewW = canvas.clientWidth || 380
   const viewH = canvas.clientHeight || 380
   if (!viewW || !viewH || !mesh) return
-  const safeMode = mode === 'night' ? 'night' : 'plaster'
-  const { q, n, t } = mesh
+  const isDark = mode === 'light' ? false : mode === 'night' ? true : Boolean(dark)
+  const { q, t } = mesh
   const cy = Math.cos(yaw), sy = Math.sin(yaw)
   const cp = Math.cos(pitch), sp = Math.sin(pitch)
-
-  if (safeMode === 'night') {
-    const dpr = Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
-    const w = Math.max(80, Math.round(viewW * dpr))
-    const h = Math.max(80, Math.round(viewH * dpr))
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.clearRect(0, 0, viewW, viewH)
-    const ink = '#f0d29c'
-    const scale = (Math.min(viewW, viewH) / 276) * zoom
-    // Build an exact triangle depth buffer so NO occluded back-side points or contours bleed through.
-    const zScaleRatio = Math.min(1, (quick ? 180 : 320) / Math.max(viewW, viewH))
-    const zw = Math.max(120, Math.round(viewW * zScaleRatio))
-    const zh = Math.max(120, Math.round(viewH * zScaleRatio))
-    const zScale = (Math.min(zw, zh) / 276) * zoom
-    const zbuf = rasterizeDepthBuffer(q, t, zw, zh, zScale, yaw, pitch, true)
-    if (slices) {
-      strokeSlices(ctx, mesh, viewW, viewH, scale, yaw, pitch, ink, 0.56, 0.95, true, zbuf, zw, zh, 1)
-    }
-    const pts = getSketchCloud(mesh, quick ? 10000 : 22000)
-    const inv = 1 / Math.hypot(-0.56, 0.62, 0.56)
-    const lx = -0.56 * inv, ly = 0.62 * inv, lz = 0.56 * inv
-    const kx = zw / viewW
-    const ky = zh / viewH
-    const eps = 2.8
-    const bins = Array.from({ length: 10 }, () => new Path2D())
-    const r0 = Math.max(0.45, scale * (quick ? 0.98 : 0.88))
-    for (let i = 0; i < pts.length; i += 6) {
-      const nx0 = pts[i + 3], ny0 = pts[i + 4], nz0 = pts[i + 5]
-      const nx = nx0 * cy - nz0 * sy
-      const nb = nx0 * sy + nz0 * cy
-      const ny = ny0 * cp - nb * sp
-      const nz = ny0 * sp + nb * cp
-      // Strict front-face culling: skip back-facing or grazing rear-edge points.
-      if (nz <= 0.02) continue
-      const x0 = pts[i], y0 = pts[i + 1], z0 = pts[i + 2]
-      const a = x0 * cy - z0 * sy
-      const b = x0 * sy + z0 * cy
-      const c = y0 * cp - b * sp
-      const depth = y0 * sp + b * cp
-      const f = (scale * 1100) / (1100 - depth)
-      const px = viewW / 2 + a * f
-      const py = viewH / 2 - c * f
-      // Strict hidden-surface culling against the exact triangle depth buffer.
-      if (!isDepthVisible(zbuf, zw, zh, px * kx, py * ky, depth, eps, 1)) continue
-      const diff = Math.max(0, lx * nx + ly * ny + lz * nz)
-      const rim = Math.max(0, 1 - nz) ** 2.2
-      const val = Math.min(0.999, 0.16 + 0.78 * diff + 0.58 * rim)
-      const k = Math.min(9, Math.floor(val * 10))
-      const r = r0 * (0.80 + 0.36 * val)
-      const path = bins[k]
-      path.moveTo(px + r, py)
-      path.arc(px, py, r, 0, Math.PI * 2)
-    }
-    ctx.fillStyle = ink
-    const mul = slices ? 0.82 : 1
-    for (let k = 0; k < 10; k++) {
-      ctx.globalAlpha = (0.09 + k * 0.101) * mul
-      ctx.fill(bins[k])
-    }
-    ctx.globalAlpha = 1
-    return
-  }
-
-  // Soft art-classroom plaster raster with lightweight horizon AO (transparent background).
-  const cap = quick ? 340 : 620
-  const ratio = Math.min(quick ? 0.85 : 1.75, cap / Math.min(viewW, viewH))
-  const w = Math.max(80, Math.round(viewW * ratio))
-  const h = Math.max(80, Math.round(viewH * ratio))
+  const dpr = Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
+  const w = Math.max(80, Math.round(viewW * dpr))
+  const h = Math.max(80, Math.round(viewH * dpr))
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
-  ctx.setTransform(1, 0, 0, 1, 0, 0)
-  const p = new Float32Array(q.length)
-  const light = new Float32Array(q.length / 3)
-  const scale = (Math.min(w, h) / 270) * zoom
-  const lx = -0.60
-  const inv = 1 / Math.hypot(lx, 0.66, 0.5)
-  for (let i = 0, v = 0; i < q.length; i += 3, v++) {
-    const a = q[i] * sy + q[i + 2] * cy
-    p[i] = w / 2 + scale * (q[i] * cy - q[i + 2] * sy)
-    p[i + 1] = h / 2 - scale * (q[i + 1] * cp - a * sp)
-    p[i + 2] = scale * (q[i + 1] * sp + a * cp)
-    const nx = n[i] * cy - n[i + 2] * sy
-    const k = n[i] * sy + n[i + 2] * cy
-    const ny = n[i + 1] * cp - k * sp
-    const nz = n[i + 1] * sp + k * cp
-    const d = (nx * lx + ny * 0.66 + nz * 0.5) * inv
-    light[v] = 0.36 + 0.59 * Math.pow(Math.max(0, (d + 0.31) / 1.31), 0.76) + 0.09 * Math.abs(nx) ** 3
-  }
-  const depth = new Float32Array(w * h).fill(-9999)
-  const tone = new Float32Array(w * h)
-  for (let i = 0; i < t.length; i += 3) {
-    const u = t[i], v = t[i + 1], m = t[i + 2]
-    const x = p[u], y = p[u + 1]
-    const ax = p[v] - x, ay = p[v + 1] - y
-    const bx = p[m] - x, by = p[m + 1] - y
-    const det = ax * by - bx * ay
-    if (Math.abs(det) < 1e-6) continue
-    const x0 = Math.max(0, Math.ceil(x + Math.min(0, ax, bx)))
-    const x1 = Math.min(w - 1, Math.floor(x + Math.max(0, ax, bx)))
-    const y0 = Math.max(0, Math.ceil(y + Math.min(0, ay, by)))
-    const y1 = Math.min(h - 1, Math.floor(y + Math.max(0, ay, by)))
-    const lu = light[u / 3], lv = light[v / 3], lm = light[m / 3]
-    for (let yy = y0; yy <= y1; yy++) {
-      for (let xx = x0; xx <= x1; xx++) {
-        const s = ((xx - x) * by - (yy - y) * bx) / det
-        const f = ((yy - y) * ax - (xx - x) * ay) / det
-        if (s < 0 || f < 0 || s + f > 1) continue
-        const z = (1 - s - f) * p[u + 2] + s * p[v + 2] + f * p[m + 2]
-        const off = yy * w + xx
-        if (depth[off] >= z) continue
-        depth[off] = z
-        tone[off] = (1 - s - f) * lu + s * lv + f * lm
-      }
-    }
-  }
-  const doAO = !quick
-  const rays = doAO ? SKETCH_RING.map(([a, b]) => [2, 6, 14, 24].map(d => [Math.round(a * d * scale) + w * Math.round(b * d * scale), d * scale, Math.round(a * d * scale)])) : null
-  const image = ctx.createImageData(w, h)
-  for (let i = 0; i < depth.length; i++) {
-    const v = depth[i]
-    if (v < -999) continue
-    let ao = 0
-    if (doAO) {
-      const x = i % w
-      for (let j = 0; j < 12; j++) {
-        let hor = 0
-        for (let k = 0; k < 4; k++) {
-          const ray = rays[j][k]
-          const dx = ray[2] + x
-          if (dx < 0 || dx >= w) continue
-          const idx = i + ray[0]
-          if (idx < 0 || idx >= depth.length) continue
-          const dz = depth[idx] - v
-          if (dz > 0 && dz < scale * 65) hor = Math.max(hor, dz / Math.sqrt(ray[1] * ray[1] + dz * dz))
-        }
-        ao += Math.max(0, hor - 0.25)
-      }
-    }
-    const val = Math.max(0, Math.min(1, tone[i] - (doAO ? ao * 0.042 : 0.05)))
-    const j = i * 4
-    image.data[j] = 48 + 207 * val
-    image.data[j + 1] = 45 + 205 * val
-    image.data[j + 2] = 41 + 200 * val
-    image.data[j + 3] = 255
-  }
-  ctx.putImageData(image, 0, 0)
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  ctx.clearRect(0, 0, viewW, viewH)
+  const ink = isDark ? '#f0d29c' : '#2d241c'
+  const scale = (Math.min(viewW, viewH) / 276) * zoom
+  // Unified high-precision depth buffer & point cloud so dragging and idle look 100% identical.
+  const zScaleRatio = Math.min(1, 320 / Math.max(viewW, viewH))
+  const zw = Math.max(160, Math.round(viewW * zScaleRatio))
+  const zh = Math.max(160, Math.round(viewH * zScaleRatio))
+  const zScale = (Math.min(zw, zh) / 276) * zoom
+  const zbuf = rasterizeDepthBuffer(q, t, zw, zh, zScale, yaw, pitch, true)
   if (slices) {
-    strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, '#33483e', 0.48, Math.max(0.9, w / 540), false, depth, w, h, scale)
+    strokeSlices(ctx, mesh, viewW, viewH, scale, yaw, pitch, isDark ? '#f0d29c' : '#3a2f24', isDark ? 0.56 : 0.42, 0.9, true, zbuf, zw, zh, 1)
   }
+  const pts = getSketchCloud(mesh, DEFAULT_CLOUD_POINTS)
+  const inv = 1 / Math.hypot(-0.56, 0.62, 0.56)
+  const lx = -0.56 * inv, ly = 0.62 * inv, lz = 0.56 * inv
+  const kx = zw / viewW
+  const ky = zh / viewH
+  const eps = 2.6
+  const binCount = 12
+  const bins = Array.from({ length: binCount }, () => new Path2D())
+  const r0 = Math.max(0.36, scale * 0.66)
+  for (let i = 0; i < pts.length; i += 6) {
+    const nx0 = pts[i + 3], ny0 = pts[i + 4], nz0 = pts[i + 5]
+    const nx = nx0 * cy - nz0 * sy
+    const nb = nx0 * sy + nz0 * cy
+    const ny = ny0 * cp - nb * sp
+    const nz = ny0 * sp + nb * cp
+    if (nz <= 0.02) continue
+    const x0 = pts[i], y0 = pts[i + 1], z0 = pts[i + 2]
+    const a = x0 * cy - z0 * sy
+    const b = x0 * sy + z0 * cy
+    const c = y0 * cp - b * sp
+    const depth = y0 * sp + b * cp
+    const f = (scale * 1100) / (1100 - depth)
+    const px = viewW / 2 + a * f
+    const py = viewH / 2 - c * f
+    if (!isDepthVisible(zbuf, zw, zh, px * kx, py * ky, depth, eps, 1)) continue
+    const diff = Math.max(0, lx * nx + ly * ny + lz * nz)
+    const rim = Math.max(0, 1 - nz) ** 2.3
+    const spec = Math.max(0, (nz * 0.7 + ny * 0.48 - nx * 0.42)) ** 6
+    const val = isDark
+      ? Math.min(0.999, 0.14 + 0.74 * diff + 0.52 * rim + 0.22 * spec)
+      : Math.min(0.999, 0.22 + 0.68 * (1 - diff) + 0.36 * rim)
+    const k = Math.min(binCount - 1, Math.floor(val * binCount))
+    const r = r0 * (0.76 + 0.38 * val)
+    const path = bins[k]
+    path.moveTo(px + r, py)
+    path.arc(px, py, r, 0, Math.PI * 2)
+  }
+  ctx.fillStyle = ink
+  const mul = slices ? 0.78 : 1
+  for (let k = 0; k < binCount; k++) {
+    ctx.globalAlpha = (isDark ? (0.08 + k * 0.082) : (0.09 + k * 0.072)) * mul
+    ctx.fill(bins[k])
+  }
+  ctx.globalAlpha = 1
 }

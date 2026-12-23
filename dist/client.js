@@ -14299,7 +14299,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         allCards.length ? h('div', { className: 'mel-kp-filters', role: 'tablist' },
           ...[['all', FL.filterAll], ['visual', FL.filterVisual], ['quote', FL.filterQuote], ['sharp', FL.filterSharp]].map(([k, lb]) =>
             h('button', { key: k, type: 'button', 'aria-pressed': filter === k, onClick: () => setFilter(k) }, lb))) : null,
-        data.tasteProfile?.items?.length ? h('aside', { className: 'mel-kp-taste' },
+        filter === 'all' && data.tasteProfile?.items?.length ? h('aside', { className: 'mel-kp-taste' },
           h('div', { className: 'mel-kp-taste-k' }, FL.tasteKicker),
           h('h3', { className: 'mel-kp-taste-h' }, data.tasteProfile.heading || FL.tasteHeading),
           h('div', { className: 'mel-kp-taste-grid' }, ...data.tasteProfile.items.map((it, i) =>
@@ -14307,13 +14307,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
               it.label ? h('b', null, it.label) : null,
               h('p', null, it.text),
               it.evidence ? h('span', null, it.evidence) : null)))) : null,
-        data.selfPortrait ? h(SelfPortraitReact, { sp: data.selfPortrait, lang }) : null,
+        filter === 'all' && data.selfPortrait ? h(SelfPortraitReact, { sp: data.selfPortrait, lang }) : null,
         allCards.length
           ? (layout === 'masonry'
             ? h('div', { className: 'mel-kp-masonry', ref: masonryRef }, ...visibleCards.map(c => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, lang })))
             : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, spanClass: spans[idx], lang }))))
           : null,
-        data.memo ? h(MemoReact, { memo: data.memo, lang }) : null,
+        filter === 'all' && data.memo ? h(MemoReact, { memo: data.memo, lang }) : null,
         h('p', { className: 'mel-free-attr' }, FL.attr + ' · ' + FL.exportNote))
     }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
@@ -15618,15 +15618,15 @@ ${markup}
       S5: 'Was nimmst du auf, und was gibst du zurück?',
     }
     const STAGE_UI = {
-      zh: { steps: [['memory','01','记忆空间','年鉴 · 档案'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','自由 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','现有']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
-      en: { steps: [['memory','01','Memory','Almanac'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Free · Letter'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Current']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
-      ja: { steps: [['memory','01','記憶空間','年鑑 · 書庫'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','自由 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','現行']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
-      ko: { steps: [['memory','01','기억 공간','연감 · 서고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','자유 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','현재']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
-      es: { steps: [['memory','01','Memoria','Archivo'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Libre · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Actual']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
-      fr: { steps: [['memory','01','Mémoire','Archives'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Libre · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Actuel']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
-      de: { steps: [['memory','01','Erinnerung','Archiv'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Frei · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Bestehend']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
-      ru: { steps: [['memory','01','Память','Архив'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Свободно · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Как сейчас']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
-      pt: { steps: [['memory','01','Memória','Arquivo'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Livre · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Atual']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
+      zh: { steps: [['memory','01','记忆空间','年鉴 · 档案'],['collab','02','协作复盘','用法 · AI · 对外'],['letter','03','AI 的信','自由 · 搭档信'],['portrait','04','自画像','展签 · 档案'],['free','05','自由复盘','万花筒']], metrics: [['all','全部观察','按顺序完整回看协作三层'],['H','你的用法','你如何指挥、核对与留白'],['A','AI 的表现','AI 是否诚实、守界与可靠'],['S','社会互动','面向他人的表达与把关']], pol: { critical:'越界', mixed:'参半', positive:'清醒' }, type: { critical:'越界提醒', mixed:'参半波动', positive:'稳妥表现', neutral:'行为特征' }, dom: { H:'你的用法', A:'AI 的表现', S:'社会互动' }, lines: ['记忆空间还在预备','这里会收你愿意留下的协作记忆。这一步只是入口，还没有单独的记录，也不会编一份示例。','AI 的信','这封信属于公开层，只依据你的用法、AI 的表现和社会互动来写，不打开自我观察。','这次没有可回看的协作观察。','这次没有自由复盘。','对应维度','物证支持','诊断判定','1 处出处','位置','收益','代价','收起多余原话','展开全文','收起','机理说明','查看 →','复制','已复制','关闭','上一张','下一张','AI 猜测','只猜测做事与取舍的动机，并附上原话。不写情绪健康，也不分析第三方。','小技巧','追问','下次可以直接复制用的约束。','留给你自己的一句，不催回答。','两条都说得通的做事动机，解释权仍在你。','收起其余','建议与未写入卡片的做法','动机猜测','展开其余'] },
+      en: { steps: [['memory','01','Memory','Almanac'],['collab','02','Collaboration','You · AI · World'],['letter','03','AI letter','Free · Letter'],['portrait','04','Self-portrait','Placards · Dossier'],['free','05','Free review','Kaleidoscope']], metrics: [['all','All findings','Walk the three layers in order'],['H','Your approach','How you steer, check, and keep craft'],['A','AI behavior','Whether AI stays honest and in bounds'],['S','Social interaction','How the work faces other people']], pol: { critical:'Overstep', mixed:'Mixed', positive:'Clear-eyed' }, type: { critical:'Overstep', mixed:'Mixed', positive:'Reliable', neutral:'Pattern' }, dom: { H:'Your approach', A:'AI behavior', S:'Social interaction' }, lines: ['Memory is still a preview','This step will hold collaboration memory you choose to keep. Nothing is stored here yet, and this card does not invent a sample.','Letter from AI','This letter sits on the public layer and draws only on your approach, AI behavior, and social interaction — never self-observation.','No collaboration findings in this review.','No free review this time.','Dimension','Evidence','Finding','1 source','Position','Upside','Cost','Show fewer','Read full quote','Collapse','How it came about','View →','Copy','Copied','Close','Previous','Next','AI guess','Guesses only the motive of a choice, with a source quote. It does not read mood, health, or other people.','Quick tip','Question','A constraint you can copy for next time.','One question left with you. No answer is required.','Two workable motives for a choice. You keep the last word.','Show fewer','Advice and notes that stayed off the cards','Motive guess','Show the other'] },
+      ja: { steps: [['memory','01','記憶空間','年鑑 · 書庫'],['collab','02','協働の振り返り','使い方 · AI · 対外'],['letter','03','AI の手紙','自由 · 相棒便'],['portrait','04','自画像','札 · 分析'],['free','05','自由振り返り','万華鏡']], metrics: [['all','すべての観察','3層を順番に見返す'],['H','あなたの使い方','指揮・確認・余白'],['A','AI の振る舞い','正直さ・境界・信頼'],['S','社会とのやり取り','相手に向ける表現と確認']], pol: { critical:'越境', mixed:'半々', positive:'冷静' }, type: { critical:'越境', mixed:'半々', positive:'安定', neutral:'傾向' }, dom: { H:'あなたの使い方', A:'AI の振る舞い', S:'社会とのやり取り' }, lines: ['記憶空間はまだ予告です','残したい協働の記憶を置く場所です。まだ記録はなく、見本も作りません。','AI の手紙','公開層の手紙です。使い方・AI の振る舞い・社会とのやり取りだけを使い、自己観察は開きません。','今回の協働観察はありません。','今回の自由振り返りはありません。','対応する次元','根拠','判定','出典 1 件','位置','利得','コスト','残りの原文を閉じる','全文を開く','閉じる','仕組み','見る →','コピー','コピー済み','閉じる','前へ','次へ','AI の推測','行動と取捨の動機だけを推測し、原文を添えます。気分や健康、第三者は書きません。','小さなコツ','問い','次回そのままコピーできる制約です。','自分に残す一言。答えは急かしません。','どちらも成り立つ動機です。最後の解釈はあなたにあります。','残りを閉じる','カードに載らなかった提案','動機の推測','残りを開く'] },
+      ko: { steps: [['memory','01','기억 공간','연감 · 서고'],['collab','02','협업 복기','사용 · AI · 대외'],['letter','03','AI의 편지','자유 · 파트너 편지'],['portrait','04','자화상','표찰 · 분석'],['free','05','자유 복기','만화경']], metrics: [['all','모든 관찰','세 층을 순서대로 다시 보기'],['H','당신의 사용','지휘, 확인, 여백'],['A','AI의 모습','정직, 경계, 신뢰'],['S','사회적 상호작용','다른 이를 향한 표현과 확인']], pol: { critical:'월권', mixed:'반반', positive:'맑음' }, type: { critical:'월권', mixed:'반반', positive:'안정', neutral:'경향' }, dom: { H:'당신의 사용', A:'AI의 모습', S:'사회적 상호작용' }, lines: ['기억 공간은 아직 예고입니다','남기고 싶은 협업 기억을 둘 자리입니다. 아직 기록이 없고 예시도 만들지 않습니다.','AI의 편지','공개 층의 편지입니다. 사용, AI의 모습, 사회적 상호작용만 쓰며 자기 관찰은 열지 않습니다.','이번 협업 관찰이 없습니다.','이번 자유 복기가 없습니다.','차원','근거','판정','출처 1곳','위치','이득','비용','나머지 원문 접기','전문 펼치기','접기','왜 이렇게 됐나','보기 →','복사','복사됨','닫기','이전','다음','AI 추측','행동과 선택의 동기만 추측하고 원문을 붙입니다. 정서, 건강, 제3자는 쓰지 않습니다.','작은 요령','질문','다음에 바로 복사할 제약입니다.','스스로 남기는 한 문장. 답을 재촉하지 않습니다.','둘 다 가능한 동기입니다. 마지막 해석은 당신에게 있습니다.','나머지 접기','카드에 올리지 않은 제안','동기 추측','나머지 펼치기'] },
+      es: { steps: [['memory','01','Memoria','Archivo'],['collab','02','Colaboración','Tú · IA · Afuera'],['letter','03','Carta de la IA','Libre · Carta'],['portrait','04','Autorretrato','Cartelas · Dossier'],['free','05','Revisión libre','Caleidoscopio']], metrics: [['all','Todo','Las tres capas, en orden'],['H','Tu manera','Cómo diriges, verificas y reservas'],['A','La IA','Si es honesta y se mantiene en el encargo'],['S','Vínculo social','Cómo el trabajo mira a otras personas']], pol: { critical:'Exceso', mixed:'Mixto', positive:'Claro' }, type: { critical:'Exceso', mixed:'Mixto', positive:'Fiable', neutral:'Patrón' }, dom: { H:'Tu manera', A:'La IA', S:'Vínculo social' }, lines: ['La memoria sigue en avance','Aquí irá la memoria de colaboración que quieras conservar. Aún no hay registros ni un ejemplo inventado.','Carta de la IA','Esta carta es de la capa pública y solo usa tu manera, la IA y el vínculo social — nunca la autoobservación.','No hay observaciones de colaboración.','No hay revisión libre.','Dimensión','Pruebas','Lectura','1 fuente','Posición','Beneficio','Coste','Mostrar menos','Leer la cita','Cerrar','Cómo ocurrió','Ver →','Copiar','Copiado','Cerrar','Anterior','Siguiente','Suposición de la IA','Solo supone el motivo de una elección y adjunta la cita. No trata el ánimo, la salud ni a terceros.','Truco breve','Pregunta','Un límite que puedes copiar la próxima vez.','Una pregunta para ti. No hace falta responder.','Dos motivos posibles. La última palabra es tuya.','Mostrar menos','Consejos que no subieron a una tarjeta','Suposición','Mostrar el resto'] },
+      fr: { steps: [['memory','01','Mémoire','Archives'],['collab','02','Collaboration','Vous · IA · Dehors'],['letter','03','Lettre de l’IA','Libre · Lettre'],['portrait','04','Autoportrait','Cartels · Dossier'],['free','05','Revue libre','Kaléidoscope']], metrics: [['all','Tout voir','Les trois couches, dans l’ordre'],['H','Votre usage','Comment vous dirigez, vérifiez et gardez la main'],['A','Comportement de l’IA','Honnêteté, limite et fiabilité'],['S','Lien social','Comment le travail s’adresse aux autres']], pol: { critical:'Excès', mixed:'Mixte', positive:'Lucide' }, type: { critical:'Excès', mixed:'Mixte', positive:'Fiable', neutral:'Tendance' }, dom: { H:'Votre usage', A:'Comportement de l’IA', S:'Lien social' }, lines: ['La mémoire est encore un aperçu','Cet espace gardera la mémoire de collaboration que vous choisissez. Rien n’est enregistré ici, et aucun exemple n’est inventé.','Lettre de l’IA','Cette lettre appartient à la couche publique et s’appuie uniquement sur votre usage, l’IA et le lien social — jamais sur l’observation de soi.','Aucune observation de collaboration.','Pas de revue libre.','Dimension','Preuves','Lecture','1 source','Position','Gain','Coût','Réduire','Lire la citation','Réduire','Comment cela arrive','Voir →','Copier','Copié','Fermer','Précédente','Suivante','Hypothèse de l’IA','Elle suppose seulement le motif d’un choix et joint la citation. Elle ne traite ni l’humeur, ni la santé, ni des tiers.','Astuce','Question','Une contrainte à copier la prochaine fois.','Une question laissée pour vous. Aucune réponse n’est exigée.','Deux motifs possibles. Le dernier mot vous appartient.','Réduire','Conseils restés hors des cartes','Hypothèse','Afficher le reste'] },
+      de: { steps: [['memory','01','Erinnerung','Archiv'],['collab','02','Zusammenarbeit','Du · KI · Außen'],['letter','03','Brief der KI','Frei · Brief'],['portrait','04','Selbstbild','Tafeln · Dossier'],['free','05','Freier Rückblick','Kaleidoskop']], metrics: [['all','Alle Befunde','Die drei Ebenen der Reihe nach'],['H','Deine Arbeitsweise','Steuern, prüfen, selbst behalten'],['A','Verhalten der KI','Ehrlich, maßvoll, verlässlich'],['S','Soziales','Ausdruck und Prüfung nach außen']], pol: { critical:'Zu weit', mixed:'Gemischt', positive:'Klar' }, type: { critical:'Zu weit', mixed:'Gemischt', positive:'Verlässlich', neutral:'Muster' }, dom: { H:'Deine Arbeitsweise', A:'Verhalten der KI', S:'Soziales' }, lines: ['Erinnerung ist noch eine Vorschau','Hier liegt später die Zusammenarbeit, die du behalten willst. Noch gibt es keinen Eintrag und kein erfundenes Beispiel.','Brief der KI','Dieser Brief gehört zur öffentlichen Schicht und nutzt nur Arbeitsweise, KI-Verhalten und Soziales — nicht die Selbstbeobachtung.','Keine Befunde zur Zusammenarbeit.','Diesmal kein freier Rückblick.','Dimension','Belege','Einordnung','1 Beleg','Position','Nutzen','Preis','Weniger zeigen','Ganzen Satz zeigen','Einklappen','Wie es dazu kam','Öffnen →','Kopieren','Kopiert','Schließen','Zurück','Weiter','KI-Vermutung','Nur das Motiv einer Entscheidung, mit Originalzitat. Ohne Stimmung, Gesundheit oder Dritte.','Kleiner Tipp','Frage','Eine Grenze zum direkten Kopieren.','Eine Frage für dich. Keine Antwort nötig.','Zwei mögliche Motive. Das letzte Wort bleibt bei dir.','Weniger zeigen','Hinweise, die keine Karte wurden','Motiv-Vermutung','Rest zeigen'] },
+      ru: { steps: [['memory','01','Память','Архив'],['collab','02','Совместная работа','Вы · ИИ · Вне'],['letter','03','Письмо ИИ','Свободно · Письмо'],['portrait','04','Автопортрет','Таблички · Досье'],['free','05','Свободный разбор','Калейдоскоп']], metrics: [['all','Все наблюдения','Три слоя по порядку'],['H','Ваш способ','Как вы ведёте, проверяете и оставляете себе'],['A','Поведение ИИ','Честность, граница, надёжность'],['S','Социальное','Как работа обращена к другим']], pol: { critical:'За рамки', mixed:'Пополам', positive:'Ясно' }, type: { critical:'За рамки', mixed:'Пополам', positive:'Надёжно', neutral:'Черта' }, dom: { H:'Ваш способ', A:'Поведение ИИ', S:'Социальное' }, lines: ['Память пока только анонс','Здесь будет память о совместной работе, которую вы решите оставить. Записей нет, и пример не выдуман.','Письмо ИИ','Письмо относится к открытому слою и опирается только на ваш способ, поведение ИИ и социальное — без самонаблюдения.','Нет наблюдений о совместной работе.','Свободного разбора нет.','Измерение','Основание','Вывод','1 источник','Позиция','Польза','Цена','Свернуть цитаты','Показать целиком','Свернуть','Как это вышло','Смотреть →','Копировать','Скопировано','Закрыть','Назад','Дальше','Догадка ИИ','Только мотив выбора и цитата. Без настроения, здоровья и третьих лиц.','Приём','Вопрос','Ограничение, которое можно скопировать.','Один вопрос вам. Ответ не нужен.','Два возможных мотива. Последнее слово за вами.','Свернуть','Советы вне карточек','Догадка о мотиве','Показать остальное'] },
+      pt: { steps: [['memory','01','Memória','Arquivo'],['collab','02','Colaboração','Você · IA · Fora'],['letter','03','Carta da IA','Livre · Carta'],['portrait','04','Autorretrato','Placas · Dossiê'],['free','05','Revisão livre','Caleidoscópio']], metrics: [['all','Tudo','As três camadas, em ordem'],['H','Seu modo','Como você conduz, confere e reserva'],['A','A IA','Se ela é honesta e fica no pedido'],['S','Vínculo social','Como o trabalho chega às outras pessoas']], pol: { critical:'Excesso', mixed:'Misto', positive:'Lúcido' }, type: { critical:'Excesso', mixed:'Misto', positive:'Confiável', neutral:'Padrão' }, dom: { H:'Seu modo', A:'A IA', S:'Vínculo social' }, lines: ['A memória ainda é uma prévia','Aqui ficará a memória de colaboração que você quiser guardar. Ainda não há registro nem exemplo inventado.','Carta da IA','Esta carta é da camada pública e usa só seu modo, a IA e o vínculo social — nunca a auto-observação.','Não há observações de colaboração.','Não há revisão livre.','Dimensão','Provas','Leitura','1 fonte','Posição','Ganho','Custo','Mostrar menos','Ler a citação','Recolher','Como isso aconteceu','Ver →','Copiar','Copiado','Fechar','Anterior','Seguinte','Palpite da IA','Só supõe o motivo de uma escolha e traz a citação. Não trata humor, saúde nem terceiros.','Dica breve','Pergunta','Um limite que você pode copiar depois.','Uma pergunta para você. Sem pressa de resposta.','Dois motivos possíveis. A palavra final é sua.','Mostrar menos','Conselhos que ficaram fora dos cartões','Palpite','Mostrar o resto'] },
     }
     function stageCopy(lang) {
       const pack = STAGE_UI[lang2(lang)] || STAGE_UI.en
@@ -15996,9 +15996,7 @@ function hashSketch(seed) {
   return hash >>> 0
 }
 
-const SKETCH_RING = Array.from({ length: 12 }, (_, i) => [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)])
-
-function getSketchCloud(mesh, count = 22000) {
+function getSketchCloud(mesh, count = 40000) {
   if (mesh.cloud && mesh.cloud.length === count * 6) return mesh.cloud
   const { q, n, t } = mesh
   const fCount = t.length / 3
@@ -16165,172 +16163,87 @@ function strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, color, alphaMul = 1, l
   ctx.restore()
 }
 
-function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, mode = 'plaster', quick = false, slices = false, zoom = 1 } = {}) {
+function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '', slices = false, zoom = 1 } = {}) {
   const ctx = canvas.getContext('2d')
   const viewW = canvas.clientWidth || 380
   const viewH = canvas.clientHeight || 380
   if (!viewW || !viewH || !mesh) return
-  const safeMode = mode === 'night' ? 'night' : 'plaster'
-  const { q, n, t } = mesh
+  const isDark = mode === 'light' ? false : mode === 'night' ? true : Boolean(dark)
+  const { q, t } = mesh
   const cy = Math.cos(yaw), sy = Math.sin(yaw)
   const cp = Math.cos(pitch), sp = Math.sin(pitch)
-
-  if (safeMode === 'night') {
-    const dpr = Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
-    const w = Math.max(80, Math.round(viewW * dpr))
-    const h = Math.max(80, Math.round(viewH * dpr))
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.clearRect(0, 0, viewW, viewH)
-    const ink = '#f0d29c'
-    const scale = (Math.min(viewW, viewH) / 276) * zoom
-    const zScaleRatio = Math.min(1, (quick ? 180 : 320) / Math.max(viewW, viewH))
-    const zw = Math.max(120, Math.round(viewW * zScaleRatio))
-    const zh = Math.max(120, Math.round(viewH * zScaleRatio))
-    const zScale = (Math.min(zw, zh) / 276) * zoom
-    const zbuf = rasterizeDepthBuffer(q, t, zw, zh, zScale, yaw, pitch, true)
-    if (slices) {
-      strokeSlices(ctx, mesh, viewW, viewH, scale, yaw, pitch, ink, 0.56, 0.95, true, zbuf, zw, zh, 1)
-    }
-    const pts = getSketchCloud(mesh, quick ? 10000 : 22000)
-    const inv = 1 / Math.hypot(-0.56, 0.62, 0.56)
-    const lx = -0.56 * inv, ly = 0.62 * inv, lz = 0.56 * inv
-    const kx = zw / viewW
-    const ky = zh / viewH
-    const eps = 2.8
-    const bins = Array.from({ length: 10 }, () => new Path2D())
-    const r0 = Math.max(0.45, scale * (quick ? 0.98 : 0.88))
-    for (let i = 0; i < pts.length; i += 6) {
-      const nx0 = pts[i + 3], ny0 = pts[i + 4], nz0 = pts[i + 5]
-      const nx = nx0 * cy - nz0 * sy
-      const nb = nx0 * sy + nz0 * cy
-      const ny = ny0 * cp - nb * sp
-      const nz = ny0 * sp + nb * cp
-      if (nz <= 0.02) continue
-      const x0 = pts[i], y0 = pts[i + 1], z0 = pts[i + 2]
-      const a = x0 * cy - z0 * sy
-      const b = x0 * sy + z0 * cy
-      const c = y0 * cp - b * sp
-      const depth = y0 * sp + b * cp
-      const f = (scale * 1100) / (1100 - depth)
-      const px = viewW / 2 + a * f
-      const py = viewH / 2 - c * f
-      if (!isDepthVisible(zbuf, zw, zh, px * kx, py * ky, depth, eps, 1)) continue
-      const diff = Math.max(0, lx * nx + ly * ny + lz * nz)
-      const rim = Math.max(0, 1 - nz) ** 2.2
-      const val = Math.min(0.999, 0.16 + 0.78 * diff + 0.58 * rim)
-      const k = Math.min(9, Math.floor(val * 10))
-      const r = r0 * (0.80 + 0.36 * val)
-      const path = bins[k]
-      path.moveTo(px + r, py)
-      path.arc(px, py, r, 0, Math.PI * 2)
-    }
-    ctx.fillStyle = ink
-    const mul = slices ? 0.82 : 1
-    for (let k = 0; k < 10; k++) {
-      ctx.globalAlpha = (0.09 + k * 0.101) * mul
-      ctx.fill(bins[k])
-    }
-    ctx.globalAlpha = 1
-    return
-  }
-
-  const cap = quick ? 340 : 620
-  const ratio = Math.min(quick ? 0.85 : 1.75, cap / Math.min(viewW, viewH))
-  const w = Math.max(80, Math.round(viewW * ratio))
-  const h = Math.max(80, Math.round(viewH * ratio))
+  const dpr = Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
+  const w = Math.max(80, Math.round(viewW * dpr))
+  const h = Math.max(80, Math.round(viewH * dpr))
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
-  ctx.setTransform(1, 0, 0, 1, 0, 0)
-  const p = new Float32Array(q.length)
-  const light = new Float32Array(q.length / 3)
-  const scale = (Math.min(w, h) / 270) * zoom
-  const lx = -0.60
-  const inv = 1 / Math.hypot(lx, 0.66, 0.5)
-  for (let i = 0, v = 0; i < q.length; i += 3, v++) {
-    const a = q[i] * sy + q[i + 2] * cy
-    p[i] = w / 2 + scale * (q[i] * cy - q[i + 2] * sy)
-    p[i + 1] = h / 2 - scale * (q[i + 1] * cp - a * sp)
-    p[i + 2] = scale * (q[i + 1] * sp + a * cp)
-    const nx = n[i] * cy - n[i + 2] * sy
-    const k = n[i] * sy + n[i + 2] * cy
-    const ny = n[i + 1] * cp - k * sp
-    const nz = n[i + 1] * sp + k * cp
-    const d = (nx * lx + ny * 0.66 + nz * 0.5) * inv
-    light[v] = 0.36 + 0.59 * Math.pow(Math.max(0, (d + 0.31) / 1.31), 0.76) + 0.09 * Math.abs(nx) ** 3
-  }
-  const depth = new Float32Array(w * h).fill(-9999)
-  const tone = new Float32Array(w * h)
-  for (let i = 0; i < t.length; i += 3) {
-    const u = t[i], v = t[i + 1], m = t[i + 2]
-    const x = p[u], y = p[u + 1]
-    const ax = p[v] - x, ay = p[v + 1] - y
-    const bx = p[m] - x, by = p[m + 1] - y
-    const det = ax * by - bx * ay
-    if (Math.abs(det) < 1e-6) continue
-    const x0 = Math.max(0, Math.ceil(x + Math.min(0, ax, bx)))
-    const x1 = Math.min(w - 1, Math.floor(x + Math.max(0, ax, bx)))
-    const y0 = Math.max(0, Math.ceil(y + Math.min(0, ay, by)))
-    const y1 = Math.min(h - 1, Math.floor(y + Math.max(0, ay, by)))
-    const lu = light[u / 3], lv = light[v / 3], lm = light[m / 3]
-    for (let yy = y0; yy <= y1; yy++) {
-      for (let xx = x0; xx <= x1; xx++) {
-        const s = ((xx - x) * by - (yy - y) * bx) / det
-        const f = ((yy - y) * ax - (xx - x) * ay) / det
-        if (s < 0 || f < 0 || s + f > 1) continue
-        const z = (1 - s - f) * p[u + 2] + s * p[v + 2] + f * p[m + 2]
-        const off = yy * w + xx
-        if (depth[off] >= z) continue
-        depth[off] = z
-        tone[off] = (1 - s - f) * lu + s * lv + f * lm
-      }
-    }
-  }
-  const doAO = !quick
-  const rays = doAO ? SKETCH_RING.map(([a, b]) => [2, 6, 14, 24].map(d => [Math.round(a * d * scale) + w * Math.round(b * d * scale), d * scale, Math.round(a * d * scale)])) : null
-  const image = ctx.createImageData(w, h)
-  for (let i = 0; i < depth.length; i++) {
-    const v = depth[i]
-    if (v < -999) continue
-    let ao = 0
-    if (doAO) {
-      const x = i % w
-      for (let j = 0; j < 12; j++) {
-        let hor = 0
-        for (let k = 0; k < 4; k++) {
-          const ray = rays[j][k]
-          const dx = ray[2] + x
-          if (dx < 0 || dx >= w) continue
-          const idx = i + ray[0]
-          if (idx < 0 || idx >= depth.length) continue
-          const dz = depth[idx] - v
-          if (dz > 0 && dz < scale * 65) hor = Math.max(hor, dz / Math.sqrt(ray[1] * ray[1] + dz * dz))
-        }
-        ao += Math.max(0, hor - 0.25)
-      }
-    }
-    const val = Math.max(0, Math.min(1, tone[i] - (doAO ? ao * 0.042 : 0.05)))
-    const j = i * 4
-    image.data[j] = 48 + 207 * val
-    image.data[j + 1] = 45 + 205 * val
-    image.data[j + 2] = 41 + 200 * val
-    image.data[j + 3] = 255
-  }
-  ctx.putImageData(image, 0, 0)
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  ctx.clearRect(0, 0, viewW, viewH)
+  const ink = isDark ? '#f0d29c' : '#2d241c'
+  const scale = (Math.min(viewW, viewH) / 276) * zoom
+  const zScaleRatio = Math.min(1, 320 / Math.max(viewW, viewH))
+  const zw = Math.max(160, Math.round(viewW * zScaleRatio))
+  const zh = Math.max(160, Math.round(viewH * zScaleRatio))
+  const zScale = (Math.min(zw, zh) / 276) * zoom
+  const zbuf = rasterizeDepthBuffer(q, t, zw, zh, zScale, yaw, pitch, true)
   if (slices) {
-    strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, '#33483e', 0.48, Math.max(0.9, w / 540), false, depth, w, h, scale)
+    strokeSlices(ctx, mesh, viewW, viewH, scale, yaw, pitch, isDark ? '#f0d29c' : '#3a2f24', isDark ? 0.56 : 0.42, 0.9, true, zbuf, zw, zh, 1)
   }
+  const pts = getSketchCloud(mesh, 40000)
+  const inv = 1 / Math.hypot(-0.56, 0.62, 0.56)
+  const lx = -0.56 * inv, ly = 0.62 * inv, lz = 0.56 * inv
+  const kx = zw / viewW
+  const ky = zh / viewH
+  const eps = 2.6
+  const binCount = 12
+  const bins = Array.from({ length: binCount }, () => new Path2D())
+  const r0 = Math.max(0.36, scale * 0.66)
+  for (let i = 0; i < pts.length; i += 6) {
+    const nx0 = pts[i + 3], ny0 = pts[i + 4], nz0 = pts[i + 5]
+    const nx = nx0 * cy - nz0 * sy
+    const nb = nx0 * sy + nz0 * cy
+    const ny = ny0 * cp - nb * sp
+    const nz = ny0 * sp + nb * cp
+    if (nz <= 0.02) continue
+    const x0 = pts[i], y0 = pts[i + 1], z0 = pts[i + 2]
+    const a = x0 * cy - z0 * sy
+    const b = x0 * sy + z0 * cy
+    const c = y0 * cp - b * sp
+    const depth = y0 * sp + b * cp
+    const f = (scale * 1100) / (1100 - depth)
+    const px = viewW / 2 + a * f
+    const py = viewH / 2 - c * f
+    if (!isDepthVisible(zbuf, zw, zh, px * kx, py * ky, depth, eps, 1)) continue
+    const diff = Math.max(0, lx * nx + ly * ny + lz * nz)
+    const rim = Math.max(0, 1 - nz) ** 2.3
+    const spec = Math.max(0, (nz * 0.7 + ny * 0.48 - nx * 0.42)) ** 6
+    const val = isDark
+      ? Math.min(0.999, 0.14 + 0.74 * diff + 0.52 * rim + 0.22 * spec)
+      : Math.min(0.999, 0.22 + 0.68 * (1 - diff) + 0.36 * rim)
+    const k = Math.min(binCount - 1, Math.floor(val * binCount))
+    const r = r0 * (0.76 + 0.38 * val)
+    const path = bins[k]
+    path.moveTo(px + r, py)
+    path.arc(px, py, r, 0, Math.PI * 2)
+  }
+  ctx.fillStyle = ink
+  const mul = slices ? 0.78 : 1
+  for (let k = 0; k < binCount; k++) {
+    ctx.globalAlpha = (isDark ? (0.08 + k * 0.082) : (0.09 + k * 0.072)) * mul
+    ctx.fill(bins[k])
+  }
+  ctx.globalAlpha = 1
 }
 
     const SKETCH_UI = {
-      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', plaster: '白石膏', night: '夜色', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
-      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', plaster: 'Plaster', night: 'Night', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
-      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', plaster: '石膏', night: '夜', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。', closeDetail: '閉じる', dragHint: '360° ドラッグ · ダブルクリックで戻す' },
-      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', plaster: '석고', night: '밤', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.', closeDetail: '닫기', dragHint: '360° 드래그 · 두 번 클릭해 복귀' },
-      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', plaster: 'Yeso', night: 'Noche', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.', closeDetail: 'Cerrar', dragHint: 'Arrastra 360° · Doble clic para volver' },
-      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', plaster: 'Plâtre', night: 'Nuit', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.0). La carte est CC BY 4.0.', closeDetail: 'Fermer', dragHint: 'Glisser 360° · Double-clic pour revenir' },
-      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', plaster: 'Gips', night: 'Nacht', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.0). Die Karte ist CC BY 4.0.', closeDetail: 'Schließen', dragHint: '360° ziehen · Doppelklick zum Zurücksetzen' },
-      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', plaster: 'Гипс', night: 'Ночь', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.0). Карта — CC BY 4.0.', closeDetail: 'Закрыть', dragHint: 'Вращайте 360° · Двойной щелчок — сброс' },
-      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', plaster: 'Gesso', night: 'Noite', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.0). O mapa é CC BY 4.0.', closeDetail: 'Fechar', dragHint: 'Arraste 360° · Clique duplo para voltar' },
+      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
+      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
+      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。', closeDetail: '閉じる', dragHint: '360° ドラッグ · ダブルクリックで戻す' },
+      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.', closeDetail: '닫기', dragHint: '360° 드래그 · 두 번 클릭해 복귀' },
+      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.', closeDetail: 'Cerrar', dragHint: 'Arrastra 360° · Doble clic para volver' },
+      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.0). La carte est CC BY 4.0.', closeDetail: 'Fermer', dragHint: 'Glisser 360° · Double-clic pour revenir' },
+      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.0). Die Karte ist CC BY 4.0.', closeDetail: 'Schließen', dragHint: '360° ziehen · Doppelklick zum Zurücksetzen' },
+      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.0). Карта — CC BY 4.0.', closeDetail: 'Закрыть', dragHint: 'Вращайте 360° · Двойной щелчок — сброс' },
+      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.0). O mapa é CC BY 4.0.', closeDetail: 'Fechar', dragHint: 'Arraste 360° · Clique duplo para voltar' },
     }
     function sketchCopy(lang) { return SKETCH_UI[lang2(lang)] || SKETCH_UI.en }
 
@@ -17381,18 +17294,14 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const [meshNote, setMeshNote] = useState('')
       const [yaw, setYaw] = useState(0)
       const [pitch, setPitch] = useState(0)
-      const [mode, setMode] = useState('')
       const [slices, setSlices] = useState(false)
-      const [stroke, setStroke] = useState(0)
       const [busy, setBusy] = useState(false)
-      const [pickedMode, setPickedMode] = useState(false)
       const [dark, setDark] = useState(() => typeof document !== 'undefined' && document.body?.hasAttribute('data-ds-dark-theme'))
       const items = catalog?.items || []
       const stored = items.some(item => item.id === savedId) ? savedId : ''
       const statueId = stored || (items.length ? items[hashSketch(seed) % items.length].id : '')
       const statue = items.find(item => item.id === statueId) || null
-      const liveMode = pickedMode && (mode === 'plaster' || mode === 'night') ? mode : (dark ? 'night' : 'plaster')
-      const needsMat = (liveMode === 'night' && !dark) ? 'night' : ''
+      const needsMat = ''
 
       useEffect(() => {
         let stop = false
@@ -17417,8 +17326,8 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       useEffect(() => {
         const canvas = canvasRef.current
         if (!canvas || !mesh || !statue) return
-        paintSketch(canvas, mesh, { yaw, pitch, mode: liveMode, slices, quick: Boolean(drag.current) })
-      }, [mesh, yaw, pitch, liveMode, slices, stroke, statue?.id])
+        paintSketch(canvas, mesh, { yaw, pitch, dark, slices })
+      }, [mesh, yaw, pitch, dark, slices, statue?.id])
 
       const yaw0 = (statue?.yaw0Degrees || 0) * Math.PI / 180
       useEffect(() => { setYaw(yaw0); setPitch(slices ? 0.18 : 0) }, [statue?.id])
@@ -17472,12 +17381,13 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                     setYaw(drag.current.yaw - (event.clientX - drag.current.x) * 0.011)
                     setPitch(Math.max(-0.65, Math.min(0.85, drag.current.pitch + (event.clientY - drag.current.y) * 0.009)))
                   },
-                  onPointerUp: () => { drag.current = null; setStroke(value => value + 1) },
-                  onPointerCancel: () => { drag.current = null; setStroke(value => value + 1) },
+                  onPointerUp: () => { drag.current = null },
+                  onPointerCancel: () => { drag.current = null },
                   onDoubleClick: () => turn('front'),
                 })),
               meshNote ? h('p', { className: 'mel-cv-summary' }, meshNote) : null,
               h('div', { className: 'mel-sketch-tools mel-sketch-angles' },
+                h('button', { type: 'button', className: 'mel-sk-act', 'aria-pressed': slices, onClick: toggleSlices }, ui.slices),
                 h('button', { type: 'button', className: 'mel-sk-act', disabled: busy, onClick: swap }, ui.swap)),
               centerFooter)
 
@@ -17747,9 +17657,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         }
         const leftWing = leftItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-l' }, ...leftItems.map((item, i) => makePlacard(item, i * 2))) : null
         const rightWing = rightItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-r' }, ...rightItems.map((item, i) => makePlacard(item, i * 2 + 1))) : null
-        const centerFooter = placards.length
-          ? h('p', { className: 'mel-pc-caption' }, pui.caption(placards.length))
-          : h('p', { className: 'mel-pc-empty' }, t('emptyI'))
+        const centerFooter = placards.length ? null : h('p', { className: 'mel-pc-empty' }, t('emptyI'))
         portraitConstellation = h(SketchStand, {
           reviewId: review?.meta?.id || '',
           statueId: review?.statueId || '',
@@ -17892,8 +17800,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const directionNames = isFreeTab ? [] : (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
       const methodBank = DIRECTION_METHODS[lang === 'zh' ? 'zh' : 'en']
       const portraitThreshold = step === 'portrait' && groups.I.length ? h('div', { className: 'mel-pf-threshold' },
-        h('span', { className: 'mel-pf-kicker' }, pui.threshold),
-        h('p', { className: 'mel-pf-sub' }, pui.thresholdSub)) : null
+        h('span', { className: 'mel-pf-kicker' }, pui.threshold)) : null
       const directions = step === 'portrait' && groups.I.length ? h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
         ...directionNames.map((label, i) => {
           const code = tab + (i + 1)
@@ -17912,7 +17819,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         }),
         dirFilter
           ? h('button', { type: 'button', className: 'mel-dir-reset', onClick: () => { setDirFilter(null); setExpandedCard(null); setModalKey(null) } }, archLabels.reset)
-          : h('span', { className: 'mel-dir-hint' }, archLabels.dirHint)) : null
+          : null) : null
       const advice = step === 'portrait' && Array.isArray(review.advice?.I) ? review.advice.I : []
       const note = tab === 'A' && ai.note_to_ai
       if (step === 'portrait' && groups.I.length && (modern || advice.length || note)) {
