@@ -1,29 +1,14 @@
 # Änderungsprotokoll
 
-## [Unreleased]
+## 0.9.5 — 2026.12.23 · Mneme Pro
 
-- Die neun README-Dateien zeigen die aktuelle Ausgabe Mneme Pro.
-- Adaptive Parallelität & Einzelbereich-Fallback (null Extra-Tokens): `1` lokal, bis `5` in der Cloud (`5→2→1` bei `429`); Erinnerung läuft in Welle 1 mit und ein einzelner Fehlschlag verwirft nicht mehr den Rest. Schritt 02 zeigt zuerst das Kernurteil, 04 schärft Schilder und Empfehlung, 05 vermeidet Dubletten und Fehler-/Schloss-Layout wurden bereinigt.
-- Der Erinnerungsraum liest nun den echten chronologischen Ereignisstrom statt analysierte Karten erneut zusammenzufassen: wählt erst einige einprägsame Ereignisse, vermeidet Wiederholungen, macht `lead` optional und entfernt `H1.2 →`-Badges.
-- Der Brief der KI entsteht nun in zwei Stufen: erst der persönliche Brief aus Rhythmus und ausgewählten Ankern (Schlussfrage/P.S. optional), danach 3–4 streng bereinigte Linien-SVG-Geschenke ohne Vorgabe-Icons.
-- Rechte Spalte kombiniert Randnotizen (kühl gestrichelt) und eine ruhige 2×2-Geschenkablage (warmes Hervorheben im Brief); „Hinter dem Glas“ wählt pro Ausgabe ein festes Spiel (75% Tic-Tac-Toe / Papierflieger; 25% isoliertes `<iframe>`-Minispiel, nur Zurücksetzen).
-- Entwicklungsstand auf **0.9.5 · Mneme Pro** angehoben.
-- Schritt 01 (Erinnerung) als Schubladen-Archiv ergänzt: Hauptlinien, Nebenlinien, Zettel und offene Enden mit Anpinnen, Verbergen und kurzer Fußnote.
-- Warte-Statuspillen symmetrisch als `4 + 4`-Raster ausgerichtet und Dichte im unteren Selbstbild-Dossier gesenkt.
-- Feste Seitenleiste beim Brief der KI mit Gliederung, Fortschritt, Randnotiz-Sprüngen und ruhiger „Hinter dem Glas“-Ecke mit pausierbarem KI-Cursor.
-- Exporte auf fünf Schritte umgestellt: maximal **9 Bilder** zum Teilen und statisches HTML mit eingebetteter PNG-Skulpturvorschau.
-- Visuelle Entlastung und Mikrovisualisierungen: Erinnerung nutzt eine SVG-Dichtekurve, einen dreiteiligen Proportionsbalken, geometrische Marker, Zitate auf Klick und ein `⋯`-Menü; Zusammenarbeit ergänzt eine KI-Signal-Punktmatrix, Mikroachsen und eine dezente Abdeckungszeile; Brief der KI erhält eine monochrome Überschrift, eine rahmenlose Randspalte und ein vertikales Leselineal; Selbstbild folgt automatisch dem hellen/dunklen Thema mit nur einem Wechsel-Button, einzeiligen Etiketten und Hinweisbalken; Freier Rückblick harmonisiert seine Palette und blendet statische Hintergrundgebäude aus.
-- Hochpräzise Punktwolke und weniger Hilfstext: Gips wurde entfernt; es bleiben transparente `40.000`-Punkt-Schattierung (Tinte hell, Gold dunkel) und Höhenlinien mit identischer Darstellung beim Drehen und im Stillstand; drei Zusatztexte im Selbstbild wurden entfernt; Schritt 05 heißt im Untertitel „Kaleidoskop“, und Basis, KI-Skizze sowie Memo erscheinen nur im Filter „Alle“.
-
-- Der Rückblick hat fünf Schritte. Die Zusammenarbeit zeigt Glaskarten in der Reihenfolge Arbeitsweise, Verhalten der KI, Soziales. Eine Karte öffnet ein Diagnose-Fenster zum Weiterblättern.
-- Im freien Rückblick heißt die Seite der KI jetzt „KI-Skizze“, die Modellzeile darunter „KI-Signatur“.
-- Die fünf Schritte haben keinen weißen Systemrand mehr. Karten und Titelblatt nutzen in Hell und Dunkel eine ruhige, deckende Kante.
-- Schritt 04 (Selbstbild) öffnet sich nun direkt ohne Siegel in zwei klaren Ebenen: bis zu 8 spielerische Ausstellungstafeln neben der Figur und darunter ein sachliches Verhaltens- und Psychologie-Dossier mit zentriertem Dialog.
-- Der Tusche-Stil wurde entfernt (Gips, Nacht und Höhenlinien bleiben). Punktwolke und Höhenlinien blenden verdeckte Rückseiten strikt per Tiefenpuffer aus.
-- Schritt 03 (Brief der KI) ist als freie Rede eines offenen Partners umgesetzt: standardmäßig auf Basis der gesamten Nachlese ohne feste Themen oder Struktur (mit Umschalter „Nur öffentlich“), freie Blöcke, belegte Randnotizen, geprüfte KI-Signatur sowie Erstellen/Neuschreiben.
-- Überzähliger Punkt nach dem Entfernen der Ereigniszeile behoben und Hell/Dunkel-Kontraste in Dialog und Fußbereich vereinheitlicht.
-- Die Karten der Zusammenarbeit sind jetzt deckend, die Hintergrundzeichnung scheint nicht mehr durch.
-- Eine geöffnete Karte deckt den Bildschirm und sitzt in der Mitte. Der Hinweis am Maß verschwindet, wenn der Zeiger ihn verlässt. Danke an Clever530 für diesen Hinweis.
+- Die Nachlese besteht aus fünf Schritten. Der Erinnerungsraum sammelt Hauptlinien, Nebenprojekte, Notizen und offene Enden, die sich lokal anpinnen, ausblenden und kommentieren lassen.
+- Karten zur Zusammenarbeit beginnen mit einem Urteil und zeigen beim Öffnen Quellen und Analyse. Bei ausreichenden Belegen füllt vorhandenes Material eine freie Stelle ohne weiteren Modellaufruf.
+- Der KI-Brief kann den ganzen Bericht oder die öffentlichen Einträge nutzen. Randnotizen und gezeichnete Geschenke begleiten den Text. Die Zeichnungen passen sich dem hellen oder dunklen Thema an.
+- Das Selbstporträt verbindet eine Punktwolken-Skulptur und kurze Schilder mit einem Dossier zu Urteil, Ursachen, Vorschlägen und Grenzen. Die freie Nachlese übernimmt die aktuelle Farbpalette.
+- Bildserien umfassen bis zu neun Seiten. Offline-HTML zeigt alle fünf Schritte statisch. Der öffentliche Export filtert private Erinnerungen, wenn die Selbstbeobachtung deaktiviert ist. Die neun README-Dateien zeigen die aktuelle Ausgabe.
+- Die Generierung passt ihre Parallelität an Dienstlimits an und behält fertige Bereiche bei einem Einzelfehler. Leere Selbstbeobachtung wird erklärt.
+- Hinweise zu Dimensionen schließen sich, wenn der Zeiger das Label verlässt. Danke an Clever530.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

@@ -1,29 +1,14 @@
 # Histórico de alterações
 
-## [Unreleased]
+## 0.9.5 — 2026.12.23 · Mneme Pro
 
-- Os nove README agora identificam a edição Mneme Pro.
-- Concorrência adaptativa e resiliência por domínio (zero tokens extras): `1` local, até `5` na nuvem (`5→2→1` em `429`); Memória sobe para a onda 1 e uma falha isolada não descarta o restante. Passo 02 destaca o julgamento central, 04 refina etiquetas e recomendação, 05 remove duplicatas e o layout de erro/cadeado foi ajustado.
-- O Espaço de Memória agora lê o fluxo cronológico real em vez de resumir cartões já analisados: escolhe primeiro alguns acontecimentos marcantes, evita repetição entre `summary` e `beats`, torna `lead` opcional e remove os selos `H1.2 →`.
-- Carta da IA agora em duas etapas: primeiro escreve uma carta pessoal guiada pelo ritmo e por âncoras selecionadas (pergunta final e P.S. opcionais); depois desenha 3–4 pequenos presentes SVG saneados sem ícones prontos.
-- A coluna direita reúne Notas de margem (tracejado frio) e grade 2×2 de presentes (brilho quente na frase correspondente); «Do outro lado» fixa um jogo por edição (75% jogo da velha / avião de papel; 25% minijogo em `<iframe>` isolado, apenas Reiniciar).
-- Base de desenvolvimento atualizada para **0.9.5 · Mneme Pro**.
-- Adicionado o passo 01 (Memória) em gavetas de arquivo: linhas principais, paralelas, bilhetes e pontas abertas com fixar, ocultar e nota curta.
-- Indicadores de espera alinhados em grade simétrica `4 + 4` e visual mais leve no dossiê do Autorretrato.
-- Barra lateral fixa na Carta da IA com sumário, progresso, atalhos das notas e canto discreto «Do outro lado» com cursor de IA pausável.
-- Exportações refeitas para 5 passos: máximo de **9 imagens** e HTML estático completo com prévia PNG da escultura.
-- Alívio visual e microvisualizações: Memória usa curva de densidade SVG, barra proporcional de 3 segmentos, marcadores geométricos, citações ao clicar e menu `⋯`; Colaboração adiciona matriz de pontos da IA, microeixos e resumo de cobertura discreto; Carta da IA adota cabeçalho monocromático, margem sem moldura e régua vertical de leitura; Autorretrato segue o tema claro/escuro com apenas o botão de trocar obra, etiquetas de uma linha e barras de pistas; Revisão livre harmoniza as cores com o tema e oculta os prédios estáticos ao fundo.
-- Nuvem de pontos de alta precisão e menos legendas: o acabamento Gesso foi removido, mantendo `40.000` pontos transparentes (tinta escura no claro, ouro quente no escuro) e curvas de nível com aparência idêntica ao girar ou parar; três legendas extras do Autorretrato foram removidas; o subtítulo do passo 05 virou «Caleidoscópio» e a base, o perfil IA e o bilhete aparecem apenas em «Tudo».
-
-- O histórico da revisão tem cinco passos. A colaboração usa cartões de vidro nesta ordem: seu modo, a IA e o vínculo social. Abrir um cartão mostra uma janela de diagnóstico que dá para folhear.
-- Na revisão livre, a página escrita pela IA chama-se «Perfil IA» e a verificação do modelo, «Assinatura IA».
-- Os cinco passos já não mostram a borda branca do botão do sistema. No claro e no escuro, os cartões e a capa usam uma borda sólida e discreta.
-- O passo 04 (Autorretrato) abre diretamente sem selo e em duas camadas distintas: até 8 placas lúdicas de museu ao redor da escultura e um dossiê comportamental e psicológico objetivo abaixo com diálogo centralizado.
-- O acabamento tinta foi removido do ateliê (ficam gesso, noite e curvas). A nuvem de pontos e as curvas usam oclusão estrita por profundidade para ocultar partes traseiras.
-- O passo 03 (Carta da IA) agora é uma fala livre de um parceiro franco: por padrão lê toda a revisão sem temas nem estrutura pré-definidos (com opção «Somente pública»), blocos livres, notas de margem verificadas, assinatura real da IA e geração sob demanda.
-- Corrigido ponto solto após remover a frase de evento no diálogo e alinhados os contrastes claro/escuro nas janelas e no rodapé.
-- Os cartões da colaboração ficaram opacos: o desenho de fundo já não aparece por trás.
-- Ao abrir um cartão, a nota cobre o ecrã e fica ao centro. A nota da etiqueta fecha-se quando o ponteiro sai. Obrigado ao Clever530 por apontar isto.
+- Os registros agora têm cinco etapas. O Espaço de memória reúne linhas principais, projetos paralelos, notas e pendências com opções locais para fixar, ocultar e anotar.
+- Os cartões de colaboração dão o julgamento primeiro e abrem as fontes e a análise. Quando há evidência suficiente, os dados existentes preenchem o espaço livre sem outra chamada ao modelo.
+- A carta da IA pode usar a revisão completa ou os registros públicos. A área lateral traz notas de citações e presentes desenhados que acompanham os temas claro e escuro.
+- O autorretrato reúne uma escultura em nuvem de pontos, legendas breves e um dossiê sobre julgamentos, mecanismos, sugestões e limites. A revisão livre acompanha a paleta ativa.
+- As séries para compartilhar têm até nove imagens e o HTML offline tem cinco etapas estáticas. A exportação pública filtra memórias privadas quando a auto-observação está desativada. Os nove README refletem esta edição.
+- A geração ajusta a concorrência aos limites do serviço, conserva as áreas concluídas e explica quando a auto-observação fica vazia.
+- As notas de dimensão se fecham quando o ponteiro sai do rótulo. Agradecemos a Clever530.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
