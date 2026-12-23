@@ -440,3 +440,25 @@ test('normalizePortraitTraits keeps health/label terms, flags hasHealthCue, and 
   assert.equal(list[1].slot, 'tell')
   assert.equal(list[1].hasHealthCue, true)
 })
+
+test('generateAiLetterForReview retries Stage 2 letterExtras once on failure and recovers gifts', async () => {
+  const fullInput = buildAiLetterInput(sampleReview, { scope: 'full' })
+  let extrasCalls = 0
+  const goodSvg = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 40 L38 50 L54 30" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  const { letter } = await generateAiLetterForReview({
+    letterInput: fullInput,
+    lang: 'zh',
+    parse: JSON.parse,
+    complete: async (_prompt, stage) => {
+      if (stage === 'letterExtras') {
+        extrasCalls += 1
+        if (extrasCalls === 1) throw new Error('transient-429')
+        return { text: JSON.stringify({ gifts: [{ name: '小夜灯', why: '留给熬夜收尾时用。', svg: goodSvg }] }) }
+      }
+      return { text: JSON.stringify({ title: '灯下收尾', body: '你先把旧目录锁好了。', signoff: '搭档' }) }
+    },
+  })
+  assert.equal(extrasCalls, 2)
+  assert.equal(letter.gifts.length, 1)
+  assert.equal(letter.gifts[0].name, '小夜灯')
+})

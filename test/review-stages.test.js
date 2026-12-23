@@ -469,3 +469,40 @@ test('summary may name a sketch-stand statue and falls back without a forbidden 
   })
   assert.equal(result.body.statueId, resolveStatueId('', `|zh|1|${digest.text.length}`))
 })
+
+test('2-to-14 char anchor hints match, and domain I retries once when all cards fail validation then records skippedDomains', async () => {
+  const hintResult = await runReviewStages({
+    lens: loadLens().text, digest, lang: 'zh', enabled: false, parse: JSON.parse,
+    complete: async (_prompt, stage) => {
+      if (stage === 'I') {
+        return JSON.stringify({
+          cards: [{ ...makeCard('I1.1'), evidence: [{ id: 'E01', hint: 'original promp' }] }],
+        })
+      }
+      if (stage === 'H') return JSON.stringify({ cards: [{ ...makeCard('H1.1'), evidence: [{ id: 'E01', hint: 'fi' }] }] })
+      if (stage === 'summary') return JSON.stringify({ summary: '摘要', question: '' })
+      return '{"cards":[]}'
+    },
+  })
+  assert.equal(hintResult.body.self.length, 1)
+  assert.equal(hintResult.body.mirrors.length, 1)
+
+  let iCalls = 0
+  const retryResult = await runReviewStages({
+    lens: loadLens().text, digest, lang: 'zh', enabled: false, parse: JSON.parse,
+    complete: async (_prompt, stage) => {
+      if (stage === 'I') {
+        iCalls += 1
+        return JSON.stringify({
+          cards: [{ ...makeCard('I1.1'), evidence: [{ id: 'E99', hint: '不存在' }] }],
+        })
+      }
+      if (stage === 'H') return JSON.stringify({ cards: [makeCard('H1.1')] })
+      if (stage === 'summary') return JSON.stringify({ summary: '摘要', question: '' })
+      return '{"cards":[]}'
+    },
+  })
+  assert.equal(iCalls, 2)
+  assert.equal(retryResult.body.self.length, 0)
+  assert.deepEqual(retryResult.body.skippedDomains, ['I'])
+})

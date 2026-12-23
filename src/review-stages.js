@@ -113,7 +113,7 @@ function hintMatchesQuote(quote, hint) {
   if (!cleanQuote || !cleanHint) return false
   const looseH = looseComparable(cleanHint)
   const length = [...looseH].length
-  return length >= 3 && length <= 6 && looseComparable(cleanQuote).includes(looseH)
+  return length >= 2 && length <= 14 && looseComparable(cleanQuote).includes(looseH)
 }
 
 /**
@@ -527,37 +527,52 @@ export async function generateAiLetterForReview({ letterInput, publicInput, lang
 
   // Stage 2: lightweight post-pass reading the finalized letter + mood/intention to draw 3-4 bespoke SVG gifts
   // and (in the deterministic 25% bucket) optionally craft 1 sandboxed desk micro-game.
-  let extrasReply = null
-  try {
-    const assignment = pickDeskGameAssignment(seed || letter.title || '')
-    const letterText = aiLetterPlainText(letter)
-    const bodyBlob = [
-      ...(letter.blocks || []).map(b => b.kind === 'list' ? (b.items || []).join('\n') : [b.text, b.note].filter(Boolean).join('\n')),
-      letter.ps || '',
-      letter.closingQuestion || '',
-    ].filter(Boolean).join('\n')
-    const extrasPrompt = aiLetterExtrasPrompt({
-      letterText,
-      moodHint: scope === 'full' ? moodHint : '',
-      intention,
-      includeGame: assignment.source === 'ai',
-      lang,
-    })
-    extrasReply = await complete(extrasPrompt, 'letterExtras')
+  const runExtrasOnce = async (extrasPrompt, bodyBlob, allowGame) => {
+    const reply = await complete(extrasPrompt, 'letterExtras')
     if (signal?.aborted) throw makeAbortError()
-    const extrasParsed = parse(typeof extrasReply === 'string' ? extrasReply : extrasReply?.text)
+    const extrasParsed = parse(typeof reply === 'string' ? reply : reply?.text)
     const gifts = normalizeLetterGifts(extrasParsed?.gifts, bodyBlob)
-    const deskGame = assignment.source === 'ai' ? sanitizeDeskGame(extrasParsed?.deskGame) : null
-    if (gifts.length) letter.gifts = gifts
-    else delete letter.gifts
-    if (deskGame) letter.deskGame = deskGame
-    else delete letter.deskGame
-  } catch (err) {
-    if (signal?.aborted || err?.name === 'AbortError') throw err
-    // Never fall back to preset fake icons or break the finished letter on Stage 2 errors.
-    delete letter.gifts
-    delete letter.deskGame
+    const deskGame = allowGame ? sanitizeDeskGame(extrasParsed?.deskGame) : null
+    return { reply, gifts, deskGame }
   }
+  let extrasReply = null
+  const assignment = pickDeskGameAssignment(seed || letter.title || '')
+  const letterText = aiLetterPlainText(letter)
+  const bodyBlob = [
+    ...(letter.blocks || []).map(b => b.kind === 'list' ? (b.items || []).join('\n') : [b.text, b.note].filter(Boolean).join('\n')),
+    letter.ps || '',
+    letter.closingQuestion || '',
+  ].filter(Boolean).join('\n')
+  const extrasPrompt = aiLetterExtrasPrompt({
+    letterText,
+    moodHint: scope === 'full' ? moodHint : '',
+    intention,
+    includeGame: assignment.source === 'ai',
+    lang,
+  })
+  const allowGame = assignment.source === 'ai'
+  let gifts = []
+  let deskGame = null
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const promptForAttempt = attempt === 0 ? extrasPrompt : {
+        ...extrasPrompt,
+        system: extrasPrompt.system + '\n\n请只返回完整、合法的 JSON 对象，确保 gifts 至少包含 3 件带完整 <svg viewBox="0 0 80 80">…</svg> 的小礼物。',
+      }
+      const res = await runExtrasOnce(promptForAttempt, bodyBlob, allowGame)
+      extrasReply = res.reply
+      if (res.gifts.length) gifts = res.gifts
+      if (res.deskGame) deskGame = res.deskGame
+      if (gifts.length) break
+    } catch (err) {
+      if (signal?.aborted || err?.name === 'AbortError') throw err
+      // Retry once on transient Stage 2 failures; never break the finished letter.
+    }
+  }
+  if (gifts.length) letter.gifts = gifts
+  else delete letter.gifts
+  if (deskGame) letter.deskGame = deskGame
+  else delete letter.deskGame
   return { letter, reply, extrasReply }
 }
 
@@ -727,6 +742,34 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
         raw = repaired
         group = normalizeDomain(raw, domain, source, digest.attribution)
       }
+    }
+    if (raw.cards.length > 0 && group.cards.length === 0) {
+      try {
+        const retryPrompt = {
+          ...prompt,
+          system: prompt.system + '\n\n上一轮输出的卡片未通过核对（可能因短编号 id 或原话锚词 hint 不匹配，或缺少必填字段）。请重新返回完整 JSON：每张卡必须包含非空的 dimension、eventTitle、title、body、judgment、counterHypothesis，且 evidence 中的 id 必须原样复制摘要行首短编号（如 E01），hint 必须原样复制该行原话中连续的 2 到 14 个字。',
+        }
+        const retryRaw = await ask(retryPrompt, domain)
+        if (Array.isArray(retryRaw?.cards)) {
+          const retryInvalid = []
+          let retryGroup = normalizeDomain(retryRaw, domain, source, digest.attribution, retryInvalid)
+          if (retryInvalid.length) {
+            const repaired = await repairTitles(retryRaw, retryInvalid, domain)
+            if (repaired) retryGroup = normalizeDomain(repaired, domain, source, digest.attribution)
+          }
+          if (retryGroup.cards.length > 0) {
+            raw = retryRaw
+            group = retryGroup
+          } else if (retryGroup.portraitTraits?.length && !group.portraitTraits?.length) {
+            group = { ...group, portraitTraits: retryGroup.portraitTraits }
+          }
+        }
+      } catch (err) {
+        if (signal?.aborted || err?.name === 'AbortError') throw err
+      }
+    }
+    if (raw.cards.length > 0 && group.cards.length === 0 && !skippedDomains.includes(domain)) {
+      skippedDomains.push(domain)
     }
     onDomain(domain, { received: raw.cards.length, accepted: group.cards.length })
     progress(++finished, 5)

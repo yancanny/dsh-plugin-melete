@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- En Autorretrato, cuando no hay tarjetas de cartela, la escultura de puntos se mantiene centrada y con su ancho normal en lugar de desplazarse a la primera columna (en pantallas estrechas sigue en una sola columna).
+- La validación del ancla de cita en tarjetas y cartelas pasa de 3–6 a 2–14 caracteres para reducir descartes silenciosos.
+- Si un ámbito devuelve tarjetas que fallan todas la validación, la generación reintenta una vez con instrucciones explícitas; si sigue sin tarjetas válidas, se registra en `skippedDomains`.
+- La carta de la IA reintenta una vez la generación de regalos (etapa 2) cuando falla o devuelve una lista vacía, sin afectar el texto ya redactado.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - El registro se organiza en cinco pasos. El Espacio de memoria reúne hilos principales, proyectos secundarios, apuntes y asuntos abiertos. Se pueden fijar, ocultar y anotar en el equipo.

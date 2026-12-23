@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- No Autorretrato, quando não há cartões de legenda, a escultura em nuvem de pontos permanece centralizada na largura normal em vez de ir para a primeira coluna (uma coluna em telas estreitas).
+- A validação do trecho-âncora de citações em cartões e legendas foi ampliada de 3–6 para 2–14 caracteres para reduzir descartes silenciosos.
+- Quando todos os cartões de uma área falham na validação, a geração tenta novamente uma vez com instruções explícitas; se continuar vazia, a área é registrada em `skippedDomains`.
+- A carta da IA tenta novamente uma vez a etapa 2 (presentes) quando falha ou retorna vazia, sem afetar o texto já pronto.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Os registros agora têm cinco etapas. O Espaço de memória reúne linhas principais, projetos paralelos, notas e pendências com opções locais para fixar, ocultar e anotar.

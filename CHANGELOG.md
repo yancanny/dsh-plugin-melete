@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 自画像没有展签卡片时，点云写生台不再偏左或被压窄，始终居中显示（窄屏保持单列）。
+- 复盘卡片与展签的原话锚词校验从 3–6 字放宽到 2–14 字，避免模型多写或少写几个字时整张卡片被静默丢弃。
+- 某域模型返回了卡片但全部未通过核对时，会自动带明确提示重试一次；若仍为空则记入未完成域，不再悄悄显示成空白结果。
+- AI 的信的小礼物生成（第二阶段）失败或为空时会自动重试一次，不影响已写好的信件正文。
+
+### English
+
+- In Self-portrait, when no placard cards are present, the point-cloud sketch stand stays centered at full width instead of shifting into the first grid column (narrow screens keep a single column).
+- Quote anchor matching for review cards and placards is relaxed from 3–6 characters to 2–14 characters, reducing silent drops when a model returns slightly shorter or longer snippets.
+- When a domain returns cards that all fail validation, review generation retries that domain once with explicit formatting guidance; if it still yields zero valid cards, it is recorded in `skippedDomains` instead of silently showing an empty section.
+- Letter from AI automatically retries Stage 2 gift generation once when it fails or returns no valid gifts, without affecting the finished letter body.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 ### 中文

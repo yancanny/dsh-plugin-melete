@@ -1,5 +1,12 @@
 # Notes de version
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- Dans l’Autoportrait, lorsqu’aucun cartel n’est présent, le socle de nuage de points reste centré à sa largeur normale au lieu de glisser dans la première colonne (colonne unique sur écran étroit).
+- La vérification d’ancre de citation des cartes et cartels passe de 3–6 à 2–14 caractères afin d’éviter les rejets silencieux.
+- Si un domaine renvoie des cartes qui échouent toutes à la validation, une nouvelle tentative est effectuée avec des consignes explicites ; en cas d’échec persistant, le domaine est enregistré dans `skippedDomains`.
+- La lettre de l’IA relance une fois la génération de cadeaux (étape 2) si elle échoue ou reste vide, sans toucher au corps de la lettre.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Les bilans suivent cinq étapes. L’Espace mémoire rassemble fils principaux, projets secondaires, notes et suites ouvertes, avec épinglage, masquage et annotations sur l’appareil.
