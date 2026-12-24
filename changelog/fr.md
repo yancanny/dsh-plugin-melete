@@ -1,5 +1,13 @@
 # Notes de version
 
+## 0.9.7 — 2026.12.24 · Mneme Pro
+
+- Nouvel emblème Melete (silhouette monochrome de profil inspirée de la sculpture CC0 *Female Figure with Crane and Squirrel*), synchronisé dans l’interface, `icon-180.png` transparent, la couverture de partage et le HTML hors ligne.
+- Les bilans s’ouvrent désormais sur `01 Espace mémoire` (avec repli automatique vers `02 Collaboration` en l’absence de données).
+- Les limites de l’Espace mémoire passent à 4 fils principaux (8 étapes chacun), 8 tiroirs, 10 fragments et 6 fils ouverts.
+- Tiroirs et fragments deviennent des cartes cliquables de hauteur uniforme ouvrant une modale détaillée.
+- Suppression des bordures épaisses asymétriques sur les cartes arrondies, correction du débordement de l’en-tête HTML sur écran étroit, et palette unifiée à 4 accents discrets pour la revue libre.
+
 ## 0.9.6 — 2026.12.24 · Mneme Pro
 
 - Dans l’Autoportrait, lorsqu’aucun cartel n’est présent, le socle de nuage de points reste centré à sa largeur normale au lieu de glisser dans la première colonne (colonne unique sur écran étroit).

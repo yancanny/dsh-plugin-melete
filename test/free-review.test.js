@@ -268,7 +268,8 @@ test('client UI places Free Review tab F after I, omits when absent/card-only, a
   }))
   const tabsCardOnly = treeCardOnly.filter(n => n.props?.role === 'tab').map(n => textOf(n))
   assert.ok(tabsCardOnly.some(label => /自由复盘/.test(label)))
-  assert.doesNotMatch(JSON.stringify(treeCardOnly), /only card/)
+  assert.ok(!treeCardOnly.some(n => n.props?.id === 'mel-panel-F'))
+  assert.doesNotMatch(textOf(treeCardOnly[0]), /only card/)
 
   // Share data has cover title, freePages (<=4), and footerYear
   const share = buildShareData(reviewWithFree, 'zh', {}, { includeSelf: true })

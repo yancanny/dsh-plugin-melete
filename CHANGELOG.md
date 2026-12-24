@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.9.7 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 更换 Melete 新徽章（参照 CC0 雕塑《仕女与鹤、松鼠》头部沉思侧影），同步到插件界面、透明底 `icon-180.png`、分享长图封面与离线 HTML 导出，深浅色自适应。
+- 复盘记录默认打开 `01 记忆空间`（若旧报告无可用记忆骨架，自动回退至 `02 协作复盘`）。
+- 记忆空间上限放宽为：主线最多 4 条（每条节点最多 8 个）、档案盒·支线最多 8 条、碎片与状态最多 10 条、未完线头最多 6 条（仍保持有才写、不凑数）。
+- 档案盒（支线）与碎片（旁支小笺）统一改为带箭头提示的等高卡片，点击弹出详情弹窗查看完整原话、出处与本地钉住/隐藏/注脚。
+- 全局移除插件与离线 HTML 中大圆角卡片上的单边粗「月牙边」，统一改用等宽细描边；修复窄屏离线 HTML 顶栏溢出；自由复盘卡片统一底盘并改用 4 个低饱和辅助色做克制点缀，提示词补充一句「语言像真人写的。」
+
+### English
+
+- Introduced the new Melete emblem (a monochrome contemplative profile inspired by the CC0 sculpture *Female Figure with Crane and Squirrel*), synced across the plugin UI, transparent `icon-180.png`, share-deck cover, and offline HTML export with automatic light/dark adaptation.
+- Review Records now opens on `01 Memory Space` by default (falling back to `02 Collaboration` when no memory data or local skeleton is available).
+- Memory Space caps are raised to 4 main threads (up to 8 beats each), 8 side drawers, 10 scraps, and 6 open ends while keeping the rule of only writing what is genuinely present.
+- Drawers and scraps now share clean equal-height clickable cards with a subtle chevron, opening a detail modal with full quotes, sources, and local pin/hide/note actions.
+- Removed thick single-side rounded "crescent" borders across plugin and offline HTML cards in favor of uniform 1px borders; fixed narrow-screen header overflow in offline HTML; Free Review cards share a unified base surface with a restrained 4-hue accent cycle, and the prompt adds a minimal "write like a real person" cue.
+
 ## 0.9.6 — 2026.12.24 · Mneme Pro
 
 ### 中文
