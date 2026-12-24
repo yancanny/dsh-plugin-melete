@@ -267,6 +267,8 @@ function mount(lang) {
   shell.lang = lang
   root.appendChild(shell)
   React.mount(() => React.createElement(api.ReviewCards, { review: sample(lang), t: key => key, style: 'greek', lang }), shell)
+  const collabBtn = document.getElementById('mel-step-collab')
+  if (collabBtn) collabBtn.click()
   return shell
 }
 window.__run = async () => {
