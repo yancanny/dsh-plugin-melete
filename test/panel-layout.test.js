@@ -36,16 +36,36 @@ function nodes(parent) {
   return [parent, ...slots.flatMap(nodes), ...(parent.children || []).flatMap(nodes)]
 }
 
+function renderCollab(props) {
+  const prevState = hookState
+  const prevIndex = hookIndex
+  hookState = []
+  try {
+    hookIndex = 0
+    let tree = nodes(ReviewCards(props))
+    const collabTab = tree.find(n => n.props?.id === 'mel-step-collab')
+    if (collabTab?.props?.onClick) {
+      collabTab.props.onClick()
+      hookIndex = 0
+      tree = nodes(ReviewCards(props))
+    }
+    return tree
+  } finally {
+    hookState = prevState
+    hookIndex = prevIndex
+  }
+}
+
 function render(count, modern = true) {
   const mirrors = Array.from({ length: count }, (_, index) => ({
     dimension: 'H' + (index % 5 + 1), title: 'Synthetic card', body: 'Synthetic **review** details.',
     judgment: 'Synthetic basis.', counterHypothesis: 'Synthetic alternative.',
     evidence: [{ quote: 'Synthetic citation', where: 'abcdef12 #1' }],
   }))
-  return nodes(ReviewCards({
+  return renderCollab({
     review: { meta: { id: 'synthetic', generation: modern ? { stages: 2 } : undefined }, mirrors },
     t: key => key, style: 'greek', lang: 'en',
-  }))
+  })
 }
 
 test('collaboration view keeps equal-width cards and caps the full walk at 12', () => {
@@ -78,10 +98,10 @@ test('cards without right-rail content stay in one grid cell', () => {
     dimension: 'H' + (index % 5 + 1), title: 'Bare card ' + index, body: 'Synthetic body.',
     evidence: [{ quote: 'Synthetic citation', where: 'abcdef12 #1' }],
   }))
-  const cards = nodes(ReviewCards({
+  const cards = renderCollab({
     review: { meta: { id: 'bare', generation: { stages: 2 } }, mirrors },
     t: key => key, style: 'greek', lang: 'en',
-  })).filter(node => node.props?.className?.startsWith('mel-cv-card'))
+  }).filter(node => node.props?.className?.startsWith('mel-cv-card'))
   assert.equal(cards.length, 4)
   assert.ok(cards.every(node => node.props.className === 'mel-cv-card'))
 })
@@ -259,6 +279,8 @@ test('cards expand in place, keep stable IDs, and drop the mark/filter clutter',
   const show = () => { hookIndex = 0; return nodes(ReviewCards({ review, lang: 'zh', style: 'greek', t: k => k })) }
   const cards = () => show().filter(node => node.props?.className?.startsWith('mel-cv-card'))
   try {
+    const tab = show().find(n => n.props?.id === 'mel-step-collab')
+    if (tab?.props?.onClick) tab.props.onClick()
     const first = cards()
     assert.equal(first.length, 3)
     first[1].props.onClick({})
@@ -447,6 +469,8 @@ test('all-findings view caps at 12 cards and can reveal the rest without a full-
   const count = tree => tree.filter(n => n.props?.className?.startsWith('mel-cv-card')).length
   try {
     let tree = renderNow()
+    const tab = tree.find(n => n.props?.id === 'mel-step-collab')
+    if (tab?.props?.onClick) { tab.props.onClick(); tree = renderNow() }
     assert.equal(count(tree), 12)
     const more = tree.find(n => n.props?.className === 'mel-cv-more')
     assert.match(JSON.stringify(more.children), /2/)
@@ -559,8 +583,28 @@ test('ReviewCards fills odd 2-column slots with zero-extra-token special cards (
       { dimension: 'S1.1', title: '给上游提 Issue', eventTitle: '草稿 Issue', body: '准备提交 Issue 草稿。', evidence: [{ quote: 'Issue', where: 's #1' }] },
     ],
   }
-  const tree = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+  const tree = renderCollab({ review, t: k => k, style: 'greek', lang: 'zh' })
   assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-rule'), 'H odd slot fills with rule card')
   assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-contrast'), 'A odd slot fills with contrast card')
   assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-pending'), 'S odd slot fills with pending card')
+})
+
+test('default step lands on Memory Space when memory data exists, and drawers/scraps open modal details', () => {
+  const review = {
+    meta: { id: 'mem-default-test', generation: { stages: 2 } },
+    memory: {
+      headline: '这一段记忆',
+      threads: [{ id: 'th-1', title: '主线一', status: 'active', summary: '背景', beats: [] }],
+      drawers: [{ id: 'dr-1', title: '支线一', status: 'done', summary: '支线摘要', evidence: [{ quote: '支线原话', where: 'a #1' }] }],
+      scraps: [{ id: 'sc-1', title: '碎片一', kind: 'spark', note: '碎片说明', evidence: [{ quote: '碎片原话', where: 'b #1' }] }],
+    },
+    mirrors: [{ dimension: 'H1.1', title: '普通协作卡', body: '正文', evidence: [{ quote: 'q', where: 'c #1' }] }],
+  }
+  const tree = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+  assert.ok(tree.some(n => n.props?.className?.includes('mel-mem-hero')), 'default landing view renders Memory Space')
+  assert.ok(tree.some(n => n.type === 'button' && String(n.props?.className).includes('mel-mem-drawer-btn')), 'drawer is a clickable card button')
+  assert.ok(tree.some(n => n.type === 'button' && String(n.props?.className).includes('mel-mem-scrap-btn')), 'scrap is a clickable card button')
+  assert.doesNotMatch(source, /\.mel-mem-thread\s*\{[^}]*border-left:\s*3px/)
+  assert.doesNotMatch(source, /\.mel-mem-hero\s*\{[^}]*border-top:\s*3px/)
+  assert.doesNotMatch(source, /\.mel-lt-sheet\s*\{[^}]*border-top:\s*3px/)
 })
