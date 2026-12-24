@@ -506,3 +506,28 @@ test('2-to-14 char anchor hints match, and domain I retries once when all cards 
   assert.equal(retryResult.body.self.length, 0)
   assert.deepEqual(retryResult.body.skippedDomains, ['I'])
 })
+
+test('parallel mode retries a transiently rejected domain once and keeps its cards', async () => {
+  let iCalls = 0
+  const result = await runReviewStages({
+    lens: loadLens().text,
+    digest,
+    lang: 'zh',
+    enabled: false,
+    parallel: true,
+    parse: JSON.parse,
+    complete: async (_prompt, stage) => {
+      if (stage === 'I') {
+        iCalls += 1
+        if (iCalls === 1) throw new Error('transient rate limit')
+        return JSON.stringify({ cards: [makeCard('I1.1')] })
+      }
+      if (stage === 'H') return JSON.stringify({ cards: [makeCard('H1.1')] })
+      if (stage === 'summary') return JSON.stringify({ summary: '摘要', question: '' })
+      return '{"cards":[]}'
+    },
+  })
+  assert.equal(iCalls, 2)
+  assert.equal(result.body.self.length, 1)
+  assert.ok(!result.body.skippedDomains?.includes('I'))
+})

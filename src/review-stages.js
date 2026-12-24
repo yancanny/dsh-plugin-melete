@@ -804,9 +804,20 @@ export async function runReviewStages({ lens, digest, intention, lang, enabled, 
     ? runMemoryFromDigestEarly().catch(() => null)
     : null
 
+  const inspectWithRetry = async (domain) => {
+    try {
+      return await inspect(domain)
+    } catch (err) {
+      if (signal?.aborted || err?.name === 'AbortError') throw err
+      await new Promise(resolve => setTimeout(resolve, 600))
+      ensureActive()
+      return await inspect(domain)
+    }
+  }
+
   let entries
   if (parallel) {
-    const results = await Promise.allSettled(DOMAINS.map(inspect))
+    const results = await Promise.allSettled(DOMAINS.map(inspectWithRetry))
     ensureActive()
     const okCount = results.filter(r => r.status === 'fulfilled' && r.value?.[1]?.cards?.length).length
     if (okCount === 0) {
