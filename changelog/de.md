@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.9.17 — 2026.12.25
+
+- Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.
+
 ## 0.9.16 — 2026.12.25
 
 - Teilen-Karte 06 (KI-Brief) zeigt nun den vollständigen Text, P.S. mit vertikalem Cursor, Geschenk-Überschrift, Zeigersymbol und nummerierte Geschenkkarten.

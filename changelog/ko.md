@@ -1,5 +1,9 @@
 # 업데이트 기록
 
+## 0.9.17 — 2026.12.25
+
+- Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.
+
 ## 0.9.16 — 2026.12.25
 
 - 공유 카드 06(AI의 편지)에 전문, P.S.와 세로 커서, 선물 제목·포인터·번호 선물 카드를 모두 포함했습니다.
