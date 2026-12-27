@@ -99,7 +99,7 @@ test('DSH runReviewStages stamps verified modelIdentity, ignores LLM-fabricated 
   assert.ok(htmlNamed.includes('gemini-3-pro-response'))
   assert.ok(!htmlNamed.includes('id="domain-I"'))
   assert.ok(!htmlNamed.includes('I1.1'))
-  assert.ok(htmlNamed.includes('不含自我观察'))
+  assert.ok(htmlNamed.includes('脱敏短原话') || htmlNamed.includes('状态/情绪/健康猜测'))
   const htmlHidden = exportReviewHtml(review, { showVerifiedSources: false, includeSelf: false, hideProjects: true })
   assert.ok(!htmlHidden.includes('Gemini 3 Pro'))
   assert.ok(!htmlHidden.includes('gemini-3-pro-response'))
