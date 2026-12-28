@@ -165,6 +165,41 @@ test('buildMemoryInputFromDigest feeds chronological real event stream and memor
   assert.match(capturedMemoryUser, /### 2026-12-22/)
 })
 
+test('buildMemoryInputFromDigest buckets across full year and filters probe noise so Dec peak survives', () => {
+  const lines = []
+  // 200 noisy probe entries in Sep
+  for (let i = 1; i <= 200; i++) {
+    lines.push(`- [用户 #${i}] 「model-selection probe passed ${'x'.repeat(80)}」 · 2026-09-08 · Lab · 11111111 #${i}`)
+  }
+  // 40 real entries in Sep–Oct
+  for (let i = 1; i <= 40; i++) {
+    lines.push(`- [用户 #${i}] 「整理公众号选题提纲与专栏长稿论证结构 ${i}」 · 2026-09-${String((i % 20) + 10).padStart(2, '0')} · Writing · 22222222 #${i}`)
+  }
+  // 160 real entries in Dec (would have been cut off by old 12k chronological front-truncation!)
+  for (let i = 1; i <= 160; i++) {
+    lines.push(`- [用户 #${i}] 「打磨 Melete 记忆空间艺术编辑部 Bento 视觉布局与分享长图居中修复 ${i}」 · 2026-12-${String((i % 28) + 1).padStart(2, '0')} · Melete · 33333333 #${i}`)
+  }
+  const input = buildMemoryInputFromDigest({
+    text: lines.join('\n'),
+    stats: {
+      shareStats: {
+        daysSpan: 112,
+        projects: ['Lab', 'Writing', 'Melete'],
+        projectStats: [
+          { name: 'Melete', sessions: 40, firstDate: '2026-12-01', lastDate: '2026-12-28', isNoise: false },
+          { name: 'Lab', sessions: 5, firstDate: '2026-09-08', lastDate: '2026-09-09', isNoise: true },
+        ],
+      },
+    },
+  }, { maxChars: 6000 })
+  assert.doesNotMatch(input.text, /model-selection probe passed/)
+  assert.match(input.text, /### 2026-09-/)
+  assert.match(input.text, /### 2026-12-/)
+  assert.match(input.text, /Melete\(2026-12-01~2026-12-28,40段\)/)
+  assert.doesNotMatch(input.text, /Lab\(/)
+  assert.ok(input.filteredNoiseCount >= 200)
+})
+
 test('exportReviewHtml renders all 5 steps as pure static HTML, embeds PNG safely, and strips private data on includeSelf=false', () => {
   const fullHtml = exportReviewHtml({
     ...reviewFixture,

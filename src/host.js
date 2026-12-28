@@ -433,6 +433,7 @@ async function route(ctx, req, res) {
       updateChannel: updates.channel,
       updateKey: updates.key,
       edition: EDITION,
+      host: 'DSH',
       lensVersion,
       framework: { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens', ko: '조견 도표' }, version: lensVersion },
       changelog: changelogs.en || '',

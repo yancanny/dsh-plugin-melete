@@ -30,7 +30,12 @@ function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
   if (Array.isArray(parent)) return parent.flatMap(nodes)
   if (typeof parent.type === 'function' && ['AiLetterSurface', 'MemorySpaceView', 'AiPresenceCorner'].includes(parent.type.name)) {
-    return nodes(parent.type(parent.props || {}))
+    const prevState = hookState
+    const prevIndex = hookIndex
+    hookState = null
+    hookIndex = 0
+    try { return nodes(parent.type(parent.props || {})) }
+    finally { hookState = prevState; hookIndex = prevIndex }
   }
   const slots = [parent.props?.leftWing, parent.props?.rightWing, parent.props?.centerFooter]
   return [parent, ...slots.flatMap(nodes), ...(parent.children || []).flatMap(nodes)]
@@ -584,9 +589,29 @@ test('ReviewCards fills odd 2-column slots with zero-extra-token special cards (
     ],
   }
   const tree = renderCollab({ review, t: k => k, style: 'greek', lang: 'zh' })
-  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-rule'), 'H odd slot fills with rule card')
-  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-contrast'), 'A odd slot fills with contrast card')
-  assert.ok(tree.some(n => n.props?.className === 'mel-cv-card sp-pending'), 'S odd slot fills with pending card')
+  assert.ok(tree.some(n => String(n.props?.className || '').includes('mel-cv-card') && String(n.props?.className || '').includes('sp-rule') && String(n.props?.className || '').includes('is-band')), 'H odd slot fills with full-width rule band')
+  assert.ok(tree.some(n => String(n.props?.className || '').includes('mel-cv-card') && String(n.props?.className || '').includes('sp-contrast') && String(n.props?.className || '').includes('is-band')), 'A odd slot fills with full-width contrast band')
+  assert.ok(tree.some(n => String(n.props?.className || '').includes('mel-cv-card') && String(n.props?.className || '').includes('sp-pending') && String(n.props?.className || '').includes('is-band')), 'S odd slot fills with full-width pending band')
+})
+
+test('domainProfiles renders trio mini cards in ALL view, single full card, long archetype scaling, and zero debug/civ text', () => {
+  const review = {
+    meta: { id: 'dp-test', generation: { stages: 2 } },
+    domainProfiles: {
+      H: { archetype: '前置守门人', code: '先闸后放', tagline: '方向和禁区写在第一句。', traits: ['先划红线'], axes: [{ left: '步步盯', right: '整段放', place: 'mid-right' }], pattern: { family: 'threshold', density: 'balanced', seed: 4217 } },
+      A: { archetype: '碰墙会认错但顺手容易写满的勤快派', code: '肯认但手快', tagline: '遇阻会报缺口。', traits: ['遇阻绕路'], axes: [{ left: '硬扛', right: '认账', place: 'mid-right' }], pattern: { family: 'ripple', density: 'airy', seed: 8821 } },
+      S: { archetype: '原声校样人', code: '留人味', tagline: '出门像自己说话。', traits: ['读者视角'], axes: [], pattern: { family: 'bridge', density: 'rich', seed: 9103 } },
+    },
+    mirrors: [{ dimension: 'H1.1', title: '先锁边界', body: '改动前限定范围。', gain: '少返工', cost: '多写一句', shareMoment: '先别改代码', evidence: [{ quote: '先别改代码', where: 'a #1' }] }],
+    ai_side: { mirrors: [{ dimension: 'A1.1', polarity: 'mixed', title: '诚实补位', body: '说明空目录。', evidence: [{ quote: '目录为空', where: 'b #1' }] }] },
+    society: [{ dimension: 'S1.1', title: '亲手审标题', body: '改成个人经验。', evidence: [{ quote: '改标题', where: 'c #1' }] }],
+  }
+  const allTree = renderCollab({ review, t: k => k, style: 'inca', lang: 'zh' })
+  const miniCards = allTree.filter(n => n.props?.['data-domain-profile'] && String(n.props?.className || '').includes('is-mini'))
+  assert.equal(miniCards.length, 3, 'ALL view displays 3 clickable mini definition cards')
+  const json = JSON.stringify(miniCards)
+  assert.doesNotMatch(json, /seed\s*#|纹样：|· 印加|inca/i, 'definition cards never expose civilization label or seed debug line')
+  assert.match(json, /is-long/, 'long archetype applies elastic scaling class')
 })
 
 test('default step lands on Memory Space when memory data exists, and drawers/scraps open modal details', () => {
