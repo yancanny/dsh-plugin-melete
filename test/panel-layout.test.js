@@ -23,8 +23,9 @@ const React = {
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient, setUltraMethods };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient, setUltraMethods } = module.factory(() => React)
+setUltraMethods(JSON.parse(readFileSync(new URL('../lens/methods.json', import.meta.url), 'utf8')))
 
 function nodes(parent) {
   if (!parent || typeof parent !== 'object') return []
@@ -84,18 +85,13 @@ test('collaboration view keeps equal-width cards and caps the full walk at 12', 
   assert.match(JSON.stringify(many), /2/)
 })
 
-test('legacy report shows safe Prisma Max notice without crashing and keeps delete action', () => {
-  let deleted = false
-  const legacy = nodes(ReviewCards({
-    review: { meta: { id: 'legacy-1' }, mirrors: [{ dimension: 'H1', title: 'Old card', body: 'Old **review** details.' }] },
-    t: key => key, style: 'greek', lang: 'zh', onDelete: () => { deleted = true },
+test('review cards render directly without removed legacy-format wrapper', () => {
+  const tree = nodes(ReviewCards({
+    review: { meta: { id: 'cur-1', generation: { stages: 2 } }, mirrors: [{ dimension: 'H1.1', title: 'Clear scope', body: 'Stated limits first.', evidence: [{ quote: 'do not edit old dir', where: 'a #1' }] }] },
+    t: key => key, style: 'greek', lang: 'zh',
   }))
-  assert.ok(legacy.some(node => node.props?.className === 'mel-card mel-empty mel-legacy-notice'))
-  assert.match(JSON.stringify(legacy), /早期格式|Prisma Max/)
-  const delBtn = legacy.find(node => node.type === 'button' && JSON.stringify(node.children).includes('删除这份旧记录'))
-  assert.ok(delBtn)
-  delBtn.props.onClick()
-  assert.equal(deleted, true)
+  assert.ok(!tree.some(node => String(node.props?.className || '').includes('mel-legacy-notice')))
+  assert.ok(tree.some(node => String(node.props?.className || '').includes('mel-stage')))
 })
 
 test('cards without right-rail content stay in one grid cell', () => {
@@ -125,17 +121,6 @@ test('postcard excludes the old shared summary when the report contains the priv
   assert.doesNotMatch(JSON.stringify(data), /Private|Misfiled/)
   assert.equal(buildShareData({ ...review, self: [], mirrors: [] }, 'en').headline, 'Me and AI over this period')
   assert.equal(buildShareData({ ...review, self: [], mirrors: [] }, 'en').coverEpigraph, 'Private headline')
-  assert.notEqual(buildShareData({ ...review, self: [], mirrors: [], self_letter: 'Legacy letter' }, 'en').coverEpigraph, 'Private headline')
-})
-
-
-test('legacy private letter shows safe Prisma Max notice and never leaks letter body', () => {
-  const tree = nodes(ReviewCards({
-    review: { title: 'Legacy sample', self_letter: 'Synthetic letter body' },
-    t: key => key, style: 'greek', lang: 'en',
-  }))
-  assert.ok(tree.some(node => node.props?.className === 'mel-card mel-empty mel-legacy-notice'))
-  assert.doesNotMatch(JSON.stringify(tree), /Synthetic letter body/)
 })
 
 test('share moment tags use plain speech, privacy expand button stays nowrap, and 3-layer share strips redundant eventTitle', () => {
@@ -164,6 +149,7 @@ test('self-portrait opens directly without wax seal, caps museum placards at 8, 
       meta: { id: 'portrait-direct-fixture', generation: { stages: 2 } },
       mirrors: [{ dimension: 'H1.1', title: 'Synthetic usage card' }],
       self: selfCards,
+      portraitTraits: selfCards.map((c, i) => ({ slot: 'aura', badge: '', title: `Trait ${i}`, blurb: `Observed blurb ${i}.`, altRead: `Alt ${i}`, evidence: c.evidence })),
       question: 'Legacy overview question',
       chapterQuestions: { H: 'Synthetic usage question', I: 'Synthetic private question' },
     },
@@ -209,7 +195,7 @@ test('multi-page share data excludes self by default, opts in via includeSelf, m
       range: '2026-01-01 ~ 2026-12-07',
       generation: { stages: 2 },
       rhythmDetail: { monthly_intensity: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], anchor_moment: '2026-11-14 02:29' },
-      shareStats: { sessions: 20, activeDays: 12, longestStreak: 5, toolCalls: 99 },
+      stats: { shareStats: { sessions: 20, activeDays: 12, longestStreak: 5, toolCalls: 99 } },
     },
     mirrors: [{ dimension: 'H1.1', title: 'Set scope first', body: 'You write clear goals before running.', highlight: 'clear goals' }],
     ai_side: { mirrors: [{ dimension: 'A2.2', title: 'Checked after pause', body: 'AI verified after pause.' }], note_to_ai: 'Verify before claiming.' },
@@ -632,4 +618,31 @@ test('default step lands on Memory Space when memory data exists, and drawers/sc
   assert.doesNotMatch(source, /\.mel-mem-thread\s*\{[^}]*border-left:\s*3px/)
   assert.doesNotMatch(source, /\.mel-mem-hero\s*\{[^}]*border-top:\s*3px/)
   assert.doesNotMatch(source, /\.mel-lt-sheet\s*\{[^}]*border-top:\s*3px/)
+})
+
+test('New World uses theme-adaptive 4-tab layout, 6-per-page paging, steps/highlights pipeline, and 09 group paging', () => {
+  assert.doesNotMatch(source, /data-melete-ultra="fixed-dark"/)
+  assert.doesNotMatch(source, /swapMethod/)
+  assert.match(source, /\.mel-ultra-root\s*\{[^}]*overflow:\s*visible/)
+  assert.match(source, /const PAGE_SIZE = 6/)
+  assert.match(source, /mel-ultra-sec-tabs/)
+  assert.match(source, /mel-ultra-pager/)
+  assert.match(source, /mel-ultra-backtop/)
+  assert.match(source, /mel-sh-pager/)
+
+  const share = buildShareData({
+    meta: { generation: { stages: 2 } },
+    mirrors: [{ dimension: 'H1.1', title: '先锁边界', body: '改动前限定范围。', evidence: [{ quote: '先别改', where: 'a #1' }] }],
+    methodIdeas: [{
+      name: '个人资料底稿', kind: 'workflow', why: '集中维护固定事实。',
+      try: '请对 AI 说：整理成一页资料卡。', effect: '少查一轮原件。',
+      steps: ['提供原件', '整理成资料卡', '改稿统一引用'],
+    }],
+  }, 'zh', {})
+  assert.equal(share.methodPool[0].title, '个人资料底稿')
+  assert.equal(share.methodPool[0].cardMode, 'flow')
+  assert.deepEqual(share.methodPool[0].steps, ['提供原件', '整理成资料卡', '改稿统一引用'])
+  assert.equal(share.methodPool[0].effect, '少查一轮原件。')
+  const libWithSteps = share.methodPool.find(m => m.id !== 'ai-idea-0' && Array.isArray(m.steps) && m.steps.length >= 2)
+  assert.ok(libWithSteps, 'built-in ULTRA_METHODS should populate localized steps in zh')
 })

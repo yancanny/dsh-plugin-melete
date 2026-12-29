@@ -1,6 +1,12 @@
 # Histórico de alterações
 
+## 0.9.23 — 2026.12.30
 
+- Painel simplificado: removidos os botões de reorganização posterior e a etiqueta de origem em Memória (a geração continua ocorrendo uma vez ao iniciar a revisão), as ações fixar/nota/ocultar no modal de detalhes, a faixa `mel-cv-sigbar` em Colaboração e o divisor em Autorretrato; strings sem uso foram removidas nos 9 idiomas e novos nomes de nós passam a usar nomes curtos de fatos (sem comandos na segunda pessoa nem vereditos).
+- Ajustes de layout e texto: marcos densos da crônica são agrupados em chips expansíveis (“N marcos”), bolhas sobrepostas são afastadas ou exibidas como lista numerada, a data da linha central fica em linha própria de 15px, o seletor de edição de “Novo mundo” segue o tema com “Título · Período”, as estatísticas estendidas abrem a metodologia dentro do cartão ao clicar em `?` (oculto quando vazio) e a nota de privacidade descreve a substituição local antes do envio ao modelo selecionado.
+- “Seu novo mundo” foi refeito e os dados foram conectados: saiu o fundo escuro fixo em tela cheia para seguir o tema ativo, com 4 abas (`Escolhas` / `Biblioteca` / `Explorar` / `Sobre`), removendo as quatro fotos de fundo e seus créditos, filtros fixos corrigidos, paginação de 6 por página, botão `↑ Topo`, campos `steps / highlights / advantages / effect / cost / kind` ligados e troca por grupos de 3 cartões na folha `09`.
+- Carta da IA paralelizada com o Plano C: por padrão, o primeiro lote começa com trechos anonimizados filtrados por faixas de tempo e adiciona pistas de autoobservação sem bloquear na segunda etapa; o denominador de progresso agora é fixo desde o início.
+- Simplificação de código e prévias atualizadas: removidos `memEdits`, tipos descontinuados (`modeMeter / dotMatrix / pills`) e a antiga camada `blocks`, `lens/methods.json` passou a vir via `/state` (`dist/client.js` ~466 KB menor) e o filtro `local-sc-` foi restaurado na exportação pública; as imagens do README usam URLs raw do GitHub, `docs/demo` saiu do pacote npm e as 8 imagens de exemplo foram recriadas.
 
 ## 0.9.22 — 2026.12.29
 

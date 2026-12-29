@@ -1,6 +1,12 @@
 # Änderungsprotokoll
 
+## 0.9.23 — 2026.12.30
 
+- Oberfläche verschlankt: Entfernt wurden nachträgliche Neuordnungs-Schaltflächen und Herkunfts-Tag in Erinnerung (Erzeugung läuft weiterhin einmal beim Start der Nachlese), Anpinnen/Notiz/Verbergen im Erinnerungsdialog, die Leiste `mel-cv-sigbar` in Zusammenarbeit sowie die Trennlinie im Selbstbild; nicht mehr genutzte Texte wurden in allen 9 Sprachen entfernt und neue Knotennamen auf kurze Ereignisnamen (ohne Du-Anweisungen oder Urteile) festgelegt.
+- Darstellung und Hinweise verbessert: Dichte Chronik-Stationen werden zu anklickbaren „N Knoten“-Chips gebündelt, überlappende Blasen werden auseinandergeschoben oder als nummerierte Liste gezeigt, das Datum der Hauptlinie steht als eigene 15px-Zeile, der Ausgabenwähler in „Neue Welt“ passt sich dem Theme an und zeigt „Titel · Zeitraum“, erweiterte Statistiken klappen ihre Methodik per Klick auf `?` direkt in der Karte auf (ohne `?` falls leer), und der Datenschutzhinweis beschreibt die lokale Maskierung vor der Übergabe an das gewählte Modell.
+- „Deine neue Welt“ neu aufgebaut und Datenkette geschlossen: Die feste dunkle Vollbild-Fotowand entfällt zugunsten des aktiven Themes, aufgeteilt in 4 Tabs (`Auswahl` / `Bibliothek` / `Entdecken` / `Über`), ohne die vier früheren Hintergrundfotos und deren Nachweisbereich, mit funktionierenden Sticky-Filtern, 6-pro-Seite-Paginierung, `↑ Oben`-Taste, angebundenen Feldern (`steps / highlights / advantages / effect / cost / kind`) und 3er-Gruppenwechsel in Karte `09`.
+- Brief der KI mit Plan C parallelisiert: Standardläufe starten Stufe 1 in Batch 1 auf Basis zeitlich gebündelter, entrauschter und maskierter Auszüge und ergänzen Stimmungshinweise in Stufe 2 nicht-blockierend; der Fortschrittsnenner steht von Beginn an fest.
+- Codebasis verschlankt und Vorschauen aktualisiert: `memEdits`, entfernte Kartentypen (`modeMeter / dotMatrix / pills`) und die alte `blocks`-Kompatibilitätsschicht entfernt, `lens/methods.json` über `/state` ausgeliefert (`dist/client.js` rund 466 KB kleiner) und den `local-sc-`-Filter beim öffentlichen Export wiederhergestellt; README-Bilder nutzen GitHub-Raw-URLs, `docs/demo` entfällt im npm-Paket und alle 8 Beispielbilder wurden neu gerendert.
 
 ## 0.9.22 — 2026.12.29
 

@@ -91,7 +91,7 @@ test('host job exposes live reading progress and clears it before writing', asyn
       writeHead(code, headers) { this.statusCode = code; Object.assign(this.headers, headers || {}); this.headersSent = true },
       end(chunk) { this.body = chunk ? chunk.toString() : ''; this.headersSent = true },
     }
-    await handler(req, res)
+    await handler(req, res, { principal: { kind: "owner" } })
     return { status: res.statusCode, body: res.body ? JSON.parse(res.body) : null }
   }
   const started = await call('POST', '/melete/review', { range: { kind: 'days', days: 30 }, lang: 'zh' })

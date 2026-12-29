@@ -246,10 +246,30 @@ export function normalize(raw, opts = {}) {
     question: str(raw?.question),
     coda: str(raw?.coda),
     experiments: arr(raw?.experiments).map(e => ({ try: str(e?.try), why: str(e?.why), check: str(e?.check) })).filter(e => e.try).slice(0, 2),
-    methodIdeas: arr(raw?.methodIdeas).map(idea => ({
-      name: str(idea?.name).slice(0, 120), why: str(idea?.why).slice(0, 360),
-      try: str(idea?.try).slice(0, 360), url: /^https?:\/\//i.test(str(idea?.url)) ? str(idea.url).slice(0, 600) : '',
-    })).filter(idea => idea.name && idea.why).slice(0, 5),
+    methodIdeas: arr(raw?.methodIdeas).map(idea => {
+      const kind = ['workflow', 'skill', 'technique', 'template', 'tool'].includes(str(idea?.kind).toLowerCase()) ? str(idea.kind).toLowerCase() : ''
+      const steps = arr(idea?.steps).map(x => str(x).slice(0, 48)).filter(Boolean).slice(0, 3)
+      const highlights = arr(idea?.highlights).map(x => str(x).slice(0, 120)).filter(Boolean).slice(0, 3)
+      const advantages = arr(idea?.advantages).map(x => str(x).slice(0, 120)).filter(Boolean).slice(0, 3)
+      const effect = str(idea?.effect).slice(0, 200)
+      const cost = str(idea?.cost).slice(0, 40)
+      const before = str(idea?.before).slice(0, 180)
+      const after = str(idea?.after).slice(0, 180)
+      return {
+        name: str(idea?.name).slice(0, 120),
+        ...(kind ? { kind } : {}),
+        why: str(idea?.why).slice(0, 360),
+        try: str(idea?.try).slice(0, 360),
+        ...(effect ? { effect } : {}),
+        ...(cost ? { cost } : {}),
+        ...(steps.length >= 2 ? { steps } : {}),
+        ...(before ? { before } : {}),
+        ...(after ? { after } : {}),
+        ...(highlights.length ? { highlights } : {}),
+        ...(advantages.length ? { advantages } : {}),
+        url: /^https?:\/\//i.test(str(idea?.url)) ? str(idea.url).slice(0, 600) : '',
+      }
+    }).filter(idea => idea.name && idea.why).slice(0, 5),
     not_covered: arr(raw?.not_covered).map(str).filter(Boolean).slice(0, 6),
     share: cleanShare(raw?.share),
   }

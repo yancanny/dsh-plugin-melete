@@ -93,14 +93,10 @@ test('runReviewStages generates standard report + freeReview in one run and stay
       if (stage === 'free') {
         return JSON.stringify({
           title: '一年里的来回',
-          blocks: [
-            { type: 'prose', text: '这一年你习惯在动工前先把边界和验收方式写明。' },
-            { type: 'unknown-widget', body: '遇到未知块也会安全退化为正文，不会丢失内容。' },
+          cards: [
+            { type: 'note', title: '边界前置', text: '这一年你习惯在动工前先把边界和验收方式写明。' },
+            { type: 'note', title: '先小后大', text: '先跑通最小样例再扩面。' },
           ],
-          profileCard: {
-            title: '顺手记下',
-            items: [{ label: '偏好', text: '先跑通最小样例再扩面。' }],
-          },
         })
       }
       return JSON.stringify({ cards: [] })
@@ -108,10 +104,9 @@ test('runReviewStages generates standard report + freeReview in one run and stay
   })
   assert.ok(stages1.includes('free'))
   assert.ok(ok.body.freeReview)
-  assert.equal(ok.body.freeReview.blocks.length, 2)
-  assert.equal(ok.body.freeReview.blocks[1].type, 'prose')
-  assert.match(ok.body.freeReview.blocks[1].text, /安全退化为正文/)
-  assert.equal(ok.body.freeReview.profileCard.items.length, 1)
+  assert.equal(ok.body.freeReview.mode, 'kaleidoscope')
+  assert.equal(ok.body.freeReview.cards.length, 2)
+  assert.match(ok.body.freeReview.cards[0].text, /先定边界|先把边界/)
   assert.match(toMarkdown({ ...ok.body, meta: { format: 'melete@1', lens: '0.9.0', range: '2026', by: 'test', sources: ['dsh'], lang: 'zh' } }), /自由复盘/)
 
   // 2. Disabled -> skips free stage and leaves no empty freeReview
@@ -181,26 +176,27 @@ test('cover title, timezone stability, cross-year handling, and old report re-ex
   assert.equal(buildCoverMeta({ meta: { rangeKind: 'all', createdAt: '2026-08-01T00:00:00Z', timezone: 'UTC' } }, 'zh').title, '我和 AI 的这些日子')
 })
 
-test('pagination enforces 4-page cap without padding and keeps prose intact without profileCard', () => {
-  const longBlocks = Array.from({ length: 18 }, (_, i) => ({
-    type: 'prose',
-    text: `第 ${i + 1} 段关于长期协作节奏的自由观察，记录你在拆解需求、核对边界与复盘结论之间的反复权衡。`.repeat(3),
+test('pagination enforces 4-page cap without padding for kaleidoscope cards', () => {
+  const cards = Array.from({ length: 14 }, (_, i) => ({
+    type: 'note',
+    priority: i < 4 ? 1 : 3,
+    title: `节点 ${i + 1}`,
+    text: `第 ${i + 1} 条关于长期协作节奏的自由观察，记录你在拆解需求、核对边界与复盘结论之间的反复权衡。`.repeat(2),
   }))
   const free = normalizeFreeReview({
-    title: '长文自由复盘',
-    blocks: longBlocks,
-    profileCard: { title: '印象', items: [{ label: '习惯', text: '先看真实产物再下结论。' }] },
+    title: '长篇自由复盘',
+    cards,
   })
   const pages = paginateFreeReview(free, { maxPages: 4 })
   assert.ok(pages.length >= 1 && pages.length <= 4)
 
   const shortFree = normalizeFreeReview({
     title: '短篇',
-    blocks: [{ type: 'prose', text: '简短但完整的一段自由正文，不依赖固定卡也能成立。' }],
+    cards: [{ type: 'note', title: '一句记录', text: '简短但完整的一张自由卡片，不依赖多余凑页也能成立。' }],
   })
   const shortPages = paginateFreeReview(shortFree, { maxPages: 4 })
   assert.equal(shortPages.length, 1)
-  assert.equal(shortFree.profileCard, undefined)
+  assert.equal(shortFree.mode, 'kaleidoscope')
 })
 
 test('all 9 languages have promo footer preserving melete-skill and HTML export stays static with single link', () => {
@@ -222,11 +218,10 @@ test('all 9 languages have promo footer preserving melete-skill and HTML export 
     self_letter: '私密信件不应出现在公开导出中。',
     freeReview: {
       title: '这一年的节奏',
-      blocks: [
-        { type: 'prose', text: '把复杂事情拆小之后，推进更稳了。' },
-        { type: 'callout', title: '一个瞬间', text: '测试跑通前不提前宣布完成。' },
+      cards: [
+        { type: 'note', title: '节奏更稳', text: '把复杂事情拆小之后，推进更稳了。' },
+        { type: 'note', title: '一个瞬间', text: '测试跑通前不提前宣布完成。' },
       ],
-      profileCard: { title: '几点印象', items: [{ label: '偏好', text: '直接看差异和结果。' }] },
     },
   }
   const exported = exportReviewHtml(review, { includeSelf: false })
@@ -248,11 +243,10 @@ test('client UI places Free Review tab F after I, omits when absent/card-only, a
     self: [{ dimension: 'I1.1', title: '给自己的信' }],
     freeReview: {
       title: '自由一页',
-      blocks: [
-        { type: 'prose', text: '独立成立的自由正文。' },
-        { type: 'future-experimental-card', text: '未知组件也能退化为安全正文。' },
+      cards: [
+        { type: 'note', title: '独立成页', text: '独立成立的自由卡片内容。' },
+        { type: 'note', title: '变化', text: '更常先验证再下结论。' },
       ],
-      profileCard: { title: '印象', items: [{ label: '变化', text: '更常先验证再下结论。' }] },
     },
   }
   const tree = flatten(ReviewCards({ review: reviewWithFree, t: k => k, style: 'greek', lang: 'zh' }))
@@ -319,7 +313,7 @@ test('regression: public free-review input isolates I domain, HTML respects incl
       if (stage === 'free') {
         return JSON.stringify({
           title: '公开自由复盘',
-          blocks: [{ type: 'prose', text: '仅基于公开协作材料生成的独立自由复盘正文内容。' }],
+          cards: [{ type: 'note', title: '公开自由', text: '仅基于公开协作材料生成的独立自由复盘内容。' }],
         })
       }
       return JSON.stringify({ cards: [] })
@@ -342,20 +336,19 @@ test('regression: public free-review input isolates I domain, HTML respects incl
     title: '合成复盘',
     mirrors: [{ dimension: 'H1.1', title: '公开镜子', body: '在 SECRET_PROJ_ALPHA 中先确认目标。', evidence: [{ quote: 'PRIVATE_QUOTE_SENTINEL', where: '会话1' }] }],
     self: [{ dimension: 'I1.1', title: '私密卡', body: 'PRIVATE_CARD_BODY' }],
-    self_letter: 'SELF_LETTER_SENTINEL_ALPHA',
     methodIdeas: [{ name: '测试方法', why: '用于验证 URL 静态渲染', try: '打开查看', url: 'https://example.com/method-ref' }],
     freeReview: {
       title: '公开自由标题',
-      blocks: [
-        { type: 'prose', text: 'PUBLIC_FREE_BODY_SENTINEL 来自公开材料。' },
-        { type: 'quote', text: '普通公开引句内容。', cite: 'SELF_LETTER_SENTINEL_ALPHA' },
+      cards: [
+        { type: 'note', title: '公开自由', text: 'PUBLIC_FREE_BODY_SENTINEL 来自公开材料。' },
+        { type: 'stamp', text: '普通公开引句内容。', note: '公开引句' },
       ],
     },
   }
   const publicHtml = exportReviewHtml(trustedReview, { includeSelf: false, hideProjects: true })
   assert.equal(isStaticHtml(publicHtml), true)
   assert.ok(publicHtml.includes('PUBLIC_FREE_BODY_SENTINEL'))
-  assert.ok(!publicHtml.includes('SELF_LETTER_SENTINEL_ALPHA'), 'self_letter and quote.cite must be stripped')
+  assert.ok(!publicHtml.includes('PRIVATE_CARD_BODY'), 'private I card body must be stripped')
   assert.ok(!publicHtml.includes('SECRET_PROJ_ALPHA'), 'project name must be hidden when hideProjects=true')
   assert.ok(publicHtml.includes('https://example.com/method-ref'), 'methodIdeas.url text preserved')
   const extLinks = (publicHtml.match(/<a\s+[^>]*href="https?:\/\/[^"]+"/g) || [])
@@ -363,7 +356,7 @@ test('regression: public free-review input isolates I domain, HTML respects incl
 
   // 3. HTML with includeSelf=true keeps authorized private content
   const privateHtml = exportReviewHtml(trustedReview, { includeSelf: true, hideProjects: false })
-  assert.ok(privateHtml.includes('SELF_LETTER_SENTINEL_ALPHA'))
+  assert.ok(privateHtml.includes('PRIVATE_CARD_BODY'))
   assert.ok(privateHtml.includes('SECRET_PROJ_ALPHA'))
   assert.ok(privateHtml.includes('PUBLIC_FREE_BODY_SENTINEL'))
 
@@ -373,7 +366,7 @@ test('regression: public free-review input isolates I domain, HTML respects incl
     meta: { ...trustedReview.meta, generation: { stages: 2, freeReview: true } },
     freeReview: {
       title: '旧自由复盘',
-      blocks: [{ type: 'prose', text: 'PARAPHRASED_PRIVATE_FACT_IN_LEGACY_FREE_REVIEW' }],
+      cards: [{ type: 'note', title: '未隔离', text: 'PARAPHRASED_PRIVATE_FACT_IN_LEGACY_FREE_REVIEW' }],
     },
   }
   const legacyPublicHtml = exportReviewHtml(legacyReview, { includeSelf: false })
@@ -383,7 +376,7 @@ test('regression: public free-review input isolates I domain, HTML respects incl
   assert.ok(legacyFullHtml.includes('PARAPHRASED_PRIVATE_FACT_IN_LEGACY_FREE_REVIEW'), 'legacy freeReview still shown when includeSelf=true')
 })
 
-test('audit regression: real dist/client.js respects includeSelf, shareBlocks, priority tail, UTC/CJK cover; review-stages excludes shared raw digest and intention', async () => {
+test('audit regression: real dist/client.js respects includeSelf, priority packing, UTC/CJK cover; review-stages excludes shared raw digest and intention', async () => {
   const { buildShareData, normalizeFreeReviewClient, paginateFreeReviewClient, buildCoverMetaClient } = loadClientExports()
 
   // 1. Real dist/client.js buildShareData respects includeSelf for untrusted legacy freeReview
@@ -391,7 +384,7 @@ test('audit regression: real dist/client.js respects includeSelf, shareBlocks, p
     meta: { id: 'lc-1', createdAt: '2026-01-01T00:30:00Z', range: '最近 30 天', generation: { stages: 2, freeReview: true } },
     title: '旧复盘',
     mirrors: [{ dimension: 'H1.1', title: '公开镜子', body: '公开分析正文。', evidence: [] }],
-    freeReview: { title: '未隔离自由页', blocks: [{ type: 'prose', text: 'LEGACY_CLIENT_PRIVATE_FREE_SENTINEL 绝不能进入公开分享数据。' }] },
+    freeReview: { title: '未隔离自由页', cards: [{ type: 'note', title: '未隔离卡', text: 'LEGACY_CLIENT_PRIVATE_FREE_SENTINEL 绝不能进入公开分享数据。' }] },
   }
   const pubShare = buildShareData(legacyClientReview, 'zh', {}, { includeSelf: false })
   assert.equal(pubShare.freePages.length, 0, 'untrusted legacy freeReview must be omitted when includeSelf=false')
@@ -405,33 +398,21 @@ test('audit regression: real dist/client.js respects includeSelf, shareBlocks, p
   assert.equal(cov.subtitleDate, '2026.01.01')
   assert.equal(cov.footerYear, 2026)
 
-  // 3. Real dist/client.js paginateFreeReviewClient selects high-priority tail without ellipsis truncation
+  // 3. Real dist/client.js paginateFreeReviewClient keeps priority-1 cards within 4-page cap
   const prioFr = normalizeFreeReviewClient({
-    title: '客户段优先级测试',
-    blocks: [
-      { type: 'prose', priority: 3, text: 'LOW_DROP_1 ' + '次要背景说明，超过四页时整段省略。'.repeat(18) },
-      { type: 'prose', priority: 1, text: 'HIGH_HEAD_KEEP 这是开头的最核心观察结论。'.repeat(4) },
-      { type: 'prose', priority: 3, text: 'LOW_DROP_2 ' + '中间可选补充细节。'.repeat(18) },
-      { type: 'prose', priority: 1, text: 'HIGH_TAIL_KEEP 这是结尾的高优先级关键收束段落。'.repeat(5) },
+    title: '客户端优先级测试',
+    cards: [
+      { type: 'note', priority: 3, title: '次要背景', text: '次要背景说明，超过四页时整张省略。'.repeat(6) },
+      { type: 'note', priority: 1, title: 'HIGH_HEAD_KEEP', text: '这是开头的最核心观察结论。'.repeat(2) },
+      { type: 'note', priority: 1, title: 'HIGH_TAIL_KEEP', text: '这是结尾的高优先级关键收束段落。'.repeat(2) },
     ],
   })
   const prioPages = paginateFreeReviewClient(prioFr, { maxPages: 4, pageBudget: 420 })
   assert.ok(prioPages.length >= 1 && prioPages.length <= 4)
-  const prioText = prioPages.flatMap(p => p.blocks).map(b => b.text || '').join('\n')
+  const prioText = prioPages.flatMap(p => p.cards).map(c => `${c.title || ''} ${c.text || ''}`).join('\n')
   assert.ok(prioText.includes('HIGH_HEAD_KEEP'))
   assert.ok(prioText.includes('HIGH_TAIL_KEEP'))
   assert.ok(prioText.indexOf('HIGH_HEAD_KEEP') < prioText.indexOf('HIGH_TAIL_KEEP'))
-  assert.ok(!prioText.includes('…'))
-
-  // 4. Real dist/client.js paginateFreeReviewClient prefers AI shareBlocks when full overflows
-  const shareFr = normalizeFreeReviewClient({
-    title: '分享版优先测试',
-    blocks: Array.from({ length: 12 }, (_, i) => ({ type: 'prose', text: `CLIENT_FULL_${i + 1} ` + '长文段落内容用于触发超过四页上限。'.repeat(16) })),
-    shareBlocks: [{ type: 'prose', text: 'CLIENT_AI_SHARE_READY 这是模型在复盘阶段准备好的精简分享版正文。' }],
-  })
-  const sharePages = paginateFreeReviewClient(shareFr, { maxPages: 4, pageBudget: 420 })
-  assert.equal(sharePages.length, 1)
-  assert.ok(sharePages[0].blocks[0].text.includes('CLIENT_AI_SHARE_READY'))
 
   // 5. review-stages.js MUST NOT feed shared raw digest.domains.H/A/S or private intention into free stage
   let freePromptUser = ''
@@ -472,7 +453,7 @@ test('audit regression: real dist/client.js respects includeSelf, shareBlocks, p
       if (stage === 'summary') return JSON.stringify({ title: '测试', summary: '公开总结。', question: '' })
       if (stage === 'free') {
         freePromptUser = prompt.user || ''
-        return JSON.stringify({ title: '公开自由复盘', blocks: [{ type: 'prose', text: '仅基于去原话公开卡片分析生成的自由复盘。' }] })
+        return JSON.stringify({ title: '公开自由复盘', cards: [{ type: 'note', title: '公开卡片', text: '仅基于去原话公开卡片分析生成的自由复盘。' }] })
       }
       return JSON.stringify({ cards: [] })
     },

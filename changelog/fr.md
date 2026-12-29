@@ -1,6 +1,12 @@
 # Notes de version
 
+## 0.9.23 — 2026.12.30
 
+- Interface allégée : suppression des boutons de réorganisation a posteriori et de l’étiquette source dans Mémoire (la génération reste lancée une fois au démarrage de la revue), des actions épingler/annoter/masquer dans la modale de mémoire, de la barre `mel-cv-sigbar` et du séparateur d’Autoportrait ; nettoyage des chaînes inutilisées dans les 9 langues et contrainte des nouveaux libellés de nœuds à des noms courts de faits (sans injonction à la 2e personne ni jugement).
+- Améliorations d’affichage et de texte : regroupement des jalons denses de la chronique en pastilles dépliables (« N jalons »), décalage des bulles qui se chevauchent (ou bascule en liste numérotée), date du fil majeur à 15px sur sa propre ligne, sélecteur « Titre · Période » adapté au thème dans « Nouveau monde », méthodologie des statistiques étendues dépliée dans la carte au clic sur `?` (masqué s’il n’y en a pas) et réécriture de la note de confidentialité selon le masquage local réel.
+- Refonte de « Votre nouveau monde » et complétion des données : retrait du fond sombre fixe plein écran au profit du thème actif, découpage en 4 onglets (`Sélection` / `Bibliothèque` / `Explorer` / `À propos`) avec suppression des quatre photos de fond et de leurs crédits, filtres collants réparés, pagination par 6, bouton `↑ Haut`, prise en charge de `steps / highlights / advantages / effect / cost / kind` et navigation par groupes de 3 sur la carte `09`.
+- Parallélisation de la Lettre de l’IA (plan C) : par défaut le premier lot démarre à partir d’extraits anonymisés échantillonnés par période et filtrés du bruit, puis ajoute les nuances d’auto-observation sans bloquer en phase 2 ; le dénominateur de progression est fixé dès le départ.
+- Allègement et aperçus actualisés : suppression de `memEdits`, des types retirés (`modeMeter / dotMatrix / pills`) et de l’ancienne couche `blocks`, service de `lens/methods.json` via `/state` (`dist/client.js` réduit d’environ 466 Ko) et restauration du filtre `local-sc-` à l’export public ; les images README passent en URL raw GitHub, `docs/demo` est exclu de npm et les 8 aperçus ont été régénérés.
 
 ## 0.9.22 — 2026.12.29
 

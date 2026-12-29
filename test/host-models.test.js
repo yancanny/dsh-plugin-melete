@@ -117,7 +117,7 @@ test('POST /melete/review awaits availableModels and accepts cross-provider mode
     const res = { statusCode: 0, headers: {}, body: '', headersSent: false }
     res.setHeader = (k, v) => { res.headers[String(k).toLowerCase()] = v }
     res.end = chunk => { res.body = chunk ? chunk.toString() : ''; res.headersSent = true }
-    await handler(req, res)
+    await handler(req, res, { principal: { kind: "owner" } })
     return { status: res.statusCode, body: res.body ? JSON.parse(res.body) : null }
   }
 
@@ -137,10 +137,10 @@ test('POST /melete/review awaits availableModels and accepts cross-provider mode
   assert.equal(st.body.models[1].provider, 'magpie')
 })
 
-test('Melete routes require an owner Peer on current DSH and still use legacy admission on older DSH', async () => {
+test('Melete routes require an owner Peer on current DSH', async () => {
   const { default: hostPlugin } = await import('../src/host.js')
   let registered
-  let connection = { admit() { assert.fail('WebServer already handles admission') } }
+  const connection = { admit() { assert.fail('WebServer already handles admission') } }
   hostPlugin.apply({
     webServer: { register(route) { registered = route } },
     effect: register => register(),
@@ -158,10 +158,6 @@ test('Melete routes require an owner Peer on current DSH and still use legacy ad
   assert.equal(await status({ principal: { kind: 'owner' } }), 200)
   assert.equal(await status({ principal: { kind: 'guest' } }), 403)
   assert.equal(await status(), 403)
-  connection = { requestRejection: () => 401 }
-  assert.equal(await status(), 401)
-  connection = { requestRejection: () => null }
-  assert.equal(await status(), 200)
 })
 
 

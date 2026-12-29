@@ -1,6 +1,22 @@
 # Changelog
 
+## 0.9.23 — 2026.12.30
 
+### 中文
+
+- 精简面板交互并清理干扰项：移除记忆空间顶栏的事后重跑按钮与来源标签（保留开始复盘时生成一次）、记忆详情弹窗的「钉住 / 留注脚 / 收起」操作行、协作复盘的 `mel-cv-sigbar` 信号条和自画像的「↓ 往下 · 客观分析档案」分隔块；同步移除九语下不再使用的界面字符串，并将新生成的记忆节点名约束为事情短名（禁止第二人称指令与判词）。
+- 修复显示与文案细节：编年条密集节点收成可点开的「N 个节点」，投入分布气泡重叠时错开并在无法错开时改为编号列表，主力战线底栏日期降至 15px 并独立成行；「你的新世界」期数选择改为跟随明暗主题的柔和控件并显示「标题 · 时间范围」，延伸统计改为点击「?」卡片内展开口径（无口径不显示），隐私说明按本机脱敏后交由当前模型处理的事实重写（九语同步）。
+- 重做「你的新世界」并补齐数据链路：退役旧固定深色大照片外壳并改为跟随明暗主题，移除 4 张新疆背景配图及对应署名区块与文案，拆分为「为你挑选 / 全部方法库 / 延伸探索 / 关于这一页」四个页签；「全部方法库」支持真正吸顶筛选与每页 6 条分页（附 `↑ 顶部` 按钮）；补齐 `steps / highlights / advantages / before / after / effect / cost / kind` 字段让 3 步流程条与双列推荐真实生效，并将分享面板 `09` 改为每次整组切换 3 条（`← 上一组 / 1 / N / 下一组 →`）。
+- AI 的信改为方案 C 并发生成：默认在首批基于分桶去噪的脱敏摘要启动正文生成，并在收尾阶段非阻塞补充自我域语气线索；进度分母改为启动时固定计算，不再中途跳变。
+- 完成全面减负并刷新文档预览：移除 `memEdits` 记忆编辑流、已停用的旧卡片器物（`modeMeter / dotMatrix / pills`）与旧 `blocks` 兼容层，方法库改为经 `/state` 下发（`dist/client.js` 瘦身约 466 KB），修复 `local-sc-` 私有碎片公开导出过滤；README 截图改为 GitHub raw 链接并从 npm 包移除 `docs/demo`，同步更新 8 语新版示例截图。
+
+### English
+
+- Simplified panel controls and removed visual clutter: dropped post-hoc Memory Space re-curation controls and source tags (generation still runs once when starting a debrief), removed Pin/Note/Hide actions from the Memory detail dialog, and removed the Collaboration `mel-cv-sigbar` strip and Self-Portrait threshold divider; deleted unused strings across all 9 languages and constrained newly generated memory node labels to short event names without second-person commands or verdicts.
+- Refined layout and copy: clustered dense chronicle beats into clickable “N nodes” chips, staggered overlapping quadrant bubbles with a numbered-list fallback when crowded, placed the Main Arc bottom date on its own 15px row, changed the “New World” issue selector to a theme-adaptive control showing “Title · Date range”, switched Extended Stats methodology to click-to-expand inline inside each card (hiding `?` when empty), and rewrote the 9-language privacy note to match the local redaction flow.
+- Rebuilt “Your New World” and restored its data pipeline: retired the fixed-dark full-page photo shell in favor of theme-adaptive editorial styling, removed the four Xinjiang background photos along with their credit section and copy, split the view into four tabs (`Picks` / `Library` / `Explore` / `About`), fixed sticky filtering with 6-per-page pagination and a `↑ Top` button, wired `steps / highlights / advantages / before / after / effect / cost / kind` across built-in methods and `methodIdeas` (backward compatible), and replaced `09` single-step swapping with full 3-card group paging (`← Prev / 1 / N / Next →`).
+- Parallelized Letter from AI with Plan C: default runs start Stage 1 in Batch 1 from chronologically bucketed, noise-filtered redacted excerpts and add self-domain mood hints non-blockingly in Stage 2; the progress denominator is now fixed upfront instead of jumping mid-run.
+- Completed codebase slimming and refreshed README previews: removed `memEdits`, retired card types (`modeMeter / dotMatrix / pills`), and the old `blocks` compatibility layer, served `lens/methods.json` via `/state` (shrinking `dist/client.js` by ~466 KB), and restored `local-sc-` private scrap filtering on public exports; README demo images now use GitHub raw URLs, `docs/demo` is excluded from npm packages, and all 8 language demo screenshots were refreshed.
 
 ## 0.9.22 — 2026.12.29
 

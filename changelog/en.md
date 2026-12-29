@@ -1,6 +1,12 @@
 # Changelog
 
+## 0.9.23 — 2026.12.30
 
+- Simplified panel controls and removed visual clutter: dropped post-hoc Memory Space re-curation controls and source tags (generation still runs once when starting a debrief), removed Pin/Note/Hide actions from the Memory detail dialog, and removed the Collaboration `mel-cv-sigbar` strip and Self-Portrait threshold divider; deleted unused strings across all 9 languages and constrained newly generated memory node labels to short event names without second-person commands or verdicts.
+- Refined layout and copy: clustered dense chronicle beats into clickable “N nodes” chips, staggered overlapping quadrant bubbles with a numbered-list fallback when crowded, placed the Main Arc bottom date on its own 15px row, changed the “New World” issue selector to a theme-adaptive control showing “Title · Date range”, switched Extended Stats methodology to click-to-expand inline inside each card (hiding `?` when empty), and rewrote the 9-language privacy note to match the local redaction flow.
+- Rebuilt “Your New World” and restored its data pipeline: retired the fixed-dark full-page photo shell in favor of theme-adaptive editorial styling, removed the four Xinjiang background photos along with their credit section and copy, split the view into four tabs (`Picks` / `Library` / `Explore` / `About`), fixed sticky filtering with 6-per-page pagination and a `↑ Top` button, wired `steps / highlights / advantages / before / after / effect / cost / kind` across built-in methods and `methodIdeas` (backward compatible), and replaced `09` single-step swapping with full 3-card group paging (`← Prev / 1 / N / Next →`).
+- Parallelized Letter from AI with Plan C: default runs start Stage 1 in Batch 1 from chronologically bucketed, noise-filtered redacted excerpts and add self-domain mood hints non-blockingly in Stage 2; the progress denominator is now fixed upfront instead of jumping mid-run.
+- Completed codebase slimming and refreshed README previews: removed `memEdits`, retired card types (`modeMeter / dotMatrix / pills`), and the old `blocks` compatibility layer, served `lens/methods.json` via `/state` (shrinking `dist/client.js` by ~466 KB), and restored `local-sc-` private scrap filtering on public exports; README demo images now use GitHub raw URLs, `docs/demo` is excluded from npm packages, and all 8 language demo screenshots were refreshed.
 
 ## 0.9.22 — 2026.12.29
 

@@ -10,12 +10,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDigestAsync, queryContext, redact } from './digest.js'
 import { extractJson, loadLens, reviewMaxims, toMarkdown } from './review.js'
-import { formatFailureDetail, generateAiLetterForReview, generateMemorySpaceForReview, runReviewStages } from './review-stages.js'
+import { formatFailureDetail, generateAiLetterForReview, runReviewStages } from './review-stages.js'
 import { exportReviewHtml } from './review-export.js'
 import { buildAiLetterInput } from './ai-letter.js'
-import { buildMemoryInputFromReview, sanitizeMemoryEdits } from './memory-space.js'
 import { buildCoverMeta, deriveParticipantsFromAttribution, formatDateInTimeZone, yearInTimeZone } from './free-review.mjs'
-import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewAiLetter, updateReviewMemory, updateReviewMemoryEdits, updateReviewStatue, writeDiagnostics } from './store.js'
+import { ROOT, SAFE_FILENAME, SHARES, deleteAll, deleteReview, listReviews, readReview, readSettings, revealInFinder, saveReview, saveSettings, saveShareFile, updateReviewAiLetter, updateReviewStatue, writeDiagnostics } from './store.js'
 
 export const name = 'dsh-plugin-melete'
 const PLUGIN_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -25,17 +24,30 @@ const RELEASE = '2026.12.23 · Mneme Pro'
 const EDITION = 'Mneme Pro'
 const ASSETS_DIR = join(PLUGIN_DIR, 'assets')
 const CHANGELOG_LANGS = ['en', 'zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
+let cachedMethods = null
+
+function loadMethods() {
+  if (cachedMethods) return cachedMethods
+  try {
+    cachedMethods = JSON.parse(readFileSync(join(PLUGIN_DIR, 'lens', 'methods.json'), 'utf8'))
+  } catch {
+    cachedMethods = []
+  }
+  return cachedMethods
+}
 
 export function readChangelogs(rootDir = PLUGIN_DIR) {
   const map = {}
-  try {
-    const enFile = join(rootDir, 'CHANGELOG.md')
-    if (existsSync(enFile)) map.en = readFileSync(enFile, 'utf8').trim()
-  } catch {}
   for (const code of CHANGELOG_LANGS) {
     try {
       const file = join(rootDir, 'changelog', `${code}.md`)
       if (existsSync(file)) map[code] = readFileSync(file, 'utf8').trim()
+    } catch {}
+  }
+  if (!map.en) {
+    try {
+      const enFile = join(rootDir, 'CHANGELOG.md')
+      if (existsSync(enFile)) map.en = readFileSync(enFile, 'utf8').trim()
     } catch {}
   }
   return map
@@ -359,7 +371,7 @@ async function runReview(ctx, { range, intention, lang, modelOverride = null, me
         format: 1, id, createdAt: now.toISOString(), timezone: tz, createdDateLocal, createdYearLocal, coverDate: coverInfo.subtitleDate,
         lens: `melete-official@${lens.version}`, range: rangeStr,
         days: range.days, year: range.year ?? null, rangeKind: range.kind, rangeBounds: { since: range.since, until: range.until }, by: model, sources: ['dsh'], lang, intention: intention || '', plugin: VERSION,
-        stats: digest.stats, usage, shareStats: digest.stats.shareStats, rhythm: digest.stats.rhythm,
+        stats: digest.stats, usage, rhythm: digest.stats.rhythm,
         rhythmDetail: digest.stats.rhythmDetail ?? null,
         toolbox: digest.stats.toolbox ?? null, publicShareCover: true, generation: { stages: 2, highlightsAndMaxims: enabled, freeReview: freeReviewEnabled, ...(freeReviewSource ? { freeReviewSource } : {}) },
       },
@@ -407,12 +419,9 @@ async function readBody(req, limit = 10 * 1024 * 1024) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
-/** 当前 WebServer 提供已认证的 Peer，旧版仍使用连接检查。 */
-function requestRejection(ctx, req, peer) {
-  const connection = ctx.get('connection')
-  if (peer || typeof connection?.admit === 'function') return peer?.principal?.kind === 'owner' ? 0 : 403
-  if (typeof connection?.requestRejection !== 'function') return 403
-  return connection.requestRejection({ headers: req.headers })
+/** 当前 WebServer 提供已认证的 owner Peer。 */
+function requestRejection(_ctx, _req, peer) {
+  return peer?.principal?.kind === 'owner' ? 0 : 403
 }
 
 async function route(ctx, req, res) {
@@ -438,6 +447,7 @@ async function route(ctx, req, res) {
       framework: { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens', ko: '조견 도표' }, version: lensVersion },
       changelog: changelogs.en || '',
       changelogs,
+      methods: loadMethods(),
       dataDir: ROOT,
       model: info?.model ?? null,
       modelProvider: info?.provider ?? null,
@@ -449,12 +459,6 @@ async function route(ctx, req, res) {
   }
   if (method === 'GET' && path.startsWith('/asset/')) {
     const filename = path.replace(/^\/asset\//, '')
-    const ALLOWED = new Set([
-      'xinjiang-01-fir-forest.jpg',
-      'xinjiang-02-moon-bay.jpg',
-      'xinjiang-03-foggy-lake.jpg',
-      'xinjiang-04-autumn-lake.jpg',
-    ])
     if (filename.startsWith('sculptures/') && /^sculptures\/[a-z0-9-]{1,40}\.mesh\.gz$/.test(filename)) {
       const file = join(ASSETS_DIR, filename)
       if (!existsSync(file)) return json(res, 404, { error: 'file-not-found' })
@@ -462,30 +466,19 @@ async function route(ctx, req, res) {
       res.writeHead(200, { 'Content-Type': 'application/gzip', 'Content-Length': buf.length, 'Cache-Control': 'public, max-age=86400' })
       return res.end(buf)
     }
-    if (!ALLOWED.has(filename)) return json(res, 404, { error: 'not-found' })
-    const file = join(ASSETS_DIR, filename)
-    if (!existsSync(file)) return json(res, 404, { error: 'file-not-found' })
-    const buf = readFileSync(file)
-    res.writeHead(200, {
-      'Content-Type': 'image/jpeg',
-      'Content-Length': buf.length,
-      'Cache-Control': 'public, max-age=86400',
-    })
-    return res.end(buf)
+    return json(res, 404, { error: 'not-found' })
   }
   if (method === 'GET' && path === '/context') {
     const where = url.searchParams.get('where') || ''
     const report = await readReview(url.searchParams.get('id'))
     const cards = [...(report?.mirrors || []), ...(report?.ai_side?.mirrors || []), ...(report?.society || []),
-      ...(report?.self || []), ...(Array.isArray(report?.inner) ? report.inner : []), ...Object.values(report?.tooling || {}).filter(Boolean)].filter(Boolean)
+      ...(report?.self || []), ...Object.values(report?.tooling || {}).filter(Boolean)].filter(Boolean)
     const quote = cards.flatMap(card => card.evidence || []).find(entry => entry.where === where)?.quote
     if (!quote || !where || where.length > 1000) return json(res, 200, { found: false })
     const savedBounds = report.meta?.rangeBounds
-    const dates = /^(\d{4}-\d{2}-\d{2}) ~ (\d{4}-\d{2}-\d{2})$/.exec(report.meta?.range || '')
-    const since = savedBounds?.since ?? (dates ? Date.parse(dates[1] + 'T00:00:00') : 0)
-    const savedAt = Date.parse(report.meta?.createdAt)
-    const endOfDay = dates ? Date.parse(dates[2] + 'T23:59:59.999') : Infinity
-    const until = savedBounds?.until ?? Math.min(endOfDay, Number.isFinite(savedAt) ? savedAt : Infinity)
+    if (!savedBounds) return json(res, 200, { found: false })
+    const since = savedBounds.since
+    const until = savedBounds.until
     const result = queryContext({ where, since, until })
     const target = result.items?.find(item => item.isTarget)
     const expected = redact(quote).replace(/\s+/g, ' ').replace(/[…]+$/, '').trim()
@@ -549,9 +542,9 @@ async function route(ctx, req, res) {
   if (method === 'POST' && path === '/review/letter') {
     const body = await readBody(req)
     const review = await readReview(body?.id)
-    if (!review || review.format === 'markdown' || review.meta?.generation?.stages !== 2) return json(res, 404, { error: 'not-found' })
+    if (!review) return json(res, 404, { error: 'not-found' })
     const scope = body?.scope === 'public' ? 'public' : 'full'
-    const rhythmStats = review.meta?.stats || review.meta?.shareStats || null
+    const rhythmStats = review.meta?.stats || null
     const letterInput = buildAiLetterInput(review, { scope, rhythmStats })
     if (!letterInput.text) return json(res, 400, { error: 'no-records' })
     const info = modelInfo(ctx)
@@ -596,38 +589,6 @@ async function route(ctx, req, res) {
       return json(res, 502, { error: 'bad-output', detail: formatFailureDetail(err, { stage: 'letter' }) })
     }
   }
-  if (method === 'POST' && path === '/review/memory') {
-    const body = await readBody(req)
-    const review = await readReview(body?.id)
-    if (!review || review.format === 'markdown') return json(res, 404, { error: 'not-found' })
-    const cleanEdits = sanitizeMemoryEdits(body?.edits)
-    const ok = await updateReviewMemoryEdits(review.meta.id, cleanEdits)
-    return ok ? json(res, 200, { ok: true, memoryEdits: cleanEdits }) : json(res, 500, { error: 'save-failed' })
-  }
-  if (method === 'POST' && path === '/review/memory/generate') {
-    const body = await readBody(req)
-    const review = await readReview(body?.id)
-    if (!review || review.format === 'markdown' || review.meta?.generation?.stages !== 2) return json(res, 404, { error: 'not-found' })
-    const memoryInput = buildMemoryInputFromReview(review)
-    if (!memoryInput.text) return json(res, 400, { error: 'no-records' })
-    const info = modelInfo(ctx)
-    if (!info) return json(res, 400, { error: 'no-model' })
-    const lang = typeof body?.lang === 'string' ? body.lang : (review.meta?.lang || 'en')
-    try {
-      const { memory } = await generateMemorySpaceForReview({
-        memoryInput,
-        lang,
-        rangeLabel: review.meta?.range || '',
-        complete: prompt => callModel(ctx, { ...prompt, info, maxTokens: 4200 }),
-        parse: extractJson,
-      })
-      if (!memory) return json(res, 502, { error: 'bad-output' })
-      await updateReviewMemory(review.meta.id, memory)
-      return json(res, 200, { ok: true, memory })
-    } catch (err) {
-      return json(res, 502, { error: 'bad-output', detail: formatFailureDetail(err, { stage: 'memory' }) })
-    }
-  }
   if (method === 'POST' && path === '/delete-review') {
     const body = await readBody(req)
     if (body.confirm !== 'delete') return json(res, 400, { error: 'confirm-required' })
@@ -669,7 +630,7 @@ async function route(ctx, req, res) {
   if (method === 'POST' && path === '/export/review') {
     const body = await readBody(req)
     const review = await readReview(body.id)
-    if (!review || review.format === 'markdown') return json(res, 404, { error: 'review-not-found' })
+    if (!review) return json(res, 404, { error: 'review-not-found' })
     const includeSelf = body?.includeSelf !== false
     const style = typeof body?.style === 'string' ? body.style : ''
     const rawPng = typeof body?.sculpturePng === 'string' ? body.sculpturePng : ''

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { loadLens, toMarkdown } from '../src/review.js'
-import { buildLocalMemorySkeleton, buildMemoryInputFromDigest, buildMemoryInputFromReview, filterMemoryForExport, memoryPrompt, normalizeMemorySpace, sanitizeMemoryEdits } from '../src/memory-space.js'
+import { buildMemoryInputFromDigest, buildMemoryInputFromReview, filterMemoryForExport, memoryPrompt, normalizeMemorySpace } from '../src/memory-space.js'
 import { runReviewStages } from '../src/review-stages.js'
 import { exportReviewHtml } from '../src/review-export.js'
 import { isStaticHtml } from '../src/static-html.mjs'
@@ -57,31 +57,21 @@ test('memory space normalizes curated items, allows mood scraps, and filters pri
   assert.equal(curated.threads.length, 1)
   assert.equal(curated.scraps.length, 2)
 
-  const edits = sanitizeMemoryEdits({ pinned: ['dr-1', 'bad key!'], hidden: ['oe-1'], notes: { 'th-1': 'PRIVATE_USER_FOOTNOTE 这一周真忙', 'bad!': 'nope' } })
-  assert.deepEqual(edits.pinned, ['dr-1'])
-  assert.deepEqual(edits.hidden, ['oe-1'])
-  assert.equal(edits.notes['th-1'], 'PRIVATE_USER_FOOTNOTE 这一周真忙')
-
-  const full = filterMemoryForExport({ ...reviewFixture, memory: curated, memoryEdits: edits }, { includeSelf: true })
+  const full = filterMemoryForExport({ ...reviewFixture, memory: curated }, { includeSelf: true })
   assert.equal(full.scraps.length, 2)
-  assert.equal(full.openEnds.length, 0)
-  assert.equal(full.threads[0].userNote, 'PRIVATE_USER_FOOTNOTE 这一周真忙')
+  assert.equal(full.openEnds.length, 1)
 
-  const pub = filterMemoryForExport({ ...reviewFixture, memory: curated, memoryEdits: edits }, { includeSelf: false })
+  const pub = filterMemoryForExport({ ...reviewFixture, memory: curated }, { includeSelf: false })
   assert.equal(pub.scraps.length, 1)
   assert.equal(pub.scraps[0].kind, 'spark')
-  assert.doesNotMatch(JSON.stringify(pub), /PRIVATE_MOOD_NOTE|PRIVATE_USER_FOOTNOTE/)
+  assert.doesNotMatch(JSON.stringify(pub), /PRIVATE_MOOD_NOTE/)
 
-  const md = toMarkdown({ ...reviewFixture, memory: curated, memoryEdits: edits })
+  const md = toMarkdown({ ...reviewFixture, memory: curated })
   assert.match(md, /## 记忆空间/)
-  assert.match(md, /PRIVATE_USER_FOOTNOTE/)
 })
 
-test('buildLocalMemorySkeleton produces grounded fallback when review has no curated memory', () => {
-  const skel = buildLocalMemorySkeleton(reviewFixture)
-  assert.equal(skel.source, 'local')
-  assert.ok(skel.threads.length >= 1)
-  assert.ok(skel.scraps.length >= 1)
+test('filterMemoryForExport returns null when review has no curated memory snapshot', () => {
+  assert.equal(filterMemoryForExport(reviewFixture), null)
 })
 
 test('runReviewStages runs parallel memory stage when includeMemorySpace is true', async () => {
@@ -135,6 +125,9 @@ test('buildMemoryInputFromDigest feeds chronological real event stream and memor
   assert.match(p.system, /先定事件/)
   assert.match(p.system, /绝不复读/)
   assert.match(p.system, /可以留空/)
+  assert.match(p.system, /事情短名/)
+  assert.match(p.system, /禁止第二人称指令/)
+  assert.match(p.system, /判词/)
   assert.doesNotMatch(p.system, /linkedDims|H1\.1/)
 
   let capturedMemoryUser = ''
@@ -217,7 +210,7 @@ test('exportReviewHtml renders all 5 steps as pure static HTML, embeds PNG safel
   assert.match(fullHtml, /id="domain-I"/)
   assert.match(fullHtml, /先封闸的人/)
   assert.match(fullHtml, /data:image\/png;base64,iVBORw0KGgo/)
-  assert.match(fullHtml, /PRIVATE_FOOTNOTE/)
+  assert.doesNotMatch(fullHtml, /PRIVATE_FOOTNOTE/)
 
   const pubHtml = exportReviewHtml({
     ...reviewFixture,

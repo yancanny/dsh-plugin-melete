@@ -86,7 +86,7 @@ test('job.detail surfaces safe public stage, HTTP status, and error code without
       const payload = body === undefined ? null : Buffer.from(JSON.stringify(body))
       const req = { method, url: path, headers: {}, [Symbol.asyncIterator]: async function* () { if (payload) yield payload } }
       const res = makeRes()
-      await handler(req, res)
+      await handler(req, res, { principal: { kind: "owner" } })
       return { status: res.statusCode, body: res.body ? JSON.parse(res.body) : null }
     }
     const jobOf = async () => (await call('GET', '/melete/job')).body

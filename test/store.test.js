@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-test('loads legacy and corrupt-JSON reports and deletes only the selected review or DSH data', async t => {
+test('ignores legacy markdown-only files, skips corrupt JSON, and deletes only the selected review or DSH data', async t => {
   const home = await mkdtemp(join(tmpdir(), 'melete-dsh-store-'))
   const previousHome = process.env.HOME
   process.env.HOME = home
@@ -29,12 +29,11 @@ test('loads legacy and corrupt-JSON reports and deletes only the selected review
   await writeFile(join(reviews, 'broken-1.json'), '{')
   await writeFile(join(reviews, 'broken-1.md'), '---\r\ndate: 2026-02-09\r\nrange: "2026-02-08 ~ 2026-02-09"\r\n---\r\n# An old review\r\n\r\nSynthetic body')
   await saveReview({ meta: { id: 'latest-1', createdAt: '2026-02-12' }, title: 'New review' }, 'Synthetic new report')
-  assert.equal((await readReview('broken-1')).markdown, '# An old review\r\n\r\nSynthetic body')
+  assert.equal(await readReview('broken-1'), null)
   assert.deepEqual((await listReviews()).map(item => [item.title, item.range]), [
-    ['New review', undefined], ['An old review', '2026-02-08 ~ 2026-02-09'],
+    ['New review', undefined],
   ])
   assert.equal(await deleteReview('broken-1'), true)
-  assert.equal(await readReview('broken-1'), null)
   assert.equal((await readReview('latest-1')).title, 'New review')
   await deleteAll()
   assert.deepEqual(await listReviews(), [])

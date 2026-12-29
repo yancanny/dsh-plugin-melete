@@ -1,6 +1,12 @@
 # Historial de cambios
 
+## 0.9.23 — 2026.12.30
 
+- Se simplificó el panel: se quitaron el botón de reorganización posterior y la etiqueta de origen en Memoria (la generación sigue ejecutándose una vez al iniciar la revisión), las acciones de fijar/anotar/ocultar del detalle de memoria, la barra `mel-cv-sigbar` de Colaboración y el separador de Autorretrato; se eliminaron las cadenas sin uso en los 9 idiomas y los nuevos nodos de memoria pasan a usar nombres breves de hechos (sin órdenes en segunda persona ni veredictos).
+- Se ajustaron diseño y textos: los hitos densos de la crónica se agrupan en chips desplegables («N hitos»), las burbujas solapadas se separan o pasan a lista numerada, la fecha del hilo principal baja a 15px en línea propia, el selector de «Nuevo mundo» se adapta al tema con «Título · Rango», las estadísticas ampliadas despliegan la metodología dentro de la tarjeta al pulsar `?` (sin `?` cuando falta), y la nota de privacidad refleja el flujo real de ocultación local antes de enviar al modelo seleccionado.
+- Se rehízo «Tu nuevo mundo» y se completaron sus datos: se retiró el fondo oscuro fijo de página completa para seguir el tema, dividiendo la vista en 4 pestañas (`Elegidos` / `Biblioteca` / `Explorar` / `Acerca de`) y eliminando las cuatro fotos de fondo y sus créditos, con filtros fijos reales, paginación de 6 por página, botón `↑ Arriba`, campos `steps / highlights / advantages / effect / cost / kind` conectados y cambio por grupos de 3 tarjetas en la lámina `09`.
+- Se paralelizó la Carta de la IA con el Plan C: por defecto el primer lote arranca con extractos anonimizados filtrados por tramos temporales y añade matices de autoobservación sin bloquear en la segunda fase; el denominador de progreso ahora es fijo desde el inicio.
+- Aligeramiento del código y vistas previas actualizadas: se eliminaron `memEdits`, tipos retirados (`modeMeter / dotMatrix / pills`) y la antigua capa `blocks`, `lens/methods.json` se sirve desde `/state` (`dist/client.js` baja ~466 KB) y se restauró el filtro `local-sc-` en exportaciones públicas; el README usa URLs raw de GitHub, npm excluye `docs/demo` y se renovaron las 8 capturas de ejemplo.
 
 ## 0.9.22 — 2026.12.29
 

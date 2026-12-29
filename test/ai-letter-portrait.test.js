@@ -7,7 +7,7 @@ import {
   aiLetterPrompt,
   avalancheHash,
   buildAiLetterInput,
-  buildPublicLetterInput,
+  buildAiLetterInputFromDigest,
   DESK_GAME_CSP,
   normalizeAiLetter,
   normalizeLetterGifts,
@@ -80,12 +80,11 @@ test('buildAiLetterInput leads with rhythm & concise anchors (no audit wall) and
   assert.match(full.text, /想看清自己和 AI 配合的卡点/)
   assert.match(full.text, /PRIVATE_SELF_TITLE/)
   assert.match(full.text, /PRIVATE_TRAIT/)
-  assert.match(full.text, /PRIVATE_LEGACY_LETTER/)
   assert.match(full.text, /PRIVATE_QUESTION/)
   assert.match(full.text, /Try drafting tests first/)
   assert.doesNotMatch(full.text, /AUDIT_JUDGMENT_WALL_MUST_NOT_DUMP|AUDIT_COUNTER_WALL_MUST_NOT_DUMP/)
 
-  const pub = buildPublicLetterInput(withRhythm)
+  const pub = buildAiLetterInput(withRhythm, { scope: 'public' })
   assert.equal(pub.scope, 'public')
   assert.equal(pub.count, 1)
   assert.match(pub.text, /Locked folder first/)
@@ -461,4 +460,54 @@ test('generateAiLetterForReview retries Stage 2 letterExtras once on failure and
   assert.equal(extrasCalls, 2)
   assert.equal(letter.gifts.length, 1)
   assert.equal(letter.gifts[0].name, '小夜灯')
+})
+
+test('Plan C: buildAiLetterInputFromDigest buckets chronologically and parallel full letter starts before summary with full totalSteps', async () => {
+  const digestLines = [
+    '- [用户 #1] 「一月先搭个雏形，看看能不能跑通」 · 2026-01-10 · 会话 1234abcd #1',
+    '- [工具事件] ok',
+    '- [用户 #2] 「测试通过了，准备收口」 · 2026-12-20 · 会话 5678efgh #1',
+  ]
+  const input = buildAiLetterInputFromDigest({
+    text: digestLines.join('\n'),
+    stats: { shareStats: { activeDays: 12, daysSpan: 344, withUserInput: 2, userMessages: 2 } },
+  }, { intention: '年底复盘节奏' })
+  assert.equal(input.scope, 'full')
+  assert.equal(input.count, 2)
+  assert.match(input.text, /\[E01\]/)
+  assert.match(input.text, /\[E02\]/)
+  assert.doesNotMatch(input.text, /工具事件/)
+  assert.match(input.text, /年底复盘节奏/)
+
+  const events = []
+  const totals = new Set()
+  const { body } = await runReviewStages({
+    lens: loadLens().text,
+    digest: {
+      text: digestLines.join('\n'),
+      stats: { shareStats: { activeDays: 12, daysSpan: 344, withUserInput: 2, userMessages: 2 } },
+    },
+    lang: 'zh',
+    enabled: false,
+    parallel: true,
+    includeMemorySpace: true,
+    includeAiLetter: true,
+    includeFreeReview: true,
+    parse: JSON.parse,
+    progress: (_d, tot) => totals.add(tot),
+    onStage: (s, st) => events.push(`${s}:${st}`),
+    complete: async (_prompt, stage) => {
+      if (stage === 'H') return JSON.stringify({ cards: [{ dimension: 'H1.1', eventTitle: '一月先搭个雏形，看看能不能跑通', title: '先验后扩的协作者', body: '合成观察正文，先搭雏形验证后再收口。', judgment: '明确提出了先验证要求。', counterHypothesis: '也可能是单次试水。', evidence: [{ quote: '一月先搭个雏形，看看能不能跑通', where: '2026-01-10 · 会话 1234abcd #1' }] }] })
+      if (stage === 'summary') return JSON.stringify({ title: '年底收口', summary: '总评', question: '下轮？' })
+      if (stage === 'letter') return JSON.stringify({ title: '写给你', blocks: [{ kind: 'p', text: '一月先搭个雏形的时候最踏实。' }], highlights: [{ phrase: '一月先搭个雏形', id: 'E01', hint: '先搭个雏形' }] })
+      if (stage === 'letterExtras') return JSON.stringify({ gifts: [] })
+      if (stage === 'memory') return JSON.stringify({ headline: '一年', threads: [], drawers: [], scraps: [{ id: 's1', title: '雏形', note: '起步', kind: 'spark', evidence: [{ id: 'E01', hint: '先搭' }] }], openEnds: [] })
+      if (stage === 'free') return JSON.stringify({ title: '自由页', cards: [{ type: 'note', title: '试跑', text: '从雏形到收口。' }] })
+      return JSON.stringify({ cards: [] })
+    },
+  })
+  assert.deepEqual([...totals], [8])
+  assert.ok(events.indexOf('letter:running') < events.indexOf('summary:running'), 'full letter must start in Batch 1 before summary')
+  assert.equal(body.aiLetter?.title, '写给你')
+  assert.equal(body.aiLetter.scope, 'full')
 })
