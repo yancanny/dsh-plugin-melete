@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.24 — 2026.12.30
+
+- Fixed broken styling on the three mini domain profile cards in `02 Collaboration Review`: restored 28 `.mel-def-*` CSS rules accidentally removed during the `0.9.23` static dead-CSS sweep (they were referenced via a dynamic `pref + '-card'` prefix), placing the geometric pattern back behind the content with proper left-aligned serif titles, trait pills, and aligned footers.
+- Fixed vertical clipping and timestamp truncation on the top-bar review switcher (`mel-history-select`): raised selector specificity to `.mel .mel-history-select` (and `.mel .mel-year-select`) so `.mel select` `padding: 10px 12px` no longer squashes the 34px control, widened `max-width` to `260px`, and added light/dark `color-scheme`.
+
 ## 0.9.23 — 2026.12.30
 
 - Simplified panel controls and removed visual clutter: dropped post-hoc Memory Space re-curation controls and source tags (generation still runs once when starting a debrief), removed Pin/Note/Hide actions from the Memory detail dialog, and removed the Collaboration `mel-cv-sigbar` strip and Self-Portrait threshold divider; deleted unused strings across all 9 languages and constrained newly generated memory node labels to short event names without second-person commands or verdicts.

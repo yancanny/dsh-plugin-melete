@@ -646,3 +646,12 @@ test('New World uses theme-adaptive 4-tab layout, 6-per-page paging, steps/highl
   const libWithSteps = share.methodPool.find(m => m.id !== 'ai-idea-0' && Array.isArray(m.steps) && m.steps.length >= 2)
   assert.ok(libWithSteps, 'built-in ULTRA_METHODS should populate localized steps in zh')
 })
+
+test('domain definition card CSS rules and high-specificity history select override stay intact', () => {
+  for (const cls of ['mel-def-trio', 'mel-def-card', 'mel-def-pat', 'mel-def-inner', 'mel-def-kicker', 'mel-def-dot', 'mel-def-head', 'mel-def-title', 'mel-def-code', 'mel-def-tagline', 'mel-def-traits', 'mel-def-trait', 'mel-def-axes', 'mel-def-axis', 'mel-def-track', 'mel-def-lbl', 'mel-def-mini-foot']) {
+    assert.ok(new RegExp(`\\.${cls}\\b[^\\n]*\\{`).test(source), `missing CSS rule for .${cls}`)
+  }
+  assert.match(source, /\.mel-def-card\.is-mini\s*\{/)
+  assert.match(source, /\.mel \.mel-history-select\s*\{[^}]*padding:\s*0 10px;/)
+  assert.match(source, /\.mel \.mel-year-select\s*\{/)
+})

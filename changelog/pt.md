@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.9.24 — 2026.12.30
+
+- Corrigido o visual quebrado dos três mini cartões de perfil em `02 Revisão de colaboração`: restauradas 28 regras CSS `.mel-def-*` removidas por engano na limpeza estática de `0.9.23`, recolocando o padrão geométrico ao fundo com títulos serif, etiquetas e rodapé alinhados.
+- Corrigido o corte vertical e da hora no seletor superior (`mel-history-select`): especificidade elevada para `.mel .mel-history-select` (e `.mel .mel-year-select`) para impedir o `padding: 10px 12px` de `.mel select`, `max-width` ampliado para `260px` e `color-scheme` claro/escuro adicionado.
+
 ## 0.9.23 — 2026.12.30
 
 - Painel simplificado: removidos os botões de reorganização posterior e a etiqueta de origem em Memória (a geração continua ocorrendo uma vez ao iniciar a revisão), as ações fixar/nota/ocultar no modal de detalhes, a faixa `mel-cv-sigbar` em Colaboração e o divisor em Autorretrato; strings sem uso foram removidas nos 9 idiomas e novos nomes de nós passam a usar nomes curtos de fatos (sem comandos na segunda pessoa nem vereditos).

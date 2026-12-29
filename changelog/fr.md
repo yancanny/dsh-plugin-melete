@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.9.24 — 2026.12.30
+
+- Correction du rendu cassé des trois mini-cartes de profil dans `02 Bilan collaboratif` : restauration des 28 règles CSS `.mel-def-*` supprimées par erreur lors du nettoyage statique `0.9.23`, replaçant le motif géométrique en arrière-plan avec titres serif alignés, pastilles et pied de carte alignés.
+- Correction de la troncature verticale et horaire du sélecteur supérieur (`mel-history-select`) : spécificité portée à `.mel .mel-history-select` (et `.mel .mel-year-select`) afin d’éviter le `padding: 10px 12px` de `.mel select`, `max-width` porté à `260px` et ajout de `color-scheme` clair/sombre.
+
 ## 0.9.23 — 2026.12.30
 
 - Interface allégée : suppression des boutons de réorganisation a posteriori et de l’étiquette source dans Mémoire (la génération reste lancée une fois au démarrage de la revue), des actions épingler/annoter/masquer dans la modale de mémoire, de la barre `mel-cv-sigbar` et du séparateur d’Autoportrait ; nettoyage des chaînes inutilisées dans les 9 langues et contrainte des nouveaux libellés de nœuds à des noms courts de faits (sans injonction à la 2e personne ni jugement).
