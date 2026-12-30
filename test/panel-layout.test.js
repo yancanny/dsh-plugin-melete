@@ -23,8 +23,8 @@ const React = {
 }
 const window = { __ModuleLoader__: { load: definition => { module = definition } } }
 const marker = '    // ---------- 主面板 ----------'
-runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient, setUltraMethods };\n' + marker), { window, navigator: { language: 'en' } })
-const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, UltraDiscovery, publicMethodRequest, AiLetterSurface, AiPresenceCorner, pickDeskGameClient, setUltraMethods } = module.factory(() => React)
+runInNewContext(source.replace(marker, '    return { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, AiLetterSurface, AiPresenceCorner, pickDeskGameClient, setUltraMethods };\n' + marker), { window, navigator: { language: 'en' } })
+const { ReviewCards, Mirror, ObservationDetails, reviewCopy, buildShareData, buildShareFilename, AiLetterSurface, AiPresenceCorner, pickDeskGameClient, setUltraMethods } = module.factory(() => React)
 setUltraMethods(JSON.parse(readFileSync(new URL('../lens/methods.json', import.meta.url), 'utf8')))
 
 function nodes(parent) {
@@ -232,16 +232,26 @@ test('multi-page share data excludes self by default, opts in via includeSelf, m
   assert.ok(SAFE_FILENAME.test(jaName))
 })
 
-test('method discovery prepares only the selected public topic and remains usable offline', async () => {
-  assert.equal(publicMethodRequest('  ', 'zh'), '')
-  assert.match(publicMethodRequest('公开的长文写作技巧', 'zh'), /公开的长文写作技巧.*最多给三条/)
-  const tree = nodes(UltraDiscovery({ lang: 'zh', topic: '长文核对出处', onChange() {} }))
-  const request = tree.find(node => node.type === 'textarea')
-  assert.match(request.props.value, /长文核对出处/)
-  assert.equal(request.props.readOnly, true)
-  assert.doesNotMatch(request.props.value, /PRIVATE_RECENT_SUMMARY/)
-  const copy = tree.find(node => node.type === 'button')
-  await copy.props.onClick() // Fixture has no clipboard or DOM. The visible request remains selectable.
+test('five UI refinements and plain-language overhaul stay wired without crescent borders', () => {
+  // 04 Self-portrait: summary clue bars removed
+  assert.doesNotMatch(source, /className: 'mel-pf-clues'|\.mel-pf-clues\b/)
+  // 03 AI letter: margin note uses card styling & small close pill
+  assert.match(source, /\.mel-lt-marg-close\b/)
+  assert.equal((source.match(/className: 'mel-lt-marg-close'/g) || []).length, 2)
+  assert.doesNotMatch(source.match(/\.mel-lt-marg\s*\{[^}]*\}/)?.[0] || '', /border-left/)
+  // 02 Collab: 2-column numbered advice cards + soft question bar + modal enter animation
+  assert.match(source, /\.mel-cv-quiet-grid\b/)
+  assert.match(source, /\.mel-cv-qcard\b/)
+  assert.match(source, /\.mel-cv-qbar\b/)
+  assert.match(source, /@keyframes melCvDialogIn\b/)
+  assert.doesNotMatch(source.match(/\.mel-cv-qcard\s*\{[^}]*\}/)?.[0] || '', /border-left|border-top/)
+  assert.doesNotMatch(source.match(/\.mel-cv-qbar\s*\{[^}]*\}/)?.[0] || '', /border-left|border-top/)
+  // New World: only 2 tabs (picked + library), no About/Explore, no from-mirror header
+  assert.doesNotMatch(source, /function UltraDiscovery\b|function publicMethodRequest\b/)
+  assert.doesNotMatch(source, /ultraFromMirror|ultraAboutTitle|ultraPara1\b|tabExplore|tabAbout|findMore/)
+  assert.doesNotMatch(source, /来自这面镜子|关于这一页|延伸探索/)
+  // Colophon participants folded in <details>
+  assert.match(source, /className: 'mel-kp-colo-fold'/)
 })
 
 test('reading view keeps judgment in the side rail and hides mechanism until expanded', () => {
