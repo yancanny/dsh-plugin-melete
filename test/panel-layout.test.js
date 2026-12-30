@@ -732,3 +732,19 @@ test('cover merges into Memory Space opening card with divider and hides on coll
   // Also assert MemorySpaceView empty branch with coverHeader renders no divider
   assert.match(source, /if \(!mem\)\s*\{\s*if \(coverHeader\)\s*\{\s*return h\('section', \{ className: 'mel-mem-hero is-merged' \}, coverHeader\)/)
 })
+
+test('buildShareData reads meta.stats.shareStats.projects without throwing when meta.shareStats is absent', () => {
+  const review = {
+    meta: {
+      id: 'share-stats-proj-test',
+      generation: { stages: 2 },
+      stats: { sessions: 3, shareStats: { projects: ['AlphaProj', 'BetaProj'] } },
+    },
+    title: 'AlphaProj review',
+    mirrors: [{ dimension: 'H1.1', title: 'Worked on AlphaProj', body: 'Reviewed BetaProj carefully.', evidence: [{ quote: 'q', where: 'c #1' }] }],
+  }
+  const data = buildShareData(review, 'en', {}, { hideProjects: true })
+  assert.equal(data.projectCount, 2)
+  assert.doesNotMatch(data.hCards[0].title, /AlphaProj/)
+  assert.doesNotMatch(data.hCards[0].body, /BetaProj/)
+})
