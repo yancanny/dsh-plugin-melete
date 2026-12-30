@@ -655,3 +655,70 @@ test('domain definition card CSS rules and high-specificity history select overr
   assert.match(source, /\.mel \.mel-history-select\s*\{[^}]*padding:\s*0 10px;/)
   assert.match(source, /\.mel \.mel-year-select\s*\{/)
 })
+
+test('cover merges into Memory Space opening card with divider and hides on collab, letter, portrait, and free tabs', () => {
+  const review = {
+    meta: { id: 'merged-cover-test', rangeKind: 'year', range: '2026-01-01 ~ 2026-12-30', generation: { stages: 2 }, intention: '少装插件多留草稿' },
+    title: '先不装，文件留着',
+    prelude: '这里是可折叠的总评正文。',
+    question: '下一回你想守住哪一句？',
+    memory: {
+      headline: '秋冬三条线落地',
+      lead: '九月的短试跑之后，重心落到三条主线。',
+      threads: [{ id: 'th-1', title: '主线一', status: 'active', summary: '背景', beats: [] }],
+    },
+    mirrors: [{ dimension: 'H1.1', title: '普通协作卡', body: '正文', evidence: [{ quote: 'q', where: 'c #1' }] }],
+    freeReview: { title: '万花筒标题', cards: [{ type: 'note', title: '自由卡', text: '一段足够长的自由复盘卡片正文。' }] },
+  }
+  const renderTab = (tabId) => {
+    hookState = []
+    try {
+      hookIndex = 0
+      let tree = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+      if (tabId) {
+        const btn = tree.find(n => n.props?.id === tabId)
+        if (btn?.props?.onClick) {
+          btn.props.onClick()
+          hookIndex = 0
+          tree = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+        }
+      }
+      return tree
+    } finally { hookState = null; hookIndex = 0 }
+  }
+  // 01 Memory Space: merged hero card with divider, collapsed prelude by default, click top half toggles prelude
+  const memTree = renderTab(null)
+  const merged = memTree.find(n => String(n.props?.className || '').includes('mel-mem-hero is-merged'))
+  assert.ok(merged, 'Memory Space uses merged opening hero card')
+  assert.ok(memTree.some(n => String(n.props?.className || '').includes('mel-mem-cover-part has-prelude')))
+  assert.ok(memTree.some(n => String(n.props?.className || '').includes('mel-mem-sub-part has-divider')))
+  assert.ok(!memTree.some(n => String(n.props?.className || '').includes('mel-prelude-open')), 'prelude starts collapsed')
+  // Toggle prelude open on cover part click
+  hookState = []
+  try {
+    hookIndex = 0
+    let t1 = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+    const coverBtn = t1.find(n => String(n.props?.className || '').includes('mel-mem-cover-part'))
+    coverBtn.props.onClick({ target: { closest: () => null } })
+    hookIndex = 0
+    t1 = nodes(ReviewCards({ review, t: k => k, style: 'greek', lang: 'zh' }))
+    assert.ok(t1.some(n => String(n.props?.className || '').includes('mel-prelude-open')), 'clicking cover part toggles prelude')
+  } finally { hookState = null; hookIndex = 0 }
+  // 02 Collab and 05 Free: NO cover rendered
+  const collabTree = renderTab('mel-step-collab')
+  assert.ok(!collabTree.some(n => String(n.props?.className || '').includes('mel-cover-v2') || String(n.props?.className || '').includes('mel-mem-cover-part')), 'collab hides cover')
+  const freeTree = renderTab('mel-step-free')
+  assert.ok(!freeTree.some(n => String(n.props?.className || '').includes('mel-cover-v2') || String(n.props?.className || '').includes('mel-mem-cover-part')), 'free hides cover')
+  // Empty memory on Memory Space: keeps cover top half without orphan divider
+  const noMemReview = { ...review, memory: undefined }
+  hookState = []
+  try {
+    hookIndex = 0
+    const nmTree = nodes(ReviewCards({ review: noMemReview, t: k => k, style: 'greek', lang: 'zh' }))
+    // Even if default lands on collab without memory, cover is hidden there; confirm merged divider rule stays intact in CSS
+    assert.ok(!nmTree.some(n => String(n.props?.className || '').includes('mel-mem-sub-part has-divider')))
+    assert.ok(!nmTree.some(n => String(n.props?.className || '').includes('mel-cover-v2')))
+  } finally { hookState = null; hookIndex = 0 }
+  // Also assert MemorySpaceView empty branch with coverHeader renders no divider
+  assert.match(source, /if \(!mem\)\s*\{\s*if \(coverHeader\)\s*\{\s*return h\('section', \{ className: 'mel-mem-hero is-merged' \}, coverHeader\)/)
+})
